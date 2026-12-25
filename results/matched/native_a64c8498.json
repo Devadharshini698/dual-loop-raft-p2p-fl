@@ -1,0 +1,335 @@
+{
+  "matched": true,
+  "forced_serverapp_death": true,
+  "boundary_fault": null,
+  "raft_faults": {
+    "first_leader": "node1",
+    "first_successor": "node5",
+    "second_successor": "node3",
+    "commit_after_fault_s": 1.202999999979511,
+    "second_handover_after_commit_s": 4.625,
+    "second_failover_s": 4.608999999938533,
+    "uncommitted_entry_observed": true,
+    "committed": {
+      "node2": {
+        "index": 3,
+        "term": 2,
+        "manifest": {
+          "aggregation": "fedavg-v1",
+          "base": "77e8617b975adcf6905ca5f77d887427c13fa7193523fd93d2f848a1581f4b35",
+          "contributions": [
+            {
+              "client": "node1",
+              "contribution_id": "25f0e7aac4078dd484c9c7dc988b5fec1ad36abef96b288d6a04d04d38a169cb",
+              "digest": "8e6e6e36c4703d74b15c14e8f92cbdd218a4fb8d583bcec4d666c812140402a9",
+              "samples": 90
+            },
+            {
+              "client": "node2",
+              "contribution_id": "ea2382a60c67203c6fb0518b8aee45e4619eb1a14ef8e8cc75cfe4a7fbaa909a",
+              "digest": "cc1bd92c6f930a27224488c881abfa522732d0c44a1ba224956f821104dc1509",
+              "samples": 90
+            },
+            {
+              "client": "node3",
+              "contribution_id": "24f9630d7eb6a1238fef6e58abf57a5053ce588c0beb2b4077e40af0a95d8ff7",
+              "digest": "9b948d88769a5a0f2983ba453d1edee7172199e696b139d342601f538236ac57",
+              "samples": 90
+            },
+            {
+              "client": "node4",
+              "contribution_id": "eaaf956295b7fd5c657073f3ca91b20031d836fc3339c7255d109504b6c9d039",
+              "digest": "232663330e167dc150525a24021ab2a571dd4983158019564195c09e975875dd",
+              "samples": 90
+            },
+            {
+              "client": "node5",
+              "contribution_id": "1c431840370a3d7a991b9e681f5121bc2e56bc9057b64a6477fe7068aff74003",
+              "digest": "d6bc3e2acaf6c272754d989af195a6d00d2378cf934b804123ad9d8bf6ed3612",
+              "samples": 90
+            }
+          ],
+          "round": 2,
+          "session": "resume",
+          "type": "flower_round"
+        }
+      },
+      "node3": {
+        "index": 3,
+        "term": 2,
+        "manifest": {
+          "aggregation": "fedavg-v1",
+          "base": "77e8617b975adcf6905ca5f77d887427c13fa7193523fd93d2f848a1581f4b35",
+          "contributions": [
+            {
+              "client": "node1",
+              "contribution_id": "25f0e7aac4078dd484c9c7dc988b5fec1ad36abef96b288d6a04d04d38a169cb",
+              "digest": "8e6e6e36c4703d74b15c14e8f92cbdd218a4fb8d583bcec4d666c812140402a9",
+              "samples": 90
+            },
+            {
+              "client": "node2",
+              "contribution_id": "ea2382a60c67203c6fb0518b8aee45e4619eb1a14ef8e8cc75cfe4a7fbaa909a",
+              "digest": "cc1bd92c6f930a27224488c881abfa522732d0c44a1ba224956f821104dc1509",
+              "samples": 90
+            },
+            {
+              "client": "node3",
+              "contribution_id": "24f9630d7eb6a1238fef6e58abf57a5053ce588c0beb2b4077e40af0a95d8ff7",
+              "digest": "9b948d88769a5a0f2983ba453d1edee7172199e696b139d342601f538236ac57",
+              "samples": 90
+            },
+            {
+              "client": "node4",
+              "contribution_id": "eaaf956295b7fd5c657073f3ca91b20031d836fc3339c7255d109504b6c9d039",
+              "digest": "232663330e167dc150525a24021ab2a571dd4983158019564195c09e975875dd",
+              "samples": 90
+            },
+            {
+              "client": "node5",
+              "contribution_id": "1c431840370a3d7a991b9e681f5121bc2e56bc9057b64a6477fe7068aff74003",
+              "digest": "d6bc3e2acaf6c272754d989af195a6d00d2378cf934b804123ad9d8bf6ed3612",
+              "samples": 90
+            }
+          ],
+          "round": 2,
+          "session": "resume",
+          "type": "flower_round"
+        }
+      },
+      "node4": {
+        "index": 3,
+        "term": 2,
+        "manifest": {
+          "aggregation": "fedavg-v1",
+          "base": "77e8617b975adcf6905ca5f77d887427c13fa7193523fd93d2f848a1581f4b35",
+          "contributions": [
+            {
+              "client": "node1",
+              "contribution_id": "25f0e7aac4078dd484c9c7dc988b5fec1ad36abef96b288d6a04d04d38a169cb",
+              "digest": "8e6e6e36c4703d74b15c14e8f92cbdd218a4fb8d583bcec4d666c812140402a9",
+              "samples": 90
+            },
+            {
+              "client": "node2",
+              "contribution_id": "ea2382a60c67203c6fb0518b8aee45e4619eb1a14ef8e8cc75cfe4a7fbaa909a",
+              "digest": "cc1bd92c6f930a27224488c881abfa522732d0c44a1ba224956f821104dc1509",
+              "samples": 90
+            },
+            {
+              "client": "node3",
+              "contribution_id": "24f9630d7eb6a1238fef6e58abf57a5053ce588c0beb2b4077e40af0a95d8ff7",
+              "digest": "9b948d88769a5a0f2983ba453d1edee7172199e696b139d342601f538236ac57",
+              "samples": 90
+            },
+            {
+              "client": "node4",
+              "contribution_id": "eaaf956295b7fd5c657073f3ca91b20031d836fc3339c7255d109504b6c9d039",
+              "digest": "232663330e167dc150525a24021ab2a571dd4983158019564195c09e975875dd",
+              "samples": 90
+            },
+            {
+              "client": "node5",
+              "contribution_id": "1c431840370a3d7a991b9e681f5121bc2e56bc9057b64a6477fe7068aff74003",
+              "digest": "d6bc3e2acaf6c272754d989af195a6d00d2378cf934b804123ad9d8bf6ed3612",
+              "samples": 90
+            }
+          ],
+          "round": 2,
+          "session": "resume",
+          "type": "flower_round"
+        }
+      },
+      "node5": {
+        "index": 3,
+        "term": 2,
+        "manifest": {
+          "aggregation": "fedavg-v1",
+          "base": "77e8617b975adcf6905ca5f77d887427c13fa7193523fd93d2f848a1581f4b35",
+          "contributions": [
+            {
+              "client": "node1",
+              "contribution_id": "25f0e7aac4078dd484c9c7dc988b5fec1ad36abef96b288d6a04d04d38a169cb",
+              "digest": "8e6e6e36c4703d74b15c14e8f92cbdd218a4fb8d583bcec4d666c812140402a9",
+              "samples": 90
+            },
+            {
+              "client": "node2",
+              "contribution_id": "ea2382a60c67203c6fb0518b8aee45e4619eb1a14ef8e8cc75cfe4a7fbaa909a",
+              "digest": "cc1bd92c6f930a27224488c881abfa522732d0c44a1ba224956f821104dc1509",
+              "samples": 90
+            },
+            {
+              "client": "node3",
+              "contribution_id": "24f9630d7eb6a1238fef6e58abf57a5053ce588c0beb2b4077e40af0a95d8ff7",
+              "digest": "9b948d88769a5a0f2983ba453d1edee7172199e696b139d342601f538236ac57",
+              "samples": 90
+            },
+            {
+              "client": "node4",
+              "contribution_id": "eaaf956295b7fd5c657073f3ca91b20031d836fc3339c7255d109504b6c9d039",
+              "digest": "232663330e167dc150525a24021ab2a571dd4983158019564195c09e975875dd",
+              "samples": 90
+            },
+            {
+              "client": "node5",
+              "contribution_id": "1c431840370a3d7a991b9e681f5121bc2e56bc9057b64a6477fe7068aff74003",
+              "digest": "d6bc3e2acaf6c272754d989af195a6d00d2378cf934b804123ad9d8bf6ed3612",
+              "samples": 90
+            }
+          ],
+          "round": 2,
+          "session": "resume",
+          "type": "flower_round"
+        }
+      }
+    },
+    "resume_submit_to_finish_s": 30.984000000054948,
+    "final_commit_indexes": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "digest": "21f13dd2f47a6037c489a4f430f814773b8b2ed2b614bd9401781ba09afa6280",
+      "accepted": 5
+    },
+    {
+      "round": 2,
+      "base": "77e8617b975adcf6905ca5f77d887427c13fa7193523fd93d2f848a1581f4b35",
+      "digest": "135f53fdc586faf0df884309b9959ed2f2efd28c6c1ea49fd0091aeadb0c7da6",
+      "accepted": 5
+    }
+  ],
+  "observations": {
+    "run": "loopback-a64c8498",
+    "source": "node2",
+    "target": "node1",
+    "duration_ms": 1200,
+    "drops": 12,
+    "peers": {
+      "node1": {
+        "role": "FOLLOWER",
+        "term": 23,
+        "commit_index": 4,
+        "utc": "2026-12-24T12:57:54.924301+00:00"
+      },
+      "node2": {
+        "role": "FOLLOWER",
+        "term": 23,
+        "commit_index": 4,
+        "utc": "2026-12-24T12:57:55.091571+00:00"
+      },
+      "node3": {
+        "role": "LEADER",
+        "term": 23,
+        "commit_index": 4,
+        "utc": "2026-12-24T12:57:55.077414+00:00"
+      },
+      "node4": {
+        "role": "FOLLOWER",
+        "term": 23,
+        "commit_index": 4,
+        "utc": "2026-12-24T12:57:55.076357+00:00"
+      },
+      "node5": {
+        "role": "FOLLOWER",
+        "term": 23,
+        "commit_index": 4,
+        "utc": "2026-12-24T12:57:54.952883+00:00"
+      }
+    },
+    "replies": [
+      {
+        "schema": 1,
+        "run_id": "demo",
+        "node_id": "node3",
+        "event": "witness_reply",
+        "utc": "2026-12-24T12:57:20.198602+00:00",
+        "monotonic_ms": 43968.0,
+        "witness_id": "node2",
+        "target": "node5",
+        "alive": false,
+        "boot": 1
+      },
+      {
+        "schema": 1,
+        "run_id": "demo",
+        "node_id": "node3",
+        "event": "witness_reply",
+        "utc": "2026-12-24T12:57:22.337859+00:00",
+        "monotonic_ms": 46109.0,
+        "witness_id": "node4",
+        "target": "node5",
+        "alive": false,
+        "boot": 1
+      },
+      {
+        "schema": 1,
+        "run_id": "demo",
+        "node_id": "node3",
+        "event": "witness_reply",
+        "utc": "2026-12-24T12:57:22.339762+00:00",
+        "monotonic_ms": 46109.0,
+        "witness_id": "node2",
+        "target": "node5",
+        "alive": false,
+        "boot": 1
+      },
+      {
+        "schema": 1,
+        "run_id": "demo",
+        "node_id": "node3",
+        "event": "witness_reply",
+        "utc": "2026-12-24T12:57:24.524646+00:00",
+        "monotonic_ms": 48297.0,
+        "witness_id": "node4",
+        "target": "node5",
+        "alive": false,
+        "boot": 1
+      },
+      {
+        "schema": 1,
+        "run_id": "demo",
+        "node_id": "node3",
+        "event": "witness_reply",
+        "utc": "2026-12-24T12:57:24.526640+00:00",
+        "monotonic_ms": 48297.0,
+        "witness_id": "node2",
+        "target": "node5",
+        "alive": false,
+        "boot": 1
+      }
+    ],
+    "count": 54,
+    "matched": true,
+    "rounds": [
+      {
+        "round": 1,
+        "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+        "digest": "21f13dd2f47a6037c489a4f430f814773b8b2ed2b614bd9401781ba09afa6280",
+        "accepted": 5
+      },
+      {
+        "round": 2,
+        "base": "77e8617b975adcf6905ca5f77d887427c13fa7193523fd93d2f848a1581f4b35",
+        "digest": "135f53fdc586faf0df884309b9959ed2f2efd28c6c1ea49fd0091aeadb0c7da6",
+        "accepted": 5
+      }
+    ]
+  },
+  "verified": {
+    "peers": 5,
+    "committed_index": 4,
+    "rounds": 2,
+    "clients_per_round": 5,
+    "accuracy": 0.9977777777777778,
+    "digest": "135f53fdc586faf0df884309b9959ed2f2efd28c6c1ea49fd0091aeadb0c7da6"
+  }
+}

@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 
 from src.fl.planner_gate import ProvisionalAggregatorState
+from src.fl.update_receipts import RoundReceipts
 
 try:
     from flwr.client import NumPyClient as NumPyClientBase
@@ -157,7 +158,7 @@ class P2PFLTask:
 
     def __init__(self, clients: dict[str, PeerFlowerClient], test_data: tuple,
                  round_duration_ms: float = 1_000.0,
-                 target_accuracy: float = 0.8) -> None:
+                 target_accuracy: float = 0.8, job_id: str = "training") -> None:
         if not clients or round_duration_ms <= 0 or not 0 <= target_accuracy <= 1:
             raise ValueError("invalid FL task settings")
         self.clients = clients
@@ -172,25 +173,24 @@ class P2PFLTask:
         self.target_accuracy = float(target_accuracy)
         self.virtual_time_ms = 0.0
         self.metrics = FLMetrics()
+        self.receipts = RoundReceipts(self, job_id)
 
     def run_round(self, leader_available: bool = True,
                   provisional: ProvisionalAggregatorState | None = None,
                   term: int = 0) -> bool:
-        updates, buffered_any = [], False
-        for client_id, client in self.clients.items():
-            parameters, count, _ = client.fit(
-                self.parameters, {"learning_rate": 0.2, "local_epochs": 2})
-            self.metrics.message_bytes += sum(item.nbytes for item in parameters)
-            updates.append((parameters, count))
+        updates = [self.receipts.prepare(client) for client in self.clients
+                   if client not in self.receipts.accepted]
+        buffered_any = False
+        for update in updates:
             if not leader_available and provisional is not None and provisional.active:
-                buffered_any |= provisional.buffer_update(
-                    client_id, (parameters, count), term)
+                buffered_any |= provisional.buffer_update(update["client"], update, term)
         self.virtual_time_ms += self.round_duration_ms
         if not leader_available:
             if not buffered_any:
                 self.metrics.stalled_rounds += 1
             return False
-        self._apply_updates(updates)
+        for update in updates:
+            self.receipts.apply(update)
         return True
 
     def handover(self, provisional: ProvisionalAggregatorState,
@@ -198,8 +198,16 @@ class P2PFLTask:
         buffered = provisional.handover(elected_term)
         if not buffered:
             return False
-        updates = [payload for _, payload in buffered]
-        self._apply_updates(updates)
+        initial_round = self.receipts.round_id
+        legacy = all(isinstance(payload, tuple) for _, payload in buffered)
+        updates = [payload if isinstance(payload, dict) else self.receipts.encode(client, *payload)
+                   for client, payload in buffered]
+        for update in updates:
+            self.receipts.apply(update)
+        if legacy and self.receipts.round_id == initial_round and self.receipts.accepted:
+            self.receipts.finish_round()
+        if self.receipts.round_id == initial_round:
+            return False
         if legitimate:
             self.metrics.legitimate_handovers += 1
         else:

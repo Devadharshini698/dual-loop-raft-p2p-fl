@@ -1,0 +1,31 @@
+{
+  "matched": true,
+  "forced_serverapp_death": true,
+  "boundary_fault": {
+    "duplicates_received": 1,
+    "unique_staged": 5,
+    "stale_and_conflicting_rejected": true
+  },
+  "raft_faults": null,
+  "rounds": [
+    {
+      "round": 1,
+      "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "digest": "21f13dd2f47a6037c489a4f430f814773b8b2ed2b614bd9401781ba09afa6280",
+      "accepted": 5
+    },
+    {
+      "round": 2,
+      "base": "77e8617b975adcf6905ca5f77d887427c13fa7193523fd93d2f848a1581f4b35",
+      "digest": "135f53fdc586faf0df884309b9959ed2f2efd28c6c1ea49fd0091aeadb0c7da6",
+      "accepted": 5
+    }
+  ],
+  "indexes": [
+    3,
+    3,
+    3,
+    3,
+    3
+  ]
+}

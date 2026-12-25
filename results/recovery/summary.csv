@@ -1,0 +1,10 @@
+stage,policy,completed,trials,median_ms,p95_ms,spurious_handovers,probes,duplicate_updates_applied
+all,current_gate,120,120,292.5,370.25,12,204,0
+all,fixed_buffer,120,120,290.0,370.25,12,204,0
+all,work_aware,120,120,285.0,370.0,16,204,0
+ready,current_gate,60,60,230.0,370.25,6,102,0
+ready,fixed_buffer,60,60,230.0,370.25,6,102,0
+ready,work_aware,60,60,197.5,341.4999999999999,10,102,0
+training,current_gate,60,60,315.0,370.25,6,102,0
+training,fixed_buffer,60,60,315.0,370.25,6,102,0
+training,work_aware,60,60,315.0,370.25,6,102,0

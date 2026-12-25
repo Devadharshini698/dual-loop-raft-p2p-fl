@@ -16,6 +16,9 @@ class StableStateStore:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
+        self._last_durable: str | None = None
+        self.durable_writes = 0
+        self.unchanged_writes_skipped = 0
 
     def read(self) -> dict[str, Any]:
         with self._lock:
@@ -30,23 +33,30 @@ class StableStateStore:
         return int(state["boot_id"])
 
     def save_raft(self, term: int, voted_for: str | None, log: list,
-                  commit_index: int, boot_id: int) -> None:
+                  commit_index: int, boot_id: int, snapshot=None) -> None:
         state = {
             "boot_id": int(boot_id), "current_term": int(term),
             "voted_for": voted_for, "commit_index": int(commit_index),
             "log": [[int(entry.term), entry.value] for entry in log],
         }
+        if snapshot is not None:
+            state['snapshot'] = snapshot
         self._write(state)
 
     def _write(self, state: dict[str, Any]) -> None:
         encoded = json.dumps(state, separators=(",", ":"), allow_nan=False)
         temporary = self.path.with_suffix(self.path.suffix + ".tmp")
         with self._lock:
+            if encoded == self._last_durable:
+                self.unchanged_writes_skipped += 1
+                return
             with temporary.open("w", encoding="utf-8") as stream:
                 stream.write(encoded)
                 stream.flush()
                 os.fsync(stream.fileno())
             os.replace(temporary, self.path)
+            self._last_durable = encoded
+            self.durable_writes += 1
 
 
 class EvidenceLogger:

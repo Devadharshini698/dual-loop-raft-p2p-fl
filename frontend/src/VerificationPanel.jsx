@@ -13,7 +13,7 @@ export default function VerificationPanel({ state, verification }) {
     <PanelTitle kicker="06 / FAIL-CLOSED EVIDENCE" title="Verification & benchmark explorer" aside={verification ? 'JUST VERIFIED · 10/10 PASS' : 'LIVE ARTIFACT EVIDENCE'} />
     <div className="tab-bar">
       <button className={tab === 'checks' ? 'active' : ''} onClick={() => setTab('checks')}><Check size={14}/>10-check verification</button>
-      <button className={tab === 'rq' ? 'active' : ''} onClick={() => setTab('rq')}><BarChart3 size={14}/>RQ1–RQ5 explorer</button>
+      <button className={tab === 'rq' ? 'active' : ''} onClick={() => setTab('rq')}><BarChart3 size={14}/>Legacy synthetic fixtures</button>
     </div>
     {tab === 'checks' ? <CheckTable checks={verification?.checks || state.judge_checks}/> : <ResearchExplorer results={results}/>} 
   </section>
@@ -40,7 +40,7 @@ function ResearchExplorer({ results }) {
       ['RQ1', 'Protocol label noise', find('RQ1', 'DualLoop', 'label_noise_rate') * 100, 10, '%', 'Below the 10% ceiling'],
       ['RQ2', 'Drift recovery', find('RQ2', 'DualLoop', 'recovery_samples'), 60, ' samples', 'Online recovery after Regime B'],
       ['RQ3', 'Cold-start Macro-F1', find('RQ3', 'FullDualLoop', 'cold_start_macro_f1') * 100, 100, '%', 'Federated encoder transfer'],
-      ['RQ5', 'Crash aggregation stall', find('RQ5', 'DualLoop + GatedProvisionalLeader', 'stall_duration'), 225, ' ms', 'Safety-bounded handover'],
+      ['RQ5', 'Planned crash timeout', find('RQ5', 'DualLoop + GatedProvisionalLeader', 'stall_duration'), 225, ' ms', 'Planner fixture'],
     ]
   }, [results])
   if (!results) return <div className="rq-loading"><FlaskConical size={17}/>Loading seeded RQ evidence…</div>

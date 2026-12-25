@@ -32,6 +32,14 @@ The evaluation command writes:
 - `results/rq_summary.md`
 - `results/rq_metrics.csv`
 
+## Training-aware recovery experiment
+
+Run `python run_recovery_replay.py` to compare the current gate, a fixed witness
+wait with buffering, and a wait based on remaining local training time. The
+simulator replays the same interruptions under all three policies. Each completed
+round must match uninterrupted FedAvg, including when a client retries an update
+whose acknowledgement was lost. See [the experiment and results](docs/RECOVERY_REPLAY.md).
+
 ## Run the judge demonstration
 
 ```bash
@@ -128,3 +136,7 @@ the college laboratory, inject controlled faults, and validate the evidence.
 ## License
 
 MIT License. See `LICENSE`.
+
+## Formal safety check
+
+Run `python formal/check_raft_safety.py` to explore the bounded three-node model. The model checks election safety, term monotonicity, committed-log prefixes, and verifies that ML timeout advice cannot change voting state. The companion TLA+ specification is in `formal/DualLoopRaft.tla`.

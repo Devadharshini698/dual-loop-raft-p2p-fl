@@ -10,3 +10,5 @@ state/
 results/runs/
 results/physical_smoke.json
 results/observatory.*.log
+
+.pytest-*/

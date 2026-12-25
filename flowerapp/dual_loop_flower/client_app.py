@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 from flwr.app import Context
+from .receipts import digest_arrays
 from flwr.client import Client, ClientApp, NumPyClient
 
 
@@ -48,8 +49,12 @@ class PhysicalFlowerClient(NumPyClient):
             self.bias -= rate * error.sum(axis=0)
         status = self._status()
         metrics = {"node_id": self.node_id, "raft_term": int(status.get("term", -1)),
+                   "raft_voter_id": str(status.get("node_id") or ""),
                    "raft_leader": str(status.get("leader_id") or ""),
                    "raft_boot_id": int(status.get("boot_id", -1))}
+        if "receipt_round" in config:
+            metrics.update(receipt_round=config["receipt_round"], receipt_session=config["receipt_session"],
+                           receipt_base=digest_arrays(parameters), contributor_id=self.node_id)
         return self.get_parameters(), len(self.y_train), metrics
 
     def evaluate(self, parameters, config):
@@ -71,6 +76,8 @@ def client_fn(context: Context) -> Client:
     node_id = str(context.node_config.get("node-id", f"node{partition + 1}"))
     status_path = str(context.node_config.get("raft-status-path", "missing-status.json"))
     run = context.run_config
+    if not 0 <= partition < int(run['num-partitions']):
+        raise ValueError('partition-id must be within num-partitions')
     x_train, y_train = _shard(partition, int(run["num-partitions"]),
                               int(run["samples-per-peer"]),
                               int(run["feature-count"]), int(run["seed"]))

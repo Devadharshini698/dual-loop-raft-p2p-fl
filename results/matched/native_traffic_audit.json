@@ -1,0 +1,142 @@
+[
+  {
+    "run": "loopback-cfa6f513",
+    "mode": "original",
+    "outage_ms": 1200,
+    "startup_encoder_datagrams": [
+      3679,
+      3679,
+      3679,
+      3679,
+      3679,
+      3680,
+      3680,
+      3680
+    ],
+    "base64_bytes": 3328,
+    "heartbeat_total": 10635038,
+    "heartbeat_count": 5135,
+    "large_heartbeat_bytes": 9423299,
+    "large_heartbeat_count": 1018,
+    "heartbeat_ack": 1226980,
+    "election_bytes": 106950,
+    "probe_bytes": 37905,
+    "interrupted_udp": 12006873,
+    "suspicion_events": 32,
+    "ready_reports": 0
+  },
+  {
+    "run": "loopback-a6c0746c",
+    "mode": "lossless",
+    "outage_ms": 1200,
+    "startup_encoder_datagrams": [
+      3339,
+      3339,
+      3339,
+      3339
+    ],
+    "base64_bytes": 2988,
+    "heartbeat_total": 8224201,
+    "heartbeat_count": 4650,
+    "large_heartbeat_bytes": 7088977,
+    "large_heartbeat_count": 802,
+    "heartbeat_ack": 1060453,
+    "election_bytes": 17057,
+    "probe_bytes": 33347,
+    "interrupted_udp": 9335058,
+    "suspicion_events": 28,
+    "ready_reports": 0
+  },
+  {
+    "run": "loopback-42232723",
+    "mode": "int16",
+    "outage_ms": 1200,
+    "startup_encoder_datagrams": [
+      1344,
+      1344,
+      1344,
+      1344
+    ],
+    "base64_bytes": 996,
+    "heartbeat_total": 6831665,
+    "heartbeat_count": 5080,
+    "large_heartbeat_bytes": 5569809,
+    "large_heartbeat_count": 804,
+    "heartbeat_ack": 1179266,
+    "election_bytes": 18989,
+    "probe_bytes": 34825,
+    "interrupted_udp": 8064745,
+    "suspicion_events": 29,
+    "ready_reports": 0
+  },
+  {
+    "run": "loopback-96fc8543",
+    "mode": "int16",
+    "outage_ms": 800,
+    "startup_encoder_datagrams": [
+      1344,
+      1344,
+      1344,
+      1344
+    ],
+    "base64_bytes": 996,
+    "heartbeat_total": 5949776,
+    "heartbeat_count": 4751,
+    "large_heartbeat_bytes": 4766912,
+    "large_heartbeat_count": 814,
+    "heartbeat_ack": 1083999,
+    "election_bytes": 17016,
+    "probe_bytes": 57532,
+    "interrupted_udp": 7108323,
+    "suspicion_events": 46,
+    "ready_reports": 0
+  },
+  {
+    "run": "loopback-4f4619c8",
+    "mode": "lossless",
+    "outage_ms": 800,
+    "startup_encoder_datagrams": [
+      3339,
+      3339,
+      3339,
+      3339
+    ],
+    "base64_bytes": 2988,
+    "heartbeat_total": 7769188,
+    "heartbeat_count": 5505,
+    "large_heartbeat_bytes": 6347530,
+    "large_heartbeat_count": 714,
+    "heartbeat_ack": 1312376,
+    "election_bytes": 14841,
+    "probe_bytes": 30886,
+    "interrupted_udp": 9127291,
+    "suspicion_events": 26,
+    "ready_reports": 0
+  },
+  {
+    "run": "loopback-fbaffa4e",
+    "mode": "original",
+    "outage_ms": 800,
+    "startup_encoder_datagrams": [
+      3679,
+      3679,
+      3679,
+      3679,
+      3679,
+      3680,
+      3680,
+      3680
+    ],
+    "base64_bytes": 3328,
+    "heartbeat_total": 10057640,
+    "heartbeat_count": 5975,
+    "large_heartbeat_bytes": 8561322,
+    "large_heartbeat_count": 928,
+    "heartbeat_ack": 1387351,
+    "election_bytes": 103678,
+    "probe_bytes": 38157,
+    "interrupted_udp": 11586826,
+    "suspicion_events": 32,
+    "ready_reports": 0
+  }
+]

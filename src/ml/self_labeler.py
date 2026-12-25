@@ -62,10 +62,11 @@ class LabelQuality:
 class ProtocolSelfLabeler:
     """Freeze suspicions and resolve them from later protocol evidence."""
 
-    def __init__(self, horizon_ms: float = 2_000.0) -> None:
+    def __init__(self, horizon_ms: float = 2_000.0, *, require_confirmation: bool = False) -> None:
         if not np.isfinite(horizon_ms) or horizon_ms <= 0:
             raise ValueError("horizon must be positive")
         self.horizon_ms = float(horizon_ms)
+        self.require_confirmation = require_confirmation
         self.pending_suspicions: dict[str, PendingSuspicion] = {}
         self.resolved: list[ResolvedLabel] = []
         self.training_labels: list[ResolvedLabel] = []
@@ -150,7 +151,7 @@ class ProtocolSelfLabeler:
             all_answered = len(reachable) >= pending.expected_witnesses
             all_failed = complete and all_answered and all(
                 not item.target_alive for item in reachable)
-            label = FailureLabel.CRASH if all_failed else FailureLabel.UNRESOLVED
+            label = FailureLabel.CRASH if all_failed and not self.require_confirmation else FailureLabel.UNRESOLVED
             agreement = len(reachable) / max(1, pending.expected_witnesses)
             confidence = self._confidence(agreement, self.horizon_ms)
             results.append(self._finish(pending, timestamp_ms, label, confidence))

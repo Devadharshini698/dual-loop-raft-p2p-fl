@@ -1,0 +1,1 @@
+{"trigger":"round_2_staged","source":"leader","target":"first_follower","duration_ms":1200,"recovery":"consecutive_leader_crashes"}

@@ -110,16 +110,81 @@ app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http
                    allow_methods=["*"], allow_headers=["*"])
 
 
+@app.get("/api/loopback-evidence")
+def loopback_evidence():
+    """Read the latest local experiment without exposing arbitrary file paths."""
+    marker = max((ROOT / "work").glob("loopback-*/outage.json"),
+                 key=lambda p: p.stat().st_mtime, default=None)
+    if marker is None:
+        return None
+    run = marker.parent
+    outage = json.loads(marker.read_text())
+    result = run / "matched_resume_evidence.json"
+    peers, replies, drops = {}, [], 0
+    for path in (run / "runs" / "demo").glob("node*.jsonl"):
+        with path.open(encoding="utf8") as stream:
+            for line in stream:
+                if not line.endswith("\n"):
+                    break
+                event = json.loads(line)
+                if event["event"] == "status":
+                    peers[path.stem] = {k: event[k] for k in ("role", "term", "commit_index", "utc")}
+                elif event["event"] == "emulated_drop":
+                    drops += 1
+                elif event["event"] == "witness_reply":
+                    replies.append(event)
+    replies.sort(key=lambda e: e["utc"])
+    summary = json.loads(result.read_text()) if result.exists() else {}
+    study = ROOT / "results" / "matched" / "native_validation.json"
+    history = json.loads(study.read_text()) if study.exists() else {}
+    verified = {item["run"]: item for item in history.get("runs", [])}
+    comparisons = []
+    for attempt in history.get("attempts", []):
+        evidence = verified.get(attempt["run"])
+        comparisons.append(dict(case=attempt["case"], mode=attempt["mode"],
+                                run=attempt["run"], duration_ms=attempt["plan"]["duration_ms"],
+                                verified=evidence is not None,
+                                accuracy=evidence["verified"]["accuracy"] if evidence else None,
+                                drops=evidence["drops"] if evidence else None))
+    return dict(run=run.name, source=outage["from"], target=outage["to"],
+                comparisons=comparisons,
+                duration_ms=(outage["end"]-outage["start"])//1000000, drops=drops,
+                peers=peers, replies=replies[-5:], count=len(replies),
+                matched=summary.get("matched"), rounds=summary.get("rounds", []))
+
+
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok", "seed": 42, "test_count": _test_inventory(),
             "test_count_kind": "discoverable repository cases",
-            "flower_runtime": flower_runtime_status()}
+            "flower_runtime": flower_runtime_status(),
+            "runtime_modes": ["simulation"]}
 
 
 @app.get("/api/rq-results")
 def rq_results() -> dict:
     return _rq_payload()
+
+
+@app.get("/api/recovery-comparison")
+def recovery_comparison() -> dict:
+    directory = ROOT / "results" / "recovery_classifier"
+    data = {}
+    for name in ("summary", "trials"):
+        try:
+            with (directory / f"{name}.csv").open(encoding="utf-8", newline="") as stream:
+                data[name] = list(csv.DictReader(stream))
+        except FileNotFoundError as error:
+            raise HTTPException(404, "Recovery comparison has not been generated") from error
+    return data
+
+
+@app.get("/api/matched-study")
+def matched_study() -> dict:
+    path = ROOT / "results" / "matched" / "summary.json"
+    if not path.is_file():
+        raise HTTPException(404, "Run python run_matched_study.py to generate the comparison.")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @app.post("/api/run-live-checks")
@@ -221,4 +286,3 @@ if DIST.exists():
     @app.get("/{path:path}")
     def dashboard(path: str = "") -> FileResponse:
         return FileResponse(_dashboard_file(path))
-

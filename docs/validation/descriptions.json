@@ -1,0 +1,6 @@
+{
+  "factory": "A factory gateway loses its outbound link to the first follower for 1.2 seconds after the second round is staged. Then exercise consecutive leader failures.",
+  "retail": "A store gateway cannot reach its first follower for 800 ms after staging round two. Follow this with the consecutive leader crash drill.",
+  "edge": "A roadside edge leader loses its outbound path to the first follower for 1.2 seconds after staging round two, then undergoes the standard two-leader crash exercise.",
+  "unreliable": "An unstable uplink blocks leader traffic to the first follower for 800 ms once round two is staged. Then run the consecutive leader failure exercise."
+}

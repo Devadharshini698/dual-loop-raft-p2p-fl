@@ -45,7 +45,7 @@ Synthetic seeded benchmarks for implementation validation. Results are not deplo
 
 | Variant | Metric | Value | Unit |
 |---|---|---:|---|
-| P2PFL | cpu_time_per_step | 0.792475 | ms |
+| P2PFL | cpu_time_per_step | 0.861525 | ms |
 | P2PFL | model_memory | 168 | bytes |
 | P2PFL | message_overhead | 7560 | bytes |
 | P2PFL | stalled_rounds | 1 | rounds |

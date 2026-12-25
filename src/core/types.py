@@ -4,7 +4,20 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum, auto
-from typing import Any
+from typing import TYPE_CHECKING, Any, Protocol
+
+if TYPE_CHECKING:
+    from .raft_node import RaftNode
+
+
+class Role(Enum):
+    FOLLOWER = auto()
+    CANDIDATE = auto()
+    LEADER = auto()
+
+
+class TimeoutPlanner(Protocol):
+    def get_timeout_decision(self, node: RaftNode, leader_id: str | None) -> float: ...
 
 
 class MessageType(Enum):

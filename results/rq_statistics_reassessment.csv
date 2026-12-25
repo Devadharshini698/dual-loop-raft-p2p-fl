@@ -1,0 +1,35 @@
+rq,variant,metric,unit,runs,mean,ci95
+RQ1,DualLoop,label_noise_rate,ratio,3,0.0,0.0
+RQ1,DualLoop,macro_f1,ratio,3,1.0,0.0
+RQ1,DualLoop,resolution_coverage,ratio,3,0.948889,0.0
+RQ1,OracleOfflineML,macro_f1,ratio,3,1.0,0.0
+RQ2,BanditTimeoutTuner,recovery_samples,samples,3,2.6666666666666665,0.6533333333333334
+RQ2,BanditTimeoutTuner,spurious_elections_per_hour,events_per_hour,3,256.61009466666667,3.2554750480548176
+RQ2,DualLoop,recovery_samples,samples,3,103.33333333333333,54.29746382454505
+RQ2,DualLoop,spurious_elections_per_hour,events_per_hour,3,794.3262413333333,294.2225572188945
+RQ2,FixedTimeout,recovery_samples,samples,3,119.0,1.1316065276116665
+RQ2,FixedTimeout,spurious_elections_per_hour,events_per_hour,3,8340.215898333334,1034.4617345741715
+RQ2,OfflineStaticML,recovery_samples,samples,3,180.0,0.0
+RQ2,OfflineStaticML,spurious_elections_per_hour,events_per_hour,3,11262.411347333335,400.9577589603485
+RQ2,PhiAccrual,recovery_samples,samples,3,37.0,61.74259253816067
+RQ2,PhiAccrual,spurious_elections_per_hour,events_per_hour,3,598.5082253333334,80.98512681928594
+RQ2,SWIMLifeguard,recovery_samples,samples,3,0.0,0.0
+RQ2,SWIMLifeguard,spurious_elections_per_hour,events_per_hour,3,0.0,0.0
+RQ3,DualLoop_NoDriftWeighting,cold_start_macro_f1,ratio,3,0.25969333333333333,0.09724663237343788
+RQ3,DualLoop_NoDriftWeighting,rare_crash_recall,ratio,3,0.0,0.0
+RQ3,FastLoopOnly,cold_start_macro_f1,ratio,3,0.39071866666666666,0.16791149302866334
+RQ3,FastLoopOnly,rare_crash_recall,ratio,3,0.33391400000000004,0.6382074551008684
+RQ3,FullDualLoop,cold_start_macro_f1,ratio,3,0.9826653333333333,0.006913243633542155
+RQ3,FullDualLoop,rare_crash_recall,ratio,3,1.0,0.0
+RQ3,SlowLoopOnly,cold_start_macro_f1,ratio,3,0.9566476666666667,0.013925436746220161
+RQ3,SlowLoopOnly,rare_crash_recall,ratio,3,0.9505806666666667,0.08266783786599266
+RQ4,P2PFL,cpu_time_per_step,ms,3,1.2258416666666667,0.46471745939217873
+RQ4,P2PFL,final_accuracy,ratio,3,1.0,0.0
+RQ4,P2PFL,message_overhead,bytes,3,7560.0,0.0
+RQ4,P2PFL,model_memory,bytes,3,168.0,0.0
+RQ4,P2PFL,stalled_rounds,rounds,3,1.0,0.0
+RQ4,P2PFL,time_to_target_accuracy,virtual_ms,3,2000.0,0.0
+RQ5,DualLoop + GatedProvisionalLeader,spurious_handovers,count,3,0.0,0.0
+RQ5,DualLoop + GatedProvisionalLeader,stall_duration,ms,3,135.0,0.0
+RQ5,FixedTimeout + ProvisionalLeader,spurious_handovers,count,3,20.0,0.0
+RQ5,FixedTimeout + ProvisionalLeader,stall_duration,ms,3,225.0,0.0

@@ -6,6 +6,7 @@ import json
 import math
 import socket
 import threading
+from collections import deque
 from collections.abc import Callable
 from typing import Any
 
@@ -85,13 +86,18 @@ class UdpRaftNetwork:
     """A SimNetwork-compatible endpoint backed by a real UDP socket."""
 
     def __init__(self, local_id: str, addresses: dict[str, tuple[str, int]],
-                 clock: MonotonicClock, boot_id: int) -> None:
+                 clock: MonotonicClock, boot_id: int, record_limit: int = 4096,
+                 security=None) -> None:
+        if isinstance(record_limit, bool) or not isinstance(record_limit, int) or record_limit < 1:
+            raise ValueError("record_limit must be a positive integer")
         if local_id not in addresses:
             raise KeyError(f"missing address for {local_id}")
         self.local_id, self.addresses, self.clock = local_id, dict(addresses), clock
+        self.security = security
+        self.security_rejections = 0
         self.boot_ids = {local_id: int(boot_id)}
         self.crashed: set[str] = set()
-        self.records: list[DeliveryRecord] = []
+        self.records: deque[DeliveryRecord] = deque(maxlen=record_limit)
         self._receiver: Callable[[Message], None] | None = None
         self._closed = threading.Event()
         self._resolved = {node: (socket.gethostbyname(host), port)
@@ -115,7 +121,10 @@ class UdpRaftNetwork:
             return False
         sent = self.clock.now_ms
         try:
-            self._socket.sendto(encode_message(message), self._resolved[message.receiver_id])
+            payload = encode_message(message)
+            if self.security is not None:
+                payload = self.security.seal(message.receiver_id, payload)
+            self._socket.sendto(payload, self._resolved[message.receiver_id])
         except (OSError, TypeError, ValueError):
             self.records.append(DeliveryRecord(self.local_id, message.receiver_id,
                                                sent, None, True, "socket_error"))
@@ -130,17 +139,32 @@ class UdpRaftNetwork:
         self._closed.set()
         self._socket.close()
         self._thread.join(timeout=2)
+        if self.security is not None and not self._thread.is_alive():
+            self.security.close()
 
     def _receive_loop(self) -> None:
         while not self._closed.is_set():
             try:
                 payload, source = self._socket.recvfrom(65_535)
-                message = decode_message(payload)
+                message = self._decode_packet(payload)
                 self._accept(message, source)
             except socket.timeout:
                 continue
             except (OSError, ValueError, KeyError, TypeError):
                 continue
+
+    def _decode_packet(self, payload):
+        if self.security is None:
+            return decode_message(payload)
+        try:
+            sender, boot, plain = self.security.open(payload)
+            message = decode_message(plain)
+            if message.sender_id != sender or message.boot_id != boot:
+                raise ValueError('authenticated envelope differs from Raft identity')
+            return message
+        except Exception as error:
+            self.security_rejections += 1
+            raise ValueError('encrypted message rejected') from error
 
     def _accept(self, message: Message, source: tuple[str, int]) -> None:
         expected = self._resolved.get(message.sender_id)
@@ -152,4 +176,4 @@ class UdpRaftNetwork:
         self.records.append(DeliveryRecord(message.sender_id, self.local_id,
                                            received, received, False, "udp"))
         if self._receiver is not None:
-            self.clock.call_later(0, lambda m=message: self._receiver(m))
+            self.clock.submit_inbound(lambda m=message: self._receiver(m))

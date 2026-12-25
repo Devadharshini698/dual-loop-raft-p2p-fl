@@ -128,7 +128,7 @@ class SlowFederatedAggregator:
 
     def _commit_version(self, weights: dict[str, np.ndarray], leader: RaftNode) -> None:
         checksum = self._checksum(weights)
-        existing = sum(isinstance(entry.value, dict)
+        existing = getattr(leader, 'compacted_encoder_count', 0) + sum(isinstance(entry.value, dict)
                        and entry.value.get("type") == "encoder_version"
                        for entry in leader.log)
         self._version_counter = max(self._version_counter, existing) + 1
@@ -146,9 +146,9 @@ class SlowFederatedAggregator:
         if leader is None or leader.commit_index < 0:
             self.latest_version = None
             return
-        committed = leader.log[:leader.commit_index + 1]
-        for index in range(len(committed) - 1, -1, -1):
-            value = committed[index].value
+        committed = (leader.committed_values() if hasattr(leader, 'committed_values') else
+                     [(i, entry.value) for i, entry in enumerate(leader.log[:leader.commit_index + 1])])
+        for index, value in reversed(committed):
             if isinstance(value, dict) and value.get("type") == "encoder_version":
                 weights = {name: np.asarray(array, dtype=float)
                            for name, array in value["encoder_weights"].items()}

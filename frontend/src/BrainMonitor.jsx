@@ -19,7 +19,11 @@ export default function BrainMonitor({ state }) {
         </div>
       </div>
       <div>
-        <p className="section-label">Split classifier confidence</p>
+        {state.live_alarm && <div className="prob-card mb-3" aria-live="polite">
+          <strong>Live crash alarm · {state.live_alarm.active ? 'Active' : 'Clear'}</strong>
+          <p>Calibrated confidence {(100*state.live_alarm.confidence).toFixed(1)}% · raw score {state.live_alarm.raw_score.toFixed(2)} · threshold 0.60</p>
+        </div>}
+        <p className="section-label">Scenario probabilities</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           {Object.entries(state.probabilities).map(([key, value]) => <div className="prob-card" key={key}>
             <div className="flex items-center justify-between gap-2">

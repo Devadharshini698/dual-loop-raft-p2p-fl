@@ -18,12 +18,17 @@ from src.core.types import LogEntry, MessageType
 
 from .clock import MonotonicClock
 from .config import LabConfig, validate_run_id
+from .flower_manifest import submit_pending
 from .learning import PhysicalLearningLoop
 from .store import EvidenceLogger, StableStateStore, log_checksum
 from .transport import UdpRaftNetwork
+from .replication import IncrementalRaftNode
+from .secure_datagram import SecureDatagram
+from .snapshot_node import SnapshotRaftNode, start_compaction
+from .snapshot_log import SnapshotLog
 
 
-class DurableRaftNode(RaftNode):
+class DurableRaftNode(SnapshotRaftNode):
     """Persist Raft safety state before emitting dependent messages."""
 
     def __init__(self, *args: Any, state_store: StableStateStore, **kwargs: Any) -> None:
@@ -51,6 +56,7 @@ class DurableRaftNode(RaftNode):
         if self.role is not Role.LEADER:
             raise RuntimeError("only the leader can propose")
         json.dumps(value, allow_nan=False)
+        self.validate_proposal(value)
         self.log.append(LogEntry(self.current_term, value))
         index = len(self.log) - 1
         self._acks[index] = {self.node_id}
@@ -111,13 +117,16 @@ class DurableRaftNode(RaftNode):
         saved = self.state_store.read()
         self.current_term = int(saved.get("current_term", 0))
         self.voted_for = saved.get("voted_for")
-        self.log = [LogEntry(int(term), value) for term, value in saved.get("log", [])]
+        self.log = SnapshotLog([LogEntry(int(term), value) for term, value in saved.get("log", [])],
+                               saved.get('snapshot'))
         self.commit_index = min(int(saved.get("commit_index", -1)), len(self.log) - 1)
+        if self.commit_index < self.log.base:
+            raise ValueError('durable commit index precedes snapshot')
         self._persist()
 
     def _persist(self) -> None:
         self.state_store.save_raft(self.current_term, self.voted_for, self.log,
-                                   self.commit_index, self.boot_id)
+                                   self.commit_index, self.boot_id, self.log.snapshot)
 
 
 class PhysicalNodeRuntime:
@@ -135,10 +144,15 @@ class PhysicalNodeRuntime:
         state_path = Path(config.state_root) / f"{node_id}.json"
         self.state_store = StableStateStore(state_path)
         boot_id = self.state_store.start_incarnation()
-        self.clock = MonotonicClock(self._clock_error)
         addresses = {node.node_id: node.raft_address for node in config.nodes}
-        self.network = UdpRaftNetwork(node_id, addresses, self.clock, boot_id)
         peers = [node.node_id for node in config.nodes if node.node_id != node_id]
+        key_file = os.environ.get("DUAL_LOOP_RAFT_KEY_FILE")
+        if config.require_encryption and not key_file:
+            raise ValueError("encrypted Raft requires DUAL_LOOP_RAFT_KEY_FILE")
+        security = (SecureDatagram.from_file(node_id, boot_id, peers, key_file,
+                    state_path.with_suffix('.replay.db')) if key_file else None)
+        self.clock = MonotonicClock(self._clock_error)
+        self.network = UdpRaftNetwork(node_id, addresses, self.clock, boot_id, security=security)
         self.node = DurableRaftNode(
             node_id, peers, self.clock, self.network, np.random.default_rng(seed),
             heartbeat_interval_ms=config.heartbeat_interval_ms,
@@ -150,11 +164,24 @@ class PhysicalNodeRuntime:
         self._closed = False
 
     def start(self) -> None:
+        manifest_dir = os.environ.get("DUAL_LOOP_FLOWER_MANIFEST_DIR")
+        if manifest_dir and (self.config.snapshot_threshold or
+                             any(node.host != "127.0.0.1" for node in self.config.nodes)):
+            raise ValueError("manifest ingress requires a loopback cluster without compaction")
         self.node.start()
+        if manifest_dir:
+            self.clock.call_later(0, lambda: self._poll_flower_manifests(manifest_dir))
         self.learning.start()
+        start_compaction(self, self.config.snapshot_threshold)
         self.logger.write("node_started", self.clock.now_ms, boot_id=self.node.boot_id,
                           raft_address=list(self.spec.raft_address), pid=os.getpid())
         self.publish_status()
+
+    def _poll_flower_manifests(self, directory):
+        if not self._closed:
+            submit_pending(self.node, directory)
+            self.clock.call_later(self.config.heartbeat_interval_ms,
+                                  lambda: self._poll_flower_manifests(directory))
 
     def run(self, stop: threading.Event, duration_s: float = 0.0,
             status_interval_s: float = 0.5) -> None:
@@ -171,9 +198,17 @@ class PhysicalNodeRuntime:
             "boot_id": self.node.boot_id, "term": self.node.current_term,
             "role": self.node.role.name, "leader_id": self.node.leader_id,
             "commit_index": self.node.commit_index, "log_length": len(self.node.log),
-            "log_checksum": log_checksum(self.node.log),
-            "committed_checksum": log_checksum(self.node.log[:self.node.commit_index + 1]),
+            "log_checksum": self.node.log.prefix_checksum(),
+            "committed_checksum": self.node.log.prefix_checksum(self.node.commit_index),
+            "snapshot_index": self.node.log.base,
+            "checksum_algorithm": "sha256-chain-v1",
+            "retained_log_entries": len(self.node.log.entries),
             "monotonic_ms": round(self.clock.now_ms, 3),
+            "inbound_pending": self.clock.inbound_pending,
+            "inbound_rejected": self.clock.inbound_rejected,
+            "transport_encrypted": self.network.security is not None,
+            "replay_protection_durable": self.network.security is not None,
+            "security_rejections": self.network.security_rejections,
             **self.learning.status(),
         }
 
@@ -192,13 +227,13 @@ class PhysicalNodeRuntime:
     def close(self) -> None:
         if self._closed:
             return
+        self.clock.close()
+        self.learning.close()
+        self.network.close()
+        self._closed = True
         self.publish_status()
         self.logger.write("node_stopped", self.clock.now_ms, term=self.node.current_term,
                           role=self.node.role.name)
-        self.learning.close()
-        self.network.close()
-        self.clock.close()
-        self._closed = True
 
     def _clock_error(self, error: Exception) -> None:
         self.logger.write("runtime_error", self.clock.now_ms,

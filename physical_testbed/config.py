@@ -37,6 +37,8 @@ class LabConfig:
     evidence_root: str = "runs"
     controller_host: str = "127.0.0.1"
     flower_superlink_port: int = 8000
+    require_encryption: bool = False
+    snapshot_threshold: int = 0
 
     def node(self, node_id: str) -> NodeSpec:
         matches = [node for node in self.nodes if node.node_id == node_id]
@@ -45,6 +47,10 @@ class LabConfig:
         return matches[0]
 
     def validate(self) -> None:
+        if type(self.snapshot_threshold) is not int or self.snapshot_threshold < 0:
+            raise ValueError('snapshot_threshold must be a non-negative integer')
+        if type(self.require_encryption) is not bool:
+            raise ValueError("require_encryption must be boolean")
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", self.cluster_id):
             raise ValueError("cluster_id must be a safe non-empty identifier")
         if len(self.nodes) < 3 or len({node.node_id for node in self.nodes}) != len(self.nodes):

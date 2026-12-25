@@ -7,6 +7,9 @@ import FlowerRuntimeNotice from './FlowerRuntimeNotice'
 import Ledger from './Ledger'
 import Topology from './Topology'
 import VerificationPanel from './VerificationPanel'
+import RecoveryComparison from './RecoveryComparison'
+import MatchedStudy from './MatchedStudy'
+import LoopbackEvidence from './LoopbackEvidence'
 import { useMissionControl } from './useMissionControl'
 
 const presets = [
@@ -51,6 +54,9 @@ export default function App() {
       <BrainMonitor state={state}/>
       <EvidencePanel state={state}/>
       <Ledger state={state}/>
+      <LoopbackEvidence/>
+      <MatchedStudy/>
+      <RecoveryComparison/>
       <VerificationPanel state={state} verification={verification}/>
     </div>
     <footer><span>Deterministic synthetic research demonstrator · seed {state.seed}</span><span>Virtual time {state.virtual_ms.toLocaleString()} ms · tick {state.tick}</span></footer>
@@ -86,4 +92,3 @@ function Legend({ tone, label }) { return <span><i className={tone}/>{label}</sp
 function Loading({ connected }) {
   return <div className="loading-screen"><span className="brand-mark"><Cpu size={24}/></span><h1>Mission Control</h1><p>{connected ? 'Synchronizing deterministic state…' : 'Connecting to the protocol stream…'}</p><Circle className="animate-spin" size={18}/></div>
 }
-

@@ -1,0 +1,6 @@
+comparison,metric,contrast,runs,mean_difference,ci_low,ci_high
+labels,heldout_macro_f1,ProtocolLabels minus OracleLabels,30,0.0,0.0,0.0
+drift,heldout_macro_f1,DualLoop minus Frozen,30,0.0,0.0,0.0
+drift,heldout_macro_f1,DualLoop minus FastOnly,30,0.0,0.0,0.0
+gating_policy_only,link_provisional_activation_rate,CauseAware minus StandardTimeout,30,-1.0,-1.0,-1.0
+gating_policy_only,crash_planned_timeout_ms,CauseAware minus StandardTimeout,30,-89.25754555771933,-91.47257521901997,-87.11623232727955

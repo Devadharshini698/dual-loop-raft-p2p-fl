@@ -57,3 +57,9 @@ def parse_timestamp(payload: dict[str, Any], key: str) -> float | None:
     except (TypeError, ValueError):
         return None
     return None if math.isnan(value) else value
+
+def record_witness(node, message):
+    target = str(message.payload.get("target"))
+    heard = parse_timestamp(message.payload, "last_heard")
+    if heard is not None:
+        node.witness_maps.setdefault(message.sender_id,{})[target] = heard

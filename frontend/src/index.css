@@ -70,4 +70,3 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 
 @media (max-width: 900px) { .rq-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 760px) { .arena-grid { grid-template-columns: 1fr; gap: 10px; }.versus { display: none; }.header-status { display: grid; grid-template-columns: 1fr 1fr; }.header-status > div:first-child { grid-column: 1 / -1; }.preset-bar .section-label { display: none; }.check-grid, .rq-grid { grid-template-columns: 1fr; } }
-

@@ -1,0 +1,339 @@
+import argparse, json, os, shutil, subprocess as sp, sys, time, uuid, sqlite3
+from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--kill-before-aggregation', action='store_true')
+parser.add_argument('--raft-manifests', action='store_true')
+parser.add_argument('--kill-during-checkpoint', action='store_true')
+parser.add_argument('--raft-faults', action='store_true')
+parser.add_argument('--verify-missing-payload', action='store_true')
+parser.add_argument('--profile-healthy', action='store_true')
+parser.add_argument('--scenario',type=Path)
+parser.add_argument('--validation-encoder',choices=['original','lossless','int16'])
+parser.add_argument('--port', type=int, default=18700)
+args = parser.parse_args()
+if args.raft_faults and (not args.raft_manifests or args.kill_during_checkpoint or args.kill_before_aggregation):
+    parser.error("--raft-faults requires --raft-manifests and its own fault bundle")
+if args.kill_before_aggregation and (not args.raft_manifests or args.kill_during_checkpoint):
+    parser.error("--kill-before-aggregation requires --raft-manifests and its own fault bundle")
+if args.verify_missing_payload and not args.raft_faults:
+    parser.error("--verify-missing-payload requires --raft-faults")
+if not 1024<=args.port<=65000:
+    parser.error("invalid loopback port base")
+from loopback_scenario import read_scenario
+scenario=read_scenario(args.scenario) if args.scenario else None
+if scenario and not args.raft_faults:
+    parser.error("--scenario requires --raft-faults")
+root = Path.cwd()
+run = root / 'work' / ('loopback-' + uuid.uuid4().hex[:8])
+run.mkdir(parents=True)
+print(run, flush=True)
+env = dict(os.environ, FLWR_HOME=str(run/'flower'), PYTHONUNBUFFERED='1', NO_PROXY='localhost,127.0.0.1')
+(run/'flower').mkdir()
+if args.validation_encoder:
+    if not scenario:
+        parser.error('validation requires a scenario')
+    env['DUAL_LOOP_VALIDATION_ENCODER']=args.validation_encoder
+if args.profile_healthy or args.validation_encoder:
+    (run/'profile').mkdir()
+    env['DUAL_LOOP_PROFILE']=str(run/'profile')
+    env['PYTHONPATH']=str(root/'tools'/'loopback_profile')+os.pathsep+env.get('PYTHONPATH','')
+if scenario:
+    env["DUAL_LOOP_SCENARIO_DIR"]=str(run)
+if args.raft_manifests:
+    env['DUAL_LOOP_FLOWER_MANIFEST_DIR']=str(run/'inbox')
+(run/'flower'/'config.toml').write_text(f'[superlink.localtest]\naddress = "127.0.0.1:{args.port}"\ninsecure = true\n')
+scripts = Path(sys.executable).parent
+children = []
+nodes = [dict(node_id=f'node{i+1}', host='127.0.0.1', raft_port=args.port+100+i,
+              flower_partition=i, data_interface='loopback') for i in range(5)]
+config = run/'lab.json'
+config.write_text(json.dumps(dict(cluster_id='loopback',nodes=nodes,state_root=str(run/'state'),evidence_root=str(run/'runs'))))
+def start(name, args):
+    with (run/f'{name}.log').open('wb') as log:
+        p=sp.Popen(args,cwd=root,env=env,stdout=log,stderr=sp.STDOUT)
+    children.append(p)
+    return p
+def status():
+    result=[]
+    for p in (run/'runs'/'demo').glob('status-*.json'):
+        try: result.append(json.loads(p.read_text()))
+        except (OSError,ValueError): pass
+    return result
+def launch_node(n, suffix=''):
+    n['process']=start(n['node_id']+suffix,[sys.executable,'-m','run_loopback_peer' if scenario else 'physical_testbed.node',
+                     '--config',str(config),'--node-id',n['node_id'],'--run-id','demo'])
+
+
+def stop_node(n):
+    assert n['process'].poll() is None
+    n['process'].kill()
+    n['process'].wait(timeout=10)
+
+
+def wait_for(predicate, description, timeout=180):
+    limit=time.monotonic()+timeout
+    while time.monotonic()<limit:
+        result=predicate()
+        if result:
+            return result
+        time.sleep(.1)
+    raise TimeoutError(description)
+
+
+def live_leader():
+    live={n['node_id']:n for n in nodes if n['process'].poll() is None}
+    views=[s for s in status() if s['node_id'] in live]
+    for view in sorted(views,key=lambda s:s['term'],reverse=True):
+        if view['role']=='LEADER' and sum(
+            s['term']==view['term'] and s['leader_id']==view['node_id'] for s in views
+        )>=3:
+            return live[view['node_id']]
+    return None
+
+
+def committed_manifests(session,round_id):
+    found={}
+    for path in (run/'state').glob('node*.json'):
+        try:
+            state=json.loads(path.read_text())
+        except (OSError,ValueError):
+            continue
+        for index,(term,entry) in enumerate(state['log'][:state['commit_index']+1]):
+            if isinstance(entry,dict) and (entry.get('session'),entry.get('round'))==(session,round_id):
+                found[path.stem]=dict(index=index,term=term,manifest=entry)
+                break
+    return found
+
+
+def raft_fault_case(submit):
+    injected=run/'raft-fault-app'
+    shutil.copytree(root/'flowerapp',injected,ignore=shutil.ignore_patterns('__pycache__'))
+    path=injected/'dual_loop_flower'/'server_app.py'
+    text=path.read_text(encoding='utf8')
+    needle='        index,term=self.manifest_commit.authorize(manifest)'
+    assert text.count(needle)==1
+    staged=run/'fault-staged'
+    request=run/'fault-request'
+    committed=run/'fault-quorum-committed'
+    release=run/'fault-release'
+    hook=f"""        import os, time
+        from pathlib import Path
+        Path({str(staged)!r}).touch()
+        while not Path({str(request)!r}).exists():
+            time.sleep(.05)
+{needle}
+        Path({str(committed)!r}).touch()
+        while not Path({str(release)!r}).exists():
+            time.sleep(.05)
+        os._exit(74)
+"""
+    path.write_text(text.replace(needle,hook),encoding='utf8')
+    app=submit('resume',1,'raft-fault',injected)
+    wait_for(staged.exists,'ServerApp did not stage contributions')
+    leader=wait_for(live_leader,'no verified initial Raft leader')
+    others=[n for n in nodes if n is not leader]
+    if scenario:
+        start_ns=time.monotonic_ns()
+        event=dict(start=start_ns,end=start_ns+scenario['duration_ms']*1000000,
+                   **{'from':leader['node_id'],'to':others[0]['node_id']})
+        temporary=run/'outage.tmp'
+        temporary.write_text(json.dumps(event))
+        temporary.replace(run/'outage.json')
+        time.sleep(scenario['duration_ms']/1000)
+        leader=wait_for(live_leader,'no leader after directed outage',timeout=15)
+        others=[n for n in nodes if n is not leader]
+    halted=others[:3]
+    fault_time=time.monotonic()
+    # Keep the leader and one follower alive so the proposal can be appended without committing.
+    for n in halted:
+        stop_node(n)
+    request.touch()
+    wait_for(lambda:list((run/'inbox').glob('*.json')) and any(
+             json.loads(p.read_text())['round']==2 for p in (run/'inbox').glob('*.json')),
+             'round 2 request was not published')
+    def proposal_written():
+        path=run/'state'/f"{leader['node_id']}.json"
+        state=json.loads(path.read_text())
+        return any(isinstance(entry,dict) and (entry.get('session'),entry.get('round'))==('resume',2)
+                   for _,entry in state['log'][state['commit_index']+1:])
+    wait_for(proposal_written,'leader never persisted an uncommitted proposal',timeout=8)
+    stop_node(leader)
+    assert not committed_manifests('resume',2)
+    assert not committed.exists()
+    with sqlite3.connect(run/'resume.db') as db:
+        assert db.execute('SELECT round FROM checkpoint').fetchone()==(1,)
+    for n in halted:
+        launch_node(n,'-restored')
+    successor=wait_for(live_leader,'no successor after quorum restoration',timeout=15)
+    wait_for(committed.exists,'no Flower manifest commitment after restoration',timeout=18)
+    committed_time=time.monotonic()
+    evidence=committed_manifests('resume',2)
+    assert evidence and successor is not leader
+    with sqlite3.connect(run/'resume.db') as db:
+        assert db.execute('SELECT round FROM checkpoint').fetchone()==(1,)
+    stop_node(successor)
+    second_fault_time=time.monotonic()
+    second=wait_for(live_leader,'no second successor with three survivors',timeout=20)
+    assert second not in (leader,successor)
+    second_time=time.monotonic()
+    release.touch()
+    app.wait(timeout=120)
+    for n in (leader,successor):
+        launch_node(n,'-restart')
+    wait_for(live_leader,'no stable quorum before Flower resume',timeout=20)
+    return dict(first_leader=leader['node_id'],first_successor=successor['node_id'],
+                second_successor=second['node_id'],commit_after_fault_s=committed_time-fault_time,
+                second_handover_after_commit_s=second_time-committed_time,
+                second_failover_s=second_time-second_fault_time, uncommitted_entry_observed=True,committed=evidence)
+
+
+try:
+    for n in nodes:
+        launch_node(n)
+    start('superlink',[str(scripts/'flower-superlink.exe'),'--insecure','--host','127.0.0.1','--port',str(args.port),'--database',str(run/'flower.db'),'--disable-runtime-dependency-installation'])
+    time.sleep(5)
+    print([(s["node_id"],s["role"]) for s in status()],flush=True)
+    for i,n in enumerate(nodes):
+        path=(run/'runs'/'demo'/f"status-{n['node_id']}.json").as_posix()
+        start(f'supernode{i}',[str(scripts/'flower-supernode.exe'),'--insecure','--superlink',f'127.0.0.1:{args.port}','--host','127.0.0.1','--port',str(args.port+20+i),'--node-config',f"partition-id={i} node-id='{n['node_id']}' raft-status-path='{path}'"])
+    time.sleep(6)
+
+    def submit(name, rounds=2, log_name=None, app_path="flowerapp", checkpoint_name=None):
+        checkpoint=(run/f'{checkpoint_name or name}.db').as_posix()
+        cfg=f"num-rounds={rounds} min-training-clients=5 experiment-id='{name}' checkpoint-path='{checkpoint}'"
+        if args.raft_manifests:
+            cfg+=f" manifest-inbox='{(run/'inbox').as_posix()}' raft-state-directory='{(run/'state').as_posix()}'"
+        return start(log_name or name,[str(scripts/'flwr.exe'),'run',str(app_path),'localtest','--run-config',cfg,'--stream'])
+    def check(name):
+        with sqlite3.connect(run/f'{name}.db') as db:
+            row=db.execute('SELECT round,term,leader,digest FROM checkpoint').fetchone()
+        print(name,row,flush=True)
+        if not row or row[0]!=2:raise RuntimeError(f'{name} did not checkpoint both rounds')
+    started=time.time()
+    healthy=submit('healthy')
+    if healthy.wait(timeout=260):raise RuntimeError('healthy CLI failed')
+    check('healthy')
+    if args.validation_encoder:
+        (run/'healthy-interval.json').write_text(json.dumps([started,time.time()]))
+        started=time.time()
+    if args.profile_healthy:
+        (run/'interval.json').write_text(json.dumps([started,time.time()]))
+        sys.exit(0)
+    first=submit('resume',1,'resume-first')
+    if first.wait(timeout=260):raise RuntimeError('first session CLI failed')
+    with sqlite3.connect(run/'resume.db') as db:
+        assert db.execute('SELECT round FROM checkpoint').fetchone()==(1,)
+    if args.kill_during_checkpoint:
+        injected=run/'fault-app'
+        shutil.copytree(root/'flowerapp',injected,ignore=shutil.ignore_patterns('__pycache__'))
+        source=injected/'dual_loop_flower'/'checkpoint.py'
+        needle="            db.execute('INSERT OR REPLACE INTO checkpoint"
+        code=source.read_text(encoding='utf8')
+        if code.count(needle)!=1:raise RuntimeError('checkpoint fault seam changed')
+        marker=run/'checkpoint-kill.json'
+        hook=f"""            if round_id == 2:
+                import os
+                Path({str(marker)!r}).write_text(json.dumps(dict(pid=os.getpid(),round=round_id)))
+                os._exit(73)
+"""
+        source.write_text(code.replace(needle,hook+needle),encoding='utf8')
+        killed=submit('resume',1,'resume-killed',injected)
+        killed.wait(timeout=260)
+        if not marker.exists():raise RuntimeError('native ServerApp did not reach checkpoint seam')
+        with sqlite3.connect(run/'resume.db') as db:
+            assert db.execute('SELECT round FROM checkpoint').fetchone()==(1,)
+            assert db.execute('SELECT COUNT(*) FROM completed_round').fetchone()==(1,)
+        print('native ServerApp killed; round 2 transaction rolled back',flush=True)
+    boundary_evidence=None
+    if args.kill_before_aggregation:
+        injected=run/'before-aggregate-app'
+        shutil.copytree(root/'flowerapp',injected,ignore=shutil.ignore_patterns('__pycache__'))
+        source=injected/'dual_loop_flower'/'server_app.py'
+        marker=run/'before-aggregate.json'
+        code=source.read_text(encoding='utf8')
+        seam="            results,receipts,duplicates = deduplicate(results,context,self.checkpoint._validate)"
+        hook="""            from copy import deepcopy
+            original=results[0]
+            for key,value in (('receipt_round',0),('receipt_base','wrong')):
+                bad=deepcopy(original[1])
+                bad.metrics[key]=value
+                assert deduplicate([*results,(original[0],bad)],context,self.checkpoint._validate)[0] is None
+            conflict=deepcopy(original[1])
+            conflict.num_examples+=1
+            assert deduplicate([*results,(original[0],conflict)],context,self.checkpoint._validate)[0] is None
+            results=[*results,original]
+"""
+        commit_seam='        arrays=self.manifest_commit.aggregate(context,manifest,records)'
+        exit_hook=f"""        import json,os
+        from pathlib import Path
+        assert duplicates==1 and len(records)==5
+        Path({str(marker)!r}).write_text(json.dumps(dict(duplicates_received=duplicates,
+            unique_staged=len(records),stale_and_conflicting_rejected=True)))
+        os._exit(75)
+"""
+        assert code.count(seam)==code.count(commit_seam)==1
+        source.write_text(code.replace(seam,hook+seam).replace(commit_seam,exit_hook+commit_seam),encoding='utf8')
+        failed=submit('resume',1,'before-aggregation',injected)
+        failed.wait(timeout=260)
+        if not marker.exists():raise RuntimeError('native pre-aggregation fault not reached')
+        boundary_evidence=json.loads(marker.read_text())
+        assert not committed_manifests('resume',2)
+        with sqlite3.connect(run/'resume.db') as db:
+            assert db.execute('SELECT round FROM checkpoint').fetchone()==(1,)
+        print('native ServerApp stopped before aggregation; one unique set staged',flush=True)
+    fault_evidence=raft_fault_case(submit) if args.raft_faults else None
+    if args.verify_missing_payload:
+        with sqlite3.connect(run/'resume.db') as source, sqlite3.connect(run/'missing.db') as target:
+            source.backup(target)
+            target.execute("DELETE FROM staged_round WHERE session='resume' AND round=2")
+        missing=submit('resume',1,'missing-payload',checkpoint_name='missing')
+        missing.wait(timeout=260)
+        assert 'durable contribution payloads are missing' in (run/'missing-payload.log').read_text(encoding='utf8',errors='replace')
+        with sqlite3.connect(run/'missing.db') as db:
+            assert db.execute('SELECT round FROM checkpoint').fetchone()==(1,)
+        fault_evidence['missing_payload_rejected']=True
+    resume_start=time.monotonic()
+    resumed=submit('resume',1,'resume-second')
+    if resumed.wait(timeout=260):raise RuntimeError('resumed CLI failed')
+    check('resume')
+    if args.validation_encoder:
+        (run/'interrupted-interval.json').write_text(json.dumps([started,time.time()]))
+    if fault_evidence is not None:
+        fault_evidence['resume_submit_to_finish_s']=time.monotonic()-resume_start
+        states=[json.loads(p.read_text()) for p in (run/'state').glob('node*.json')]
+        for a in states:
+            for b in states:
+                through=min(a['commit_index'],b['commit_index'])+1
+                assert a['log'][:through]==b['log'][:through]
+        fault_evidence['final_commit_indexes']=[s['commit_index'] for s in states]
+    with sqlite3.connect(run/'healthy.db') as a, sqlite3.connect(run/'resume.db') as b:
+        query='SELECT round,base,digest,receipts FROM completed_round ORDER BY round'
+        def normalized(db):
+            return [(rid,base,digest,[{k:v for k,v in r.items() if k not in ('contribution_id','signature')}
+                                     for r in json.loads(receipts)])
+                    for rid,base,digest,receipts in db.execute(query)]
+        match=normalized(a)==normalized(b)
+        if match and args.raft_manifests:
+            from verify_loopback_recovery import verify
+            verified=verify(run)
+        else:
+            verified=None
+        temporary=run/'matched_resume_evidence.tmp'
+        temporary.write_text(json.dumps(dict(
+            verified=verified,
+            matched=match, forced_serverapp_death=args.kill_during_checkpoint or args.raft_faults or args.kill_before_aggregation,
+            boundary_fault=boundary_evidence,
+            raft_faults=fault_evidence,
+            rounds=[dict(round=rid,base=base,digest=digest,accepted=len(receipts))
+                    for rid,base,digest,receipts in normalized(a)]),indent=2))
+        temporary.replace(run/'matched_resume_evidence.json')
+        print('matched journal and final model',match,flush=True)
+        if not match:raise RuntimeError('matched resume differs')
+finally:
+    for p in reversed(children):
+        if p.poll() is None:p.terminate()
+    for p in children:p.wait(timeout=10)
+
+
+

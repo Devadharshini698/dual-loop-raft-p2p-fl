@@ -2,24 +2,15 @@
 
 from __future__ import annotations
 
-from enum import Enum, auto
-from typing import Any, Protocol
+from typing import Any
 
 import numpy as np
 
 from .clock_network import SimNetwork, VirtualClock
-from .raft_validation import parse_entries, parse_int, parse_timestamp, valid_message
-from .types import LogEntry, Message, MessageType
-
-
-class Role(Enum):
-    FOLLOWER = auto()
-    CANDIDATE = auto()
-    LEADER = auto()
-
-
-class TimeoutPlanner(Protocol):
-    def get_timeout_decision(self, node: "RaftNode", leader_id: str | None) -> float: ...
+from .election_timing import election_timeout, heartbeat_allowed
+from .incremental_replication import IncrementalReplication, merge_full_log, receive_append, log_payload, should_send_heartbeat, ensure_current_term_entry
+from .raft_validation import parse_int, record_witness, valid_message
+from .types import LogEntry, Message, MessageType, Role, TimeoutPlanner
 
 
 class RaftNode:
@@ -28,7 +19,7 @@ class RaftNode:
     def __init__(self, node_id: str, peers: list[str], clock: VirtualClock,
                  network: SimNetwork, rng: np.random.Generator | None = None,
                  timeout_planner: TimeoutPlanner | None = None,
-                 heartbeat_interval_ms: float = 100.0) -> None:
+                 heartbeat_interval_ms: float = 100.0, *, incremental: bool = True) -> None:
         if not node_id or node_id in peers or len(set(peers)) != len(peers):
             raise ValueError("node membership must contain unique peers and exclude self")
         if heartbeat_interval_ms <= 0:
@@ -50,6 +41,10 @@ class RaftNode:
         self._acks: dict[int, set[str]] = {}
         self._election_epoch = 0
         self._heartbeat_epoch = 0
+        self.replication = IncrementalReplication() if incremental else None
+        self.stagger_retries = False
+        self.stop_crashed_heartbeats = False
+        self.coalesce_heartbeats = False
         network.register(node_id, self.receive, self.on_reboot)
 
     @property
@@ -83,6 +78,8 @@ class RaftNode:
         self.log.append(LogEntry(self.current_term, value))
         index = len(self.log) - 1
         self._acks[index] = {self.node_id}
+        if self.majority == 1:
+            self.commit_index = index
         self._broadcast_log()
         return index
 
@@ -109,11 +106,16 @@ class RaftNode:
         self.witness_maps.clear()
         self._reset_election_timer()
 
-    def _reset_election_timer(self) -> None:
+    def schedule_follower_timeout(self, leader_id: str, term: int, delay_ms: float) -> None:
+        """Apply one advisory timer only while the suspected leadership still matches."""
+        if self.role is Role.FOLLOWER and self.current_term == term and self.leader_id == leader_id:
+            self._reset_election_timer(delay_ms)
+
+    def _reset_election_timer(self, timeout: float | None = None) -> None:
         self._election_epoch += 1
         epoch = self._election_epoch
-        timeout = (self.timeout_planner.get_timeout_decision(self, self.leader_id)
-                   if self.timeout_planner else float(self.rng.uniform(150.0, 300.0)))
+        if timeout is None:
+            timeout = election_timeout(self)
         timeout = max(1.0, float(timeout))
         self.clock.call_later(timeout, lambda e=epoch: self._on_election_timeout(e))
 
@@ -158,6 +160,10 @@ class RaftNode:
 
     def _become_leader(self) -> None:
         self.role, self.leader_id = Role.LEADER, self.node_id
+        self._acks.clear()
+        if self.replication is not None:
+            self.replication.reset(self.peers, len(self.log))
+            ensure_current_term_entry(self)
         self._election_epoch += 1
         self._heartbeat_epoch += 1
         self._send_heartbeats(self._heartbeat_epoch)
@@ -170,16 +176,22 @@ class RaftNode:
         self._reset_election_timer()
 
     def _send_heartbeats(self, epoch: int) -> None:
-        if epoch != self._heartbeat_epoch or self.role is not Role.LEADER:
+        if not heartbeat_allowed(self, epoch):
             return
         for peer in self.peers:
+            if not should_send_heartbeat(self, peer):
+                continue
             self.network.send(self._message(peer, MessageType.HEARTBEAT,
-                                            self._log_payload()))
+                                            log_payload(self.replication, peer, self.log, self.commit_index, self.clock.now_ms)))
         self.clock.call_later(self.heartbeat_interval_ms,
                               lambda e=epoch: self._send_heartbeats(e))
 
     def _on_heartbeat(self, message: Message) -> None:
         if message.term < self.current_term:
+            return
+        if self.replication is not None:
+            if message.payload.get("replication") == 1:
+                receive_append(self, message)
             return
         if self.role is not Role.FOLLOWER or self.leader_id != message.sender_id:
             self.role = Role.FOLLOWER
@@ -193,7 +205,14 @@ class RaftNode:
     def _on_heartbeat_ack(self, message: Message) -> None:
         if self.role is not Role.LEADER or message.term != self.current_term:
             return
-        parsed = parse_int(message.payload, "match_index", -1, -1)
+        if message.payload.get("replication") == 1:
+            if self.replication is None:
+                return
+            parsed = self.replication.acknowledge(message.sender_id, message.payload)
+        elif self.replication is None:
+            parsed = parse_int(message.payload, "match_index", -1, -1)
+        else:
+            return
         if parsed is None:
             return
         match_index = min(parsed, len(self.log) - 1)
@@ -205,24 +224,13 @@ class RaftNode:
     def _broadcast_log(self) -> None:
         for peer in self.peers:
             self.network.send(self._message(peer, MessageType.MODEL_SYNC,
-                                            self._log_payload()))
+                                            log_payload(self.replication, peer, self.log, self.commit_index, self.clock.now_ms)))
 
     def _on_model_sync(self, message: Message) -> None:
         self._on_heartbeat(message)
 
     def _merge_leader_log(self, message: Message) -> None:
-        entries = parse_entries(message.payload)
-        leader_commit = parse_int(message.payload, "leader_commit", -1, -1)
-        if entries is None or leader_commit is None:
-            return
-        common = 0
-        while common < min(len(self.log), len(entries)) and self.log[common] == entries[common]:
-            common += 1
-        if common < len(self.log) and common <= self.commit_index:
-            return
-        self.log[common:] = entries[common:]
-        committed = min(leader_commit, len(self.log) - 1)
-        self.commit_index = max(self.commit_index, committed)
+        self.commit_index = merge_full_log(self.log, self.commit_index, message.payload)
 
     def _on_witness_request(self, message: Message) -> None:
         target = str(message.payload.get("target"))
@@ -232,15 +240,7 @@ class RaftNode:
         self.network.send(reply)
 
     def _on_witness_response(self, message: Message) -> None:
-        target = str(message.payload.get("target"))
-        last_heard = parse_timestamp(message.payload, "last_heard")
-        if last_heard is None:
-            return
-        self.witness_maps.setdefault(message.sender_id, {})[target] = last_heard
-
-    def _log_payload(self) -> dict[str, Any]:
-        return {"entries": [(entry.term, entry.value) for entry in self.log],
-                "leader_commit": self.commit_index}
+        record_witness(self, message)
 
     def _message(self, target: str, kind: MessageType,
                  payload: dict[str, Any] | None = None) -> Message:

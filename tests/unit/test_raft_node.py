@@ -95,7 +95,7 @@ def test_untrusted_and_misdirected_messages_are_ignored():
 def test_malformed_replication_and_oversized_ack_fail_closed():
     clock = VirtualClock()
     network = SimNetwork(clock)
-    node = RaftNode("n1", ["n2", "n3"], clock, network)
+    node = RaftNode("n1", ["n2", "n3"], clock, network, incremental=False)
     node.current_term, node.role = 2, Role.LEADER
     node.log = [LogEntry(2, "safe")]
     bad_log = Message("n2", "n1", 2, MessageType.HEARTBEAT,

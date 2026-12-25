@@ -12,7 +12,14 @@ from collections.abc import Callable
 class MonotonicClock:
     """Serialize scheduled callbacks on one monotonic scheduler thread."""
 
-    def __init__(self, on_error: Callable[[Exception], None] | None = None) -> None:
+    def __init__(self, on_error: Callable[[Exception], None] | None = None,
+                 inbound_limit: int = 1024) -> None:
+        if isinstance(inbound_limit, bool) or not isinstance(inbound_limit, int) or inbound_limit < 1:
+            raise ValueError("inbound_limit must be a positive integer")
+        self.inbound_limit = inbound_limit
+        self.inbound_pending = 0
+        self._inbound_active = 0
+        self.inbound_rejected = 0
         self._origin_ns = time.monotonic_ns()
         self._queue: list[tuple[float, int, Callable[[], None]]] = []
         self._sequence = 0
@@ -41,12 +48,46 @@ class MonotonicClock:
             raise ValueError("delay must be non-negative")
         self.call_at(self.now_ms + delay_ms, callback)
 
-    def close(self) -> None:
+    def close(self, timeout: float = 2.0) -> None:
+        if threading.current_thread() is self._thread:
+            raise RuntimeError('scheduler cannot synchronously close itself')
+        if not math.isfinite(timeout) or timeout < 0:
+            raise ValueError('shutdown timeout must be finite and non-negative')
         with self._condition:
             self._closed = True
+            self._queue.clear()
+            self.inbound_pending = self._inbound_active
             self._condition.notify_all()
-        if threading.current_thread() is not self._thread:
-            self._thread.join(timeout=2)
+        self._thread.join(timeout=timeout)
+        if self._thread.is_alive():
+            raise TimeoutError('scheduler callback still running; resources must remain open')
+
+    def submit_inbound(self, callback: Callable[[], None]) -> bool:
+        """Bound received work without rejecting consensus timer scheduling."""
+        if not callable(callback):
+            raise ValueError("callback must be callable")
+        with self._condition:
+            if self._closed or self.inbound_pending >= self.inbound_limit:
+                self.inbound_rejected += 1
+                return False
+            self.inbound_pending += 1
+            self._sequence += 1
+            heapq.heappush(self._queue, (self.now_ms, self._sequence,
+                                        lambda: self._run_inbound(callback)))
+            self._condition.notify()
+            return True
+
+    def _run_inbound(self, callback: Callable[[], None]) -> None:
+        with self._condition:
+            if self._closed:
+                return
+            self._inbound_active += 1
+        try:
+            callback()
+        finally:
+            with self._condition:
+                self.inbound_pending -= 1
+                self._inbound_active -= 1
 
     def _run(self) -> None:
         while True:

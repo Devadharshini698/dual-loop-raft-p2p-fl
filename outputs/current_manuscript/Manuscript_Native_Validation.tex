@@ -1,0 +1,337 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Dual-Loop Failure Discrimination for Raft-Coordinated Peer-to-Peer Federated Learning}
+
+\author{
+  \begin{tabular}{c @{\hspace{3em}} c} % Adjust '3em' to increase or decrease horizontal space
+    \begin{tabular}{c}
+      \text{Gomathi B} \\
+      \textit{Department of Computer Science \& Engineering} \\
+      \textit{PSG Institute of Tech. \& Applied Research} \\
+      Coimbatore, India \\
+      gomathi@psgitech.ac.in
+    \end{tabular} & 
+    \begin{tabular}{c}
+      \text{Devadharshini S} \\
+      \textit{Department of Computer Science \& Engineering} \\
+      \textit{PSG Institute of Tech. \& Applied Research} \\
+      Coimbatore, India \\
+      sdevadharshini698@gmail.com
+    \end{tabular}
+    \\[0.5in]
+    \begin{tabular}{c}
+      \text{Lakshana S} \\
+      \textit{Department of Computer Science \& Engineering} \\
+      \textit{PSG Institute of Tech. \& Applied Research} \\
+      Coimbatore, India \\
+      lakshana22k06@gmail.com
+    \end{tabular} & 
+    \begin{tabular}{c}
+      \text{Jayakeerthana M} \\
+      \textit{Department of Computer Science \& Engineering} \\
+      \textit{PSG Institute of Tech. \& Applied Research} \\
+      Coimbatore, India \\
+      keerthimanavalan14@gmail.com
+    \end{tabular}
+  \end{tabular}
+}
+
+\maketitle
+
+\begin{abstract}
+When a federated learning coordinator goes silent, waiting can protect an active training round from an unnecessary election or delay a finished client update. We implement a Raft-coordinated simulator with a local failure classifier, a shared encoder, and committed client-update receipts. We compare four recovery policies by replaying matched coordinator crashes and link interruptions. In a controlled experiment with prescribed classifier outputs, training-aware timing shortened median completion from 230 to 197.5 simulated milliseconds when updates were ready, with four additional unnecessary handovers in that group. In a separate experiment with predictions from a classifier trained on disjoint simulator-labelled traces, all four policies achieved a 305 ms overall median. Per policy, only 24 of 120 scenarios triggered a cause-specific decision. All 24 agreed with the injected fault. The other 96 fell below the action threshold. Every completed model matched its uninterrupted reference. These results identify decision coverage as a constraint on the benefit of adapting witness deadlines. In six separate single-host process trials, explicit Flower resubmission recovered the exact reference checkpoint after consecutive leader failures. The native trials tested encoder transport and application recovery. The native suspicion path used timing and witness evidence.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Federated learning, Raft, failure discrimination, recovery latency, selective classification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+A coordinator aggregates client updates into a shared model. During an interruption, clients can finish local training even as coordination stalls. If the coordinator accepted an update before its acknowledgement was lost, a retry can also cause that client to receive excess weight. The application therefore needs both a recovery decision and a record of contributions that survives a change of leader.
+
+We ask whether the remaining time until an update is ready helps a peer choose how long to wait for witness evidence. Our primary endpoint is the elapsed virtual time from interruption to the next valid global model. We also measure unnecessary handovers and duplicate contributions. We study the policy first with prescribed diagnostic probabilities and then with probabilities inferred from observed messages. This design exposes the difference between a policy that can help given a diagnosis and one that helps when the diagnosis must be inferred.
+
+\section{Related Work}
+Raft specifies leader election and replicated-log commitment \cite{ref1}. SWIM uses indirect probes, and Lifeguard accounts for slow processing at the observer \cite{ref2,ref3}. Choumas and Korakis classified node and link failures from Raft traffic \cite{ref10}. BALLAST adapts Raft timeouts using a contextual bandit \cite{ref8}. Dautov and Husom studied stateful FL recovery with Raft \cite{ref7}. Our comparison focuses on the downstream cost of acting on incomplete evidence at two stages of a training round. We measure that cost together with retry correctness.
+
+The application workload uses example-weighted FedAvg \cite{ref4} through a Flower-compatible interface \cite{ref6}. The detector uses a shared representation with personalized heads, a design also studied in FedRep \cite{ref5}. These are separate learning tasks. An accurate application model can be recovered even when the diagnosis that triggered recovery was incorrect.
+
+\section{Proposed Methodology}
+
+The proposed system consists of two learning loops supported by Raft-based coordination. The fast and slow loops train the failure-discrimination model. A separate application-level FL workload uses a linear softmax classifier on synthetic non-IID peer shards; its task accuracy is distinct from failure-classification accuracy.
+
+\subsection{Telemetry Collection and Feature Extraction}
+
+Each peer monitors heartbeat and consensus-related activities. Ten normalized features are extracted, including heartbeat inter-arrival time, RTT, jitter, packet loss ratio, missed-heartbeat count, term difference, log lag, witness availability, and local health lag.
+
+\subsection{Retrospective Self-Supervised Labeling}
+
+When a heartbeat is missed, the corresponding feature vector is temporarily stored. Afterward, protocol evidence such as boot identifiers, direct responses, log progress, and witness observations is used to assign confidence-weighted labels.
+
+The events are classified into three categories:
+\begin{itemize}
+    \item Link Failure
+    \item Node Crash
+    \item Healthy Slowdown
+\end{itemize}
+Ambiguous events are excluded from training.
+
+\subsection{Fast Local Learning Loop}
+
+A lightweight neural network implemented using NumPy performs local failure classification. Its architecture consists of Linear(10,16), ReLU, Linear(16,8), ReLU, and a personalized Linear(8,3) output layer.
+
+A local drift detection mechanism monitors changes in prediction errors and feature patterns to adjust the learning rate when required.
+
+\subsection{Slow Collaborative Learning Loop}
+
+The slow loop exchanges shared encoder parameters among participating peers. Confidence, sample count, and drift information are considered during weighted trimmed aggregation. Personalized classification heads are retained locally to support node-specific behavior.
+
+\subsection{Cause-Aware Recovery Planning}
+
+The classifier provides failure probabilities to a recovery planner. Based on the predicted failure cause, the planner recommends timeout adjustments, witness requests, and provisional aggregation buffering.
+
+Raft remains responsible for leader election, voting, log replication, and committed state. The learning model provides advisory decisions only.
+
+
+\subsection{Retry-safe aggregation}
+A contribution is identified by job, round, base-model hash, and client. This identity persists across election terms. The client retains a finished contribution until acknowledgement. The elected leader proposes the update to the log, and the application applies committed entries. A successor reconstructs receipts and pending contributions from the committed prefix. Once all expected clients have contributed, the workload computes FedAvg and closes the round. The experiment checks the recovered model against an uninterrupted reference computed from the same inputs.
+
+\section{Experimental Design}
+Five simulated voters coordinate four FL clients with synthetic, non-identically distributed shards. Each seed supplies four matched scenarios: a temporary link interruption or a coordinator crash, each with local work still in progress or ready at suspicion. One update commits before the interruption and its acknowledgement is lost. Client retries occur every 20 virtual ms. The simulator checks completion every 5 ms and counts unnecessary changes of coordinator over a common 1,560 ms window. A fault or training schedule is shared across policies within a study.
+
+The current gate uses the detector output. The fixed-buffer comparison saves ready work and allows up to 120 ms for a witness check on the likely-link branch. The work-aware policy uses estimated remaining training time plus a witness round-trip allowance, capped at the same deadline and bounded by election timing. The history variant estimates the allowance from the 90th percentile of three pre-interruption probe batches. Missing replies receive the 45 ms observation limit. A failed check can shorten a follower timer subject to its timing floor. Elections still require votes.
+
+\textit{Controlled policy study.} Seeds 42--71 supply 120 scenarios replayed under three policies. Prescribed link and crash probabilities include deliberate misclassifications. This experiment measures policy sensitivity under a specified diagnosis.
+
+\textit{Classifier study.} A separate instance of the split classifier trains offline on 48 simulator-labelled examples from seeds 0--23. The training set contains link interruptions and crashes. At evaluation, received messages supply the features and the model is frozen. Seeds 100--129 supply 120 held-out scenarios under four policies. The planner requires probability of at least 0.60 for a link or crash action and uses fallback when normalized entropy exceeds 0.75. In this replay, the classifier is enabled and treated as ready. The timing harness schedules suspicion 60 ms after fault onset and uses the injected onset as the freshness cutoff for witness reports. These oracle timing assumptions limit the interpretation of online detection performance.
+
+\section{Results}
+With prescribed probabilities, all 360 runs completed. In the 60 update-ready cases per policy, the fixed wait produced a median of 230 ms and six unnecessary handovers. Work-aware timing produced 197.5 ms and ten. When clients were still training, both medians were 315 ms. Across both stages the fixed and work-aware 95th percentiles were 370.25 and 370 ms, within one observation interval. The improvement was concentrated in ready updates and carried a handover cost.
+
+\begin{table}[t]
+\caption{Held-out classifier replay. Each policy saw the same 120 scenarios. Times are simulated milliseconds. Handovers count unnecessary coordinator changes.}
+\centering\normalsize
+\begin{tabular}{lrrr}
+\hline
+Policy & Median & P95 & Handovers\\
+\hline
+Current gate & 305 & 376.75 & 36\\
+Fixed wait & 305 & 376.75 & 36\\
+Work-aware wait & 305 & 376.75 & 36\\
+With witness history & 305 & 376.75 & 36\\
+\hline
+\end{tabular}
+\end{table}
+
+All 480 classifier-driven runs completed. Each policy requested 1,512 witness probes across its 120 scenarios, including pre-interruption sampling. Every final model matched uninterrupted FedAvg and zero duplicate contributions were applied. Table I reports descriptive percentiles across scenarios. The four outcomes for a common scenario are paired observations.
+
+For each policy the classifier's highest-scoring class was correct for all 60 crashes and 24 of 60 link interruptions. Overall top-class accuracy was therefore 70\%. Only the 24 correctly identified link interruptions cleared the action gate. Coverage was 20\%, and agreement conditional on acting was 24/24. All 96 fallback decisions arose because neither actionable class reached 0.60. High entropy accounted for zero fallbacks. The history-based deadline had little opportunity to change outcomes in this workload.
+
+
+\subsection{Independent stress validation and policy ablation}
+A frozen comparison used 30 seeds (280100--280129) across six new fault distributions: consecutive crashes within a partition, common-path isolation, bursty directional loss, rolling witness outages, sustained jitter, and mixed recurring crashes. Each policy received identical sampled observations and classifier scores. Detection required an alarm sustained through the remainder of the outage. False duration includes all healthy alarm samples. The comparison has 180 crash episodes across 180 runs. Table~\ref{tab:history} includes the alarm checkpoints; the probe schedule is held fixed here. These measurements are advisory alarm metrics and do not measure elections.
+
+\begin{table}[htbp]
+\caption{Independent alarm checkpoints (180 crash episodes)}
+\label{tab:history}
+\centering
+\normalsize
+\begin{tabular}{lrrrr}
+\hline
+Policy & Hits & False & False s & Delay ms \\
+\hline
+Raw classifier & 150 & 214 & 481.1 & 254 \\
+Sustained & 156 & 232 & 565.1 & 459 \\
+Alternate path & 146 & 50 & 186.8 & 657 \\
+Witness fusion & 166 & 46 & 203.5 & 457 \\
+Bounded fusion & 160 & 52 & 199.9 & 579 \\
+Calibrated report & 160 & 52 & 199.9 & 579 \\
+Compound & 152 & 46 & 199.3 & 381 \\
+Adaptive & 152 & 46 & 199.3 & 381 \\
+Refined grace & 114 & 44 & 198.9 & 347 \\
+\hline
+\end{tabular}
+\end{table}
+
+Delay averages include detected outages only. The extended restart grace missed 38 additional outages compared with the adaptive policy. Its shorter mean delay therefore reflects selection among detected cases. The paired bootstrap interval for additional misses per seed across six scenarios was 0.93--1.60 (mean 1.27, 95\% interval, 2,000 resamples of 30 seeds). The adaptive policy reduced false episodes relative to the raw classifier by 5.60 per seed (95\% interval 4.27--7.03). Unbounded fusion detected 14 additional outages compared with adaptive monitoring, at a higher mean detection delay. The extended grace remains available for analysis, and the previous adaptive default was restored. Refactoring the shared decision logic reproduced all nine checkpoint outputs.
+
+A second cohort (290100--290129) used identical scenario families and three encoder formats. All formats detected 166 of 180 crash episodes, with 51 false episodes and mean detection delay 374 ms. Flower SDK aggregation on synthetic non-IID shards reached mean test accuracy 99.978\% for each format. Mean application and encoder bytes, including IPv4/UDP headers over loopback, were 149850, 145190 and 64217 for original, lossless and 16-bit formats. These measurements represent simulated control faults and actual local application parameter exchange; they exclude Raft traffic and native Flower transport overhead. The Flower task is evaluated independently of interrupted transport. The 16-bit encoder reduced the measured byte count by 57.15\%.
+
+
+\subsection{End-to-end Raft and interrupted Flower training}
+A further 20 seeds (380100--380119) were evaluated under consecutive leader failures, partition followed by a crash, and repeated directional-loss bursts. Five Raft voters executed real simulator voting and log replication, while four Flower SDK clients submitted updates as simulated network messages. Three rounds used committed receipts; retries were accepted only for the matching round and base model. The fault injector selected the current leader at each event, so pairwise fault timings and seeds were fixed but leader identities could differ. The single observing follower used actual heartbeat and witness replies, and separate simulated alternate-path requests. The policy could advise only an election timeout. The fixed-timeout control collected the same evidence but issued no advisory alarms.
+
+\begin{table}[htbp]
+\caption{End-to-end checkpoints (60 runs per policy)}
+\label{tab:e2e}
+\centering
+\normalsize
+\begin{tabular}{lrrrr}
+\hline
+Policy & Failover & Votes & False & Rounds \\
+\hline
+Fixed & 59 & 267 & 0 & 178 \\
+Raw & 60 & 236 & 110 & 178 \\
+Sustained & 60 & 236 & 110 & 178 \\
+Alternate & 60 & 233 & 78 & 180 \\
+Fusion & 60 & 233 & 79 & 180 \\
+Bounded & 60 & 233 & 79 & 180 \\
+Calibrated report & 60 & 233 & 79 & 180 \\
+Compound & 59 & 270 & 39 & 178 \\
+Adaptive & 59 & 270 & 39 & 178 \\
+Refined & 59 & 270 & 32 & 178 \\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:e2e} reports failovers observed before restart (60 crash events), distinct candidate--term election starts (Votes), false advisory episodes, and committed rounds (180 scheduled). Advisory coverage was 20/60 under adaptive monitoring: the follower sometimes changed its tracked leader before emitting an alarm, while ordinary Raft could still elect a replacement. Mean failover latency was 255 ms among 59 observed adaptive failovers. All 40 crash-bearing runs completed three rounds. One directional-loss run finished only one round; its accuracy equalled the reference despite incomplete training. The alternate and fusion checkpoints completed every round, with 60 exact final digests and fewer elections, but more false alarms. These outcomes support reporting consensus recovery separately from detector coverage.
+
+The adaptive policy was held fixed for codec tests. Across all 60 paired runs, original, lossless and 16-bit formats produced identical election, alarm, round-completion and final-accuracy outcomes (mean accuracy 99.967\%). Mean attempted serialized network bytes including IPv4/UDP headers were 2,468,672, 2,468,128 and 2,458,746 respectively; corresponding encoder bytes were 15,238, 14,695 and 5,313. Thus 16-bit encoding reduced encoder traffic by 65.13\%, but total measured main-network traffic by only 0.40\%. Full-log replication dominated the byte count. Alternate-path traffic was tracked separately as 1,168 attempts in each cohort. This simulated transport uses the Flower SDK for model fitting and aggregation. This cohort does not measure native Flower transport or switch-level bytes.
+
+
+\subsection{Incremental log replication and factorial validation}
+The simulator was extended with per-follower next and match indices and at most 16 entries per AppendEntries request. Each request identifies the preceding index and term. Acknowledgements identify the exact outstanding request, and invalid prefixes are rejected. The leader advances the commit index only after a majority acknowledges a matching current-term entry. Catch-up heartbeats transmit no repeated log entries. The earlier full-log implementation remains an explicit experimental control. The physical adapter uses a separate batching implementation.
+
+A factorial stress study used 20 previously unused seeds (480100--480119), three new compound schedules, ten historical alarm checkpoints, three encoder formats, and two replication modes (3,600 runs). Faults included consecutive failures of newly elected leaders under jitter, a partition followed by two crashes, and alternating directional packet loss. Each trial checked observed election safety and committed-prefix consistency at 25-ms intervals. Under full-log replication, seed 480114 produced conflicting committed entries during directional loss at 1,800 ms. The same fault trace failed under all 30 policy--codec combinations, while all 1,800 incremental trials preserved the sampled invariants and completed three FL rounds with exact uninterrupted model digests. These failures are retained as outcomes. Table~\ref{tab:incremental} compares the 59 pairs per configuration where both modes completed safely.
+
+\begin{table}[htbp]
+\caption{Full-log to incremental, original encoder (59 safe pairs)}
+\label{tab:incremental}
+\centering
+\normalsize
+\begin{tabular}{lrrrr}
+\hline
+Policy & Hits & Recover & Elections & Saved \\
+\hline
+Fixed & 0 & 75 & 230--229 & 82.27\% \\
+Raw & 40 & 76 & 243--239 & 82.27\% \\
+Sustained & 40 & 76 & 243--239 & 82.27\% \\
+Alternate & 38 & 74 & 252--250 & 82.32\% \\
+Fusion & 38 & 74 & 252--250 & 82.32\% \\
+Bounded & 38 & 74 & 252--250 & 82.32\% \\
+Calibrated & 38 & 74 & 252--250 & 82.32\% \\
+Compound & 38 & 74 & 237--236 & 82.26\% \\
+Adaptive & 39 & 75 & 226--225 & 82.29\% \\
+Refined & 39 & 75 & 226--225 & 82.29\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Hits and recoveries (out of 80 crash events) were identical in both modes for every safe pair, as were completed rounds, exact final digests, and test accuracy across all 1,770 safe factorial pairs. The adaptive original-encoder policy reduced mean main-network traffic from 2,797,759 to 495,467 bytes (82.29\%). The paired seed-block bootstrap interval for the mean change was [-2.355, -2.254] MB (95\%, 20 seeds). Raft-specific traffic declined 83.72\%. The simulation includes serialized attempted main-network messages and estimated IP/UDP headers; alternate probes are separately counted.
+
+Across all 60 incremental runs per adaptive codec, mean final Flower accuracy was 99.850\%, all 180 rounds finished and all 60 final digests matched. All formats yielded 39 advisory hits and 75 observed failovers before restart out of 80 crashes, with mean failover latency 260 ms among recoveries. Mean total bytes were 494,091, 493,539, and 483,861 with original, lossless and 16-bit codecs. Relative to incremental original encoding, 16-bit compression saved 2.07\% overall. Relative to legacy full-log original encoding on matched safe pairs, incremental replication with 16-bit encoding saved 82.66\%. Five crashes still lacked an observed failover before reboot. Thus replication improves traffic and preserves consensus recovery in the evaluated pairs, while the advisory classifier remains a distinct source of uncertainty.
+
+
+\subsection{Native process recovery on one host}
+We separately tested a native integration using five UDP Raft processes and five Flower SuperNodes with a local SuperLink. The ServerApp stages accepted client tensors in a shared SQLite database and publishes a manifest containing the session, logical round, base digest, ordered client identities, update digests, and sample counts. A leader proposes this manifest to Raft. Only after the manifest is committed can the ServerApp save the completed round and checkpoint in one transaction. A new leader can commit a proposal, but the runner must explicitly resubmit the Flower job. Restart verifies the committed manifest and reconstructs the aggregate from the staged tensors.
+
+The native workload used the same manifest-gated FedAvg path for both healthy and interrupted executions. Each control completed two rounds. In the interrupted execution, the runner staged the second round, blocked the leader-to-first-follower UDP path, removed three followers, and killed the proposing leader before commitment. It restored quorum and killed the successor after commitment but before checkpoint completion. The runner terminated the interrupted ServerApp and resubmitted the job. Four AI-authored descriptions mapped to two validated outage durations. The controller applied the conditions, and process logs supplied the measurements.
+
+The native learning loop trains a local classifier from protocol labels. It starts suspicions after a silence exceeding two heartbeat intervals and queries witnesses. It does not install the transmitted encoder or consult classifier scores to make those decisions. No peer reported classifier readiness in these six trials. We therefore proposed one fixed encoder through the existing Raft interface at startup, using raw float64, lossless compression or scaled signed 16-bit integers. The fixture tests serialization and transport. It is separate from the application weights and does not test the effect of quantization on classifier decisions. For each pair we compared the five committed prefixes, validated distinct contributors, recomputed FedAvg, and checked the serialized checkpoint against the healthy reference.
+
+The six matched pairs all completed both rounds with five distinct contributors per round. All five peers agreed on the committed prefix in every trial. The recovered checkpoints matched their uninterrupted references byte for byte, and the distributed evaluation accuracy was 99.78\%. Raw, lossless and 16-bit encoder payloads occupied 2,496, 2,240 and 746 bytes respectively before JSON framing. Lossless decoding was exact. The largest absolute 16-bit weight error was $1.985\times10^{-5}$.
+\begin{table}[htbp]
+\caption{Local execution and recovery time in seconds}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}\hline
+Cut (ms) & Format & Healthy & Faulted & Leader & Resume\\\hline
+1200 & Raw & 65.8 & 161.7 & 7.45 & 30.11\\
+1200 & Lossless & 66.0 & 141.8 & 1.48 & 31.48\\
+1200 & 16-bit & 62.2 & 156.5 & 1.56 & 47.75\\
+800 & Raw & 89.9 & 191.3 & 7.72 & 42.48\\
+800 & Lossless & 80.9 & 171.0 & 1.48 & 44.41\\
+800 & 16-bit & 65.8 & 142.6 & 1.05 & 31.45\\
+\hline\end{tabular}
+\end{table}
+The leader column measures the second leader replacement. Resume measures the final submission through completion. The full interrupted interval includes multiple Flower launches and waiting for the failed job. The control used a single launch. The difference therefore includes orchestration costs. The two schedules are insufficient for population confidence intervals. The outage duration identifies the configured fault, while the other columns report measured wall time.
+\begin{table}[htbp]
+\caption{Payload traffic in MB during training}
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}\hline
+Cut (ms) & Format & UDP H & UDP F & TCP H & TCP F\\\hline
+1200 & Raw & 1.36 & 12.01 & 1.34 & 2.09\\
+1200 & Lossless & 1.24 & 9.34 & 1.37 & 2.02\\
+1200 & 16-bit & 1.20 & 8.06 & 1.33 & 2.05\\
+800 & Raw & 1.67 & 11.59 & 1.34 & 2.10\\
+800 & Lossless & 1.52 & 9.13 & 1.31 & 2.00\\
+800 & 16-bit & 1.25 & 7.11 & 1.31 & 2.01\\
+\hline\end{tabular}
+\end{table}
+H denotes healthy and F denotes interrupted execution. UDP counts are successful Raft sends. TCP is estimated from sampled Python socket counters. The initial encoder proposal precedes training, while later catch-up can retransmit it. The byte totals depend on process timing, election outcomes and catch-up traffic.
+
+The base64 representations of the original and 16-bit encoders differ by 2,332 bytes per copy. At leadership changes, each follower's replication cursor starts at zero. A heartbeat can carry a batch of log entries, including the encoder and earlier round manifests. During the 1,200 ms interruption experiment, the original and 16-bit runs sent 1,018 and 804 heartbeats of at least 1,000 bytes, totaling 9.42 and 5.57 MB. The corresponding vote traffic was 106.95 and 18.99 kB, and witness traffic was 37.91 and 34.83 kB. At 800 ms, large heartbeats accounted for 8.56 and 4.77 MB. The size threshold is descriptive. The logs lack per-packet entry ranges and retry identifiers, so they cannot separate first transmissions from retransmissions or attribute the entire difference to compression.
+Across healthy runs, summed CPU time ranged from 154.88--331.12 s and peak sampled summed resident memory from 2336.48--2383.33 MiB. Across interrupted runs, summed CPU time ranged from 214.30--384.02 s and peak sampled summed resident memory from 2321.96--2468.20 MiB. Resident memory includes shared pages. These experiments address recovery of processes sharing storage on one host. They do not establish recovery after loss of the storage device or host.
+
+
+\section{Limitations and Future Work}
+The simulator models training readiness and application delivery time and assumes fixed participation for each FL round. The recovery comparison evaluates a frozen classifier trained with simulator labels. The implemented protocol self-labeller and slow encoder aggregation require a separate integrated evaluation with delayed labels, held-out peers, and transient slowdown. Earlier class-conditioned synthetic fixtures exercise the labelling rules but do not independently estimate label noise. The receipt checks establish retry behaviour on the evaluated schedules. The bounded safety model covers an abstraction, and the simulator's handling of rejected log merges requires further verification before a stronger safety claim.
+
+A follow-up experiment should trigger suspicion and witness freshness from observer-local heartbeat history, test successive changes of leader and overlapping faults, and report unresolved and unfinished cases. Matched ablations should hold the training data, label availability, initial head, and update budget fixed. Reporting per-seed paired effects would quantify uncertainty across the chosen fault distribution.
+
+The independent stress tests demonstrate that shorter false-alarm exposure on a narrow workload can mask missed consecutive crashes. Complete isolation and crash can share the same observations. The end-to-end simulation evaluates actual Raft state-machine elections and interrupted client submissions. The native experiment uses loopback transport and shared storage. It does not test independent host failure, disk loss or automatic transfer of Flower execution. The small number of paired schedules supports descriptive comparisons only. The historical full-log mode is retained solely for comparison because the stress test identified a committed-prefix defect.
+
+\section{Conclusion}
+Training progress affected the cost of waiting when the recovery policy received prescribed diagnostic probabilities. That advantage disappeared in the held-out classifier study, where the planner acted on only one fifth of the interruptions. Across both studies, committed update receipts supported recovery of the same aggregate as uninterrupted training despite a lost acknowledgement. The evidence supports evaluating diagnostic coverage, handover cost, and completed learning work together. Independent stress evaluation also exposed a regression caused by extended restart grace. The adaptive policy was retained, and encoder compression preserved measured application accuracy. Incremental replication subsequently reduced main-network traffic by more than 82 percent on the paired compound schedules. The sampled safety results and exact Flower model digests support the revised simulator implementation. The local process experiments establish exact application recovery with explicit resubmission and shared storage. They leave live classifier decision equivalence across encoder formats untested. Storage and host failures remain outside the evaluated setting.
+
+\begin{thebibliography}{9}
+
+\bibitem{ref1}
+D. Ongaro and J. Ousterhout,
+``In Search of an Understandable Consensus Algorithm,''
+in \textit{Proc. USENIX Annual Technical Conference (USENIX ATC)}, 2014.
+
+\bibitem{ref2}
+A. Das, I. Gupta, and A. Motivala,
+``SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol,''
+in \textit{Proc. IEEE International Conference on Dependable Systems and Networks (DSN)}, 2002.
+
+\bibitem{ref3}
+A. Dadgar, J. Phillips, and J. Currey,
+``Lifeguard: Local Health Awareness for More Accurate Failure Detection,''
+arXiv:1707.00788, 2017, revised 2018.
+
+\bibitem{ref4}
+B. McMahan \textit{et al.},
+``Communication-Efficient Learning of Deep Networks from Decentralized Data,''
+in \textit{Proc. International Conference on Artificial Intelligence and Statistics (AISTATS)}, PMLR, vol. 54, 2017.
+
+\bibitem{ref5}
+L. Collins, H. Hassani, A. Mokhtari, and S. Shakkottai,
+``Exploiting Shared Representations for Personalized Federated Learning,''
+in \textit{Proc. International Conference on Machine Learning (ICML)}, PMLR, vol. 139, 2021.
+
+\bibitem{ref6}
+D. J. Beutel \textit{et al.},
+``Flower: A Friendly Federated Learning Research Framework,''
+arXiv:2007.14390, 2020, revised 2022.
+
+\bibitem{ref7}
+R. Dautov and E. J. Husom,
+``Raft Protocol for Fault Tolerance and Self-Recovery in Federated Learning,''
+in \textit{Proc. 19th International Symposium on Software Engineering for Adaptive and Self-Managing Systems (SEAMS)}, 2024, pp. 110--121, doi: 10.1145/3643915.3644093.
+
+\bibitem{ref8}
+Q. Wang,
+``BALLAST: Bandit-Assisted Learning for Latency-Aware Stable Timeouts in Raft,''
+arXiv:2512.21165, 2025. Preprint.
+
+\bibitem{ref10}
+K. Choumas and T. Korakis, ``When Machine Learning Meets Raft: How to Elect a Leader over a Network,'' in \textit{IEEE GLOBECOM}, 2023.
+\end{thebibliography}
+\end{document}
+
+
+
+
+

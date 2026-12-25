@@ -14,6 +14,7 @@ from src.core.clock_network import SimNetwork, VirtualClock
 from src.core.types import FaultEvent, FaultType, Message, MessageType
 from src.fl.p2p_fl_task import P2PFLTask, flower_runtime_status, make_non_iid_shards
 from src.fl.planner_gate import ProvisionalLeaderGate, SafeRaftPlanner
+from src.ml.confidence_alarm import ConfidenceAlarm
 from src.ml.fast_loop import FastLoopNodeEngine, OnlineDriftDetector, SplitFailureClassifier
 from src.ml.features import TelemetryExtractor
 from src.ml.self_labeler import FailureLabel, ProtocolSelfLabeler
@@ -65,6 +66,8 @@ class MissionControlSimulation:
             for node_id in self.received:
                 self.network.register(node_id, self._receiver(node_id))
             self.telemetry = TelemetryExtractor(heartbeat_interval_ms=100)
+            self.confidence_monitor = ConfidenceAlarm()
+            self.live_alarm = None
             self.features = np.zeros(10, dtype=float)
             self.timeline: deque[dict[str, float]] = deque(maxlen=64)
             self.ledger: deque[LedgerEvent] = deque(maxlen=12)
@@ -152,13 +155,14 @@ class MissionControlSimulation:
     def _advance(self) -> None:
         self.tick_index += 1
         start = self.clock.now_ms
+        previous_receipts = self.received["node-3"]
         record_start = len(self.network.records)
         for target in ("node-2", "node-3", "node-4", "node-5"):
             message = Message("node-1", target, self.term, MessageType.HEARTBEAT,
                               boot_id=self.network.boot_ids["node-1"])
             self.network.send(message)
         self.clock.advance_to(start + 50)
-        self._observe_records(self.network.records[record_start:])
+        self._observe_records(self.network.records[record_start:], self.received["node-3"] > previous_receipts)
         self._train_fast_loop()
         self._update_story()
         self._append_timeline()
@@ -178,7 +182,7 @@ class MissionControlSimulation:
             self.post_shift_accuracy = float(np.mean(
                 [prediction == index % 2 for index, prediction in enumerate(predictions)]))
 
-    def _observe_records(self, records: list[Any]) -> None:
+    def _observe_records(self, records: list[Any], delivered: bool) -> None:
         target = next((item for item in records if item.receiver_id == "node-3"), None)
         dropped = target is None or target.dropped
         rtt = 0.0 if dropped else max(0.0, float(target.delivery_at - target.sent_at))
@@ -189,6 +193,10 @@ class MissionControlSimulation:
             witnesses_alive=2 if dropped else 3, witnesses_queried=3,
             local_health_lag_ms=lag,
         )
+
+        sample = dict(time=self.clock.now_ms, received=delivered, alive=0, replies=0)
+        score = self.fast_engine.classifier.predict_proba(self.features)[1]
+        self.live_alarm = self.confidence_monitor.observe(score, sample)
 
     def _once(self, key: str, tone: str, title: str, detail: str) -> None:
         if key not in self._milestones:
@@ -452,7 +460,7 @@ class MissionControlSimulation:
                 "standard_nodes": self._standard_nodes(), "standard_links": self._links(),
                 "features": [{"name": name, "value": round(float(value), 3)}
                              for name, value in zip(FEATURE_NAMES, self.features, strict=True)],
-                "probabilities": self._probabilities(), "drift_score": round(self.drift_score, 3),
+                "live_alarm": self.live_alarm, "probabilities": self._probabilities(), "drift_score": round(self.drift_score, 3),
                 "recovery_sample": self.recovery_sample, "timeline": list(self.timeline),
                 "label_queue": list(self.label_queue),
                 "ledger": ledger, "ledger_events": ledger,

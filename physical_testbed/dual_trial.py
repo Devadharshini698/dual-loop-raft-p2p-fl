@@ -37,7 +37,7 @@ def exercise(run, nodes, cycles, launch, stop, status, wait_for):
         else:
             # Keep a majority that can still exchange direct heartbeats.
             targets = [peers[(i + j) % len(peers)]["node_id"] for j in range(2)]
-            outage(run, source, targets, record)
+            outage(run, source, targets, record, i)
         time.sleep(.6)
     leader = wait_for(agreed, "cluster did not converge", timeout=15)
     if leader["model_version"] != "initial":
@@ -48,10 +48,11 @@ def exercise(run, nodes, cycles, launch, stop, status, wait_for):
     record("learning_experiment_finished", cycles=cycles, peers=status())
 
 
-def outage(run, source, targets, record):
+def outage(run, source, targets, record, cycle):
     temporary = run / "outage.tmp"
     start = time.monotonic_ns()
-    event = {"start": start, "end": start + 260_000_000, "from": source, "to": targets}
+    event = {"id": f"learning-{cycle}", "start": start,
+             "end": start + 260_000_000, "from": source, "to": targets}
     temporary.write_text(json.dumps(event))
     replace_file(temporary, run / "outage.json")
     record("outage_started", **event)

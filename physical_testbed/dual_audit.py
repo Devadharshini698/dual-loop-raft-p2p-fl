@@ -45,7 +45,7 @@ def inspect_events(rows):
             installed[model] = row["checksum"]
         if kind in ("suspicion_started", "prediction"):
             check_decision(row, counts, installed, model, errors)
-        if kind == "learning_disabled" or kind == "runtime_error":
+        if kind in ("learning_disabled", "runtime_error", "scenario_read_failure"):
             errors.append(row.get("reason", row.get("message", kind)))
         prior = row.get("updates", prior)
     return counts, training, installed, errors
@@ -89,9 +89,12 @@ def audit(run, metadata):
     states = {p.stem: json.loads(p.read_text()) for p in (run / "state").glob("node*.json")}
     counts, trained, installed, errors = {}, {}, {}, []
     prefixes = []
+    observed_faults = set()
     for peer, state in states.items():
         path = run / "runs/demo" / f"{peer}.jsonl"
         rows = [json.loads(line) for line in path.read_text(encoding="utf8").splitlines()]
+        observed_faults.update(row.get("fault_id") for row in rows
+                               if row["event"] == "emulated_drop")
         counts[peer], trained[peer], installed[peer], issues = inspect_events(rows)
         errors.extend(f"{peer} {issue}" for issue in issues)
         prefixes.append(state["log"][:state["commit_index"] + 1])
@@ -105,6 +108,11 @@ def audit(run, metadata):
     versions = check_versions(max(prefixes, key=len, default=[]), states, trained, installed, errors)
     ledger = run / "runs/demo/fault-events.jsonl"
     completed = ledger.exists() and "learning_experiment_finished" in ledger.read_text(encoding="utf8")
+    if ledger.exists():
+        scheduled = {row["id"] for line in ledger.read_text(encoding="utf8").splitlines()
+                     if (row := json.loads(line))["event"] == "outage_started"}
+        for missing in sorted(scheduled - observed_faults):
+            errors.append(f"outage {missing} had no observed message drop")
     result = dict(peers=counts, versions=versions, errors=errors, completed=completed,
                   flower_verified=(run / "matched_resume_evidence.json").exists())
     output = run / "learning-audit.json"

@@ -195,7 +195,8 @@ def directed_outage(leader, others):
                **{'from':leader['node_id'],'to':others[0]['node_id']})
     temporary=run/'outage.tmp'
     temporary.write_text(json.dumps(event))
-    temporary.replace(run/'outage.json')
+    from physical_testbed.store import replace_file
+    replace_file(temporary,run/'outage.json')
     time.sleep(scenario['duration_ms']/1000)
     leader=wait_for(live_leader,'no leader after directed outage',timeout=15)
     return leader,[n for n in nodes if n is not leader]

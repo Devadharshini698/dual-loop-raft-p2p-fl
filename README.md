@@ -20,6 +20,23 @@ Install the lightweight test and runtime dependencies with:
 python -m pip install -r requirements.txt
 ```
 
+## Latest native validation
+
+The reviewed Prompt 9.8B source passed **252 tests** with no warning summary in both
+the active worktree and an isolated source snapshot. Five native Raft UDP peers
+trained local classifiers, exchanged learned encoders, and installed committed
+versions. A combined single-host Raft and Flower run recovered two logical
+training rounds after delivered leader and ServerApp faults. Its final model
+digest matched a compatible healthy run exactly.
+
+This establishes process-level recovery with shared local SQLite storage. It
+does **not** establish that ML advice improves recovery over standard Raft:
+the final combined run applied no ML timer intervention. Independent-machine
+checkpoint availability and physical-network fault tolerance remain unverified.
+See the [remediation report](docs/NATIVE_ML_RECOVERY_REMEDIATION.md),
+[source manifest](results/experiments/native_validation/ml-9.8b/source-manifest-final.json),
+and [sanitized evidence manifest](results/experiments/native_validation/ml-9.8b/evidence-manifest-final.json).
+
 ## Verify the implementation
 
 ```bash

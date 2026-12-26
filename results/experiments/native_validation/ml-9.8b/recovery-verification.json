@@ -1,0 +1,11 @@
+{
+  "peers": 5,
+  "committed_index": 18,
+  "rounds": 2,
+  "clients_per_round": 5,
+  "accuracy": 1.0,
+  "accuracy_split": "test",
+  "digest": "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+  "fault_delivered": true,
+  "matched_reference": "work\\loopback-9ee9eaf0"
+}

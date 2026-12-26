@@ -1,0 +1,11 @@
+{
+  "seeds": [15100, 15101],
+  "cases": ["crash", "partial", "checkpoint"],
+  "cells": [
+    {"peers": 3, "skew": "common", "observations": 4},
+    {"peers": 5, "skew": "common", "observations": 4},
+    {"peers": 5, "skew": "heterogeneous", "observations": 4},
+    {"peers": 5, "skew": "heterogeneous", "observations": 10},
+    {"peers": 7, "skew": "heterogeneous", "observations": 10}
+  ]
+}

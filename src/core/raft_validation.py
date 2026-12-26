@@ -56,7 +56,7 @@ def parse_timestamp(payload: dict[str, Any], key: str) -> float | None:
         value = float(payload.get(key, float("-inf")))
     except (TypeError, ValueError):
         return None
-    return None if math.isnan(value) else value
+    return None if math.isnan(value) or value == math.inf else value
 
 def record_witness(node, message):
     target = str(message.payload.get("target"))

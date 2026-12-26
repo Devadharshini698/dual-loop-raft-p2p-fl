@@ -1,0 +1,11 @@
+{
+  "command": [
+    "wsl",
+    "--list",
+    "--quiet"
+  ],
+  "observed_utc": "2026-12-25T19:43:23.628822+00:00",
+  "exit_code": 4294967295,
+  "stdout": "Access is denied. \r\nError code: Wsl/E_ACCESSDENIED\r\n",
+  "stderr": ""
+}

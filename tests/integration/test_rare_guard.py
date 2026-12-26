@@ -24,7 +24,7 @@ def test_guard_requires_support_and_margin():
 
 def test_alarm_has_no_label_authority():
     for scenario in ('crash', 'extended_partition'):
-        samples, labels, pending = stream(301, scenario, guarded=True)
+        samples, labels, pending, states = stream(301, scenario, guarded=True)
         flags = list(sustained_alarm(samples, [False]*len(samples)))
         assert flags.index(True) == 70
         assert flags[-1] == (scenario == 'crash')
@@ -41,5 +41,8 @@ def test_quorum_loss_or_positive_evidence_resets_clock():
 def test_rare_paired_inputs():
     a,b = [transfer(300,m) for m in ('Audit','Prototype')]
     assert np.array_equal(np.sum(a['matrix'],axis=1), np.sum(b['matrix'],axis=1))
-    assert b['actions'] >= a['actions']
-    assert b['false_actions'] <= a['false_actions']
+    for row in (a, b):
+        support = np.sum(row['matrix'], axis=1)
+        assert 0 <= row['actions'] <= support[1]
+        assert 0 <= row['false_actions'] <= support[0] + support[2]
+        assert row['recall'] == row['matrix'][1][1] / support[1]

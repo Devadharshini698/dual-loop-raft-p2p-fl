@@ -8,7 +8,8 @@ from flwr.proto.transport_pb2 import Parameters
 from src.fl.p2p_fl_task import P2PFLTask, make_non_iid_shards, flower_runtime_status
 from src.ml.confidence_alarm import ConfidenceAlarm
 from src.ml.compact_encoder import pack, unpack, pack_exact, unpack_exact
-from src.evaluation import failure_data,fit_model
+from src.evaluation import fit_model
+from src.evaluation_protocol import protocol_training
 from src.fault_stream import stream
 from src.rare_guard import sustained_alarm
 from src.partition_guard import checked_alarm,adaptive_fused_alarm
@@ -38,9 +39,11 @@ def restore(data,w):
 
 
 def evaluate(seed,mode,calibrator=None,case_override=None, raw_alarm=False, setup=None, compound="adaptive"):
-    case=('Crash during partition','Restart during partition','Lossy alternate path')[seed%3]
-    samples,_,_=stream(seed,'custom',guarded=True,plan=setup or (lambda n:configure(n,seed,case)))
-    model=fit_model(*failure_data(180,'A',seed+40000),seed,2)
+    if calibrator is not None:
+        calibrator.check_holdout(seed)
+    case=case_override or ('Crash during partition','Restart during partition','Lossy alternate path')[seed%3]
+    samples,_,_,states=stream(seed,'custom',guarded=True,plan=setup or (lambda n:configure(n,seed,case)))
+    model=fit_model(*protocol_training()[:2], 17, 2, protocol_training()[2])
     task=P2PFLTask(*make_non_iid_shards(seed=seed))
     w=model.get_encoder_weights()
     traffic=0
@@ -75,7 +78,7 @@ def evaluate(seed,mode,calibrator=None,case_override=None, raw_alarm=False, setu
         observed=[monitor.observe(score,s) for score,s in zip(alarm_scores,samples,strict=True)]
         flags=[v['active'] for v in observed]
         p=np.array([v['confidence'] for v in observed])
-    y=np.array([s['down'] for s in samples])[40:]
+    y=np.array([state == 1 for state in states])[40:]
     p=p[40:]
     metrics=detector_metrics(y,flags[40:])
     gap=0.
@@ -83,7 +86,10 @@ def evaluate(seed,mode,calibrator=None,case_override=None, raw_alarm=False, setu
         mask=np.minimum((p*10).astype(int),9)==i
         if mask.any():
             gap+=mask.mean()*abs(p[mask].mean()-y[mask].mean())
-    return dict(seed=seed,mode=mode,accuracy=curve[-1],curve=curve,bytes=traffic,
+    return dict(seed=seed,mode=mode,accuracy=task.test_accuracy(),validation_curve=curve,bytes=traffic,
+                calibration_seeds=sorted(calibrator.fit_seeds) if calibrator is not None else [],
+                control_case=case if setup is None else setup.__module__ + "." + setup.__qualname__,
+                raw_alarm=raw_alarm,alarm_mode=compound,
                 false_ms=int(np.sum(np.array(flags[40:]) & ~y))*100, brier=float(np.mean((p-y)**2)),ece=gap,miss=metrics['missed_crashes'],
                 hits=len(metrics['detection_ms']),mistakes=metrics['mistakes'], delays=metrics['detection_ms'])
 

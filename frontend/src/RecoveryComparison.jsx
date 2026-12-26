@@ -33,7 +33,8 @@ export default function RecoveryComparison() {
   const observation = options.find(row => key(row) === selected)
 
   return <section id="recovery-comparison" className="panel col-span-12">
-    <PanelTitle kicker="ORIGINAL CLASSIFIER · SEEDS 100–129" title="Recovering a federated training round"/>
+    <PanelTitle kicker={result?.historical ? 'HISTORICAL SIMULATION' : 'SAVED CLASSIFIER REPLAY'} title="Recovering a federated training round"/>
+    {result?.trials && <p>Seeds {Array.from(new Set(result.trials.map(row => row.seed))).join(', ')}</p>}
     <p>Held-out simulated faults. Completion time runs from the interruption to the next valid shared model.</p>
     {result?.error && <p role="alert">{result.error}</p>}
     {!result && <p>Loading results…</p>}

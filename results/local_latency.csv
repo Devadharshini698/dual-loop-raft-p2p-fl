@@ -1,0 +1,5 @@
+component,samples,p50_us,p95_us,p99_us
+unchanged_state_previous_unconditional_write,200,2322.55,3328.4749999999995,3669.834
+unchanged_state_deduplicated,200,13.5,14.909999999999997,45.03299999999997
+changed_state_durable_write,200,2234.6000000000004,3312.7799999999993,3962.588999999997
+classifier_predict,1000,11.3,12.904999999999996,19.9

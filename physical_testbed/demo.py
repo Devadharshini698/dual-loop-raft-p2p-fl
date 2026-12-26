@@ -8,6 +8,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from experiment_artifacts import provenance, sidecar
 from src.core.raft_node import Role
 from src.ml.self_labeler import FailureLabel
 
@@ -85,7 +86,7 @@ def run_local_socket_smoke(root: str | Path, timeout_s: float = 6.0) -> dict:
             "boot_after": restarted.node.boot_id,
             "restart_observed_leader": restarted.node.leader_id,
             "checks": {
-                "one_leader": True,
+                "one_leader": sum(r.node.role is Role.LEADER for r in runtimes) == 1,
                 "log_committed": leader.node.commit_index >= index,
                 "no_false_labels_before_fault": no_false_labels,
                 "restart_self_labeled_crash": bool(crash_labels),
@@ -103,7 +104,10 @@ def run_local_socket_smoke(root: str | Path, timeout_s: float = 6.0) -> dict:
     result["evidence_directory"] = str(run_root)
     output = root / "physical_smoke.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, indent=2), encoding="utf-8")
+    with output.open("x", encoding="utf8") as out:
+        json.dump(result, out, indent=2)
+    sidecar(output, provenance("socket_smoke", [100,101,102,200+follower_index], dict(run_id=run_id, ports=ports,
+            timeout_s=timeout_s, heartbeat_ms=50), "Local UDP peer logs", "Observed commit, restart and evidence validation"))
     return result
 
 

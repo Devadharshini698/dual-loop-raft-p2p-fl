@@ -1,4 +1,4 @@
-import { CheckCircle2, CircleDashed, Clock3, DatabaseZap, ShieldCheck } from 'lucide-react'
+import { CheckCircle2, CircleDashed, Clock3, DatabaseZap } from 'lucide-react'
 import { PanelTitle } from './BrainMonitor'
 
 export default function EvidencePanel({ state }) {
@@ -22,18 +22,14 @@ export default function EvidencePanel({ state }) {
       <div className="evidence-flow">
         <EvidenceStep done title="Suspicion frozen" detail="xₜ copied, not mutated" />
         <EvidenceStep done={item.status !== 'pending'} title="Protocol evidence" detail={item.evidence} />
-        <EvidenceStep done={item.status !== 'pending'} title={item.status === 'discarded' ? 'UNRESOLVED' : 'Verdict committed'} detail={item.status === 'discarded' ? 'Excluded from training' : 'Confidence-weighted label'} />
+        <EvidenceStep done={item.status !== 'pending'} title={item.status === 'discarded' ? 'UNRESOLVED' : 'Label resolved'} detail={item.status === 'discarded' ? 'Excluded from training' : 'Confidence-weighted label'} />
       </div>
-      {item.status !== 'pending' && <div className={`stamp ${item.status}`}>{item.status === 'discarded' ? 'UNRESOLVED · DISCARDED' : `${verdict} · ${verdict === 'CRASH' ? '1.00' : '0.91'}`}</div>}
+      {item.status !== 'pending' && <div className={`stamp ${item.status}`}>{item.status === 'discarded' ? 'UNRESOLVED Â· DISCARDED' : `${verdict} Â· ${contract?.confidence?.toFixed(2) ?? '—'}`}</div>}
     </div> : <div className="empty-state"><CircleDashed/><p>No active suspicion</p><span>Inject a fault to freeze telemetry evidence.</span></div>}
     <div className="timeout-gauge">
       <div><span>Safety boundary</span><b>{planner.recommended_timeout_ms} ms</b></div>
-      <div className="gauge-track"><i style={{ width: `${Math.max(0, Math.min(100, (planner.recommended_timeout_ms - 135) / 365 * 100))}%` }}/><em /></div>
-      <div className="gauge-labels"><span>135 ms floor</span><span>500 ms link clamp</span></div>
-    </div>
-    <div className="mt-4 grid grid-cols-2 gap-3">
-      <Kpi icon={ShieldCheck} value={`${(state.metrics.label_noise * 100).toFixed(2)}%`} label="Label noise" />
-      <Kpi icon={CheckCircle2} value={`${(state.metrics.cold_start_f1 * 100).toFixed(1)}%`} label="Cold-start F1" />
+      <div className="gauge-track"><i style={{ width: `${Math.max(0, Math.min(100, (planner.recommended_timeout_ms - planner.safety_floor_ms) / Math.max(1, planner.max_timeout_ms - planner.safety_floor_ms) * 100))}%` }}/><em /></div>
+      <div className="gauge-labels"><span>{planner.safety_floor_ms} ms floor</span><span>{planner.max_timeout_ms} ms configured cap</span></div>
     </div>
   </section>
 }
@@ -41,8 +37,3 @@ export default function EvidencePanel({ state }) {
 function EvidenceStep({ done, title, detail }) {
   return <div className={done ? 'done' : ''}><i>{done ? <CheckCircle2 size={14}/> : <CircleDashed size={14}/>}</i><span><b>{title}</b><small>{detail}</small></span></div>
 }
-
-function Kpi({ icon: Icon, value, label }) {
-  return <div className="kpi"><Icon size={16}/><div><strong>{value}</strong><span>{label}</span></div></div>
-}
-

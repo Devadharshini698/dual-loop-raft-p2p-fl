@@ -44,12 +44,21 @@ def pack_exact(weights):
     return zlib.compress(struct.pack('<I',len(header))+header+b''.join(chunks))
 
 
-def unpack_exact(payload):
+def unpack_exact(payload, *, max_bytes=None):
     import zlib
-    stream = io.BytesIO(zlib.decompress(payload))
+    if max_bytes is None:
+        decoded = zlib.decompress(payload)
+    else:
+        inflater = zlib.decompressobj()
+        decoded = inflater.decompress(payload, max_bytes + 1)
+        if len(decoded) > max_bytes or not inflater.eof or inflater.unused_data:
+            raise ValueError("invalid or oversized encoder")
+    stream = io.BytesIO(decoded)
     size, = struct.unpack('<I',stream.read(4))
     result = {}
     for name,shape in json.loads(stream.read(size)):
         raw = np.frombuffer(stream.read(8*int(np.prod(shape))),np.uint8)
         result[name] = raw.reshape(8,-1).T.copy().view('<f8').reshape(shape)
+    if stream.read(1):
+        raise ValueError("unexpected extra encoder data")
     return result

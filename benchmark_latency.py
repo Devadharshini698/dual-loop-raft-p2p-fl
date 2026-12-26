@@ -1,5 +1,6 @@
 """Local component latency, not distributed commit latency or throughput."""
 import csv
+from experiment_artifacts import run_directory, provenance, sidecar
 import uuid
 from pathlib import Path
 from time import perf_counter_ns
@@ -19,7 +20,7 @@ def measure(name, operation, count):
 
 
 def main():
-    root = Path('results')
+    root = run_directory('latency')
     root.mkdir(exist_ok=True)
     path = root / f'latency-state-{uuid.uuid4().hex}.json'
     store = StableStateStore(path)
@@ -37,10 +38,14 @@ def main():
                 measure('changed_state_durable_write',
                         lambda i: store.save_raft(i + 2, None, [], -1, 1), 200),
                 measure('classifier_predict', lambda _: model.predict_proba(x), 1000)]
-        with (root / 'local_latency.csv').open('w', newline='', encoding='utf-8') as handle:
+        with (root / 'local_latency.csv').open('x', newline='', encoding='utf-8') as handle:
             writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
             writer.writeheader()
             writer.writerows(rows)
+        sidecar(root / 'local_latency.csv', provenance("component_latency",42,
+                {"samples": [200,200,200,1000], "features": 10}, "Local disk and constant input",
+                "perf_counter_ns elapsed microseconds. Previous write behavior emulated by clearing cache."))
+        print(root)
         for row in rows:
             print(row)
     finally:

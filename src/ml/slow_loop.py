@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import base64
 from dataclasses import dataclass
 
 import numpy as np
 
 from src.core.raft_node import RaftNode
 from src.ml.fast_loop import FastLoopNodeEngine
+from src.ml.compact_encoder import unpack_exact
 
 
 @dataclass(slots=True)
@@ -127,7 +129,7 @@ class SlowFederatedAggregator:
         return result.reshape(stacked.shape[1:])
 
     def _commit_version(self, weights: dict[str, np.ndarray], leader: RaftNode) -> None:
-        checksum = self._checksum(weights)
+        checksum = self.checksum(weights)
         existing = getattr(leader, 'compacted_encoder_count', 0) + sum(isinstance(entry.value, dict)
                        and entry.value.get("type") == "encoder_version"
                        for entry in leader.log)
@@ -150,9 +152,8 @@ class SlowFederatedAggregator:
                      [(i, entry.value) for i, entry in enumerate(leader.log[:leader.commit_index + 1])])
         for index, value in reversed(committed):
             if isinstance(value, dict) and value.get("type") == "encoder_version":
-                weights = {name: np.asarray(array, dtype=float)
-                           for name, array in value["encoder_weights"].items()}
-                if self._checksum(weights) != value["checksum"]:
+                weights = self.decode(value)
+                if self.checksum(weights) != value["checksum"]:
                     raise ValueError("committed encoder checksum mismatch")
                 self.latest_version = EncoderVersion(
                     value["version_id"], value["checksum"], weights, index)
@@ -160,7 +161,15 @@ class SlowFederatedAggregator:
         self.latest_version = None
 
     @staticmethod
-    def _checksum(weights: dict[str, np.ndarray]) -> str:
+    def decode(value):
+        if value.get("format") == "lossless":
+            data = base64.b64decode(value["data"], validate=True)
+            return unpack_exact(data, max_bytes=4096)
+        return {name: np.asarray(array, dtype=float)
+                for name, array in value["encoder_weights"].items()}
+
+    @staticmethod
+    def checksum(weights: dict[str, np.ndarray]) -> str:
         digest = hashlib.sha256()
         for name in sorted(weights):
             array = np.ascontiguousarray(weights[name], dtype=np.float64)
@@ -168,6 +177,8 @@ class SlowFederatedAggregator:
             digest.update(str(array.shape).encode())
             digest.update(array.tobytes())
         return digest.hexdigest()
+
+    _checksum = checksum
 
     @staticmethod
     def _copy_weights(weights: dict[str, np.ndarray]) -> dict[str, np.ndarray]:

@@ -97,3 +97,33 @@ def test_loss_and_leader_crash_preserve_committed_prefix():
     successor.propose('after-failure')
     clock.advance_to(9000)
     assert all(n.log[:40] == committed and n.commit_index == 40 for n in active)
+
+
+def test_consecutive_leader_crashes_keep_committed_prefix_and_reject_old_append():
+    clock, network, nodes = cluster()
+    leaders = []
+    for cycle in range(3):
+        leader = next(n for n in nodes if n.role is Role.LEADER and n.node_id not in network.crashed)
+        leader.propose(f"committed-{cycle}")
+        clock.advance_to(clock.now_ms + 500)
+        assert all(n.log[:cycle + 1] == leader.log[:cycle + 1] for n in nodes)
+        leaders.append((leader, leader.current_term))
+        if cycle == 2:
+            break
+        old, term = leaders[-1]
+        target = next(n for n in nodes if n is not old)
+        delayed = old._message(target.node_id, MessageType.HEARTBEAT,
+                               dict(protocol=2, request=999, prev_index=-1, prev_term=0,
+                                    leader_commit=-1, entries=[(term, "old")]))
+        network.crash_node(old.node_id)
+        clock.advance_to(clock.now_ms + 500)
+        successor = next(n for n in nodes if n.role is Role.LEADER and n.node_id not in network.crashed)
+        assert successor.current_term > term
+        snapshot = list(target.log), target.current_term, target._election_epoch
+        target.receive(delayed)
+        target.receive(delayed)
+        assert (target.log, target.current_term, target._election_epoch) == snapshot
+        network.reboot_node(old.node_id)
+        clock.advance_to(clock.now_ms + 500)
+    assert leaders[0][1] < leaders[1][1] < leaders[2][1]
+    assert all(n.commit_index == 2 for n in nodes)

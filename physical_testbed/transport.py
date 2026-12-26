@@ -6,7 +6,7 @@ import json
 import math
 import socket
 import threading
-from collections import deque
+from collections import Counter, deque
 from collections.abc import Callable
 from typing import Any
 
@@ -95,10 +95,13 @@ class UdpRaftNetwork:
         self.local_id, self.addresses, self.clock = local_id, dict(addresses), clock
         self.security = security
         self.security_rejections = 0
+        self.sent_payload_bytes = Counter()
         self.boot_ids = {local_id: int(boot_id)}
         self.crashed: set[str] = set()
         self.records: deque[DeliveryRecord] = deque(maxlen=record_limit)
         self._receiver: Callable[[Message], None] | None = None
+        self.on_send = None
+        self.on_receive = None
         self._closed = threading.Event()
         self._resolved = {node: (socket.gethostbyname(host), port)
                           for node, (host, port) in self.addresses.items()}
@@ -125,21 +128,26 @@ class UdpRaftNetwork:
             if self.security is not None:
                 payload = self.security.seal(message.receiver_id, payload)
             self._socket.sendto(payload, self._resolved[message.receiver_id])
+            self.sent_payload_bytes[message.msg_type.name] += len(payload)
         except (OSError, TypeError, ValueError):
             self.records.append(DeliveryRecord(self.local_id, message.receiver_id,
                                                sent, None, True, "socket_error"))
             return False
         self.records.append(DeliveryRecord(self.local_id, message.receiver_id,
                                            sent, sent, False, "udp"))
+        if self.on_send is not None:
+            self.on_send(message, sent)
         return True
 
     def close(self) -> None:
         if self._closed.is_set():
             return
         self._closed.set()
-        self._socket.close()
         self._thread.join(timeout=2)
-        if self.security is not None and not self._thread.is_alive():
+        if self._thread.is_alive():
+            raise TimeoutError('UDP receiver did not stop before socket close')
+        self._socket.close()
+        if self.security is not None:
             self.security.close()
 
     def _receive_loop(self) -> None:
@@ -176,4 +184,9 @@ class UdpRaftNetwork:
         self.records.append(DeliveryRecord(message.sender_id, self.local_id,
                                            received, received, False, "udp"))
         if self._receiver is not None:
-            self.clock.submit_inbound(lambda m=message: self._receiver(m))
+            self.clock.submit_inbound(lambda: self._dispatch(message, received))
+
+    def _dispatch(self, message, received):
+        if self.on_receive is not None:
+            self.on_receive(message, received)
+        self._receiver(message)

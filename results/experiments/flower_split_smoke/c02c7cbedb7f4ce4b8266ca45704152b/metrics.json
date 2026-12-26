@@ -1,0 +1,16 @@
+[
+  {
+    "round": 1,
+    "samples": 150,
+    "loss": 0.5661094235145121,
+    "accuracy": 1.0,
+    "split": "validation"
+  },
+  {
+    "round": 2,
+    "samples": 150,
+    "loss": 0.3540471602187101,
+    "accuracy": 1.0,
+    "split": "test"
+  }
+]

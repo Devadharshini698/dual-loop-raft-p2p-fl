@@ -78,10 +78,31 @@ def test_unmatched_incremental_ack_cannot_commit():
 
 def test_incremental_prevents_legacy_committed_prefix_regression():
     from run_incremental_validation import NewTrial
-    import pytest
+    from src.core.clock_network import SimNetwork, VirtualClock
+    from src.core.raft_node import RaftNode
+    from src.core.types import Message, MessageType
+
+    # Replay the causal defect directly. The corrected network stream changes
+    # the old seed's packet ordering and no longer forces the stale snapshot.
+    def delayed_snapshot(incremental):
+        clock = VirtualClock()
+        net = SimNetwork(clock)
+        follower = RaftNode("f", ["l"], clock, net, incremental=incremental)
+        for delay, entries, request in [(20, [(1, "a")], 1), (10, [(1, "a"), (1, "b")], 2)]:
+            net.set_link("l", "f", delay)
+            body = dict(entries=entries, leader_commit=0)
+            if incremental:
+                body.update(replication=1, request=request, prev_index=-1, prev_term=0)
+            net.send(Message("l", "f", 1, MessageType.HEARTBEAT, payload=body))
+        clock.advance_to(20)
+        assert follower.commit_index == 0
+        return follower.log
+
+    assert delayed_snapshot(False) == [LogEntry(1, "a")]
+    assert delayed_snapshot(True) == [LogEntry(1, "a"), LogEntry(1, "b")]
     args=(480114,'alternating directional loss','adaptive','original')
-    with pytest.raises(AssertionError,match='committed prefix mismatch'):
-        NewTrial(*args,False).run()
+    legacy=NewTrial(*args,False).run()
+    assert legacy['schedule']=='dynamic_current_leader'
     result=NewTrial(*args,True).run()
     assert result['exact'] and result['completed']==3
     assert result['applied']==12

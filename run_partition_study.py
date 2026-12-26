@@ -52,13 +52,13 @@ def trial(seed, case):
     def plan(net):
         paths.append(configure(net,seed,case))
         return paths[0]
-    samples, labels, _ = stream(seed,'custom',guarded=True,plan=plan)
+    samples, labels, _, states = stream(seed,'custom',guarded=True,plan=plan)
     raw = detector_series(samples,labels,seed)['Online']
     before = list(sustained_alarm(samples,raw))
     after = list(checked_alarm(samples,before))
-    down = [s['down'] for s in samples]
+    down = [state == 1 for state in states]
     valid = [x for x in labels if x.label >= 0]
-    errors = sum(int(x.label)!=down[int(x.started_ms//100)] for x in valid)
+    errors = sum(int(x.label)!=states[int(x.started_ms//100)] for x in valid)
     return dict(seed=seed,case=case,extra_messages=len(paths[0].net.records),
                 resolved=len(valid),errors=errors,
                 before=measure(down[40:],before[40:]),after=measure(down[40:],after[40:]))
@@ -78,7 +78,7 @@ def summarize(rows):
     return result
 
 
-def run(report):
+def run(report, save_result=save):
     rows = []
     groups = {}
     for case in ('Original 5 s', *CASES):
@@ -92,11 +92,11 @@ def run(report):
     groups['Fresh total']['delta_ms'] = interval([
         np.mean([r['after']['false_ms']-r['before']['false_ms'] for r in fresh if r['seed']==seed])
         for seed in seeds])
-    save('partition_trials.json',rows)
+    save_result('partition_trials.json',rows)
     report['partitions'] = groups
 
 
 if __name__=='__main__':
-    report = json.loads((ROOT/'summary.json').read_text())
+    report = {'seeds': list(range(300,330))}
     run(report)
-    save('summary.json',report)
+    save('partition_study_summary.json',report)

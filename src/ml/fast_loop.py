@@ -196,7 +196,7 @@ class OnlineDriftDetector:
         norm_shift = self._window_shift(np.asarray(self._norms))
         raw = max(error_shift, norm_shift) / self.threshold
         self.drift_score = float(np.clip(max(raw, self.drift_score * 0.85), 0.0, 1.0))
-        self.drift_detected = raw >= 1.0
+        self.drift_detected = bool(raw >= 1.0)
         if self.drift_detected:
             self._errors = deque(list(self._errors)[-5:], maxlen=self.window_size)
             self._norms = deque(list(self._norms)[-5:], maxlen=self.window_size)
@@ -229,16 +229,17 @@ class FastLoopNodeEngine:
         return self.detector.drift_score
     @property
     def is_ready(self) -> bool:
-        return (self.trained_labels >= 15 and self.class_counts[0] >= 2
-                and self.class_counts[1] >= 2)
+        return bool(self.trained_labels >= 15 and self.class_counts[0] >= 2
+                    and self.class_counts[1] >= 2)
     def train(self, x: np.ndarray, label: int,
-              confidence_weight: float = 1.0) -> float:
+              confidence_weight: float = 1.0, *, adapt: bool = True, drift: bool = True) -> float:
         self.classifier._validate_target(label, confidence_weight)
         probabilities = self.classifier.predict_proba(x)
-        self.detector.update(1.0 - probabilities[label], x)
-        if self.detector.drift_detected:
+        if drift:
+            self.detector.update(1.0 - probabilities[label], x)
+        if drift and self.detector.drift_detected:
             self._boost_remaining = self.boost_samples
-        multiplier = 3.0 if self._boost_remaining > 0 else 1.0
+        multiplier = 3.0 if drift and adapt and self._boost_remaining > 0 else 1.0
         loss = self.classifier.partial_fit(
             x, label, confidence_weight, self.base_lr * multiplier)
         self._boost_remaining = max(0, self._boost_remaining - 1)

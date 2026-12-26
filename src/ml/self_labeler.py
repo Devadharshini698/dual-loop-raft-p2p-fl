@@ -7,9 +7,6 @@ from enum import IntEnum
 
 import numpy as np
 
-from src.core.clock_network import SimNetwork
-from src.core.types import FaultType
-
 
 class FailureLabel(IntEnum):
     UNRESOLVED = -1
@@ -24,6 +21,7 @@ class WitnessEvidence:
     target_alive: bool
     boot_id: int | None
     timestamp_ms: float
+    age_ms: float = 0.
 
 
 @dataclass(slots=True)
@@ -62,11 +60,16 @@ class LabelQuality:
 class ProtocolSelfLabeler:
     """Freeze suspicions and resolve them from later protocol evidence."""
 
-    def __init__(self, horizon_ms: float = 2_000.0, *, require_confirmation: bool = False) -> None:
+    def __init__(self, horizon_ms: float = 2_000.0, *, require_confirmation: bool = False,
+                 coverage_weighting: bool = True, min_witnesses: int = 1) -> None:
         if not np.isfinite(horizon_ms) or horizon_ms <= 0:
             raise ValueError("horizon must be positive")
         self.horizon_ms = float(horizon_ms)
         self.require_confirmation = require_confirmation
+        if type(min_witnesses) is not int or min_witnesses < 1:
+            raise ValueError("invalid witness requirement")
+        self.coverage_weighting = coverage_weighting
+        self.min_witnesses = min_witnesses
         self.pending_suspicions: dict[str, PendingSuspicion] = {}
         self.resolved: list[ResolvedLabel] = []
         self.training_labels: list[ResolvedLabel] = []
@@ -119,7 +122,8 @@ class ProtocolSelfLabeler:
 
     def observe_witness(self, timestamp_ms: float, peer_id: str, witness_id: str,
                         reachable: bool, target_alive: bool,
-                        boot_id: int | None) -> ResolvedLabel | None:
+                        boot_id: int | None, *, age_ms: float = 0.,
+                        defer: bool = False) -> ResolvedLabel | None:
         pending = self.pending_suspicions.get(peer_id)
         if pending is None or timestamp_ms > pending.started_ms + self.horizon_ms:
             return None
@@ -127,16 +131,43 @@ class ProtocolSelfLabeler:
                 or timestamp_ms < pending.started_ms or (target_alive and not reachable)
                 or (target_alive and boot_id is None) or (boot_id is not None and boot_id < 0)):
             raise ValueError("invalid witness protocol evidence")
-        pending.witnesses[witness_id] = WitnessEvidence(
-            reachable, target_alive, boot_id, float(timestamp_ms))
-        matching = [item for item in pending.witnesses.values()
-                    if item.reachable and item.target_alive
-                    and item.boot_id == pending.known_boot_id]
-        if not matching:
+        if any(timestamp_ms < item.timestamp_ms for item in pending.witnesses.values()):
+            raise ValueError("out-of-order witness evidence")
+        if not np.isfinite(age_ms) or age_ms < 0:
+            raise ValueError("invalid evidence age")
+        if age_ms > 2 * pending.heartbeat_interval_ms:
             return None
-        reachable_count = sum(item.reachable for item in pending.witnesses.values())
+        pending.witnesses[witness_id] = WitnessEvidence(
+            reachable, target_alive, boot_id, float(timestamp_ms), float(age_ms))
+        if defer:
+            return None
+        return self.resolve_witnesses(timestamp_ms, peer_id)
+
+    def resolve_witnesses(self, timestamp_ms, peer_id):
+        pending = self.pending_suspicions.get(peer_id)
+        if pending is None or not pending.started_ms <= timestamp_ms <= pending.started_ms + self.horizon_ms:
+            return None
+        window = 2 * pending.heartbeat_interval_ms
+        recent = [w for w in pending.witnesses.values()
+                  if 0 <= timestamp_ms - w.timestamp_ms <= window]
+        matching = [item for item in recent
+                    if item.reachable and item.target_alive
+                    and item.boot_id == pending.known_boot_id
+                    and item.age_ms + timestamp_ms - item.timestamp_ms <= window]
+        if len(matching) < self.min_witnesses:
+            return None
+        reachable_count = sum(item.reachable for item in recent)
         agreement = len(matching) / max(1, reachable_count)
+        if self.require_confirmation and agreement < 1:
+            return None
         confidence = self._confidence(agreement, timestamp_ms - pending.started_ms)
+        if self.coverage_weighting:
+            coverage = min(1., len(matching) / pending.expected_witnesses)
+            age = max(w.age_ms + timestamp_ms - w.timestamp_ms for w in matching)
+            health = 1 - .5 * np.clip(pending.features[9], 0., 1.)
+            # Shared routes can make several reports correlated. This is a training weight.
+            support = min(.85, coverage) * (1 - .5 * age / window) * health
+            confidence = float(.1 + (confidence - .1) * support)
         return self._finish(pending, timestamp_ms, FailureLabel.LINK_FAILURE, confidence)
 
     def expire(self, timestamp_ms: float) -> list[ResolvedLabel]:
@@ -146,7 +177,9 @@ class ProtocolSelfLabeler:
                    if timestamp_ms >= item.started_ms + self.horizon_ms]
         results = []
         for pending in expired:
-            reachable = [item for item in pending.witnesses.values() if item.reachable]
+            cutoff = pending.started_ms + self.horizon_ms - 2 * pending.heartbeat_interval_ms
+            reachable = [item for item in pending.witnesses.values()
+                         if item.reachable and item.timestamp_ms >= cutoff]
             complete = len(pending.witnesses) >= pending.expected_witnesses
             all_answered = len(reachable) >= pending.expected_witnesses
             all_failed = complete and all_answered and all(
@@ -178,27 +211,9 @@ class ProtocolSelfLabeler:
         return result
 
 
-class LabelQualityEvaluator:
-    """Compare protocol labels with the simulator's injected-fault history."""
-
-    def evaluate(self, labels: list[ResolvedLabel], network: SimNetwork) -> LabelQuality:
-        pairs = [(label, self.ground_truth(label, network)) for label in labels]
-        evaluable = [(label, truth) for label, truth in pairs if truth is not None]
-        correct = sum(label.label is truth for label, truth in evaluable)
-        total = len(evaluable)
-        return LabelQuality(total, correct, 1.0 - correct / total if total else 0.0)
-
-    def ground_truth(self, label: ResolvedLabel,
-                     network: SimNetwork) -> FailureLabel | None:
-        faults = [fault for fault in network.faults
-                  if label.peer_id in fault.target_nodes
-                  and fault.start_time <= label.resolved_ms
-                  and fault.end_time >= label.started_ms]
-        if any(fault.fault_type is FaultType.NODE_CRASH for fault in faults):
-            return FailureLabel.CRASH
-        if any(fault.fault_type in (FaultType.LINK_DROP, FaultType.ASYMMETRIC_LOSS)
-               for fault in faults):
-            return FailureLabel.LINK_FAILURE
-        if any(fault.fault_type is FaultType.LINK_DELAY for fault in faults):
-            return FailureLabel.HEALTHY_SLOW
-        return None
+def __getattr__(name):
+    # Compatibility for callers of the original scoring API.
+    if name == "LabelQualityEvaluator":
+        from src.label_quality import LabelQualityEvaluator
+        return LabelQualityEvaluator
+    raise AttributeError(name)

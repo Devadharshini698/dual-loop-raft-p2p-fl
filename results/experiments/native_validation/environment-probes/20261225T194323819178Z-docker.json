@@ -1,0 +1,11 @@
+{
+  "command": [
+    "docker",
+    "context",
+    "show"
+  ],
+  "observed_utc": "2026-12-25T19:43:23.819178+00:00",
+  "exit_code": 0,
+  "stdout": "desktop-linux\n",
+  "stderr": ""
+}

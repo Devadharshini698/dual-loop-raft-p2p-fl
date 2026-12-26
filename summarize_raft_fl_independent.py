@@ -1,7 +1,10 @@
+from experiment_artifacts import run_directory, study_metadata, sidecar
+from pathlib import Path
+import sys
 """Summarize per-seed end-to-end Raft and Flower checkpoint results."""
 import json
 import numpy as np
-from run_matched_study import ROOT,interval
+from run_matched_study import interval
 from run_raft_fl_independent import POLICIES,CASES
 
 
@@ -31,4 +34,5 @@ def summarize(rows):
 
 
 if __name__=='__main__':
+    ROOT = Path(sys.argv[1]) if len(sys.argv)>1 else Path('results/legacy/pre-integrity/matched')
     summarize(json.loads((ROOT/'raft_fl_independent.json').read_text()))

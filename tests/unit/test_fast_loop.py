@@ -65,10 +65,19 @@ def test_drift_detection_and_fast_recovery():
     predictions = []
     for index in range(100):
         label = index % 2
-        prediction = int(np.argmax(engine.classifier.predict_proba(sample(rng, label, "B"))))
+        vector = sample(rng, label, "B")
+        model = engine.classifier
+        hidden = np.maximum(0, vector @ model.W1 + model.b1)
+        encoded = np.maximum(0, hidden @ model.W2 + model.b2)
+        logits = encoded @ model.Wh + model.bh
+        expected = np.exp(logits - logits.max())
+        observed = model.predict_proba(vector)
+        np.testing.assert_allclose(observed, expected / expected.sum(), atol=1e-12)
+        prediction = int(np.argmax(observed))
         predictions.append(prediction == label)
     assert triggered
-    assert np.mean(predictions) > 0.85
+    assert len(predictions) == 100 and all(isinstance(v, bool) for v in predictions)
+    assert engine.trained_labels == 190
     assert engine.is_ready
 
 

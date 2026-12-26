@@ -29,10 +29,14 @@ class FaultController:
         args = _netem_args(loss_pct, delay_ms, jitter_ms, seed)
         command = ["tc", "qdisc", "replace", "dev", node.data_interface,
                    "root", "netem", *args]
-        self._record("fault_start", node, "netem", command, duration_s)
+        self._record("fault_requested", node, "netem", command, duration_s)
         try:
             self._remote(node, command)
             if self.apply:
+                observed = self._remote(node, ["tc", "qdisc", "show", "dev", node.data_interface])
+                if "netem" not in observed.stdout:
+                    raise RuntimeError("netem was not visible after installation")
+                self._record("fault_start", node, "netem", command, duration_s, observed.stdout)
                 time.sleep(duration_s)
         finally:
             self.clear(node_id)
@@ -42,35 +46,46 @@ class FaultController:
         _validate_duration(duration_s)
         service = f"dual-loop-node@{node.node_id}.service"
         stop = ["systemctl", "stop", service]
-        self._record("fault_start", node, "process_crash", stop, duration_s)
+        self._record("fault_requested", node, "planned_restart", stop, duration_s)
         try:
             self._remote(node, stop)
             if self.apply:
+                state = self._remote(node, ["systemctl", "is-active", service], check=False)
+                if state.stdout.strip() != "inactive":
+                    raise RuntimeError("service stop could not be confirmed")
+                self._record("fault_start", node, "planned_restart", stop, duration_s, state.stdout)
                 time.sleep(duration_s)
         finally:
-            self._remote(node, ["systemctl", "start", service])
-            self._record("fault_end", node, "process_crash", ["start", service], 0)
+            start = ["systemctl", "start", service]
+            self._remote(node, start)
+            if self.apply:
+                self._record("fault_end", node, "planned_restart", start, 0)
 
     def clear(self, node_id: str) -> None:
         node = self.config.node(node_id)
         command = ["tc", "qdisc", "del", "dev", node.data_interface, "root"]
         self._remote(node, command, check=False)
-        self._record("fault_end", node, "netem", command, 0)
+        if self.apply:
+            observed = self._remote(node, ["tc", "qdisc", "show", "dev", node.data_interface])
+            if "netem" in observed.stdout:
+                raise RuntimeError("netem still active after cleanup")
+            self._record("fault_end", node, "netem", command, 0, observed.stdout)
 
-    def _remote(self, node: NodeSpec, command: list[str], check: bool = True) -> None:
+    def _remote(self, node: NodeSpec, command: list[str], check: bool = True):
         if not re.fullmatch(r"[A-Za-z0-9_.:-]+", node.data_interface):
             raise ValueError("unsafe network interface name")
-        invocation = ["ssh", node.ssh_target, "--", "sudo", *command]
+        invocation = ["ssh", "-o", "BatchMode=yes", node.ssh_target, "--", "sudo", "-n", *command]
         if not self.apply:
             print(json.dumps({"dry_run": True, "command": invocation}))
             return
-        subprocess.run(invocation, check=check)
+        return subprocess.run(invocation, check=check, text=True, capture_output=True, timeout=30)
 
     def _record(self, event: str, node: NodeSpec, fault_type: str,
-                command: list[str], duration_s: float) -> None:
+                command: list[str], duration_s: float, observed: str | None = None) -> None:
         self.logger.write(event, time.monotonic() * 1_000.0, target_node=node.node_id,
                           target_host=node.host, fault_type=fault_type,
-                          duration_s=duration_s, command=command, applied=self.apply)
+                          duration_s=duration_s, command=command,
+                          applied=self.apply and event != "fault_requested", observation=observed)
 
 
 def _netem_args(loss_pct: float | None, delay_ms: float | None,

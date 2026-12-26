@@ -1,0 +1,141 @@
+[
+  {
+    "case": "current_healthy",
+    "run_directory": "work/loopback-4037df8c",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "run_loopback_flower_resume.py",
+      "--raft-manifests",
+      "--healthy-only",
+      "--recovery-policy",
+      "standard",
+      "--peer-seed",
+      "42",
+      "--port",
+      "23930"
+    ],
+    "seed": 42,
+    "recovery_policy": "standard",
+    "peers": 5,
+    "clients": 5,
+    "source_snapshot": "results/experiments/native_validation/recovery-9.8/source-snapshot-postfix.zip",
+    "source_snapshot_sha256": "5bd946c0435b6ae008dee3c104a6a89894efb9538577fa1dd2b34d793a9f68fc",
+    "runtime_source_matches_snapshot": true,
+    "verification_status": "PASS",
+    "verified": {
+      "peers": 5,
+      "committed_index": 1,
+      "round_ids": [
+        1,
+        2
+      ],
+      "clients_per_round": 5,
+      "accuracy": 1.0,
+      "accuracy_split": "test",
+      "checkpoint_payload_sha256": "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791"
+    },
+    "healthy_flower_cli_duration_s": 36.12,
+    "events": {
+      "learning_restored": 5,
+      "node_started": 5,
+      "status": 600,
+      "election_timeout": 2,
+      "observation": 4464,
+      "leader_elected": 1
+    },
+    "udp_payload_bytes_by_category_sampled": {
+      "VOTE_REQ": 1176,
+      "VOTE_RESP": 1447,
+      "HEARTBEAT_ACK": 634247,
+      "HEARTBEAT": 676013
+    },
+    "udp_payload_bytes_sampled_total": 1312883,
+    "node_process_cpu_ms_sampled_total": 17187.5,
+    "memory_bytes": null,
+    "memory_measurement": "not instrumented",
+    "flower_tcp_bytes": null,
+    "flower_tcp_measurement": "not instrumented"
+  },
+  {
+    "case": "current_compound_missing_payload",
+    "run_directory": "work/loopback-260f25f6",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "run_loopback_flower_resume.py",
+      "--raft-manifests",
+      "--raft-faults",
+      "--verify-missing-payload",
+      "--recovery-policy",
+      "standard",
+      "--peer-seed",
+      "42",
+      "--port",
+      "23950"
+    ],
+    "seed": 42,
+    "recovery_policy": "standard",
+    "peers": 5,
+    "clients": 5,
+    "source_snapshot": "results/experiments/native_validation/recovery-9.8/source-snapshot-postfix.zip",
+    "source_snapshot_sha256": "5bd946c0435b6ae008dee3c104a6a89894efb9538577fa1dd2b34d793a9f68fc",
+    "runtime_source_matches_snapshot": true,
+    "verification_status": "PASS",
+    "verified": {
+      "peers": 5,
+      "committed_index": 4,
+      "rounds": 2,
+      "clients_per_round": 5,
+      "accuracy": 1.0,
+      "accuracy_split": "test",
+      "digest": "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+      "fault_delivered": true,
+      "matched_reference": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\loopback-4037df8c"
+    },
+    "healthy_flower_cli_duration_s": 37.17,
+    "events": {
+      "learning_restored": 10,
+      "node_started": 10,
+      "status": 1928,
+      "observation": 13885,
+      "suspicion_started": 4,
+      "witness_observed": 9,
+      "election_timeout": 5,
+      "leader_elected": 3,
+      "label_resolved": 3
+    },
+    "udp_payload_bytes_by_category_sampled": {
+      "VOTE_RESP": 1623,
+      "HEARTBEAT_ACK": 1878745,
+      "WITNESS_RESP": 2679,
+      "WITNESS_REQ": 2454,
+      "VOTE_REQ": 3280,
+      "HEARTBEAT": 7405364
+    },
+    "udp_payload_bytes_sampled_total": 9294145,
+    "node_process_cpu_ms_sampled_total": 48796.875,
+    "memory_bytes": null,
+    "memory_measurement": "not instrumented",
+    "flower_tcp_bytes": null,
+    "flower_tcp_measurement": "not instrumented",
+    "fault_evidence": {
+      "first_leader": "node3",
+      "first_successor": "node5",
+      "second_successor": "node1",
+      "commit_after_fault_s": 1.25,
+      "second_handover_after_commit_s": 0.5310000001918525,
+      "second_failover_s": 0.5150000001303852,
+      "uncommitted_entry_observed": true,
+      "missing_payload_rejected": true,
+      "resume_submit_to_finish_s": 24.858999999938533,
+      "final_commit_indexes": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "fault_marker_order": true,
+    "missing_payload_rejection": true
+  }
+]

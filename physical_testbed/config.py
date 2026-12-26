@@ -39,6 +39,18 @@ class LabConfig:
     flower_superlink_port: int = 8000
     require_encryption: bool = False
     snapshot_threshold: int = 0
+    class_weighting: bool = False
+    replay_per_class: int = 0
+    slow_observations: bool = False
+    witness_weighting: bool = True
+    min_witnesses: int = 1
+    temperature: float = 1.
+    link_threshold: float = .60
+    crash_threshold: float = .60
+    share_encoder: bool = True
+    isolate_run: bool = False
+    validation_manifest: bool = False
+    recovery_policy: str = "ml"
 
     def node(self, node_id: str) -> NodeSpec:
         matches = [node for node in self.nodes if node.node_id == node_id]
@@ -47,6 +59,21 @@ class LabConfig:
         return matches[0]
 
     def validate(self) -> None:
+        import math
+        from src.ml.online import LearningOptions
+        LearningOptions(self.class_weighting, self.replay_per_class)
+        flags = (self.slow_observations, self.class_weighting, self.witness_weighting, self.share_encoder)
+        if any(type(flag) is not bool for flag in flags):
+            raise ValueError("invalid learning switches")
+        if (type(self.isolate_run) is not bool or type(self.validation_manifest) is not bool
+                or self.recovery_policy not in ("standard", "witness", "ml")):
+            raise ValueError("invalid validation settings")
+        if self.validation_manifest and (not self.isolate_run or self.snapshot_threshold):
+            raise ValueError("validation manifests require run-scoped storage without compaction")
+        if (type(self.min_witnesses) is not int or not 1 <= self.min_witnesses <= 3
+                or not math.isfinite(self.temperature) or not .25 <= self.temperature <= 4
+                or not all(.5 < t <= 1 for t in (self.link_threshold, self.crash_threshold))):
+            raise ValueError("invalid calibration or evidence settings")
         if type(self.snapshot_threshold) is not int or self.snapshot_threshold < 0:
             raise ValueError('snapshot_threshold must be a non-negative integer')
         if type(self.require_encryption) is not bool:
@@ -96,8 +123,14 @@ def validate_run_id(run_id: str) -> str:
     return run_id
 
 
+def node_state_dir(config: LabConfig, run_id: str, node_id: str) -> Path:
+    config.node(node_id)
+    root = Path(config.state_root)
+    return root / validate_run_id(run_id) / node_id if config.isolate_run else root
+
+
 def load_lab_config(path: str | Path) -> LabConfig:
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     nodes = tuple(NodeSpec(**item) for item in data.pop("nodes"))
     config = LabConfig(nodes=nodes, **data)
     config.validate()

@@ -1,5 +1,6 @@
 """Single-host real-UDP load trial; graceful leader stop, not OS process kill."""
 import argparse
+from experiment_artifacts import provenance, sidecar
 import csv
 import json
 import threading
@@ -123,6 +124,11 @@ def run_trial(root, duration=15, rate=10, payload_bytes=256):
             writer.writeheader()
             writer.writerows(rows)
         (folder / 'summary.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+        meta = provenance("udp_load", [100,101,102], dict(duration=duration, rate=rate,
+                          payload_bytes=payload_bytes, cluster=config.cluster_id),
+                          "Local UDP peers", "Wall-clock commit latency and graceful leader stop")
+        for name in ("latencies.csv","summary.json"):
+            sidecar(folder/name,meta)
         return folder, report
     finally:
         for runtime in runtimes:

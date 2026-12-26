@@ -1,0 +1,2524 @@
+{
+  "FixedTimeout + ProvisionalLeader": [
+    {
+      "policy": "fixed_timeout",
+      "seed": 1168,
+      "fault": "link",
+      "election_starts": 1,
+      "training_ms": 0,
+      "ready_ms": 1729.0100823594871,
+      "suspicion_ms": 69.01008235948711,
+      "witness_wait_ms": null,
+      "completion_ms": 274.0100823594871,
+      "spurious_handovers": 1,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 5,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 19.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1168,
+        "fault": "link",
+        "training_ms": 0,
+        "hop_ms": 8,
+        "outage_ms": 236,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1729.0100823594871,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.375,
+            0.40480051668827766,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1729.0100823594871,
+          "term": 1,
+          "leader": "2"
+        },
+        {
+          "kind": "link_leader_change",
+          "at": 1861.739633166732,
+          "term": 2,
+          "leader": "0"
+        },
+        {
+          "kind": "buffer_release",
+          "at": 1869.0100823594871,
+          "term": 2,
+          "count": 4
+        },
+        {
+          "kind": "committed_round",
+          "at": 1914.0100823594871,
+          "digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+          "leader": "0",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "0",
+          2
+        ]
+      ],
+      "reference_digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 185.0,
+      "transfers": 1,
+      "feature_digest": "9149fb928c2e460da7caca09c859deff9fbc061671c577aef8a210ded2bd192c"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1168,
+      "fault": "link",
+      "election_starts": 1,
+      "training_ms": 219,
+      "ready_ms": 1948.0100823594871,
+      "suspicion_ms": 69.01008235948711,
+      "witness_wait_ms": null,
+      "completion_ms": 334.0100823594871,
+      "spurious_handovers": 1,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 5,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 19.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1168,
+        "fault": "link",
+        "training_ms": 219,
+        "hop_ms": 8,
+        "outage_ms": 236,
+        "remaining_estimate_ms": 221
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1729.0100823594871,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.375,
+            0.40480051668827766,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1729.0100823594871,
+          "term": 1,
+          "leader": "2"
+        },
+        {
+          "kind": "link_leader_change",
+          "at": 1861.739633166732,
+          "term": 2,
+          "leader": "0"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1974.0100823594871,
+          "digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+          "leader": "0",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "0",
+          2
+        ]
+      ],
+      "reference_digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 26.0,
+      "transfers": 0,
+      "feature_digest": "9149fb928c2e460da7caca09c859deff9fbc061671c577aef8a210ded2bd192c"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1168,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 0,
+      "ready_ms": 1729.0100823594871,
+      "suspicion_ms": 69.01008235948711,
+      "witness_wait_ms": null,
+      "completion_ms": 234.01008235948711,
+      "spurious_handovers": 0,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 5,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 19.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1168,
+        "fault": "crash",
+        "training_ms": 0,
+        "hop_ms": 8,
+        "outage_ms": 236,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1729.0100823594871,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.375,
+            0.40480051668827766,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1822.3011361465742,
+          "term": 2,
+          "leader": "1"
+        },
+        {
+          "kind": "buffer_release",
+          "at": 1849.0100823594871,
+          "term": 2,
+          "count": 4
+        },
+        {
+          "kind": "committed_round",
+          "at": 1874.0100823594871,
+          "digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+          "leader": "1",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "1",
+          2
+        ]
+      ],
+      "reference_digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 145.0,
+      "transfers": 1,
+      "feature_digest": "5cda5e897514429a954933e5983a2586a3f84fdb146c3cfcb232aab4e37f6654"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1168,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 219,
+      "ready_ms": 1948.0100823594871,
+      "suspicion_ms": 69.01008235948711,
+      "witness_wait_ms": null,
+      "completion_ms": 334.0100823594871,
+      "spurious_handovers": 0,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 5,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 19.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1168,
+        "fault": "crash",
+        "training_ms": 219,
+        "hop_ms": 8,
+        "outage_ms": 236,
+        "remaining_estimate_ms": 221
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1729.0100823594871,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.375,
+            0.40480051668827766,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1822.3011361465742,
+          "term": 2,
+          "leader": "1"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1974.0100823594871,
+          "digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+          "leader": "1",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "1",
+          2
+        ]
+      ],
+      "reference_digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 26.0,
+      "transfers": 0,
+      "feature_digest": "5cda5e897514429a954933e5983a2586a3f84fdb146c3cfcb232aab4e37f6654"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1169,
+      "fault": "link",
+      "election_starts": 0,
+      "training_ms": 0,
+      "ready_ms": 1717.423922238886,
+      "suspicion_ms": 57.42392223888601,
+      "witness_wait_ms": null,
+      "completion_ms": 267.423922238886,
+      "spurious_handovers": 0,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 37.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1169,
+        "fault": "link",
+        "training_ms": 0,
+        "hop_ms": 14,
+        "outage_ms": 184,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1717.423922238886,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.4309330093286917,
+            0.1953509498393205,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1717.423922238886,
+          "term": 1,
+          "leader": "2"
+        },
+        {
+          "kind": "buffer_release",
+          "at": 1857.423922238886,
+          "term": 1,
+          "count": 4
+        },
+        {
+          "kind": "committed_round",
+          "at": 1907.423922238886,
+          "digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+          "leader": "2",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [],
+      "reference_digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 190.0,
+      "transfers": 1,
+      "feature_digest": "1692f44a9f0f280f563ac0623ce50a333bba8eff506555d12d7a268306a8f5f5"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1169,
+      "fault": "link",
+      "election_starts": 0,
+      "training_ms": 146,
+      "ready_ms": 1863.423922238886,
+      "suspicion_ms": 57.42392223888601,
+      "witness_wait_ms": null,
+      "completion_ms": 287.423922238886,
+      "spurious_handovers": 0,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 37.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1169,
+        "fault": "link",
+        "training_ms": 146,
+        "hop_ms": 14,
+        "outage_ms": 184,
+        "remaining_estimate_ms": 176
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1717.423922238886,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.4309330093286917,
+            0.1953509498393205,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1717.423922238886,
+          "term": 1,
+          "leader": "2"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1927.423922238886,
+          "digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+          "leader": "2",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [],
+      "reference_digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 64.0,
+      "transfers": 0,
+      "feature_digest": "1692f44a9f0f280f563ac0623ce50a333bba8eff506555d12d7a268306a8f5f5"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1169,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 0,
+      "ready_ms": 1717.423922238886,
+      "suspicion_ms": 57.42392223888601,
+      "witness_wait_ms": null,
+      "completion_ms": 252.423922238886,
+      "spurious_handovers": 0,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 37.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1169,
+        "fault": "crash",
+        "training_ms": 0,
+        "hop_ms": 14,
+        "outage_ms": 184,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1717.423922238886,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.4309330093286917,
+            0.1953509498393205,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1807.0862638989381,
+          "term": 2,
+          "leader": "4"
+        },
+        {
+          "kind": "buffer_release",
+          "at": 1837.423922238886,
+          "term": 2,
+          "count": 4
+        },
+        {
+          "kind": "committed_round",
+          "at": 1892.423922238886,
+          "digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+          "leader": "4",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "4",
+          2
+        ]
+      ],
+      "reference_digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 175.0,
+      "transfers": 1,
+      "feature_digest": "1692f44a9f0f280f563ac0623ce50a333bba8eff506555d12d7a268306a8f5f5"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1169,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 146,
+      "ready_ms": 1863.423922238886,
+      "suspicion_ms": 57.42392223888601,
+      "witness_wait_ms": null,
+      "completion_ms": 292.423922238886,
+      "spurious_handovers": 0,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 37.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1169,
+        "fault": "crash",
+        "training_ms": 146,
+        "hop_ms": 14,
+        "outage_ms": 184,
+        "remaining_estimate_ms": 176
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1717.423922238886,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.4309330093286917,
+            0.1953509498393205,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1807.0862638989381,
+          "term": 2,
+          "leader": "4"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1932.423922238886,
+          "digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+          "leader": "4",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "4",
+          2
+        ]
+      ],
+      "reference_digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 69.0,
+      "transfers": 0,
+      "feature_digest": "1692f44a9f0f280f563ac0623ce50a333bba8eff506555d12d7a268306a8f5f5"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1170,
+      "fault": "link",
+      "election_starts": 1,
+      "training_ms": 0,
+      "ready_ms": 1712.367783166976,
+      "suspicion_ms": 52.367783166976096,
+      "witness_wait_ms": null,
+      "completion_ms": 225.3677831669761,
+      "spurious_handovers": 1,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 2,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 25.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1170,
+        "fault": "link",
+        "training_ms": 0,
+        "hop_ms": 10,
+        "outage_ms": 188,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1712.367783166976,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.4265324298624004,
+            0.20779766816637993,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1712.367783166976,
+          "term": 1,
+          "leader": "4"
+        },
+        {
+          "kind": "link_leader_change",
+          "at": 1827.5593115846427,
+          "term": 2,
+          "leader": "0"
+        },
+        {
+          "kind": "buffer_release",
+          "at": 1832.367783166976,
+          "term": 2,
+          "count": 4
+        },
+        {
+          "kind": "committed_round",
+          "at": 1865.367783166976,
+          "digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+          "leader": "0",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "0",
+          2
+        ]
+      ],
+      "reference_digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 153.0,
+      "transfers": 1,
+      "feature_digest": "6960c5050adb5e1bef702a0046d44cbeb88be1a54df347a046d2370183bd9089"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1170,
+      "fault": "link",
+      "election_starts": 1,
+      "training_ms": 146,
+      "ready_ms": 1858.367783166976,
+      "suspicion_ms": 52.367783166976096,
+      "witness_wait_ms": null,
+      "completion_ms": 265.3677831669761,
+      "spurious_handovers": 1,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 2,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 25.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1170,
+        "fault": "link",
+        "training_ms": 146,
+        "hop_ms": 10,
+        "outage_ms": 188,
+        "remaining_estimate_ms": 146
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1712.367783166976,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.4265324298624004,
+            0.20779766816637993,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1712.367783166976,
+          "term": 1,
+          "leader": "4"
+        },
+        {
+          "kind": "link_leader_change",
+          "at": 1827.5593115846427,
+          "term": 2,
+          "leader": "0"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1905.367783166976,
+          "digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+          "leader": "0",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "0",
+          2
+        ]
+      ],
+      "reference_digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 47.0,
+      "transfers": 0,
+      "feature_digest": "6960c5050adb5e1bef702a0046d44cbeb88be1a54df347a046d2370183bd9089"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1170,
+      "fault": "crash",
+      "election_starts": 5,
+      "training_ms": 0,
+      "ready_ms": 1712.367783166976,
+      "suspicion_ms": 52.367783166976096,
+      "witness_wait_ms": null,
+      "completion_ms": 405.3677831669761,
+      "spurious_handovers": 0,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 2,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 25.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1170,
+        "fault": "crash",
+        "training_ms": 0,
+        "hop_ms": 10,
+        "outage_ms": 188,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1712.367783166976,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.4265324298624004,
+            0.20779766816637993,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 2008.8848340404802,
+          "term": 3,
+          "leader": "0"
+        },
+        {
+          "kind": "buffer_discard",
+          "at": 2012.367783166976,
+          "term": 3,
+          "count": 4
+        },
+        {
+          "kind": "committed_round",
+          "at": 2045.367783166976,
+          "digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+          "leader": "0",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "0",
+          2
+        ],
+        [
+          "0",
+          3
+        ],
+        [
+          "1",
+          2
+        ],
+        [
+          "1",
+          3
+        ],
+        [
+          "2",
+          2
+        ]
+      ],
+      "reference_digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 333.0,
+      "transfers": 0,
+      "feature_digest": "6960c5050adb5e1bef702a0046d44cbeb88be1a54df347a046d2370183bd9089"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1170,
+      "fault": "crash",
+      "election_starts": 5,
+      "training_ms": 146,
+      "ready_ms": 1858.367783166976,
+      "suspicion_ms": 52.367783166976096,
+      "witness_wait_ms": null,
+      "completion_ms": 405.3677831669761,
+      "spurious_handovers": 0,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 2,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 25.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1170,
+        "fault": "crash",
+        "training_ms": 146,
+        "hop_ms": 10,
+        "outage_ms": 188,
+        "remaining_estimate_ms": 146
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1712.367783166976,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.4265324298624004,
+            0.20779766816637993,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 2008.8848340404802,
+          "term": 3,
+          "leader": "0"
+        },
+        {
+          "kind": "buffer_discard",
+          "at": 2012.367783166976,
+          "term": 3,
+          "count": 4
+        },
+        {
+          "kind": "committed_round",
+          "at": 2045.367783166976,
+          "digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+          "leader": "0",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "0",
+          2
+        ],
+        [
+          "0",
+          3
+        ],
+        [
+          "1",
+          2
+        ],
+        [
+          "1",
+          3
+        ],
+        [
+          "2",
+          2
+        ]
+      ],
+      "reference_digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 187.0,
+      "transfers": 0,
+      "feature_digest": "6960c5050adb5e1bef702a0046d44cbeb88be1a54df347a046d2370183bd9089"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1171,
+      "fault": "link",
+      "election_starts": 1,
+      "training_ms": 0,
+      "ready_ms": 1748.9324379609034,
+      "suspicion_ms": 88.93243796090337,
+      "witness_wait_ms": null,
+      "completion_ms": 400.93243796090337,
+      "spurious_handovers": 1,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 38.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1171,
+        "fault": "link",
+        "training_ms": 0,
+        "hop_ms": 14,
+        "outage_ms": 278,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1748.9324379609034,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.402913868627823,
+            0.33631622449383447,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1748.9324379609034,
+          "term": 1,
+          "leader": "4"
+        },
+        {
+          "kind": "link_leader_change",
+          "at": 1973.5023249685971,
+          "term": 2,
+          "leader": "0"
+        },
+        {
+          "kind": "buffer_release",
+          "at": 1988.9324379609034,
+          "term": 2,
+          "count": 4
+        },
+        {
+          "kind": "committed_round",
+          "at": 2040.9324379609034,
+          "digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+          "leader": "0",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "0",
+          2
+        ]
+      ],
+      "reference_digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 292.0,
+      "transfers": 1,
+      "feature_digest": "6c06da32e55d1dcb65797d1105b13dcb119bac597a54cfd213394a9c68c2eabb"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1171,
+      "fault": "link",
+      "election_starts": 1,
+      "training_ms": 196,
+      "ready_ms": 1944.9324379609034,
+      "suspicion_ms": 88.93243796090337,
+      "witness_wait_ms": null,
+      "completion_ms": 400.93243796090337,
+      "spurious_handovers": 1,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 38.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1171,
+        "fault": "link",
+        "training_ms": 196,
+        "hop_ms": 14,
+        "outage_ms": 278,
+        "remaining_estimate_ms": 202
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1748.9324379609034,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.402913868627823,
+            0.33631622449383447,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1748.9324379609034,
+          "term": 1,
+          "leader": "4"
+        },
+        {
+          "kind": "link_leader_change",
+          "at": 1973.5023249685971,
+          "term": 2,
+          "leader": "0"
+        },
+        {
+          "kind": "buffer_release",
+          "at": 1988.9324379609034,
+          "term": 2,
+          "count": 4
+        },
+        {
+          "kind": "committed_round",
+          "at": 2040.9324379609034,
+          "digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+          "leader": "0",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "0",
+          2
+        ]
+      ],
+      "reference_digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 96.0,
+      "transfers": 1,
+      "feature_digest": "6c06da32e55d1dcb65797d1105b13dcb119bac597a54cfd213394a9c68c2eabb"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1171,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 0,
+      "ready_ms": 1748.9324379609034,
+      "suspicion_ms": 88.93243796090337,
+      "witness_wait_ms": null,
+      "completion_ms": 284.93243796090337,
+      "spurious_handovers": 0,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 38.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1171,
+        "fault": "crash",
+        "training_ms": 0,
+        "hop_ms": 14,
+        "outage_ms": 278,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1748.9324379609034,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.402913868627823,
+            0.33631622449383447,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1850.762181745405,
+          "term": 2,
+          "leader": "1"
+        },
+        {
+          "kind": "buffer_release",
+          "at": 1868.9324379609034,
+          "term": 2,
+          "count": 4
+        },
+        {
+          "kind": "committed_round",
+          "at": 1924.9324379609034,
+          "digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+          "leader": "1",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "1",
+          2
+        ]
+      ],
+      "reference_digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 176.0,
+      "transfers": 1,
+      "feature_digest": "6c06da32e55d1dcb65797d1105b13dcb119bac597a54cfd213394a9c68c2eabb"
+    },
+    {
+      "policy": "fixed_timeout",
+      "seed": 1171,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 196,
+      "ready_ms": 1944.9324379609034,
+      "suspicion_ms": 88.93243796090337,
+      "witness_wait_ms": null,
+      "completion_ms": 364.93243796090337,
+      "spurious_handovers": 0,
+      "probes": 12,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": null,
+      "decision": "fixed_timeout",
+      "witness_history_ms": 38.0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1171,
+        "fault": "crash",
+        "training_ms": 196,
+        "hop_ms": 14,
+        "outage_ms": 278,
+        "remaining_estimate_ms": 202
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1748.9324379609034,
+          "mode": "fixed_timeout",
+          "provisional_active": true,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.402913868627823,
+            0.33631622449383447,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1850.762181745405,
+          "term": 2,
+          "leader": "1"
+        },
+        {
+          "kind": "committed_round",
+          "at": 2004.9324379609034,
+          "digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+          "leader": "1",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "1",
+          2
+        ]
+      ],
+      "reference_digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 60.0,
+      "transfers": 0,
+      "feature_digest": "6c06da32e55d1dcb65797d1105b13dcb119bac597a54cfd213394a9c68c2eabb"
+    }
+  ],
+  "Classifier + GatedProvisionalLeader": [
+    {
+      "policy": "gated",
+      "seed": 1168,
+      "fault": "link",
+      "election_starts": 0,
+      "training_ms": 0,
+      "ready_ms": 1729.0100823594871,
+      "suspicion_ms": 69.01008235948711,
+      "witness_wait_ms": null,
+      "completion_ms": 300.0100823594871,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 2,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 19.0,
+      "entropy": 0.041394774909683206,
+      "link_probability": 0.9930957162623735,
+      "crash_probability": 0.004802177119843742,
+      "witness_replies": 3,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1168,
+        "fault": "link",
+        "training_ms": 0,
+        "hop_ms": 8,
+        "outage_ms": 236,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1729.0100823594871,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.375,
+            0.40480051668827766,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1729.0100823594871,
+          "term": 1,
+          "leader": "2"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1940.0100823594871,
+          "digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+          "leader": "2",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [],
+      "reference_digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 211.0,
+      "transfers": 0,
+      "feature_digest": "9149fb928c2e460da7caca09c859deff9fbc061671c577aef8a210ded2bd192c"
+    },
+    {
+      "policy": "gated",
+      "seed": 1168,
+      "fault": "link",
+      "election_starts": 0,
+      "training_ms": 219,
+      "ready_ms": 1948.0100823594871,
+      "suspicion_ms": 69.01008235948711,
+      "witness_wait_ms": null,
+      "completion_ms": 340.0100823594871,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 2,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 19.0,
+      "entropy": 0.041394774909683206,
+      "link_probability": 0.9930957162623735,
+      "crash_probability": 0.004802177119843742,
+      "witness_replies": 3,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1168,
+        "fault": "link",
+        "training_ms": 219,
+        "hop_ms": 8,
+        "outage_ms": 236,
+        "remaining_estimate_ms": 221
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1729.0100823594871,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.375,
+            0.40480051668827766,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1729.0100823594871,
+          "term": 1,
+          "leader": "2"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1980.0100823594871,
+          "digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+          "leader": "2",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [],
+      "reference_digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 32.0,
+      "transfers": 0,
+      "feature_digest": "9149fb928c2e460da7caca09c859deff9fbc061671c577aef8a210ded2bd192c"
+    },
+    {
+      "policy": "gated",
+      "seed": 1168,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 0,
+      "ready_ms": 1729.0100823594871,
+      "suspicion_ms": 69.01008235948711,
+      "witness_wait_ms": null,
+      "completion_ms": 234.01008235948711,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 5,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 19.0,
+      "entropy": 0.29047912643240226,
+      "link_probability": 0.91282490577447,
+      "crash_probability": 0.08065724468947631,
+      "witness_replies": 3,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1168,
+        "fault": "crash",
+        "training_ms": 0,
+        "hop_ms": 8,
+        "outage_ms": 236,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1729.0100823594871,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.375,
+            0.40480051668827766,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1822.3011361465742,
+          "term": 2,
+          "leader": "1"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1874.0100823594871,
+          "digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+          "leader": "1",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "1",
+          2
+        ]
+      ],
+      "reference_digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 145.0,
+      "transfers": 0,
+      "feature_digest": "5cda5e897514429a954933e5983a2586a3f84fdb146c3cfcb232aab4e37f6654"
+    },
+    {
+      "policy": "gated",
+      "seed": 1168,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 219,
+      "ready_ms": 1948.0100823594871,
+      "suspicion_ms": 69.01008235948711,
+      "witness_wait_ms": null,
+      "completion_ms": 334.0100823594871,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 5,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 19.0,
+      "entropy": 0.29047912643240226,
+      "link_probability": 0.91282490577447,
+      "crash_probability": 0.08065724468947631,
+      "witness_replies": 3,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1168,
+        "fault": "crash",
+        "training_ms": 219,
+        "hop_ms": 8,
+        "outage_ms": 236,
+        "remaining_estimate_ms": 221
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1729.0100823594871,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.375,
+            0.40480051668827766,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1822.3011361465742,
+          "term": 2,
+          "leader": "1"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1974.0100823594871,
+          "digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+          "leader": "1",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "1",
+          2
+        ]
+      ],
+      "reference_digest": "c01b021c6a5f92fe6c61e1d1facc30bd7aff725c6d72b648e2155a80b9f8d9d0",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 26.0,
+      "transfers": 0,
+      "feature_digest": "5cda5e897514429a954933e5983a2586a3f84fdb146c3cfcb232aab4e37f6654"
+    },
+    {
+      "policy": "gated",
+      "seed": 1169,
+      "fault": "link",
+      "election_starts": 0,
+      "training_ms": 0,
+      "ready_ms": 1717.423922238886,
+      "suspicion_ms": 57.42392223888601,
+      "witness_wait_ms": null,
+      "completion_ms": 267.423922238886,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 37.0,
+      "entropy": 0.5960065120738695,
+      "link_probability": 0.698288149637964,
+      "crash_probability": 0.29213273026356196,
+      "witness_replies": 0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1169,
+        "fault": "link",
+        "training_ms": 0,
+        "hop_ms": 14,
+        "outage_ms": 184,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1717.423922238886,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.4309330093286917,
+            0.1953509498393205,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1717.423922238886,
+          "term": 1,
+          "leader": "2"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1907.423922238886,
+          "digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+          "leader": "2",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [],
+      "reference_digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 190.0,
+      "transfers": 0,
+      "feature_digest": "1692f44a9f0f280f563ac0623ce50a333bba8eff506555d12d7a268306a8f5f5"
+    },
+    {
+      "policy": "gated",
+      "seed": 1169,
+      "fault": "link",
+      "election_starts": 0,
+      "training_ms": 146,
+      "ready_ms": 1863.423922238886,
+      "suspicion_ms": 57.42392223888601,
+      "witness_wait_ms": null,
+      "completion_ms": 287.423922238886,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 37.0,
+      "entropy": 0.5960065120738695,
+      "link_probability": 0.698288149637964,
+      "crash_probability": 0.29213273026356196,
+      "witness_replies": 0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1169,
+        "fault": "link",
+        "training_ms": 146,
+        "hop_ms": 14,
+        "outage_ms": 184,
+        "remaining_estimate_ms": 176
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1717.423922238886,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.4309330093286917,
+            0.1953509498393205,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1717.423922238886,
+          "term": 1,
+          "leader": "2"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1927.423922238886,
+          "digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+          "leader": "2",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [],
+      "reference_digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 64.0,
+      "transfers": 0,
+      "feature_digest": "1692f44a9f0f280f563ac0623ce50a333bba8eff506555d12d7a268306a8f5f5"
+    },
+    {
+      "policy": "gated",
+      "seed": 1169,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 0,
+      "ready_ms": 1717.423922238886,
+      "suspicion_ms": 57.42392223888601,
+      "witness_wait_ms": null,
+      "completion_ms": 252.423922238886,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 37.0,
+      "entropy": 0.5960065120738695,
+      "link_probability": 0.698288149637964,
+      "crash_probability": 0.29213273026356196,
+      "witness_replies": 0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1169,
+        "fault": "crash",
+        "training_ms": 0,
+        "hop_ms": 14,
+        "outage_ms": 184,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1717.423922238886,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.4309330093286917,
+            0.1953509498393205,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1807.0862638989381,
+          "term": 2,
+          "leader": "4"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1892.423922238886,
+          "digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+          "leader": "4",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "4",
+          2
+        ]
+      ],
+      "reference_digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 175.0,
+      "transfers": 0,
+      "feature_digest": "1692f44a9f0f280f563ac0623ce50a333bba8eff506555d12d7a268306a8f5f5"
+    },
+    {
+      "policy": "gated",
+      "seed": 1169,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 146,
+      "ready_ms": 1863.423922238886,
+      "suspicion_ms": 57.42392223888601,
+      "witness_wait_ms": null,
+      "completion_ms": 292.423922238886,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 37.0,
+      "entropy": 0.5960065120738695,
+      "link_probability": 0.698288149637964,
+      "crash_probability": 0.29213273026356196,
+      "witness_replies": 0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1169,
+        "fault": "crash",
+        "training_ms": 146,
+        "hop_ms": 14,
+        "outage_ms": 184,
+        "remaining_estimate_ms": 176
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1717.423922238886,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "2",
+          "observer": "0",
+          "features": [
+            0.4309330093286917,
+            0.1953509498393205,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1807.0862638989381,
+          "term": 2,
+          "leader": "4"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1932.423922238886,
+          "digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+          "leader": "4",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "4",
+          2
+        ]
+      ],
+      "reference_digest": "0e9bc3af1489a8b04efab51778f57f9aa4ea0c5a9f9cd7e8eac6c6633ff8542d",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 69.0,
+      "transfers": 0,
+      "feature_digest": "1692f44a9f0f280f563ac0623ce50a333bba8eff506555d12d7a268306a8f5f5"
+    },
+    {
+      "policy": "gated",
+      "seed": 1170,
+      "fault": "link",
+      "election_starts": 0,
+      "training_ms": 0,
+      "ready_ms": 1712.367783166976,
+      "suspicion_ms": 52.367783166976096,
+      "witness_wait_ms": null,
+      "completion_ms": 249.3677831669761,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 2,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 25.0,
+      "entropy": 0.2799250495551801,
+      "link_probability": 0.9174382874083721,
+      "crash_probability": 0.07614731874571036,
+      "witness_replies": 1,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1170,
+        "fault": "link",
+        "training_ms": 0,
+        "hop_ms": 10,
+        "outage_ms": 188,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1712.367783166976,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.4265324298624004,
+            0.20779766816637993,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1712.367783166976,
+          "term": 1,
+          "leader": "4"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1889.367783166976,
+          "digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+          "leader": "4",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [],
+      "reference_digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 177.0,
+      "transfers": 0,
+      "feature_digest": "6960c5050adb5e1bef702a0046d44cbeb88be1a54df347a046d2370183bd9089"
+    },
+    {
+      "policy": "gated",
+      "seed": 1170,
+      "fault": "link",
+      "election_starts": 0,
+      "training_ms": 146,
+      "ready_ms": 1858.367783166976,
+      "suspicion_ms": 52.367783166976096,
+      "witness_wait_ms": null,
+      "completion_ms": 269.3677831669761,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 2,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 25.0,
+      "entropy": 0.2799250495551801,
+      "link_probability": 0.9174382874083721,
+      "crash_probability": 0.07614731874571036,
+      "witness_replies": 1,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1170,
+        "fault": "link",
+        "training_ms": 146,
+        "hop_ms": 10,
+        "outage_ms": 188,
+        "remaining_estimate_ms": 146
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1712.367783166976,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.4265324298624004,
+            0.20779766816637993,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1712.367783166976,
+          "term": 1,
+          "leader": "4"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1909.367783166976,
+          "digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+          "leader": "4",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [],
+      "reference_digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 51.0,
+      "transfers": 0,
+      "feature_digest": "6960c5050adb5e1bef702a0046d44cbeb88be1a54df347a046d2370183bd9089"
+    },
+    {
+      "policy": "gated",
+      "seed": 1170,
+      "fault": "crash",
+      "election_starts": 2,
+      "training_ms": 0,
+      "ready_ms": 1712.367783166976,
+      "suspicion_ms": 52.367783166976096,
+      "witness_wait_ms": null,
+      "completion_ms": 251.3677831669761,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 2,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 25.0,
+      "entropy": 0.2799250495551801,
+      "link_probability": 0.9174382874083721,
+      "crash_probability": 0.07614731874571036,
+      "witness_replies": 1,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1170,
+        "fault": "crash",
+        "training_ms": 0,
+        "hop_ms": 10,
+        "outage_ms": 188,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1712.367783166976,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.4265324298624004,
+            0.20779766816637993,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1827.0928098577758,
+          "term": 2,
+          "leader": "1"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1891.367783166976,
+          "digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+          "leader": "1",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "1",
+          2
+        ],
+        [
+          "2",
+          2
+        ]
+      ],
+      "reference_digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 179.0,
+      "transfers": 0,
+      "feature_digest": "6960c5050adb5e1bef702a0046d44cbeb88be1a54df347a046d2370183bd9089"
+    },
+    {
+      "policy": "gated",
+      "seed": 1170,
+      "fault": "crash",
+      "election_starts": 2,
+      "training_ms": 146,
+      "ready_ms": 1858.367783166976,
+      "suspicion_ms": 52.367783166976096,
+      "witness_wait_ms": null,
+      "completion_ms": 271.3677831669761,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 2,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 25.0,
+      "entropy": 0.2799250495551801,
+      "link_probability": 0.9174382874083721,
+      "crash_probability": 0.07614731874571036,
+      "witness_replies": 1,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1170,
+        "fault": "crash",
+        "training_ms": 146,
+        "hop_ms": 10,
+        "outage_ms": 188,
+        "remaining_estimate_ms": 146
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1712.367783166976,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.4265324298624004,
+            0.20779766816637993,
+            0.0,
+            0.0,
+            0.2,
+            0.05,
+            0.0,
+            0.0,
+            0.3333333333333333,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1827.0928098577758,
+          "term": 2,
+          "leader": "1"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1911.367783166976,
+          "digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+          "leader": "1",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "1",
+          2
+        ],
+        [
+          "2",
+          2
+        ]
+      ],
+      "reference_digest": "d7fc21b9d14cf4bf52555292e457aa15edf2ab00d70156a4056f1644e8173649",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 53.0,
+      "transfers": 0,
+      "feature_digest": "6960c5050adb5e1bef702a0046d44cbeb88be1a54df347a046d2370183bd9089"
+    },
+    {
+      "policy": "gated",
+      "seed": 1171,
+      "fault": "link",
+      "election_starts": 0,
+      "training_ms": 0,
+      "ready_ms": 1748.9324379609034,
+      "suspicion_ms": 88.93243796090337,
+      "witness_wait_ms": null,
+      "completion_ms": 383.93243796090337,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 38.0,
+      "entropy": 0.5960065120738695,
+      "link_probability": 0.698288149637964,
+      "crash_probability": 0.29213273026356196,
+      "witness_replies": 0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1171,
+        "fault": "link",
+        "training_ms": 0,
+        "hop_ms": 14,
+        "outage_ms": 278,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1748.9324379609034,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.402913868627823,
+            0.33631622449383447,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1748.9324379609034,
+          "term": 1,
+          "leader": "4"
+        },
+        {
+          "kind": "committed_round",
+          "at": 2023.9324379609034,
+          "digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+          "leader": "4",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [],
+      "reference_digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 275.0,
+      "transfers": 0,
+      "feature_digest": "6c06da32e55d1dcb65797d1105b13dcb119bac597a54cfd213394a9c68c2eabb"
+    },
+    {
+      "policy": "gated",
+      "seed": 1171,
+      "fault": "link",
+      "election_starts": 0,
+      "training_ms": 196,
+      "ready_ms": 1944.9324379609034,
+      "suspicion_ms": 88.93243796090337,
+      "witness_wait_ms": null,
+      "completion_ms": 383.93243796090337,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 38.0,
+      "entropy": 0.5960065120738695,
+      "link_probability": 0.698288149637964,
+      "crash_probability": 0.29213273026356196,
+      "witness_replies": 0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1171,
+        "fault": "link",
+        "training_ms": 196,
+        "hop_ms": 14,
+        "outage_ms": 278,
+        "remaining_estimate_ms": 202
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1748.9324379609034,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.402913868627823,
+            0.33631622449383447,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1748.9324379609034,
+          "term": 1,
+          "leader": "4"
+        },
+        {
+          "kind": "committed_round",
+          "at": 2023.9324379609034,
+          "digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+          "leader": "4",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [],
+      "reference_digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 79.0,
+      "transfers": 0,
+      "feature_digest": "6c06da32e55d1dcb65797d1105b13dcb119bac597a54cfd213394a9c68c2eabb"
+    },
+    {
+      "policy": "gated",
+      "seed": 1171,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 0,
+      "ready_ms": 1748.9324379609034,
+      "suspicion_ms": 88.93243796090337,
+      "witness_wait_ms": null,
+      "completion_ms": 284.93243796090337,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 38.0,
+      "entropy": 0.5960065120738695,
+      "link_probability": 0.698288149637964,
+      "crash_probability": 0.29213273026356196,
+      "witness_replies": 0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1171,
+        "fault": "crash",
+        "training_ms": 0,
+        "hop_ms": 14,
+        "outage_ms": 278,
+        "remaining_estimate_ms": 0
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1748.9324379609034,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.402913868627823,
+            0.33631622449383447,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1850.762181745405,
+          "term": 2,
+          "leader": "1"
+        },
+        {
+          "kind": "committed_round",
+          "at": 1924.9324379609034,
+          "digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+          "leader": "1",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "1",
+          2
+        ]
+      ],
+      "reference_digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 176.0,
+      "transfers": 0,
+      "feature_digest": "6c06da32e55d1dcb65797d1105b13dcb119bac597a54cfd213394a9c68c2eabb"
+    },
+    {
+      "policy": "gated",
+      "seed": 1171,
+      "fault": "crash",
+      "election_starts": 1,
+      "training_ms": 196,
+      "ready_ms": 1944.9324379609034,
+      "suspicion_ms": 88.93243796090337,
+      "witness_wait_ms": null,
+      "completion_ms": 364.93243796090337,
+      "spurious_handovers": 0,
+      "probes": 15,
+      "duplicate_updates_applied": 0,
+      "known_retries_rejected": 6,
+      "prediction": "link",
+      "decision": "likely_link",
+      "witness_history_ms": 38.0,
+      "entropy": 0.5960065120738695,
+      "link_probability": 0.698288149637964,
+      "crash_probability": 0.29213273026356196,
+      "witness_replies": 0,
+      "fallback_reason": null,
+      "trace": {
+        "seed": 1171,
+        "fault": "crash",
+        "training_ms": 196,
+        "hop_ms": 14,
+        "outage_ms": 278,
+        "remaining_estimate_ms": 202
+      },
+      "events": [
+        {
+          "kind": "decision",
+          "at": 1748.9324379609034,
+          "mode": "likely_link",
+          "provisional_active": false,
+          "leader": "4",
+          "observer": "0",
+          "features": [
+            0.402913868627823,
+            0.33631622449383447,
+            0.0,
+            0.0,
+            0.16666666666666666,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "kind": "leader_observed",
+          "at": 1850.762181745405,
+          "term": 2,
+          "leader": "1"
+        },
+        {
+          "kind": "committed_round",
+          "at": 2004.9324379609034,
+          "digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+          "leader": "1",
+          "commit_index": 3
+        }
+      ],
+      "election_requests": [
+        [
+          "1",
+          2
+        ]
+      ],
+      "reference_digest": "6c741a4783f7e17f80cca8f9dddef24b4c93aac815b44b03165dfb99a2dae24b",
+      "fault_ms": 1640.0,
+      "observation_end_ms": 3200.0,
+      "stall_ms": 60.0,
+      "transfers": 0,
+      "feature_digest": "6c06da32e55d1dcb65797d1105b13dcb119bac597a54cfd213394a9c68c2eabb"
+    }
+  ]
+}

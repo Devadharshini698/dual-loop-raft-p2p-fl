@@ -29,10 +29,10 @@ export default function LoopbackEvidence() {
     <p>{run.matched == null ? 'Awaiting comparison' : run.matched ? 'Journal and model match reference' : 'Reference mismatch'}</p>
     {run.rounds.map(r => <p key={r.round} className="break-all">Round {r.round} · {r.accepted} contributions · {r.digest}</p>)}
     {run.comparisons?.length > 0 && <details open>
-      <summary>Matched local experiments</summary>
+      <summary>{run.historical ? "Historical" : "Saved"} matched local experiments</summary>
       {run.comparisons.map(row => <p key={row.run}>
         {row.case} · {row.mode} · {row.duration_ms} ms · {row.run} · {row.verified
-          ? `${row.drops} blocked sends · ${(row.accuracy*100).toFixed(2)}% accuracy · exact recovery`
+          ? `${row.drops} blocked sends · ${(row.accuracy*100).toFixed(2)}% ${row.accuracy_split === 'test' ? 'test' : 'historical training-shard'} accuracy · exact recovery`
           : 'Verification failed'}
       </p>)}
     </details>}

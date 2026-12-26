@@ -1,9 +1,7 @@
 import json
 import subprocess
 import sys
-import tempfile
 import time
-from pathlib import Path
 
 import pytest
 
@@ -26,14 +24,13 @@ from physical_testbed.transport import decode_message, encode_message
 from src.core.types import Message, MessageType
 
 
-def test_physical_message_codec_and_stable_boot():
+def test_physical_message_codec_and_stable_boot(tmp_path):
     message = Message("node1", "node2", 7, MessageType.HEARTBEAT, 3, 2, 6,
                       {"node3": 12.5}, {"leader_commit": 1})
     assert decode_message(encode_message(message)) == message
-    with tempfile.TemporaryDirectory(dir="work") as directory:
-        store = StableStateStore(Path(directory) / "node1.json")
-        assert store.start_incarnation() == 1
-        assert store.start_incarnation() == 2
+    store = StableStateStore(tmp_path / "node1.json")
+    assert store.start_incarnation() == 1
+    assert store.start_incarnation() == 2
 
 
 @pytest.mark.parametrize("payload", [
@@ -123,11 +120,9 @@ def test_lab_config_and_run_id_reject_unsafe_physical_inputs():
         validate_run_id("../escape")
 
 
-def test_real_udp_cluster_commit_and_restart():
-    with tempfile.TemporaryDirectory(dir="work") as directory:
-        root = Path(directory)
-        result = run_local_socket_smoke(root, timeout_s=8)
-        assert all(result["checks"].values())
-        assert result["physical_multi_machine_claim"] is False
-        saved = json.loads((root / "physical_smoke.json").read_text())
-        assert saved["run_id"] == result["run_id"]
+def test_real_udp_cluster_commit_and_restart(tmp_path):
+    result = run_local_socket_smoke(tmp_path, timeout_s=8)
+    assert all(result["checks"].values())
+    assert result["physical_multi_machine_claim"] is False
+    saved = json.loads((tmp_path / "physical_smoke.json").read_text())
+    assert saved["run_id"] == result["run_id"]

@@ -39,6 +39,9 @@ def run(seed, count):
                     "--node-id",host.name,"--run-id","pilot","--seed",str(seed),"--duration","15"]
             children.append(host.popen(args,stdout=subprocess.DEVNULL,stderr=subprocess.STDOUT))
         inject(folder,hosts)
+        from experiment_artifacts import provenance, sidecar
+        sidecar(folder/"events.json", provenance("mininet", seed, dict(peers=count, delay="5ms",
+                duration=15), "Mininet tc-netem", "Monotonic timestamps and observed qdisc settings"))
         if any(p.wait(timeout=25) for p in children):
             raise RuntimeError("a Mininet peer exited unsuccessfully")
         print(folder)

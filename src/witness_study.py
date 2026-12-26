@@ -23,6 +23,7 @@ class EvidenceTrial(RecoveryTrial):
 
     def decide(self):
         self.initial = self.decision_features()
+        self.last_contact_age_ms = self.clock.now_ms - max(self.replies.values()) if self.replies else None
         self.anchor = self.observer.peer_heard_map[self.original.node_id]
         self.term = self.observer.current_term
         self.rechecked = False
@@ -44,6 +45,7 @@ class EvidenceTrial(RecoveryTrial):
         if not self.valid():
             return
         self.rechecked = True
+        self.last_contact_age_ms = self.clock.now_ms - max(self.replies.values()) if self.replies else None
         self.features = self.decision_features()
         probs = self.model.predict_proba(self.features)
         entropy = self.model.predictive_entropy(probs)
@@ -52,7 +54,9 @@ class EvidenceTrial(RecoveryTrial):
                                 entropy=entropy, witness_replies=len(self.replies))
         if entropy > .75 or max(probs[:2]) < .60 or len(self.replies) < 2:
             return
-        decision = begin_recovery(self.observer, self.gate, probs, True, entropy)
+        confirmed = bool(self.fresh_witnesses())
+        decision = begin_recovery(self.observer, self.gate, probs, getattr(self.model, "is_ready", False),
+                                  entropy, evidence=confirmed)
         self.mode = decision.mode
         self.diagnostics["fallback_reason"] = decision.fallback_reason
 
@@ -69,6 +73,9 @@ class TrainingTrial(EvidenceTrial):
 
 
 def paired_trials(seeds):
+    seeds = tuple(seeds)
+    if set(seeds) & set(range(24)):
+        raise ValueError("evaluation seeds overlap recovery training")
     for name, trial_type, trainer in [('Original', RecoveryTrial, RecoveryTrial),
                                       ('Recheck', EvidenceTrial, TrainingTrial)]:
         model = fit_recovery_classifier(trainer)
@@ -78,6 +85,5 @@ def paired_trials(seeds):
                     trial = trial_type(Trace.generate(seed, fault, early), 'current_gate', model)
                     row = trial.run()
                     row.update(version=name, rechecked=getattr(trial, 'rechecked', False),
-                               last_contact_age_ms=float(trial.features[3]*160)
-                               if name == 'Recheck' and row['witness_replies'] else None)
+                               last_contact_age_ms=getattr(trial, "last_contact_age_ms", None))
                     yield row

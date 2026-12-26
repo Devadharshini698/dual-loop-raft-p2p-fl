@@ -22,7 +22,8 @@ def attach(runtime, directory):
         if path.exists():
             event=json.loads(path.read_text())
             now=time.monotonic_ns()
-            if (msg.sender_id==event['from'] and msg.receiver_id==event['to']
+            recipients = event['to'] if isinstance(event['to'], list) else [event['to']]
+            if (msg.sender_id==event['from'] and msg.receiver_id in recipients
                     and event['start']<=now<event['end']):
                 runtime.logger.write('emulated_drop',runtime.clock.now_ms,
                                      target=msg.receiver_id,kind=msg.msg_type.name)
@@ -43,6 +44,13 @@ def attach(runtime, directory):
 
     runtime.network.send=transmit
     runtime.node.protocol_observer=receive
+    def stop_learning():
+        if (directory / 'drain-learning').exists():
+            runtime.learning.drain()
+        else:
+            runtime.clock.call_later(100, stop_learning)
+
+    runtime.clock.call_later(100, stop_learning)
     if os.environ.get('DUAL_LOOP_VALIDATION_ENCODER'):
         from validation_encoder import publish
         publish(runtime,os.environ['DUAL_LOOP_VALIDATION_ENCODER'])

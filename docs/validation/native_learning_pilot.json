@@ -1,0 +1,11 @@
+{
+  "class_weighting": true,
+  "replay_per_class": 8,
+  "slow_observations": true,
+  "witness_weighting": true,
+  "min_witnesses": 2,
+  "share_encoder": true,
+  "temperature": 1,
+  "link_threshold": 0.6,
+  "crash_threshold": 0.6
+}

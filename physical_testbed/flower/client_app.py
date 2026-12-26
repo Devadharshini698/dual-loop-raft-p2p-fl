@@ -78,7 +78,7 @@ def client_fn(context: Context) -> Client:
         feature_count=int(run["feature-count"]), seed=int(run["seed"]),
     )
     source = clients[str(partition)]
-    client = RaftAwareFlowerClient(source.x_train, source.y_train,
+    client = RaftAwareFlowerClient(source.x_train, source.y_train, holdouts=source.holdouts,
                                    node_id=node_id, status_path=status_path)
     return client.to_client()
 

@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+from experiment_artifacts import run_directory
 
 from physical_testbed.demo import run_local_socket_smoke
 
 
 def main() -> None:
-    result = run_local_socket_smoke("results")
+    result = run_local_socket_smoke(run_directory("socket_smoke"))
     print("Physical adapter socket smoke test")
     print("----------------------------------")
     print(json.dumps(result, indent=2))

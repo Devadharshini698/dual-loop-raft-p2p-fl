@@ -16,14 +16,14 @@ def trial(seed, case, adaptive, fusion=False):
         probe.adaptive = adaptive
         paths.append(probe)
         return probe
-    samples, labels, _ = stream(seed, 'custom', guarded=True, plan=plan)
+    samples, labels, _, states = stream(seed, 'custom', guarded=True, plan=plan)
     alarm = checked_alarm(samples, sustained_alarm(samples, detector_series(samples, labels, seed)['Online']))
     flags = list(alarm)
     if fusion == "adaptive":
         flags = list(adaptive_fused_alarm(samples, flags))
     elif fusion:
         flags = list(fused_alarm(samples, flags))
-    truth = [s['down'] for s in samples]
+    truth = [state == 1 for state in states]
     metrics = measure(truth[40:], flags[40:])
     known = 0
     restarts = []

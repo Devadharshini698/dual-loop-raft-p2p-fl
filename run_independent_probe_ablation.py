@@ -2,7 +2,8 @@
 import numpy as np
 from run_independent_checkpoints import CASES,plan,policies,metrics
 from src.fault_stream import stream
-from src.evaluation import failure_data,fit_model
+from src.evaluation import fit_model
+from src.evaluation_protocol import protocol_training
 from run_matched_study import save,interval
 
 
@@ -11,10 +12,10 @@ def trial(seed,case,adaptive):
     def setup(net):
         probes.append(plan(net,seed,case,adaptive))
         return probes[-1]
-    samples,_,_=stream(seed,'custom',guarded=True,plan=setup)
-    model=fit_model(*failure_data(180,'A',seed+40000),seed,2)
+    samples,_,_,states=stream(seed,'custom',guarded=True,plan=setup)
+    model=fit_model(*protocol_training()[:2], seed, 2, protocol_training()[2])
     p=np.array([model.predict_proba(s['vector'])[1] for s in samples])
-    m=metrics([s['down'] for s in samples][40:],policies(samples,p)['adaptive'][40:])
+    m=metrics([state == 1 for state in states][40:],policies(samples,p)['adaptive'][40:])
     return dict(seed=seed,case=case,adaptive=adaptive,messages=len(probes[0].net.records),**m)
 
 if __name__=='__main__':

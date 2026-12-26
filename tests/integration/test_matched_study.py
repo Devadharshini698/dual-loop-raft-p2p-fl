@@ -8,10 +8,10 @@ from study_workload import continuity
 
 
 def test_one_episode_for_permanent_silence():
-    samples, labels, pending = stream(301, "crash")
+    samples, labels, pending, states = stream(301, "crash")
     assert len(labels) == 1 and pending == 0
     assert labels[0].resolved_ms - labels[0].started_ms == 2000
-    assert samples[40]["down"]
+    assert states[40] == 1 and "down" not in samples[40]
 
 
 def test_censored_suspicions_and_recurrence():
@@ -24,7 +24,7 @@ def test_censored_suspicions_and_recurrence():
 
 
 def test_confusion_counts_third_prediction_as_miss():
-    result = scores([0,0,1], [0,2,1])
+    result = scores([0,0,1], [0,2,1], classes=2)
     assert result["matrix"] == [[1,0,1],[0,1,0]]
     assert result["classes"][0]["recall"] == .5
 
@@ -55,8 +55,9 @@ def test_guarded_labels_separate_partition_from_reboot():
     for scenario, expected in [('leader_partition', FailureLabel.LINK_FAILURE),
                                ('restart', FailureLabel.CRASH),
                                ('crash', FailureLabel.UNRESOLVED)]:
-        samples, labels, pending = stream(300, scenario, guarded=True)
-        original = stream(300, scenario)[0]
-        assert [(s['seen'], s['down']) for s in samples] == [(s['seen'], s['down']) for s in original]
+        samples, labels, pending, states = stream(300, scenario, guarded=True)
+        original, _, _, original_states = stream(300, scenario)
+        assert [s['seen'] for s in samples] == [s['seen'] for s in original]
+        assert states == original_states
         assert labels and not pending
         assert all(label.label == expected for label in labels)

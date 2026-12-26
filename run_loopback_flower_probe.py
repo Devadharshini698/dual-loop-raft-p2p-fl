@@ -5,6 +5,14 @@ root = Path.cwd()
 run = root / 'work' / ('loopback-' + uuid.uuid4().hex[:8])
 run.mkdir(parents=True)
 print(run, flush=True)
+from experiment_artifacts import provenance, sidecar
+metadata = provenance("native_loopback", 42,
+                      {"arguments": sys.argv[1:], "peers": 5, "clients": 5,
+                       "data_splits": {"train": 90, "validation": 30, "test": 30},
+                       "scenario": globals().get("scenario"), "run": run.name},
+                      "Native Raft UDP, Flower loopback sockets and SQLite checkpoints",
+                      "Process logs, observed protocol events, persisted commit prefixes and round digests")
+(run / "provenance.json").write_text(json.dumps(metadata, indent=2), encoding="utf8")
 env = dict(os.environ, FLWR_HOME=str(run/'flower'), PYTHONUNBUFFERED='1', NO_PROXY='localhost,127.0.0.1')
 (run/'flower').mkdir()
 (run/'flower'/'config.toml').write_text('[superlink.localtest]\naddress = "127.0.0.1:18700"\ninsecure = true\n')
@@ -70,6 +78,10 @@ finally:
     for p in reversed(children):
         if p.poll() is None:p.terminate()
     for p in children:p.wait(timeout=10)
+    for name in ("fault-event.json", "final-raft.json", "matched_resume_evidence.json",
+                 "outage.json", "healthy-interval.json", "interrupted-interval.json", "interval.json"):
+        if (run/name).is_file():
+            sidecar(run/name, metadata)
 
 
 

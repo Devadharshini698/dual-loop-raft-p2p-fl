@@ -1,18 +1,13 @@
 """Advisory crash monitor shared by the Observatory and encoder validation."""
-import json
-from pathlib import Path
 import numpy as np
 from .crash_calibration import CrashCalibrator
 
 
 class ConfidenceAlarm:
     def __init__(self, calibrator=None, compound="adaptive"):
-        if calibrator is None:
-            table = json.loads(Path(__file__).with_name('crash_calibration.json').read_text())
-            calibrator = CrashCalibrator()
-            calibrator.count[:] = table['count']
-            calibrator.positive[:] = table['positive']
-        self.calibrator = calibrator
+        # A legacy table fitted on a different detector is inapplicable here.
+        # With no fitted bins the calibrator returns the input score unchanged.
+        self.calibrator = calibrator if calibrator is not None else CrashCalibrator()
         self.last_positive = None
         self.stale_since = None
         self.until = -1

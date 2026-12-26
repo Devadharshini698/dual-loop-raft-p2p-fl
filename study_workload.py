@@ -36,7 +36,9 @@ def images(path, seed):
     rng = np.random.default_rng(seed)
     owners = np.where(rng.random(len(y)) < .65, y%4, rng.integers(4, size=len(y)))
     clients = {str(i): PeerFlowerClient(x[owners == i], y[owners == i], 10) for i in range(4)}
-    return clients, (features[3200:], labels[3200:])
+    for i, client in enumerate(clients.values()):
+        client.holdouts['test'] = (features[3600+i::4], labels[3600+i::4])
+    return clients, (features[3200:3600], labels[3200:3600])
 
 
 def continuity(rows, seed, version, period, cifar=None):
@@ -49,7 +51,7 @@ def continuity(rows, seed, version, period, cifar=None):
     for i, row in enumerate(replay):
         # Only delay beyond the modelled work-ready instant blocks aggregation.
         completion = row["completion_ms"]
-        delays[i+2] = period if completion is None else max(0, completion-60-row["training_ms"])
+        delays[i+2] = period if completion is None else max(0, completion-row.get("ready_ms", 60+row["training_ms"]))
     curve, lost, stalled = [], 0, 0.
     for delay in delays:
         stalled += min(period, delay)
@@ -63,7 +65,7 @@ def continuity(rows, seed, version, period, cifar=None):
                    if a >= .8 and delays[i] < period), None)
     return dict(seed=seed, version=version, period=period, lost=lost, curve=curve,
                 stall_ms=stalled, stall_percent=100*stalled/(8*period),
-                availability=1-stalled/(8*period), final=curve[-1], target_ms=target)
+                availability=1-stalled/(8*period), final=task.test_accuracy(), target_ms=target)
 
 
 def profile(count, enabled, seed):

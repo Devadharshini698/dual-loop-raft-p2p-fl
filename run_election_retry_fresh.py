@@ -45,7 +45,7 @@ def seed_batch(seed):
 
 def run():
     directory=ROOT/'election_retry_fresh_seeds'
-    directory.mkdir(exist_ok=True)
+    directory.mkdir(parents=True, exist_ok=True)
     seeds=range(580100,580120)
     todo=[s for s in seeds if not (directory/f'{s}.json').exists()]
     with ProcessPoolExecutor(max_workers=4) as pool:
@@ -53,7 +53,7 @@ def run():
         for job in as_completed(jobs):
             seed=jobs[job]
             result=job.result()
-            (directory/f'{seed}.json').write_text(json.dumps(result,allow_nan=False),encoding='utf8')
+            save(str(directory.name) + f'/{seed}.json', result)
             print('finished seed',seed,'errors',sum(bool(r.get('error')) for r in result),flush=True)
     rows=[r for seed in seeds for r in json.loads((directory/f'{seed}.json').read_text())]
     save('election_retry_fresh_factorial.json',rows)

@@ -1,0 +1,84 @@
+rq,variant,metric,value,unit,seed
+RQ1,ProtocolMLP,macro_f1,0.77381,ratio,42
+RQ1,OracleOfflineML,macro_f1,0.77381,ratio,42
+RQ1,ProtocolMLP,label_noise_rate,0.0,ratio,42
+RQ1,ProtocolMLP,resolved_gaps,19.0,count,42
+RQ1,ProtocolMLP,label_errors,0.0,count,42
+RQ2,Fixed,recovery_samples,44.8,samples,42
+RQ2,Fixed,recovered_cases,10.0,count,42
+RQ2,Fixed,unrecovered_cases,2.0,count,42
+RQ2,Fixed,false_suspicions_per_healthy_hour,874.60815,events/hour,42
+RQ2,Fixed,missed_crashes,0.0,count,42
+RQ2,Phi,recovery_samples,30.0,samples,42
+RQ2,Phi,recovered_cases,10.0,count,42
+RQ2,Phi,unrecovered_cases,2.0,count,42
+RQ2,Phi,false_suspicions_per_healthy_hour,874.60815,events/hour,42
+RQ2,Phi,missed_crashes,0.0,count,42
+RQ2,SWIM,recovery_samples,38.4,samples,42
+RQ2,SWIM,recovered_cases,10.0,count,42
+RQ2,SWIM,unrecovered_cases,2.0,count,42
+RQ2,SWIM,false_suspicions_per_healthy_hour,564.263323,events/hour,42
+RQ2,SWIM,missed_crashes,0.0,count,42
+RQ2,Bandit,recovery_samples,60.0,samples,42
+RQ2,Bandit,recovered_cases,10.0,count,42
+RQ2,Bandit,unrecovered_cases,2.0,count,42
+RQ2,Bandit,false_suspicions_per_healthy_hour,874.60815,events/hour,42
+RQ2,Bandit,missed_crashes,0.0,count,42
+RQ2,Frozen,recovery_samples,29.2,samples,42
+RQ2,Frozen,recovered_cases,10.0,count,42
+RQ2,Frozen,unrecovered_cases,2.0,count,42
+RQ2,Frozen,false_suspicions_per_healthy_hour,564.263323,events/hour,42
+RQ2,Frozen,missed_crashes,0.0,count,42
+RQ2,Online,recovery_samples,20.2,samples,42
+RQ2,Online,recovered_cases,10.0,count,42
+RQ2,Online,unrecovered_cases,2.0,count,42
+RQ2,Online,false_suspicions_per_healthy_hour,479.623824,events/hour,42
+RQ2,Online,missed_crashes,0.0,count,42
+RQ3,FastLoopOnly,rare_crash_recall,0.965217,ratio,42
+RQ3,FastLoopOnly,cold_start_macro_f1,0.537123,ratio,42
+RQ3,FastLoopOnly,update_count,500.0,count,42
+RQ3,FastLoopOnly,crash_support_count,115.0,count,42
+RQ3,FastLoopOnly,crash_hit_count,111.0,count,42
+RQ3,FastLoopOnly,test_crash_count,23.0,count,42
+RQ3,FastLoopOnly,false_crash_count,15.0,count,42
+RQ3,SlowLoopOnly,rare_crash_recall,1.0,ratio,42
+RQ3,SlowLoopOnly,cold_start_macro_f1,0.0,ratio,42
+RQ3,SlowLoopOnly,update_count,500.0,count,42
+RQ3,SlowLoopOnly,crash_support_count,115.0,count,42
+RQ3,SlowLoopOnly,crash_hit_count,115.0,count,42
+RQ3,SlowLoopOnly,test_crash_count,23.0,count,42
+RQ3,SlowLoopOnly,false_crash_count,0.0,count,42
+RQ3,DualLoop_NoDriftWeighting,rare_crash_recall,1.0,ratio,42
+RQ3,DualLoop_NoDriftWeighting,cold_start_macro_f1,0.0,ratio,42
+RQ3,DualLoop_NoDriftWeighting,update_count,500.0,count,42
+RQ3,DualLoop_NoDriftWeighting,crash_support_count,115.0,count,42
+RQ3,DualLoop_NoDriftWeighting,crash_hit_count,115.0,count,42
+RQ3,DualLoop_NoDriftWeighting,test_crash_count,23.0,count,42
+RQ3,DualLoop_NoDriftWeighting,false_crash_count,0.0,count,42
+RQ3,FullDualLoop,rare_crash_recall,1.0,ratio,42
+RQ3,FullDualLoop,cold_start_macro_f1,0.0,ratio,42
+RQ3,FullDualLoop,update_count,500.0,count,42
+RQ3,FullDualLoop,crash_support_count,115.0,count,42
+RQ3,FullDualLoop,crash_hit_count,115.0,count,42
+RQ3,FullDualLoop,test_crash_count,23.0,count,42
+RQ3,FullDualLoop,false_crash_count,0.0,count,42
+RQ4,P2PFL,wall_time_per_round,3.415763,ms,42
+RQ4,P2PFL,model_parameter_bytes,168.0,bytes,42
+RQ4,P2PFL,client_parameter_bytes,7560.0,bytes,42
+RQ4,P2PFL,stalled_rounds,1.0,rounds,42
+RQ4,P2PFL,time_to_target_accuracy,2000.0,virtual_ms,42
+RQ4,P2PFL,final_accuracy,1.0,ratio,42
+RQ5,FixedTimeout + ProvisionalLeader,stall_duration,160.125,ms,42
+RQ5,FixedTimeout + ProvisionalLeader,spurious_handovers,4.0,count,42
+RQ5,FixedTimeout + ProvisionalLeader,link_election_starts,8.0,count,42
+RQ5,FixedTimeout + ProvisionalLeader,completed,16.0,count,42
+RQ5,FixedTimeout + ProvisionalLeader,incomplete,0.0,count,42
+RQ5,FixedTimeout + ProvisionalLeader,completed_crashes,8.0,count,42
+RQ5,FixedTimeout + ProvisionalLeader,provisional_transfers,8.0,count,42
+RQ5,Classifier + GatedProvisionalLeader,stall_duration,115.125,ms,42
+RQ5,Classifier + GatedProvisionalLeader,spurious_handovers,6.0,count,42
+RQ5,Classifier + GatedProvisionalLeader,link_election_starts,6.0,count,42
+RQ5,Classifier + GatedProvisionalLeader,completed,16.0,count,42
+RQ5,Classifier + GatedProvisionalLeader,incomplete,0.0,count,42
+RQ5,Classifier + GatedProvisionalLeader,completed_crashes,8.0,count,42
+RQ5,Classifier + GatedProvisionalLeader,provisional_transfers,8.0,count,42

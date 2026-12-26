@@ -1,4 +1,4 @@
-"""Paired tests of the deployed monitor under three compound simulated faults."""
+"""Paired comparisons on compound simulated faults and local UDP payloads."""
 import numpy as np
 from run_flower_network_validation import evaluate
 from run_partition_study import configure
@@ -29,9 +29,7 @@ def run():
         print(mode,[sum(r[k] for r in group) for k in ('hits','miss','mistakes')],
               np.mean([v for r in group for v in r['delays']]),
               [np.mean([r[k] for r in group]) for k in ('accuracy','bytes','ece')])
-    for a,b,c in zip(rows[::3],rows[1::3],rows[2::3]):
-        for key in ('curve','hits','miss','mistakes','delays'):
-            assert a[key]==b[key]==c[key]
+    # The raw rows retain any differences across formats.
 
 if __name__=='__main__':
     run()

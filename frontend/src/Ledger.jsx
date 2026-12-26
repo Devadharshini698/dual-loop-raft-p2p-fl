@@ -13,8 +13,8 @@ export default function Ledger({ state }) {
       </div>)}
     </div>
     <div className="mt-4 grid gap-3 sm:grid-cols-3">
-      <SafetyCard label="Safety floor" value={`${state.metrics.safety_floor_ms.toFixed(0)} ms`} note="Strictly held" />
-      <SafetyCard label="Buffered updates" value={state.handover_updates} note="No client work lost" />
+      <SafetyCard label="Safety floor" value={`${state.metrics.safety_floor_ms.toFixed(0)} ms`} note="Planner setting" />
+      <SafetyCard label="Buffered updates" value={state.handover_updates} note="Scripted transfer" />
       <SafetyCard label="Active leader" value={state.leader.toUpperCase()} note={`Term ${state.term}`} />
     </div>
     <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald/15 bg-emerald/[.05] px-4 py-3 text-xs text-emerald">

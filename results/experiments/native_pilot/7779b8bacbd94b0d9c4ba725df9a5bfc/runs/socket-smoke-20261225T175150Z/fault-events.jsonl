@@ -1,0 +1,2 @@
+{"schema":1,"run_id":"socket-smoke-20261225T175150Z","node_id":"controller","event":"fault_start","utc":"2026-12-25T17:51:51.273051+00:00","monotonic_ms":547.0,"fault_type":"process_crash","target_node":"node1","boot_id_before":1,"applied":true}
+{"schema":1,"run_id":"socket-smoke-20261225T175150Z","node_id":"controller","event":"fault_end","utc":"2026-12-25T17:51:51.454911+00:00","monotonic_ms":734.0,"fault_type":"process_crash","target_node":"node1","boot_id_after":2,"applied":true}

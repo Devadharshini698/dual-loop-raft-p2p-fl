@@ -16,8 +16,10 @@ class MeterProbe:
             def measured(msg):
                 wire=dict(sender=msg.sender_id,receiver=msg.receiver_id,term=msg.term,kind=msg.msg_type.name,
                           boot=msg.boot_id,index=msg.log_index,log_term=msg.log_term,heard=msg.peer_heard_map,payload=msg.payload)
-                probe.study_bytes+=len(json.dumps(wire,separators=(',',':')).encode())+28
-                return send(msg)
+                result=send(msg)
+                if probe.net.records[-1].transmitted:
+                    probe.study_bytes+=len(json.dumps(wire,separators=(',',':')).encode())+28
+                return result
             probe.net.send=measured
         return probe
 

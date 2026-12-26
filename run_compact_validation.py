@@ -4,7 +4,8 @@ from time import process_time
 import numpy as np
 from src.ml.compact_encoder import pack, unpack, diagnosis, pack_exact, unpack_exact
 from src.matched_metrics import share, detector_series, detector_metrics
-from src.evaluation import failure_data,predict
+from src.evaluation import predict
+from src.evaluation_protocol import derive_protocol_dataset
 from src.ml.fast_loop import FastLoopNodeEngine, SplitFailureClassifier
 from src.fault_stream import stream
 from src.partition_guard import checked_alarm, adaptive_fused_alarm
@@ -22,9 +23,11 @@ def learning(seed,compact):
     start=process_time()
     for step in range(5):
         for i,peer in enumerate(peers):
-            x,y=failure_data(20,'B',seed*100+step*5+i,(.45,.08,.47))
+            x,y=derive_protocol_dataset(20,'B',seed*100+step*5+i,rare=True).training()
             for v,label in zip(x,y):
-                peer.train(np.clip(v+rng.normal(0,.12,10),0,1),int(label))
+                vector=np.clip(v+rng.normal(0,.12,10),0,1)
+                peer.classifier.predict_proba(vector)
+                peer.train(vector,int(label))
         if compact:
             for p in peers:
                 payload=encode(p.classifier.get_encoder_weights())
@@ -41,7 +44,8 @@ def learning(seed,compact):
         else:
             traffic+=len(peers)*sum(v.nbytes for v in w.values())
     cpu=process_time()-start
-    x,y=failure_data(500,'B',seed*100+90,(.45,.08,.47))
+    test=derive_protocol_dataset(500,'B',seed*100+90,split='test',rare=True)
+    x,y=test.features,test.truth
     pred=predict(peers[0].classifier,np.clip(x+rng.normal(0,.12,x.shape),0,1))
     return [traffic,cpu,float(np.mean(pred==y)),float(np.mean(pred[y==1]==1))]
 
@@ -54,11 +58,11 @@ def detection(seed):
         for t in range(3900,12500,1100):
             probe.net.add_fault(FaultEvent(t,t+int(rng.integers(100,900)),FaultType.LINK_DROP,('observer','leader')))
         return probe
-    samples,labels,_=stream(seed,'custom',guarded=True,plan=setup)
+    samples,labels,_,actual=stream(seed,'custom',guarded=True,plan=setup)
     raw=detector_series(samples,labels,seed)['Online']
     flags=list(adaptive_fused_alarm(samples,checked_alarm(samples,sustained_alarm(samples,raw))))
     states=[diagnosis(a,s) for a,s in zip(flags,samples)]
-    truth=[s['down'] for s in samples][40:]
+    truth=[state == 1 for state in actual][40:]
     return [detector_metrics(truth,v[40:]) for v in (flags,[s=='suspected crash' for s in states])],states[40:].count('uncertain')/len(truth)
 
 

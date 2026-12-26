@@ -1,0 +1,22 @@
+{
+  "mode": "single_host_real_udp_smoke",
+  "physical_multi_machine_claim": false,
+  "run_id": "socket-smoke-20261225T175212Z",
+  "leader": "node3",
+  "term": 1,
+  "committed_index": 0,
+  "restart_node": "node1",
+  "boot_before": 1,
+  "boot_after": 2,
+  "restart_observed_leader": "node3",
+  "checks": {
+    "one_leader": true,
+    "log_committed": true,
+    "no_false_labels_before_fault": true,
+    "restart_self_labeled_crash": true,
+    "boot_id_incremented": true,
+    "rejoined_cluster": true,
+    "evidence_validation_passed": true
+  },
+  "evidence_directory": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\results\\experiments\\native_pilot\\c18c1449084641ac907804a80989bbc1\\runs\\socket-smoke-20261225T175212Z"
+}

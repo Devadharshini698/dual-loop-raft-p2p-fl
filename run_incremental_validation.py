@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from run_raft_fl_independent import Trial,POLICIES
 from src.core.types import FaultEvent,FaultType,Role
+from src.core.streams import generator
 from src.fl.p2p_fl_task import flower_runtime_status
 from run_matched_study import ROOT,save,interval
 
@@ -16,15 +17,16 @@ class NewTrial(Trial):
     def __init__(self,seed,case,policy,mode,incremental):
         super().__init__(seed,case,policy,mode,incremental)
         self.replica_mode=incremental
-        self.rng_fault=np.random.default_rng(seed+993)
+        self.rng_fault=generator(seed,"fault_schedule")
+        profile_rng=generator(seed,"incremental_links")
         self.observed_terms={}
         self.round_interrupted=[]
         self.fault_targets=[]
         for a in self.ids:
             for b in self.ids:
                 if a!=b:
-                    self.net.set_link(a,b,mean_ms=float(self.rng_fault.uniform(12,33)),
-                                      sigma_ms=float(self.rng_fault.uniform(4,12)),loss_ratio=.012)
+                    self.net.set_link(a,b,mean_ms=float(profile_rng.uniform(12,33)),
+                                      sigma_ms=float(profile_rng.uniform(4,12)),loss_ratio=.012)
 
     def fault(self,now,second=False):
         leader=self.leader()
@@ -78,12 +80,12 @@ class NewTrial(Trial):
             else:
                 if now>=900 and not first:first=self.fault(now)
                 if now>=1550 and not second:second=self.fault(now,True)
-            if now%50==0:self.evidence(now)
-            if now>=750 and now%50==0:self.dispatch(now)
+            if now%50==0 and self.observer not in self.net.crashed:self.evidence(now)
+            if now>=750 and now%50==0 and self.observer not in self.net.crashed:self.dispatch(now)
             if now in (750,1250,1750,2250,2750):self.exchange_encoder(leader,now)
         row=self.result()
         row.update(incremental=self.replica_mode, fault_targets=self.fault_targets,
-                   interrupted=self.round_interrupted, raft_bytes=self.net.categories.get('raft',0)-self.base_bytes)
+                   interrupted=self.round_interrupted, raft_bytes=self.net.categories.get('raft',0)-self.base_categories.get('raft',0))
         return row
 
 
@@ -112,9 +114,9 @@ def run():
     assert flower_runtime_status()['backend']=='flower'
     rows=[]
     seeds=list(range(480100,480120))
-    # Each seed is independent; progress files make the sweep resumable.
+    # Keep seed results in the unique directory for this invocation.
     directory=ROOT/'incremental_seed_rows'
-    directory.mkdir(exist_ok=True)
+    directory.mkdir(parents=True, exist_ok=True)
     todo=[s for s in seeds if not (directory/f'{s}.json').exists()]
     if todo:
         with ProcessPoolExecutor(max_workers=4) as pool:
@@ -123,7 +125,7 @@ def run():
             for job in as_completed(jobs):
                 seed=jobs[job]
                 result=job.result()
-                (directory/f'{seed}.json').write_text(json.dumps(result,allow_nan=False),encoding='utf8')
+                save(str(directory.name) + f'/{seed}.json', result)
                 print('finished seed',seed,flush=True)
     for seed in seeds:
         rows.extend(json.loads((directory/f'{seed}.json').read_text()))

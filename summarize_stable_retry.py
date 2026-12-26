@@ -1,8 +1,11 @@
+from experiment_artifacts import run_directory, study_metadata, sidecar
+from pathlib import Path
+import sys
 """Summarize all policy, encoder and coalescing configurations."""
 import csv
 import json
 from statistics import mean
-from run_matched_study import ROOT
+
 from run_incremental_validation import POLICIES,MODES,CASES
 
 
@@ -19,19 +22,23 @@ def summarize(rows):
                     row[k] = sum(r[k] for r in valid)
                 row.update(loss_elections=sum(r['attempts'] for r in loss),
                            loss_handovers=sum(r['leaders'] for r in loss),
-                           bytes=mean(r['total_bytes'] for r in valid),
-                           accuracy=mean(r['accuracy'] for r in valid))
+                           bytes=mean(r['total_bytes'] for r in valid) if valid else None,
+                           accuracy=mean(r['accuracy'] for r in valid) if valid else None)
                 output.append(row)
     return output
 
 
 if __name__=='__main__':
+    ROOT = Path(sys.argv[1]) if len(sys.argv)>1 else Path('results/legacy/pre-integrity/matched')
     rows = json.loads((ROOT/'stable_retry_factorial.json').read_text())
     summary = summarize(rows)
-    with (ROOT/'stable_retry_summary.csv').open('w',newline='',encoding='utf8') as f:
+    output = run_directory('summaries') / 'stable_retry_summary.csv'
+    with output.open('x',newline='',encoding='utf8') as f:
         writer=csv.DictWriter(f,fieldnames=list(summary[0]))
         writer.writeheader()
         writer.writerows(summary)
+    sidecar(output, study_metadata(output.name, rows, str(ROOT)))
+    print(output)
     for r in summary:
         if r['encoder']=='original' or r['policy']=='adaptive':
             print(r)

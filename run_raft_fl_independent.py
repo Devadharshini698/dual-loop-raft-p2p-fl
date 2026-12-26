@@ -4,6 +4,7 @@ import json
 import numpy as np
 from src.core.clock_network import VirtualClock
 from src.core.raft_node import RaftNode
+from src.core.streams import generator, stream_seed
 from src.core.types import Message,MessageType,Role,FaultType,FaultEvent
 from src.recovery_trace import CountedNetwork
 from src.fl.p2p_fl_task import P2PFLTask,make_non_iid_shards,flower_runtime_status
@@ -12,7 +13,8 @@ from src.ml.features import TelemetryExtractor
 from src.ml.confidence_alarm import ConfidenceAlarm
 from src.ml.compact_encoder import pack,unpack,pack_exact,unpack_exact
 from src.fl.planner_gate import SafeRaftPlanner
-from src.evaluation import failure_data,fit_model
+from src.evaluation import fit_model
+from src.evaluation_protocol import protocol_training
 from src.partition_guard import AlternateProbe
 from run_flower_network_validation import raw,restore
 from run_matched_study import save,interval
@@ -32,9 +34,11 @@ class Meter(CountedNetwork):
         n=len(json.dumps(dict(sender=msg.sender_id,receiver=msg.receiver_id,term=msg.term,
             kind=msg.msg_type.name,boot=msg.boot_id,index=msg.log_index,log_term=msg.log_term,
             heard=msg.peer_heard_map,payload=msg.payload),separators=(',',':')).encode())+28
-        self.bytes+=n
-        self.categories[category]=self.categories.get(category,0)+n
-        return super().send(msg)
+        sent = super().send(msg)
+        if self.records[-1].transmitted:
+            self.bytes+=n
+            self.categories[category]=self.categories.get(category,0)+n
+        return sent
 
 
 class Alarm:
@@ -83,14 +87,14 @@ class Trial:
         self.clock=VirtualClock()
         self.net=Meter(self.clock,seed)
         self.ids=[str(i) for i in range(5)]
-        rng=np.random.default_rng(seed)
+        rng=generator(seed,"link_profiles")
         for a in self.ids:
             for b in self.ids:
                 if a!=b:self.net.set_link(a,b,float(rng.uniform(9,25)),4,.008)
         self.nodes={i:RaftNode(i,[j for j in self.ids if j!=i],self.clock,self.net,
-                              np.random.default_rng(seed*10+int(i)),heartbeat_interval_ms=40,incremental=incremental) for i in self.ids}
+                              generator(seed,"election",i),heartbeat_interval_ms=40,incremental=incremental) for i in self.ids}
         self.sessions={i:ReplicatedUpdates(n,self.task()) for i,n in self.nodes.items()}
-        self.model=fit_model(*failure_data(180,'A',seed+40000),seed,2)
+        self.model=fit_model(*protocol_training()[:2], stream_seed(seed,"training"), 2, protocol_training()[2])
         self.template=self.model.get_encoder_weights()
         self.hearts={}
         self.replies={}
@@ -101,6 +105,8 @@ class Trial:
         self.alarms_seen=[]
         self.transfers=[]
         self.leaders=[]
+        self.elected={}
+        self.probe_ids={}
         self.batch={}
         self.round_started={}
         self.round_finished={}
@@ -116,9 +122,14 @@ class Trial:
             self.reference.run_round()
         self.net.elections.clear()
         self.base_bytes=self.net.bytes
+        self.base_categories=self.net.categories.copy()
+        self.record_start=len(self.net.records)
+        self.net.election_times.clear()
+        self.elected.clear()
+        self.initial_leader=self.leader().node_id if self.leader() else None
 
     def task(self):
-        return P2PFLTask(*make_non_iid_shards(num_peers=4,samples_per_peer=24,seed=self.seed))
+        return P2PFLTask(*make_non_iid_shards(num_peers=4,samples_per_peer=24,seed=stream_seed(self.seed,"workload")))
 
     def receive(self,node,msg):
         if msg.payload.get('study_kind')=='client':
@@ -135,11 +146,21 @@ class Trial:
             w=restore(payload,self.template) if self.mode=='original' else (unpack_exact if self.mode=='lossless' else unpack)(payload)
             self.model.set_encoder_weights(w)
             return
-        if msg.msg_type in (MessageType.HEARTBEAT,MessageType.MODEL_SYNC):
+        if msg.term >= node.current_term and msg.msg_type in (MessageType.HEARTBEAT,MessageType.MODEL_SYNC):
             self.hearts[node.node_id,msg.sender_id]=(self.clock.now_ms,msg.boot_id)
-        if msg.msg_type is MessageType.WITNESS_RESP:
-            self.replies[node.node_id,msg.sender_id,msg.payload.get('target')]=(self.clock.now_ms,msg.payload.get('last_heard',-1))
+        previous = (node.role, node.current_term)
         node.receive(msg)
+        if node.role is Role.LEADER and previous != (node.role, node.current_term):
+            if node.current_term in self.elected and self.elected[node.current_term][1] != node.node_id:
+                raise AssertionError("election safety violation")
+            self.elected[node.current_term] = (self.clock.now_ms,node.node_id)
+        if msg.msg_type is MessageType.WITNESS_RESP:
+            target = msg.payload.get('target')
+            current = node.probes.replies.get(target, {})
+            key = (node.node_id,msg.sender_id,target)
+            if (msg.payload.get("probe_id") == self.probe_ids.get((node.node_id,target))
+                    and msg.sender_id in current and key not in self.replies):
+                self.replies[node.node_id,msg.sender_id,target] = (self.clock.now_ms,current[msg.sender_id])
 
     def probe_for(self,target):
         if target not in self.probes:
@@ -184,7 +205,6 @@ class Trial:
 
     def evidence(self,now):
         node=self.nodes[self.observer]
-        if self.observer in self.net.crashed:return
         if node.leader_id is not None and node.leader_id!=node.node_id:
             self.target=node.leader_id
         target=self.target
@@ -193,11 +213,14 @@ class Trial:
         fresh=now-seen<=80
         if not fresh and now-self.last_witness.get(target,-1000)>=100:
             node.query_witnesses(target)
+            self.probe_ids[node.node_id,target] = node.probes.number
+            self.replies = {k:v for k,v in self.replies.items() if (k[0],k[2]) != (node.node_id,target)}
             self.last_witness[target]=now
             self.probe_for(target).request(now)
         probe=self.probe_for(target)
         reports=[heard for (obs,peer,t),(at,heard) in self.replies.items()
-                 if obs==self.observer and t==target and now-at<=120]
+                 if obs==self.observer and t==target and now-at<=120
+                 and peer in node.probes.replies.get(target,{})]
         alive=sum(now-heard<=100 for heard in reports)
         confirmed=now-probe.confirmed<=50
         vector=self.alarms.setdefault(target,(Alarm(self.policy),TelemetryExtractor(heartbeat_interval_ms=40)))
@@ -215,7 +238,6 @@ class Trial:
 
     def dispatch(self,now):
         node=self.nodes[self.observer]
-        if self.observer in self.net.crashed:return
         session=self.sessions[self.observer]
         session.sync()
         book=session.book
@@ -257,36 +279,52 @@ class Trial:
             leader=self.inspect(now)
             if now>=900 and not first:first=self.fault(now)
             if now>=1500 and not second:second=self.fault(now,True)
-            if now%50==0:self.evidence(now)
-            if now>=750 and now%50==0:self.dispatch(now)
+            if now%50==0 and self.observer not in self.net.crashed:self.evidence(now)
+            if now>=750 and now%50==0 and self.observer not in self.net.crashed:self.dispatch(now)
             if now in (750,1250,1750,2250,2750):self.exchange_encoder(leader,now)
         return self.result()
 
     def result(self):
         from src.fl.update_receipts import model_version
+        episodes = []
+        for target,a,b in sorted(self.events):
+            if episodes and episodes[-1][0] == target and episodes[-1][2] >= a:
+                episodes[-1] = (target,episodes[-1][1],max(b,episodes[-1][2]))
+            else:
+                episodes.append((target,a,b))
+        episodes.sort(key=lambda entry: entry[1])
         hits=[next((t-a for n,t in self.alarms_seen if n==target and a<=t<b),None)
-              for target,a,b in self.events]
+              for target,a,b in episodes]
         final=max((s.book for s in self.sessions.values()),key=lambda b:b.round_id)
         completed=final.round_id-1
         exact=completed==3 and final.version==model_version(self.reference.parameters)
         assert completed<=3 and final.applied_count<=12
-        failovers=[next((t-a for t,term,n in self.leaders if n!=target and a<=t<b),None)
-                   for target,a,b in self.events]
+        elected = sorted((time,term,leader) for term,(time,leader) in self.elected.items())
+        failovers=[next((t-a for t,term,n in elected if n!=target and a<=t<b),None)
+                   for target,a,b in episodes]
         false_ticks=[(n,t) for n,t in self.alarms_seen
                      if not any(n==x and a<=t<b for x,a,b in self.events)]
         false_episodes=sum(i==0 or n!=false_ticks[i-1][0] or t-false_ticks[i-1][1]>50
                            for i,(n,t) in enumerate(false_ticks))
         alternate=sum(len(p.net.records) for p in self.probes.values())
-        return dict(seed=self.seed,case=self.case,policy=self.policy,mode=self.mode,crashes=len(hits),
+        return dict(seed=self.seed,case=self.case,policy=self.policy,mode=self.mode,
+                    schedule="dynamic_current_leader",
+                    injected_faults=[dict(start=f.start_time,end=f.end_time,kind=f.fault_type.name,
+                                          targets=f.target_nodes,params=f.params) for f in self.net.faults],
+                    network=self.net.accounting(self.record_start),
+                    fault_events=self.events,crash_episodes=episodes,leader_events=elected,
+                    initial_leader=self.initial_leader,crashes=len(hits),
                     hits=sum(h is not None for h in hits),delays=[h for h in hits if h is not None],
-                    attempts=len(self.net.elections),leaders=len(self.leaders)-1,
+                    attempts=len(self.net.elections),leaders=len(elected),
+                    election_events=[(t,term,node) for (node,term),t in self.net.election_times.items()],
                     failovers=sum(t is not None for t in failovers),failover_delays=[t for t in failovers if t is not None],
                     false_episodes=false_episodes,
                     false_alarms=sum(not any(n==x and a<=t<b for x,a,b in self.events) for n,t in self.alarms_seen),
-                    completed=completed,exact=exact,accuracy=final.task.accuracy(),
-                    reference_accuracy=self.reference.accuracy(),round_finished=self.round_finished,
-                    traffic_bytes=self.net.bytes-self.base_bytes,encoder_bytes=self.net.categories.get('encoder',0),
-                    alternate_attempts=alternate,applied=final.applied_count)
+                    completed=completed,exact=exact,accuracy=final.task.test_accuracy(),
+                    reference_accuracy=self.reference.test_accuracy(),round_finished=self.round_finished,
+                    traffic_bytes=self.net.bytes-self.base_bytes,encoder_bytes=self.net.categories.get('encoder',0)-self.base_categories.get('encoder',0),
+                    alternate_attempts=alternate,applied=final.applied_count,
+                    alternate_network=[p.net.accounting() for p in self.probes.values()])
 
 
 def run():

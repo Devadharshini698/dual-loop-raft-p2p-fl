@@ -1,73 +1,201 @@
-"""Bounded executable model of Raft safety with advisory ML timeouts."""
-from __future__ import annotations
+"""Bounded Raft and application safety model with a replayable message slot."""
 from dataclasses import dataclass, replace
-from itertools import product
-from typing import Iterable
+from itertools import combinations
+
+PEERS = range(3)
+MAX_TERM = 2
+MAX_LOG = 2
+
 
 @dataclass(frozen=True, slots=True)
 class State:
-    terms: tuple[int, ...] = (0, 0, 0)
-    votes: tuple[int, ...] = (-1, -1, -1)
-    leaders: tuple[tuple[int, int], ...] = ()
-    logs: tuple[tuple[int, ...], ...] = ((), (), ())
-    committed: tuple[int, ...] = (-1, -1, -1)
+    terms: tuple = (0, 0, 0)
+    votes: tuple = (-1, -1, -1)
+    leaders: tuple = ()
+    active: tuple = (False, False, False)
+    up: tuple = (True, True, True)
+    logs: tuple = ((), (), ())
+    committed: tuple = (0, 0, 0)
+    certified: tuple = ()
+    applied: tuple = (0, 0, 0)
+    receipts: tuple = (0, 0, 0)
+    versions: tuple = (0, 0, 0)
+    pending: tuple = (False, False, False)
+    message: tuple = ()
+    advice: bool = False
 
-def elect(state: State, candidate: int, term: int, timeout: int) -> State | None:
-    """Timeout is deliberately ignored by the Raft voting transition."""
-    if term <= state.terms[candidate] or timeout < 1:
+
+def put(values, index, value):
+    return values[:index] + (value,) + values[index + 1:]
+
+
+def freshness(log):
+    return (log[-1][0] if log else 0, len(log))
+
+
+def elect(state, candidate, term, timeout, quorum=None):
+    """Collapse exchange of granted votes into a single election event."""
+    if not state.up[candidate] or not state.terms[candidate] < term <= MAX_TERM:
         return None
-    grantors = tuple(node for node in range(3)
-                     if state.terms[node] <= term and state.votes[node] in (-1, candidate))
-    if len(grantors) < 2:
+    eligible = tuple(i for i in PEERS if state.up[i] and state.terms[i] <= term
+                     and (state.terms[i] < term or state.votes[i] in (-1, candidate))
+                     and freshness(state.logs[candidate]) >= freshness(state.logs[i]))
+    if quorum is None:
+        quorum = eligible
+    if (len(set(quorum)) < 2 or candidate not in quorum
+            or not set(quorum) <= set(eligible)):
         return None
-    terms, votes = list(state.terms), list(state.votes)
-    for node in grantors:
-        terms[node], votes[node] = term, candidate
-    return replace(state, terms=tuple(terms), votes=tuple(votes),
+    terms = tuple(term if i in quorum else state.terms[i] for i in PEERS)
+    votes = tuple(candidate if i in quorum else state.votes[i] for i in PEERS)
+    active = tuple(i == candidate if i in quorum else state.active[i] for i in PEERS)
+    return replace(state, terms=terms, votes=votes, active=active,
                    leaders=state.leaders + ((term, candidate),))
 
-def append_and_commit(state: State, leader: int, term: int) -> State | None:
-    if (term, leader) not in state.leaders:
+
+def deliver(state):
+    if not state.message:
         return None
-    entry = state.logs[leader] + (term,)
-    logs = list(state.logs)
-    followers = [node for node in range(3) if node != leader]
-    logs[leader], logs[followers[0]] = entry, entry
-    committed = list(state.committed)
-    committed[leader] = committed[followers[0]] = len(entry) - 1
-    return replace(state, logs=tuple(logs), committed=tuple(committed))
+    leader, peer, term, log, commit = state.message
+    if not state.up[peer] or term < state.terms[peer]:
+        return None
+    # The message models catch-up from a matching empty anchor. Retain a
+    # compatible suffix, as an older duplicate must not truncate it.
+    updated = log if state.logs[peer][:len(log)] != log else state.logs[peer]
+    return replace(state, logs=put(state.logs, peer, updated),
+                   terms=put(state.terms, peer, term),
+                   votes=put(state.votes, peer, -1 if term > state.terms[peer]
+                             else state.votes[peer]),
+                   active=put(state.active, peer, False),
+                   committed=put(state.committed, peer, max(commit, state.committed[peer])))
 
-def successors(state: State) -> Iterable[State]:
-    for candidate, timeout in product(range(3), (75, 150, 300, 500)):
-        elected = elect(state, candidate, max(state.terms) + 1, timeout)
-        if elected is not None:
-            yield elected
-            committed = append_and_commit(elected, candidate, max(elected.terms))
-            if committed is not None:
-                yield committed
 
-def invariants(state: State) -> dict[str, bool]:
-    leaders = {}
-    for term, node in state.leaders:
-        leaders.setdefault(term, set()).add(node)
-    committed_logs = [state.logs[i][:index + 1] for i, index in enumerate(state.committed)
-                      if index >= 0]
-    prefix = all(left[:min(len(left), len(right))] == right[:min(len(left), len(right))]
-                 for left in committed_logs for right in committed_logs)
-    return {"election_safety": all(len(nodes) <= 1 for nodes in leaders.values()),
-            "term_monotonicity": all(term >= 0 for term in state.terms),
-            "committed_log_prefix": prefix}
+def commit(state, leader):
+    log = state.logs[leader]
+    for index in range(len(log), state.committed[leader], -1):
+        prefix = log[:index]
+        if prefix[-1][0] != state.terms[leader]:
+            continue
+        if sum(candidate[:index] == prefix for candidate in state.logs) >= 2:
+            return replace(state, committed=put(state.committed, leader, index),
+                           certified=tuple(sorted(set(state.certified)
+                                                  | {(state.terms[leader], prefix)})))
+    return None
 
-def check(depth: int = 4) -> dict[str, object]:
-    frontier, seen = {State()}, {State()}
+
+def finish(state, peer):
+    index = state.applied[peer]
+    term, kind = state.logs[peer][index]
+    return replace(state, pending=put(state.pending, peer, False),
+                   applied=put(state.applied, peer, index + 1),
+                   receipts=put(state.receipts, peer, int(bool(state.receipts[peer]) or kind == 0)),
+                   versions=put(state.versions, peer, max(state.versions[peer], term)
+                                if kind == 1 else state.versions[peer]))
+
+
+def actions(state):
+    for i in PEERS:
+        if not state.up[i]:
+            yield "restart", replace(state, up=put(state.up, i, True))
+            continue
+        yield "crash", replace(state, up=put(state.up, i, False),
+                               active=put(state.active, i, False),
+                               pending=put(state.pending, i, False))
+        for term in range(state.terms[i] + 1, MAX_TERM + 1):
+            for quorum in combinations(PEERS, 2):
+                if elected := elect(state, i, term, 150, quorum):
+                    yield f"elect:{term}:{i}", elected
+        if state.active[i]:
+            yield from leader_actions(state, i)
+        if state.pending[i]:
+            yield "finish_apply", finish(state, i)
+        elif state.applied[i] < state.committed[i]:
+            yield "begin_apply", replace(state, pending=put(state.pending, i, True))
+    if delivered := deliver(state):
+        yield "deliver", delivered
+    yield "advice", replace(state, advice=not state.advice)
+
+
+def leader_actions(state, leader):
+    log, term = state.logs[leader], state.terms[leader]
+    if len(log) < MAX_LOG:
+        for kind in (0, 1):
+            yield "append", replace(state, logs=put(state.logs, leader, log + ((term, kind),)))
+    for peer in PEERS:
+        if peer != leader:
+            yield "send", replace(state, message=(leader, peer, term, log, state.committed[leader]))
+    if committed := commit(state, leader):
+        yield "commit", committed
+
+
+def invariants(state):
+    prefixes = [log[:index] for log, index in zip(state.logs, state.committed)]
+    matching = all(left[:i + 1] == right[:i + 1]
+                   for left, right in combinations(state.logs, 2)
+                   for i, (a, b) in enumerate(zip(left, right)) if a[0] == b[0])
+    applied = [log[:index] for log, index in zip(state.logs, state.applied)]
+    return {
+        "election_safety": len({term for term, _ in state.leaders}) == len(state.leaders),
+        "log_matching": matching,
+        "committed_log_prefix": all(a[:min(len(a), len(b))] == b[:min(len(a), len(b))]
+                                    for a, b in combinations(prefixes, 2)),
+        "commit_bounds": all(0 <= applied <= committed <= len(log)
+                             for applied, committed, log in
+                             zip(state.applied, state.committed, state.logs)),
+        "at_most_once_fl": state.receipts == tuple(int(any(kind == 0 for _, kind in log))
+                                                  for log in applied),
+        "encoder_version": state.versions == tuple(max((t for t, kind in log if kind == 1), default=0)
+                                                   for log in applied),
+    }
+
+
+def transition_checks(before, after, action):
+    old_prefixes = [log[:index] for log, index in zip(before.logs, before.committed)]
+    durable = ("terms", "votes", "logs", "committed", "applied", "receipts", "versions")
+    elections = after.leaders[len(before.leaders):]
+    return {
+        "term_monotonicity": all(a <= b for a, b in zip(before.terms, after.terms)),
+        "vote_once_per_term": all(t != u or a == -1 or a == b for t, u, a, b in
+                                  zip(before.terms, after.terms, before.votes, after.votes)),
+        "leader_completeness": all(after.logs[peer][:len(prefix)] == prefix
+                                   for term, peer in elections
+                                   for committed_term, prefix in before.certified
+                                   if committed_term < term),
+        "committed_prefix_persists": all(log[:len(prefix)] == prefix for prefix, log
+                                         in zip(old_prefixes, after.logs)),
+        "leader_append_only": all(not active or not after.active[i]
+                                  or before.terms[i] != after.terms[i]
+                                  or after.logs[i][:len(log)] == log
+                                  for i, (active, log) in enumerate(zip(before.active, before.logs))),
+        "durable_restart": action not in ("crash", "restart") or all(
+            getattr(before, key) == getattr(after, key) for key in durable),
+        "advisory_only": action != "advice" or replace(after, advice=before.advice) == before,
+    }
+
+
+def check(depth=7):
+    initial = State()
+    frontier, seen = {initial}, {initial}
+    failures, counts, layers = [], {}, [1]
     for _ in range(depth):
-        frontier = {child for state in frontier for child in successors(state) if child not in seen}
-        seen.update(frontier)
-    failures = [(state, name) for state in seen for name, valid in invariants(state).items() if not valid]
-    return {"passed": not failures, "states_checked": len(seen),
-            "depth": depth, "invariants": tuple(invariants(State())), "failures": failures}
+        next_layer = set()
+        for state in frontier:
+            for action, target in actions(state):
+                name = action.split(":")[0]
+                counts[name] = counts.get(name, 0) + 1
+                checks = invariants(target) | transition_checks(state, target, action)
+                failures.extend((action, name, state, target) for name, valid in checks.items()
+                                if not valid)
+                if target not in seen:
+                    next_layer.add(target)
+        seen.update(next_layer)
+        frontier = next_layer
+        layers.append(len(frontier))
+    return {"passed": not failures, "states_checked": len(seen), "layers": layers,
+            "depth": depth, "actions": counts, "failures": failures[:5],
+            "invariants": tuple(invariants(initial) | transition_checks(initial, initial, ""))}
+
 
 if __name__ == "__main__":
     report = check()
-    print({key: value for key, value in report.items() if key != "failures"})
+    print(report)
     raise SystemExit(0 if report["passed"] else 1)

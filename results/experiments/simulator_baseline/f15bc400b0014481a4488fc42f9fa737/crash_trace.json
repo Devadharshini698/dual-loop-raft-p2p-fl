@@ -1,0 +1,4896 @@
+{
+  "training_truth": {
+    "0": 326,
+    "1": 120,
+    "2": 1135
+  },
+  "training_labels": {
+    "0": 971,
+    "1": 120,
+    "2": 490
+  },
+  "traces": [
+    {
+      "scenario": "restart",
+      "start": 4090.0,
+      "end": 4790.0,
+      "label": 1,
+      "truth": 1,
+      "probs": [
+        0.5320878406643793,
+        0.4531308258231285,
+        0.014781333512492192
+      ],
+      "features": [
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.05,
+        0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "confidence": 1.0,
+      "events": [
+        {
+          "start": 4000,
+          "end": 4650,
+          "type": "NODE_CRASH",
+          "targets": [
+            "leader"
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "time": 3990,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 3,
+          "received": true,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4090,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4190,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.1,
+            0.1,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4290,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.15,
+            0.15,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4390,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4490,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.25,
+            0.25,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4590,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4690,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.35,
+            0.35,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4790,
+          "seen": 4710.0,
+          "replies": 3,
+          "alive": 3,
+          "received": true,
+          "vector": [
+            0.7692307692307692,
+            1.0,
+            0.0,
+            0.0,
+            0.35,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 3900.0,
+          "delivery_at": 3910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 3900.0,
+          "delivery_at": 3910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 3900.0,
+          "delivery_at": 3910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 3900.0,
+          "delivery_at": 3910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 3955.0,
+          "delivery_at": 3965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 3955.0,
+          "delivery_at": 3965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 3955.0,
+          "delivery_at": 3965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4055.0,
+          "delivery_at": 4065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4055.0,
+          "delivery_at": 4065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4055.0,
+          "delivery_at": 4065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4155.0,
+          "delivery_at": 4165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4155.0,
+          "delivery_at": 4165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4155.0,
+          "delivery_at": 4165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4255.0,
+          "delivery_at": 4265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4255.0,
+          "delivery_at": 4265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4255.0,
+          "delivery_at": 4265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4355.0,
+          "delivery_at": 4365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4355.0,
+          "delivery_at": 4365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4355.0,
+          "delivery_at": 4365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4455.0,
+          "delivery_at": 4465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4455.0,
+          "delivery_at": 4465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4455.0,
+          "delivery_at": 4465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4555.0,
+          "delivery_at": 4565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4555.0,
+          "delivery_at": 4565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4555.0,
+          "delivery_at": 4565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4655.0,
+          "delivery_at": 4665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4655.0,
+          "delivery_at": 4665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4655.0,
+          "delivery_at": 4665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4700.0,
+          "delivery_at": 4710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4700.0,
+          "delivery_at": 4710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4700.0,
+          "delivery_at": 4710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4700.0,
+          "delivery_at": 4710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4755.0,
+          "delivery_at": 4765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4755.0,
+          "delivery_at": 4765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4755.0,
+          "delivery_at": 4765.0,
+          "dropped": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "scenario": "restart",
+      "start": 7090.0,
+      "end": 7790.0,
+      "label": 1,
+      "truth": 1,
+      "probs": [
+        0.5320878406643793,
+        0.4531308258231285,
+        0.014781333512492192
+      ],
+      "features": [
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.05,
+        0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "confidence": 1.0,
+      "events": [
+        {
+          "start": 7000,
+          "end": 7650,
+          "type": "NODE_CRASH",
+          "targets": [
+            "leader"
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "time": 6990,
+          "seen": 6910.0,
+          "replies": 3,
+          "alive": 3,
+          "received": true,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "time": 7090,
+          "seen": 6910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 7190,
+          "seen": 6910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.1,
+            0.1,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 7290,
+          "seen": 6910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.15,
+            0.15,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 7390,
+          "seen": 6910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 7490,
+          "seen": 6910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.25,
+            0.25,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 7590,
+          "seen": 6910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 7690,
+          "seen": 6910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.35,
+            0.35,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 7790,
+          "seen": 7710.0,
+          "replies": 3,
+          "alive": 3,
+          "received": true,
+          "vector": [
+            0.7692307692307692,
+            1.0,
+            0.0,
+            0.0,
+            0.35,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 6900.0,
+          "delivery_at": 6910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 6900.0,
+          "delivery_at": 6910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 6900.0,
+          "delivery_at": 6910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 6900.0,
+          "delivery_at": 6910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 6955.0,
+          "delivery_at": 6965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 6955.0,
+          "delivery_at": 6965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 6955.0,
+          "delivery_at": 6965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 7000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 7000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 7000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 7000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 7055.0,
+          "delivery_at": 7065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 7055.0,
+          "delivery_at": 7065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 7055.0,
+          "delivery_at": 7065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 7100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 7100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 7100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 7100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 7155.0,
+          "delivery_at": 7165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 7155.0,
+          "delivery_at": 7165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 7155.0,
+          "delivery_at": 7165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 7200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 7200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 7200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 7200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 7255.0,
+          "delivery_at": 7265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 7255.0,
+          "delivery_at": 7265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 7255.0,
+          "delivery_at": 7265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 7300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 7300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 7300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 7300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 7355.0,
+          "delivery_at": 7365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 7355.0,
+          "delivery_at": 7365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 7355.0,
+          "delivery_at": 7365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 7400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 7400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 7400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 7400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 7455.0,
+          "delivery_at": 7465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 7455.0,
+          "delivery_at": 7465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 7455.0,
+          "delivery_at": 7465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 7500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 7500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 7500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 7500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 7555.0,
+          "delivery_at": 7565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 7555.0,
+          "delivery_at": 7565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 7555.0,
+          "delivery_at": 7565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 7600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 7600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 7600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 7600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 7655.0,
+          "delivery_at": 7665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 7655.0,
+          "delivery_at": 7665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 7655.0,
+          "delivery_at": 7665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 7700.0,
+          "delivery_at": 7710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 7700.0,
+          "delivery_at": 7710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 7700.0,
+          "delivery_at": 7710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 7700.0,
+          "delivery_at": 7710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 7755.0,
+          "delivery_at": 7765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 7755.0,
+          "delivery_at": 7765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 7755.0,
+          "delivery_at": 7765.0,
+          "dropped": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "scenario": "restart",
+      "start": 10090.0,
+      "end": 10790.0,
+      "label": 1,
+      "truth": 1,
+      "probs": [
+        0.5320878406643793,
+        0.4531308258231285,
+        0.014781333512492192
+      ],
+      "features": [
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.05,
+        0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "confidence": 1.0,
+      "events": [
+        {
+          "start": 10000,
+          "end": 10650,
+          "type": "NODE_CRASH",
+          "targets": [
+            "leader"
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "time": 9990,
+          "seen": 9910.0,
+          "replies": 3,
+          "alive": 3,
+          "received": true,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "time": 10090,
+          "seen": 9910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 10190,
+          "seen": 9910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.1,
+            0.1,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 10290,
+          "seen": 9910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.15,
+            0.15,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 10390,
+          "seen": 9910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 10490,
+          "seen": 9910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.25,
+            0.25,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 10590,
+          "seen": 9910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 10690,
+          "seen": 9910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.35,
+            0.35,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 10790,
+          "seen": 10710.0,
+          "replies": 3,
+          "alive": 3,
+          "received": true,
+          "vector": [
+            0.7692307692307692,
+            1.0,
+            0.0,
+            0.0,
+            0.35,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 9900.0,
+          "delivery_at": 9910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 9900.0,
+          "delivery_at": 9910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 9900.0,
+          "delivery_at": 9910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 9900.0,
+          "delivery_at": 9910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 9955.0,
+          "delivery_at": 9965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 9955.0,
+          "delivery_at": 9965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 9955.0,
+          "delivery_at": 9965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 10000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 10000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 10000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 10000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 10055.0,
+          "delivery_at": 10065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 10055.0,
+          "delivery_at": 10065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 10055.0,
+          "delivery_at": 10065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 10100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 10100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 10100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 10100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 10155.0,
+          "delivery_at": 10165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 10155.0,
+          "delivery_at": 10165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 10155.0,
+          "delivery_at": 10165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 10200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 10200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 10200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 10200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 10255.0,
+          "delivery_at": 10265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 10255.0,
+          "delivery_at": 10265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 10255.0,
+          "delivery_at": 10265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 10300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 10300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 10300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 10300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 10355.0,
+          "delivery_at": 10365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 10355.0,
+          "delivery_at": 10365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 10355.0,
+          "delivery_at": 10365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 10400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 10400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 10400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 10400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 10455.0,
+          "delivery_at": 10465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 10455.0,
+          "delivery_at": 10465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 10455.0,
+          "delivery_at": 10465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 10500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 10500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 10500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 10500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 10555.0,
+          "delivery_at": 10565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 10555.0,
+          "delivery_at": 10565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 10555.0,
+          "delivery_at": 10565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 10600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 10600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 10600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 10600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 10655.0,
+          "delivery_at": 10665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 10655.0,
+          "delivery_at": 10665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 10655.0,
+          "delivery_at": 10665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 10700.0,
+          "delivery_at": 10710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 10700.0,
+          "delivery_at": 10710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 10700.0,
+          "delivery_at": 10710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 10700.0,
+          "delivery_at": 10710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 10755.0,
+          "delivery_at": 10765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 10755.0,
+          "delivery_at": 10765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 10755.0,
+          "delivery_at": 10765.0,
+          "dropped": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "scenario": "restart",
+      "start": 13090.0,
+      "end": 13790.0,
+      "label": 1,
+      "truth": 1,
+      "probs": [
+        0.5320878406643793,
+        0.4531308258231285,
+        0.014781333512492192
+      ],
+      "features": [
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.05,
+        0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "confidence": 1.0,
+      "events": [
+        {
+          "start": 13000,
+          "end": 13650,
+          "type": "NODE_CRASH",
+          "targets": [
+            "leader"
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "time": 12990,
+          "seen": 12910.0,
+          "replies": 3,
+          "alive": 3,
+          "received": true,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "time": 13090,
+          "seen": 12910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 13190,
+          "seen": 12910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.1,
+            0.1,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 13290,
+          "seen": 12910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.15,
+            0.15,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 13390,
+          "seen": 12910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 13490,
+          "seen": 12910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.25,
+            0.25,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 13590,
+          "seen": 12910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 13690,
+          "seen": 12910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.35,
+            0.35,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 13790,
+          "seen": 13710.0,
+          "replies": 3,
+          "alive": 3,
+          "received": true,
+          "vector": [
+            0.7692307692307692,
+            1.0,
+            0.0,
+            0.0,
+            0.35,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 12900.0,
+          "delivery_at": 12910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 12900.0,
+          "delivery_at": 12910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 12900.0,
+          "delivery_at": 12910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 12900.0,
+          "delivery_at": 12910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 12955.0,
+          "delivery_at": 12965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 12955.0,
+          "delivery_at": 12965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 12955.0,
+          "delivery_at": 12965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 13000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 13000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 13000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 13000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 13055.0,
+          "delivery_at": 13065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 13055.0,
+          "delivery_at": 13065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 13055.0,
+          "delivery_at": 13065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 13100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 13100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 13100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 13100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 13155.0,
+          "delivery_at": 13165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 13155.0,
+          "delivery_at": 13165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 13155.0,
+          "delivery_at": 13165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 13200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 13200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 13200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 13200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 13255.0,
+          "delivery_at": 13265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 13255.0,
+          "delivery_at": 13265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 13255.0,
+          "delivery_at": 13265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 13300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 13300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 13300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 13300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 13355.0,
+          "delivery_at": 13365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 13355.0,
+          "delivery_at": 13365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 13355.0,
+          "delivery_at": 13365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 13400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 13400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 13400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 13400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 13455.0,
+          "delivery_at": 13465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 13455.0,
+          "delivery_at": 13465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 13455.0,
+          "delivery_at": 13465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 13500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 13500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 13500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 13500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 13555.0,
+          "delivery_at": 13565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 13555.0,
+          "delivery_at": 13565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 13555.0,
+          "delivery_at": 13565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 13600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 13600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 13600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 13600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 13655.0,
+          "delivery_at": 13665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 13655.0,
+          "delivery_at": 13665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 13655.0,
+          "delivery_at": 13665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 13700.0,
+          "delivery_at": 13710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 13700.0,
+          "delivery_at": 13710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 13700.0,
+          "delivery_at": 13710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 13700.0,
+          "delivery_at": 13710.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 13755.0,
+          "delivery_at": 13765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 13755.0,
+          "delivery_at": 13765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 13755.0,
+          "delivery_at": 13765.0,
+          "dropped": false,
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "scenario": "crash",
+      "start": 4090.0,
+      "end": 6090.0,
+      "label": 1,
+      "truth": 1,
+      "probs": [
+        0.5320878406643793,
+        0.4531308258231285,
+        0.014781333512492192
+      ],
+      "features": [
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.05,
+        0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "confidence": 0.7,
+      "events": [
+        {
+          "start": 4000,
+          "end": 16100,
+          "type": "NODE_CRASH",
+          "targets": [
+            "leader"
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "time": 3990,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 3,
+          "received": true,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4090,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4190,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.1,
+            0.1,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4290,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.15,
+            0.15,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4390,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4490,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.25,
+            0.25,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4590,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4690,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.35,
+            0.35,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4790,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.4,
+            0.4,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4890,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.45,
+            0.45,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 4990,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 5090,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.55,
+            0.55,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 5190,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.6,
+            0.6,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 5290,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.65,
+            0.65,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 5390,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.7,
+            0.7,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 5490,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 5590,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.8,
+            0.8,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 5690,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.85,
+            0.85,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 5790,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.9,
+            0.9,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 5890,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.95,
+            0.95,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 5990,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "time": 6090,
+          "seen": 3910.0,
+          "replies": 3,
+          "alive": 0,
+          "received": false,
+          "vector": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 3900.0,
+          "delivery_at": 3910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 3900.0,
+          "delivery_at": 3910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 3900.0,
+          "delivery_at": 3910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 3900.0,
+          "delivery_at": 3910.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 3955.0,
+          "delivery_at": 3965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 3955.0,
+          "delivery_at": 3965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 3955.0,
+          "delivery_at": 3965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4055.0,
+          "delivery_at": 4065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4055.0,
+          "delivery_at": 4065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4055.0,
+          "delivery_at": 4065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4155.0,
+          "delivery_at": 4165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4155.0,
+          "delivery_at": 4165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4155.0,
+          "delivery_at": 4165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4255.0,
+          "delivery_at": 4265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4255.0,
+          "delivery_at": 4265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4255.0,
+          "delivery_at": 4265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4355.0,
+          "delivery_at": 4365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4355.0,
+          "delivery_at": 4365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4355.0,
+          "delivery_at": 4365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4455.0,
+          "delivery_at": 4465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4455.0,
+          "delivery_at": 4465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4455.0,
+          "delivery_at": 4465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4555.0,
+          "delivery_at": 4565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4555.0,
+          "delivery_at": 4565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4555.0,
+          "delivery_at": 4565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4655.0,
+          "delivery_at": 4665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4655.0,
+          "delivery_at": 4665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4655.0,
+          "delivery_at": 4665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4700.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4700.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4700.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4700.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4755.0,
+          "delivery_at": 4765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4755.0,
+          "delivery_at": 4765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4755.0,
+          "delivery_at": 4765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4800.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4800.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4800.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4800.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4855.0,
+          "delivery_at": 4865.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4855.0,
+          "delivery_at": 4865.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4855.0,
+          "delivery_at": 4865.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 4900.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 4900.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 4900.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 4900.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 4955.0,
+          "delivery_at": 4965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 4955.0,
+          "delivery_at": 4965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 4955.0,
+          "delivery_at": 4965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 5000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 5000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 5000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 5000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 5055.0,
+          "delivery_at": 5065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 5055.0,
+          "delivery_at": 5065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 5055.0,
+          "delivery_at": 5065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 5100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 5100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 5100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 5100.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 5155.0,
+          "delivery_at": 5165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 5155.0,
+          "delivery_at": 5165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 5155.0,
+          "delivery_at": 5165.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 5200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 5200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 5200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 5200.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 5255.0,
+          "delivery_at": 5265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 5255.0,
+          "delivery_at": 5265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 5255.0,
+          "delivery_at": 5265.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 5300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 5300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 5300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 5300.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 5355.0,
+          "delivery_at": 5365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 5355.0,
+          "delivery_at": 5365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 5355.0,
+          "delivery_at": 5365.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 5400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 5400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 5400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 5400.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 5455.0,
+          "delivery_at": 5465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 5455.0,
+          "delivery_at": 5465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 5455.0,
+          "delivery_at": 5465.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 5500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 5500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 5500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 5500.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 5555.0,
+          "delivery_at": 5565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 5555.0,
+          "delivery_at": 5565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 5555.0,
+          "delivery_at": 5565.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 5600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 5600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 5600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 5600.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 5655.0,
+          "delivery_at": 5665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 5655.0,
+          "delivery_at": 5665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 5655.0,
+          "delivery_at": 5665.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 5700.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 5700.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 5700.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 5700.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 5755.0,
+          "delivery_at": 5765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 5755.0,
+          "delivery_at": 5765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 5755.0,
+          "delivery_at": 5765.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 5800.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 5800.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 5800.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 5800.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 5855.0,
+          "delivery_at": 5865.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 5855.0,
+          "delivery_at": 5865.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 5855.0,
+          "delivery_at": 5865.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 5900.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 5900.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 5900.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 5900.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 5955.0,
+          "delivery_at": 5965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 5955.0,
+          "delivery_at": 5965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 5955.0,
+          "delivery_at": 5965.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "observer",
+          "sent_at": 6000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "a",
+          "sent_at": 6000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "b",
+          "sent_at": 6000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "leader",
+          "receiver_id": "c",
+          "sent_at": 6000.0,
+          "delivery_at": null,
+          "dropped": true,
+          "reason": "node_crashed"
+        },
+        {
+          "sender_id": "a",
+          "receiver_id": "observer",
+          "sent_at": 6055.0,
+          "delivery_at": 6065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "b",
+          "receiver_id": "observer",
+          "sent_at": 6055.0,
+          "delivery_at": 6065.0,
+          "dropped": false,
+          "reason": ""
+        },
+        {
+          "sender_id": "c",
+          "receiver_id": "observer",
+          "sent_at": 6055.0,
+          "delivery_at": 6065.0,
+          "dropped": false,
+          "reason": ""
+        }
+      ]
+    }
+  ],
+  "all_gaps": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ]
+  ]
+}

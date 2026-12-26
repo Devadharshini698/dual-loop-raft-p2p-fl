@@ -31,5 +31,10 @@ def summarize(root, interval='interval.json'):
 
 if __name__=='__main__':
     report={k:summarize(Path(v)) for k,v in zip(('local','manifest'),sys.argv[1:],strict=True)}
-    Path('results/matched/native_profile.json').write_text(json.dumps(report,indent=2))
+    from experiment_artifacts import run_directory, provenance, sidecar
+    path = run_directory("summaries") / "native_profile.json"
+    path.write_text(json.dumps(report,indent=2), encoding="utf8")
+    sidecar(path, provenance("native_profile", 42, {"inputs":sys.argv[1:]},
+                "Retained local process logs", "Recomputed profile and recovery data from input directories"))
+    print(path)
     print(report)

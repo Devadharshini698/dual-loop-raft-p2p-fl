@@ -73,9 +73,7 @@ class MissionControlSimulation:
             self.ledger: deque[LedgerEvent] = deque(maxlen=12)
             self.label_queue: list[dict[str, Any]] = []
             self.term, self.leader, self.encoder_version = 7, "node-1", 3
-            self.drift_score, self.recovery_sample = 0.03, 0
-            self.standard_elections = self.dual_elections = 0
-            self.standard_stall = self.dual_stall = 0
+            self.drift_score, self.recovery_sample = 0., 0
             self.handover_updates = 0
             self._milestones: set[str] = set()
             self._init_protocol_runtime()
@@ -101,7 +99,7 @@ class MissionControlSimulation:
         self.last_decision = planner.plan(np.array([.06, .03, .91]), True, .2, self.term)
         self.last_label = None
         self.error_history: deque[float] = deque(maxlen=64)
-        self.post_shift_accuracy = 1.0
+        self.post_shift_accuracy = None
 
     @staticmethod
     def _training_sample(rng: np.random.Generator, label: int, shifted: bool) -> np.ndarray:
@@ -184,7 +182,7 @@ class MissionControlSimulation:
 
     def _observe_records(self, records: list[Any], delivered: bool) -> None:
         target = next((item for item in records if item.receiver_id == "node-3"), None)
-        dropped = target is None or target.dropped
+        dropped = target is None or not target.delivered
         rtt = 0.0 if dropped else max(0.0, float(target.delivery_at - target.sent_at))
         lag = 80.0 if self.scenario == "drift" and self.tick_index >= 5 else 8.0
         self.features = self.telemetry.observe(
@@ -218,14 +216,11 @@ class MissionControlSimulation:
                                  known_boot_id=3, known_log_index=0)
         if self.tick_index >= 4:
             remaining = max(0, 2_000 - (self.tick_index - 4) * 50)
-            status = "resolved" if self.tick_index >= 11 else "pending"
+            status = "resolved" if self.tick_index >= 8 else "pending"
             self.label_queue = [{"peer": "node-3", "status": status,
                                  "remaining_ms": remaining, "boot_id": 3,
                                  "evidence": "Witness alive · same boot ID" if status == "resolved" else "Awaiting witnesses"}]
             self._once("freeze", "warn", "Peer 3 silence frozen", "Snapshot xₜ entered Horizon H queue")
-        if 6 <= self.tick_index < 11:
-            self.standard_elections = min(20, self.standard_elections + 4)
-            self.standard_stall = min(225, self.standard_stall + 45)
         if self.tick_index >= 8:
             if self.tick_index == 8:
                 self.last_label = self.labeler.observe_witness(
@@ -235,26 +230,23 @@ class MissionControlSimulation:
                     witness_alive=True, base_timeout=200)
             self._once("witness", "violet", "Witness probe confirms life", "Boot ID 3 unchanged")
         if self.tick_index >= 11:
-            self.dual_stall = 0
-            self._once("link", "success", "LINK_FAILURE · confidence 0.91", "Timeout 500 ms · provisional handover OFF")
+            confidence = self.last_label.confidence_weight
+            timeout = self.last_decision.timeout_ms
+            self._once("link", "success", f"LINK_FAILURE · confidence {confidence:.2f}",
+                       f"Timeout {timeout:.0f} ms · provisional handover OFF")
 
     def _drift_story(self) -> None:
-        phase = max(0, self.tick_index - 5)
-        self.drift_score = max(self.fast_engine.drift_score, float(
-            np.clip((phase / 5) if phase < 5 else 1 - (phase - 5) / 23, .03, 1)))
-        self.recovery_sample = min(23, max(0, phase))
+        self.drift_score = self.fast_engine.drift_score
+        self.recovery_sample = max(0, self.tick_index - 4)
         if self.tick_index >= 6:
             self._once("shift", "warn", "Regime B shift detected", "RTT, loss and local-health lag changed sharply")
-        if self.tick_index >= 10:
+        if self.fast_engine.drift_detected:
             self._once("adwin", "danger", "Fast-loop drift detector fired", "Learning rate boosted 3×")
         if self.tick_index >= 16:
             self.encoder_version = 4
             if self.tick_index == 16:
                 self._aggregate_encoders()
-            self._once("encoder", "violet", "Encoder v4 committed", "Trimmed mean rejected the extreme update")
-        if self.tick_index >= 28:
-            self._once("recovered", "success", "Local accuracy recovered", "Recovery completed within 23 samples")
-
+            self._once("encoder", "violet", "Illustrative encoder aggregation", "In-memory trimmed mean of scripted peer reports")
     def _leader_story(self) -> None:
         if self.tick_index == 4:
             self.labeler.suspect(self.clock.now_ms, "node-1", self.features,
@@ -263,8 +255,7 @@ class MissionControlSimulation:
                 np.array([.02, .95, .03]), True, .2, self.term)
             self.fl_task.run_round(False, self.gate.state, term=self.term)
         if self.tick_index >= 4:
-            self.standard_stall, self.dual_stall = 225, 135
-            self._once("crash", "danger", "Leader heartbeat stopped", "Node 1 crash confirmed by boot evidence")
+            self._once("crash", "danger", "Leader heartbeat stopped", "Scripted leader outage")
         if self.tick_index >= 7:
             if self.tick_index == 7:
                 self.last_label = self.labeler.observe_direct(
@@ -272,7 +263,8 @@ class MissionControlSimulation:
                 self.handover_updates = len(self.gate.state.buffered_updates)
                 self.fl_task.handover(self.gate.state, elected_term=8)
             self.term, self.leader = 8, "node-2"
-            self._once("handover", "success", "Five FL updates handed over", "Node 2 elected in term 8 · safety floor held")
+            self._once("handover", "success", f"{self.handover_updates} FL updates handed over",
+                       "Scripted leader change to node 2 in term 8")
         if self.tick_index >= 13:
             self.network.boot_ids["node-1"] = 5
             self._once("reboot", "info", "Node 1 rejoined", "Boot ID advanced 4 → 5")
@@ -305,11 +297,9 @@ class MissionControlSimulation:
         self.trimmed_peers = ["node-5"]
 
     def _append_timeline(self) -> None:
-        error = .08 + (.72 * self.drift_score if self.scenario == "drift" else 0)
-        accuracy = .96 - (.46 * self.drift_score if self.scenario == "drift" else 0)
-        self.timeline.append({"tick": self.tick_index, "error": round(error, 3),
-                              "drift": round(self.drift_score, 3),
-                              "accuracy": round(max(.5, accuracy), 3)})
+        self.timeline.append({"tick": self.tick_index, "error": round(self.error_history[-1], 3),
+                              "drift": round(self.fast_engine.drift_score, 3),
+                              "accuracy": self.post_shift_accuracy})
 
     def _event(self, tone: str, title: str, detail: str) -> None:
         self.ledger.appendleft(LedgerEvent(self.tick_index, tone, title, detail))
@@ -385,13 +375,12 @@ class MissionControlSimulation:
     def _planner_contract(self) -> dict[str, Any]:
         decision = self.last_decision
         return {"recommended_timeout_ms": int(round(decision.timeout_ms)),
-                "safety_floor_ms": self.demo["safe_planner"]["safety_floor_ms"], "provisional_leader_enabled":
+                "safety_floor_ms": self.gate.planner.safety_floor_ms,
+                "max_timeout_ms": self.gate.planner.max_timeout, "provisional_leader_enabled":
                 bool(decision.activate_provisional_leader),
                 "buffered_updates_count": len(self.gate.state.buffered_updates),
                 "handed_over_updates": self.handover_updates,
-                "fl_accuracy": round(self.fl_task.accuracy(), 3),
-                "spurious_elections": self.dual_elections, "spurious_handovers": 0,
-                "stall_duration_ms": self.dual_stall}
+                "fl_accuracy": round(self.fl_task.accuracy(), 3)}
 
     def _judge_checks(self) -> list[dict[str, str]]:
         return evaluate_checks(self.demo)
@@ -418,38 +407,29 @@ class MissionControlSimulation:
             "telemetry": telemetry,
             "self_labeler": self._labeler_contract(),
             "fast_loop": {"error_rate_history": list(self.error_history),
-                          "drift_detected": bool(self.fast_engine.drift_detected or self.drift_score >= .72),
+                          "drift_detected": bool(self.fast_engine.drift_detected),
                           "recovery_samples": self.recovery_sample,
-                          "post_shift_accuracy": round(self.post_shift_accuracy, 3),
+                          "post_shift_accuracy": self.post_shift_accuracy,
                           "class_probs": self._probabilities()},
             "slow_loop": {"encoder_version": self.encoder_version,
-                          "trimmed_peers": self.trimmed_peers,
-                          "cold_start_f1": self.demo["benchmarks"]["full_dual_loop_f1"]},
+                          "trimmed_peers": self.trimmed_peers},
             "planner_and_fl": self._planner_contract(),
         }
 
     def _standard_contract(self) -> dict[str, Any]:
-        bench = self.demo["benchmarks"]
-        spurious = 20 if self.scenario == "ambiguous" and self.tick_index >= 11 else self.standard_elections
         return {"nodes": self._protocol_nodes(self._standard_nodes()),
                 "links": self._protocol_links(self._links()),
-                "spurious_elections": self.standard_elections,
-                "spurious_elections_per_hour": bench["fixed_spurious_elections_per_hour"],
-                "spurious_handovers": spurious,
-                "stall_duration_ms": self.standard_stall,
                 "timeout_range_ms": [150, 300],
                 "provisional_leader_enabled": True}
 
     def snapshot(self) -> dict[str, Any]:
         with self._lock:
-            bench = self.demo["benchmarks"]
             ledger = [{"tick": event.tick, "timestamp_ms": event.tick * 50,
                        "tone": event.tone, "title": event.title, "detail": event.detail}
                       for event in self.ledger]
             dual, standard = self._dual_contract(), self._standard_contract()
-            standard_rate = bench["fixed_spurious_elections_per_hour"]
-            dual_rate = bench["dual_spurious_elections_per_hour"]
             return {
+                "mode": "illustrative_demo",
                 "scenario": self.scenario, "scenario_name": SCENARIOS[self.scenario],
                 "tick": self.tick_index, "virtual_ms": int(self.clock.now_ms),
                 "virtual_time_ms": int(self.clock.now_ms),
@@ -465,22 +445,10 @@ class MissionControlSimulation:
                 "label_queue": list(self.label_queue),
                 "ledger": ledger, "ledger_events": ledger,
                 "dual_loop": dual, "standard_raft": standard,
-                "arena": {
-                    "standard": {"spurious_handovers": bench["fixed_spurious_handovers"] if self.standard_elections >= 20 else self.standard_elections,
-                                 "spurious_per_hour": round(standard_rate), "stall_ms": self.standard_stall},
-                    "dual": {"spurious_handovers": bench["gated_spurious_handovers"], "spurious_per_hour": round(dual_rate),
-                             "stall_ms": self.dual_stall},
-                },
                 "handover_updates": self.handover_updates,
                 "judge_checks": self._judge_checks(), "model_footprint_bytes": self.fl_task.model_bytes,
-                "metrics": {"label_noise": bench["label_noise_rate"],
-                            "recovery_samples": bench["drift_recovery_samples"],
-                            "cold_start_f1": bench["full_dual_loop_f1"],
-                            "safety_floor_ms": self.demo["safe_planner"]["safety_floor_ms"],
-                            "standard_spurious_per_hour": standard_rate,
-                            "dual_spurious_per_hour": dual_rate},
+                "metrics": {"safety_floor_ms": self.demo["safe_planner"]["safety_floor_ms"]},
             }
 
 
 ObservatoryBridge = MissionControlSimulation
-

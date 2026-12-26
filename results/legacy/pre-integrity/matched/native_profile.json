@@ -1,0 +1,22 @@
+{
+  "local": {
+    "wall_s": 62.275132179260254,
+    "processes": 40,
+    "peak_sampled_rss": 2471710720,
+    "checkpoint_bytes": 24576,
+    "raft_bytes": 385,
+    "cpu": 152.171875,
+    "tcp": 1340634,
+    "udp": 1363034
+  },
+  "manifest": {
+    "wall_s": 70.89181709289551,
+    "processes": 40,
+    "peak_sampled_rss": 2486435840,
+    "checkpoint_bytes": 40960,
+    "raft_bytes": 11785,
+    "cpu": 209.671875,
+    "tcp": 1342783,
+    "udp": 1541457
+  }
+}

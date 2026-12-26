@@ -1,0 +1,18 @@
+{
+  "matched": true,
+  "forced_serverapp_death": true,
+  "rounds": [
+    {
+      "round": 1,
+      "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "digest": "359cd6a17413894ca838895dc2b52d7e6c744ffb1c56a5f995878ac067a4db06",
+      "accepted": 5
+    },
+    {
+      "round": 2,
+      "base": "0ec7ada6879fba5ad0cefbc2c3cf4a03ec78e9aebe4406752238e45c57b563d2",
+      "digest": "b74cdd99fa3660cff1f41ce812b283ea8d4056955b38663e040f738984009fe3",
+      "accepted": 5
+    }
+  ]
+}

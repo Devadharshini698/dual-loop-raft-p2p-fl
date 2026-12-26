@@ -97,5 +97,10 @@ def report(roots):
 
 if __name__ == '__main__':
     result = report(map(Path,sys.argv[1:]))
-    Path('results/matched/native_validation.json').write_text(json.dumps(result,indent=2))
+    from experiment_artifacts import run_directory, provenance, sidecar
+    path = run_directory("summaries") / "native_validation.json"
+    path.write_text(json.dumps(result,indent=2), encoding="utf8")
+    sidecar(path, provenance("native_validation", 42, {"inputs":sys.argv[1:]},
+                "Retained local process logs", "Recomputed profile and recovery data from input directories"))
+    print(path)
     print(len(result['runs']),result['failures'])

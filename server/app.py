@@ -16,6 +16,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+from experiment_artifacts import latest
 from run_live_demo import build_demo, evaluate_checks
 from server.sim_bridge import ObservatoryBridge, SCENARIOS
 from src.fl.p2p_fl_task import flower_runtime_status
@@ -67,16 +68,30 @@ def _dashboard_file(path: str) -> Path:
     return root / "index.html"
 
 
+def _verified_file(path: Path) -> dict:
+    from hashlib import sha256
+    try:
+        manifest = path.with_name(path.name + ".provenance.json")
+        metadata = json.loads(manifest.read_text(encoding="utf8"))
+        if metadata["artifact"] != path.name or sha256(path.read_bytes()).hexdigest() != metadata["sha256"]:
+            raise HTTPException(409, "Artifact checksum mismatch")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise HTTPException(409, "Experiment artifact or provenance unavailable") from error
+    return metadata
+
+
 def _rq_payload() -> dict[str, Any]:
-    metrics_path = ROOT / "results" / "rq_metrics.csv"
-    live_path = ROOT / "results" / "live_demo.json"
-    with metrics_path.open(encoding="utf-8", newline="") as handle:
+    path = latest(ROOT / "results" / "rq", "rq_metrics.csv.provenance.json")
+    if path is None:
+        return {"seed": None, "metrics": [], "qualification": "Run python run_evaluation.py"}
+    metrics = path.parent / "rq_metrics.csv"
+    metadata = _verified_file(metrics)
+    with metrics.open(encoding="utf8", newline="") as handle:
         rows = list(csv.DictReader(handle))
     for row in rows:
-        row["value"] = float(row["value"])
-    live = json.loads(live_path.read_text(encoding="utf-8")) if live_path.exists() else build_demo(42)
-    return {"seed": 42, "metrics": rows, "live_demo": live,
-            "qualification": "Synthetic seeded evidence; timing-only baselines are not cause-discrimination equivalents."}
+        row["value"] = float(row["value"]) if row["value"] else None
+    return {"seed": metadata["seed"], "run_id": path.parent.name, "metrics": rows, "provenance": metadata,
+            "qualification": "Measured simulation. Unavailable values are missing observations."}
 
 
 async def broadcast(state: dict) -> None:
@@ -135,7 +150,10 @@ def loopback_evidence():
                     replies.append(event)
     replies.sort(key=lambda e: e["utc"])
     summary = json.loads(result.read_text()) if result.exists() else {}
-    study = ROOT / "results" / "matched" / "native_validation.json"
+    current = latest(ROOT / "results/experiments/native", "native_validation.json.provenance.json")
+    study = current.parent / "native_validation.json" if current else ROOT / "results/legacy/pre-integrity/matched/native_validation.json"
+    if current:
+        _verified_file(study)
     history = json.loads(study.read_text()) if study.exists() else {}
     verified = {item["run"]: item for item in history.get("runs", [])}
     comparisons = []
@@ -143,10 +161,11 @@ def loopback_evidence():
         evidence = verified.get(attempt["run"])
         comparisons.append(dict(case=attempt["case"], mode=attempt["mode"],
                                 run=attempt["run"], duration_ms=attempt["plan"]["duration_ms"],
-                                verified=evidence is not None,
+                                verified=evidence is not None and attempt["status"] == 0,
                                 accuracy=evidence["verified"]["accuracy"] if evidence else None,
+                                accuracy_split=evidence["verified"].get("accuracy_split", "legacy_training_shard") if evidence else None,
                                 drops=evidence["drops"] if evidence else None))
-    return dict(run=run.name, source=outage["from"], target=outage["to"],
+    return dict(run=run.name, historical=current is None, source=outage["from"], target=outage["to"],
                 comparisons=comparisons,
                 duration_ms=(outage["end"]-outage["start"])//1000000, drops=drops,
                 peers=peers, replies=replies[-5:], count=len(replies),
@@ -168,9 +187,12 @@ def rq_results() -> dict:
 
 @app.get("/api/recovery-comparison")
 def recovery_comparison() -> dict:
-    directory = ROOT / "results" / "recovery_classifier"
-    data = {}
+    current = latest(ROOT / "results/experiments/recovery_classifier", "summary.csv.provenance.json")
+    directory = current.parent if current else ROOT / "results/legacy/pre-integrity/recovery_classifier"
+    data = {"historical": current is None}
     for name in ("summary", "trials"):
+        if current:
+            data["provenance"] = _verified_file(directory / f"{name}.csv")
         try:
             with (directory / f"{name}.csv").open(encoding="utf-8", newline="") as stream:
                 data[name] = list(csv.DictReader(stream))
@@ -181,17 +203,23 @@ def recovery_comparison() -> dict:
 
 @app.get("/api/matched-study")
 def matched_study() -> dict:
-    path = ROOT / "results" / "matched" / "summary.json"
+    current = latest(ROOT / "results/experiments/matched", "summary.json.provenance.json")
+    path = current.parent / "summary.json" if current else ROOT / "results/legacy/pre-integrity/matched/summary.json"
     if not path.is_file():
         raise HTTPException(404, "Run python run_matched_study.py to generate the comparison.")
-    return json.loads(path.read_text(encoding="utf-8"))
+    metadata = _verified_file(path) if current else None
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["historical"] = current is None
+    if current:
+        data["provenance"] = metadata
+    return data
 
 
 @app.post("/api/run-live-checks")
 def run_live_checks() -> dict:
     report = build_demo(42)
     checks = evaluate_checks(report)
-    return {"seed": 42,
+    return {"seed": 42, "mode": "illustrative_demo",
             "passed": all(check["status"] == "PASS" for check in checks),
             "checks": checks,
             "evidence": report, "flower_runtime": flower_runtime_status()}

@@ -6,6 +6,7 @@ from src.matched_metrics import detector_series, detector_metrics, transfer
 from src.fault_stream import stream, SCENARIOS
 from src.witness_study import TrainingTrial, EvidenceTrial, Trace
 from src.ml.fast_loop import SplitFailureClassifier
+from src.recovery_replay import observed_examples
 
 
 def election_rows(seeds):
@@ -13,16 +14,14 @@ def election_rows(seeds):
     guard = RareGuard(model)
     examples = []
     for seed in range(60):
-        label = int(seed % 20 == 0)
-        trace = Trace.generate(seed, 'crash' if label else 'link', False)
+        trace = Trace.generate(seed, 'crash' if seed % 20 == 0 else 'link', False)
         trial = TrainingTrial(trace, 'current_gate', model)
-        trial.interrupt()
-        for x in trial.training_vectors():
-            examples.append((x, label))
+        for x, label, confidence in observed_examples(trial):
+            examples.append((x, label, confidence))
             guard.observe(x, label)
     for _ in range(30):
-        for x, label in examples:
-            model.partial_fit(x, label, 1.)
+        for x, label, confidence in examples:
+            model.partial_fit(x, label, confidence)
     for seed in seeds:
         for fault in ('link','crash'):
             for early in (True, False):
@@ -33,12 +32,12 @@ def election_rows(seeds):
 
 
 def detect(seed, name):
-    samples, labels, pending = stream(seed, name, guarded=True)
+    samples, labels, pending, states = stream(seed, name, guarded=True)
     baseline = detector_series(samples, labels, seed)['Online']
     enhanced = list(sustained_alarm(samples, baseline))
-    truth = [s['down'] for s in samples]
+    truth = [state == 1 for state in states]
     valid = [x for x in labels if x.label >= 0]
-    errors = sum(int(x.label) != truth[int(x.started_ms//100)] for x in valid)
+    errors = sum(int(x.label) != states[int(x.started_ms//100)] for x in valid)
     return dict(seed=seed, scenario=name, resolved=len(valid), errors=errors,
                 episodes=len(labels)+pending,
                 Baseline=detector_metrics(truth[40:],baseline[40:]),
@@ -56,10 +55,10 @@ def summarize(method, rare, alarms, votes, interval):
                 rare_total=int(matrix[1].sum()), rare_hits=int(matrix[1,1]),
                 threshold_hits=sum(r['actions'] for r in rows),
                 false_calls=sum(r['false_actions'] for r in rows),
-                permanent=len(delays), total=len(permanent), mean_ms=float(np.mean(delays)) if delays else None,
+                permanent=len(delays), total=len(delays)+sum(r["missed_crashes"] for r in permanent), mean_ms=float(np.mean(delays)) if delays else None,
                 mistakes=sum(r[method]['mistakes'] for r in alarms),
-                false_ms=sum(sum(r[method]['mistake_duration_ms']) for r in alarms),
-                elections=sum(r['election_starts'] for r in links),
+                false_ms=sum(r[method]['false_ms'] for r in alarms),
+                elections=sum(r['elections_during_fault'] for r in links),
                 handovers=sum(r['spurious_handovers'] for r in links),
                 link_trials=len(links), crash_trials=len(crashes),
                 crash_actions=sum(r['decision']=='likely_crash' for r in crashes),
@@ -70,7 +69,7 @@ def stress(summary, save):
     rows = [detect(s,'extended_partition') for s in summary['seeds']]
     save('rare_stress.json', rows)
     for method, item in summary['rare'].items():
-        item['stress_false_ms'] = sum(sum(r[method]['mistake_duration_ms']) for r in rows)
+        item['stress_false_ms'] = sum(r[method]['false_ms'] for r in rows)
         item['stress_mistakes'] = sum(r[method]['mistakes'] for r in rows)
 
 
@@ -90,6 +89,6 @@ def run(summary, save, interval):
 
 if __name__ == '__main__':
     from run_matched_study import ROOT, save, interval
-    report = json.loads((ROOT/'summary.json').read_text())
+    report = {'seeds': list(range(300,330))}
     run(report,save,interval)
-    save('summary.json',report)
+    save('rare_study_summary.json',report)

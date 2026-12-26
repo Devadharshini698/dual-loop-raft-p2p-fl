@@ -28,6 +28,7 @@ class MessageType(Enum):
     WITNESS_REQ = auto()
     WITNESS_RESP = auto()
     MODEL_SYNC = auto()
+    ENCODER_REPORT = auto()
 
 
 class FaultType(Enum):
@@ -84,7 +85,7 @@ class TelemetrySnapshot:
     local_tick_lag_ms: float = 0.0
 
 
-@dataclass(slots=True, frozen=True)
+@dataclass(slots=True)
 class DeliveryRecord:
     sender_id: str
     receiver_id: str
@@ -92,3 +93,14 @@ class DeliveryRecord:
     delivery_at: float | None
     dropped: bool
     reason: str = ""
+    scheduled_at: float | None = None
+    transmitted: bool = True
+    dropped_at: float | None = None
+
+    @property
+    def delivered(self) -> bool:
+        return self.delivery_at is not None and not self.dropped
+
+    @property
+    def pending(self) -> bool:
+        return self.scheduled_at is not None and not self.delivered and not self.dropped

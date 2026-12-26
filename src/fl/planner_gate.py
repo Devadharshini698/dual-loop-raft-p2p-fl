@@ -83,7 +83,9 @@ class SafeRaftPlanner:
              current_term: int, classifier_enabled: bool = True,
              witness_alive: bool | None = None,
              base_timeout: float | None = None,
-             witness_budget: WitnessBudget | None = None) -> TimeoutDecision:
+             witness_budget: WitnessBudget | None = None,
+             abstain_reason: str | None = None,
+             thresholds: tuple[float, float] = (0.60, 0.60)) -> TimeoutDecision:
         probabilities = np.asarray(probs, dtype=float)
         if (probabilities.shape != (3,) or not np.all(np.isfinite(probabilities))
                 or np.any(probabilities < 0)
@@ -95,14 +97,16 @@ class SafeRaftPlanner:
         if base_timeout is not None and (not np.isfinite(base_timeout)
                                          or base_timeout <= 0):
             raise ValueError("base timeout must be positive")
-        reason = fallback_reason(is_ready, classifier_enabled, entropy)
+        if len(thresholds) != 2 or not all(0.5 < value <= 1 for value in thresholds):
+            raise ValueError("invalid action thresholds")
+        reason = fallback_reason(is_ready, classifier_enabled, entropy) or abstain_reason
         if reason:
             decision = self._fallback(current_term, reason)
-        elif probabilities[1] >= 0.60:
+        elif probabilities[1] >= thresholds[1]:
             timeout = max(self.safety_floor_ms, 0.75 * self.base_timeout_min)
             decision = TimeoutDecision(timeout, "likely_crash", True, False,
                                        False, True, current_term)
-        elif probabilities[0] >= 0.60:
+        elif probabilities[0] >= thresholds[0]:
             baseline = self.base_timeout_min if base_timeout is None else base_timeout
             timeout = min(self.max_timeout, 2.5 * baseline)
             timeout = max(self.safety_floor_ms, timeout)
@@ -116,8 +120,8 @@ class SafeRaftPlanner:
         return decision
 
     def get_timeout_decision(self, node: Any, leader_id: str | None) -> float:
-        if self.last_decision is not None:
-            return self.last_decision.timeout_ms
+        # A generic timer reset has no fresh classifier input or model/evidence identity.
+        # Only an explicit plan may install an advisory timer.
         decision = self._fallback(int(getattr(node, "current_term", 0)))
         self.last_decision = decision
         return decision.timeout_ms
@@ -174,10 +178,14 @@ class ProvisionalLeaderGate:
                  current_term: int, classifier_enabled: bool = True,
                  witness_alive: bool | None = None,
                  base_timeout: float | None = None,
-                 witness_budget: WitnessBudget | None = None) -> TimeoutDecision:
+                 witness_budget: WitnessBudget | None = None, *,
+                 abstain_reason: str | None = None,
+                 preserve_fallback: bool = False) -> TimeoutDecision:
         decision = self.planner.plan(probs, is_ready, entropy, current_term,
                                      classifier_enabled, witness_alive, base_timeout,
-                                     witness_budget)
+                                     witness_budget, abstain_reason)
+        if preserve_fallback and decision.mode == "fallback":
+            return decision
         if decision.activate_provisional_leader:
             self.state.activate(current_term)
             self.activations += 1

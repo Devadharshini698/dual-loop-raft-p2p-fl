@@ -10,6 +10,8 @@ from .clock_network import SimNetwork, VirtualClock
 from .election_timing import election_timeout, heartbeat_allowed
 from .incremental_replication import IncrementalReplication, merge_full_log, receive_append, log_payload, should_send_heartbeat, ensure_current_term_entry
 from .raft_validation import parse_int, record_witness, valid_message
+from .witnesses import WitnessRounds, witness_reply
+from .streams import generator
 from .types import LogEntry, Message, MessageType, Role, TimeoutPlanner
 
 
@@ -26,7 +28,7 @@ class RaftNode:
             raise ValueError("heartbeat_interval_ms must be positive")
         self.node_id, self.peers = node_id, tuple(peers)
         self.clock, self.network = clock, network
-        self.rng = rng if rng is not None else np.random.default_rng(0)
+        self.rng = rng if rng is not None else generator(getattr(network, "seed", 0), "election", node_id)
         self.timeout_planner = timeout_planner
         self.heartbeat_interval_ms = heartbeat_interval_ms
         self.role, self.current_term = Role.FOLLOWER, 0
@@ -37,6 +39,7 @@ class RaftNode:
         self.commit_index = -1
         self.peer_heard_map: dict[str, float] = {}
         self.witness_maps: dict[str, dict[str, float]] = {}
+        self.probes = WitnessRounds(self)
         self._votes: set[str] = set()
         self._acks: dict[int, set[str]] = {}
         self._election_epoch = 0
@@ -57,9 +60,15 @@ class RaftNode:
     def receive(self, message: Message) -> None:
         if not valid_message(message, self.node_id, self.peers):
             return
-        if message.term > self.current_term:
+        if message.msg_type is MessageType.WITNESS_RESP and isinstance(self.network, SimNetwork):
+            if not self.probes.accept(message):
+                return
+        if message.term > self.current_term and message.msg_type is not MessageType.WITNESS_REQ:
             self._become_follower(message.term)
+        if message.term < self.current_term and message.msg_type in (MessageType.HEARTBEAT, MessageType.MODEL_SYNC):
+            return
         self.peer_heard_map[message.sender_id] = self.clock.now_ms
+        self.probes.seen_boot[message.sender_id] = message.boot_id
         self.witness_maps[message.sender_id] = dict(message.peer_heard_map)
         handlers = {
             MessageType.HEARTBEAT: self._on_heartbeat,
@@ -84,19 +93,7 @@ class RaftNode:
         return index
 
     def query_witnesses(self, target_peer_id: str, k: int = 3) -> bool:
-        candidates = [peer for peer in self.peers if peer != target_peer_id]
-        if not candidates:
-            return False
-        count = min(k, len(candidates))
-        chosen = list(self.rng.choice(candidates, size=count, replace=False))
-        for peer in chosen:
-            request = self._message(str(peer), MessageType.WITNESS_REQ,
-                                    {"target": target_peer_id})
-            self.network.send(request)
-        threshold = self.clock.now_ms - 2 * self.heartbeat_interval_ms
-        votes = sum(self.witness_maps.get(str(peer), {}).get(target_peer_id, float("-inf"))
-                    >= threshold for peer in chosen)
-        return votes >= count // 2 + 1
+        return self.probes.query(target_peer_id, k)
 
     def on_reboot(self, boot_id: int) -> None:
         self.boot_id = boot_id
@@ -104,6 +101,8 @@ class RaftNode:
         self._votes.clear()
         self.peer_heard_map.clear()
         self.witness_maps.clear()
+        self.probes.clear()
+        self.probes.seen_boot.clear()
         self._reset_election_timer()
 
     def schedule_follower_timeout(self, leader_id: str, term: int, delay_ms: float) -> None:
@@ -125,6 +124,7 @@ class RaftNode:
         if self.role is Role.LEADER:
             return
         self.role, self.leader_id = Role.CANDIDATE, None
+        self.probes.clear()
         self.current_term += 1
         self.voted_for, self._votes = self.node_id, {self.node_id}
         self._reset_election_timer()
@@ -169,6 +169,7 @@ class RaftNode:
         self._send_heartbeats(self._heartbeat_epoch)
 
     def _become_follower(self, term: int) -> None:
+        self.probes.clear()
         self.current_term, self.role = term, Role.FOLLOWER
         self.voted_for, self.leader_id = None, None
         self._votes.clear()
@@ -233,11 +234,7 @@ class RaftNode:
         self.commit_index = merge_full_log(self.log, self.commit_index, message.payload)
 
     def _on_witness_request(self, message: Message) -> None:
-        target = str(message.payload.get("target"))
-        heard = self.peer_heard_map.get(target, float("-inf"))
-        reply = self._message(message.sender_id, MessageType.WITNESS_RESP,
-                              {"target": target, "last_heard": heard})
-        self.network.send(reply)
+        witness_reply(self, message)
 
     def _on_witness_response(self, message: Message) -> None:
         record_witness(self, message)

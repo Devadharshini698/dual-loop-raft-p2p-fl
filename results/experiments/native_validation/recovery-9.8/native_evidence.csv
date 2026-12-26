@@ -1,0 +1,8 @@
+case,run_directory,verification_status,verification_error,one_leader_per_observed_term,terms_nondecreasing_per_recorded_stream,final_committed_prefixes_equal,udp_payload_bytes_sampled_total,sampled_node_cpu_ms
+corrected_healthy,work\loopback-bca3b8e4,PASS,,True,True,True,1982058,33953.125
+failed_pre_fault,work\loopback-54e6c57d,FAIL,ValueError('client count'),True,True,True,1475466,21046.875
+leader_and_serverapp,work\loopback-cb05dcac,PASS,,True,True,True,9687254,82109.375
+checkpoint_transaction,work\loopback-0266a2ce,PASS,,True,True,True,5626343,83937.5
+duplicate_boundary,work\loopback-1dafa1d5,PASS,,True,True,True,4269494,50843.75
+directional_outage,work\loopback-93782f79,PASS,,True,True,True,8758042,57734.375
+ml_readiness_pilot,work\loopback-0f5ba9ae,FAIL,"[""node2 [Errno 13] Permission denied: 'C:\\\\Users\\\\devad\\\\Documents\\\\Codex\\\\2026-10-19\\\\files-mentioned-by-the-user-working\\\\work\\\\loopback-0f5ba9ae\\\\outage.json'""]",,,,,

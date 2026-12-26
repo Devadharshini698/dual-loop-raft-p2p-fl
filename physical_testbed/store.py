@@ -6,9 +6,23 @@ import hashlib
 import json
 import os
 import threading
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
+
+
+def replace_file(source, target):
+    """Retry transient sharing violations from concurrent Windows readers."""
+    for attempt in range(10):
+        try:
+            os.replace(source, target)
+            return
+        except PermissionError:
+            if attempt == 9:
+                raise
+            time.sleep(.01)
 
 
 class StableStateStore:
@@ -54,16 +68,18 @@ class StableStateStore:
                 stream.write(encoded)
                 stream.flush()
                 os.fsync(stream.fileno())
-            os.replace(temporary, self.path)
+            replace_file(temporary, self.path)
             self._last_durable = encoded
             self.durable_writes += 1
 
 
 class EvidenceLogger:
-    def __init__(self, path: str | Path, run_id: str, node_id: str) -> None:
+    def __init__(self, path: str | Path, run_id: str, node_id: str, *, boot_id=None) -> None:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.run_id, self.node_id = run_id, node_id
+        self.boot_id, self.sequence = boot_id, 0
+        self.stream_id = uuid4().hex
         self._lock = threading.Lock()
 
     def write(self, event: str, monotonic_ms: float, **fields: Any) -> None:
@@ -72,9 +88,13 @@ class EvidenceLogger:
             "event": event, "utc": datetime.now(timezone.utc).isoformat(),
             "monotonic_ms": round(float(monotonic_ms), 3), **fields,
         }
-        encoded = json.dumps(record, separators=(",", ":"), allow_nan=False)
         with self._lock, self.path.open("a", encoding="utf-8") as stream:
-            stream.write(encoded + "\n")
+            record["sequence"] = self.sequence
+            record["stream_id"] = self.stream_id
+            if self.boot_id is not None:
+                record["boot_id"] = self.boot_id
+            stream.write(json.dumps(record, separators=(",", ":"), allow_nan=False) + "\n")
+            self.sequence += 1
 
 
 def log_checksum(entries: list) -> str:

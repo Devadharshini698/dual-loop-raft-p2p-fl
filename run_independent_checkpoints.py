@@ -6,7 +6,8 @@ from src.partition_guard import AlternateProbe,checked_alarm,fused_alarm,adaptiv
 from src.rare_guard import sustained_alarm
 from src.ml.confidence_alarm import ConfidenceAlarm
 from src.matched_metrics import detector_metrics,intervals
-from src.evaluation import failure_data,fit_model
+from src.evaluation import fit_model
+from src.evaluation_protocol import protocol_training
 from run_matched_study import save,interval
 
 CASES=('back-to-back','shared isolation','bursty asymmetry','rolling witnesses','long jitter','mixed recurrence')
@@ -65,10 +66,10 @@ def metrics(truth,flags):
 
 
 def trial(seed,case):
-    samples,_,_=stream(seed,'custom',guarded=True,plan=lambda net:plan(net,seed,case))
-    model=fit_model(*failure_data(180,'A',seed+40000),seed,2)
+    samples,_,_,states=stream(seed,'custom',guarded=True,plan=lambda net:plan(net,seed,case))
+    model=fit_model(*protocol_training()[:2], seed, 2, protocol_training()[2])
     p=np.array([model.predict_proba(s['vector'])[1] for s in samples])
-    truth=[s['down'] for s in samples][40:]
+    truth=[state == 1 for state in states][40:]
     return dict(seed=seed,case=case,episodes=len(intervals(truth)),
                 policies={k:metrics(truth,v[40:]) for k,v in policies(samples,p).items()})
 

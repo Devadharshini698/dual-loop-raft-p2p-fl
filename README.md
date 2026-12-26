@@ -27,10 +27,18 @@ pytest -v
 python run_evaluation.py
 ```
 
-The evaluation command writes:
-
-- `results/rq_summary.md`
-- `results/rq_metrics.csv`
+Each evaluation creates a new `results/rq/<run-id>/` directory containing
+`rq_summary.md`, `rq_metrics.csv`, `rq1_4_observations.json` and `rq5_trials.json`.
+The accompanying provenance files record the seed, method, Git HEAD, source
+hashes and artifact checksums. See the [scientific integrity report](docs/SCIENTIFIC_INTEGRITY_REPORT.md)
+for validity limits and historical results that require reruns. The
+[data leakage report](docs/DATA_LEAKAGE_REPORT.md) supersedes earlier
+accuracy and F1 interpretations. It documents the three-class taxonomy,
+the separate scoring ledger, delayed updates and independent Flower splits.
+The old flat
+files are historical. The dashboard reads the latest verified RQ artifact.
+Use `python run_repeated_evaluation.py --runs 30 --seed 42` for a multi-seed
+study. The two-seed smoke tests only validate the reporting pipeline.
 
 ## Training-aware recovery experiment
 
@@ -38,7 +46,7 @@ Run `python run_recovery_replay.py` to compare the current gate, a fixed witness
 wait with buffering, and a wait based on remaining local training time. The
 simulator replays the same interruptions under all three policies. Each completed
 round must match uninterrupted FedAvg, including when a client retries an update
-whose acknowledgement was lost. See [the experiment and results](docs/RECOVERY_REPLAY.md).
+whose acknowledgement was lost. See [the historical experiment and results](docs/RECOVERY_REPLAY.md).
 
 ## Run the judge demonstration
 
@@ -46,10 +54,10 @@ whose acknowledgement was lost. See [the experiment and results](docs/RECOVERY_R
 python run_live_demo.py
 ```
 
-The demonstration walks through protocol self-labelling, local drift detection,
+The illustrative demonstration uses prescribed inputs and walks through protocol self-labelling, local drift detection,
 safe link-versus-crash planning, provisional FL update handover, and final P2P
 training accuracy. It runs the real implementation with seed 42 and saves its
-machine-readable evidence to `results/live_demo.json`. For a quick automated
+machine-readable evidence to `results/experiments/demo/<run-id>/live_demo.json`. For a quick automated
 run without presentation pauses, use:
 
 ```bash
@@ -62,8 +70,8 @@ and finish with `python run_evaluation.py` to show the complete RQ tables.
 ## Launch the Option B Judge Observatory
 
 The repository includes a polished FastAPI + WebSocket + React/Tailwind/Cytoscape
-dashboard. It streams the real deterministic simulation bridge rather than a
-static UI mock. The core research modules remain dependency-light; web packages
+dashboard. Its illustrative playback uses scripted leader changes, probabilities
+and witness evidence alongside computed component outputs. Research panels read saved results. The core research modules remain dependency-light; web packages
 are isolated in optional adapter files.
 
 ```bash
@@ -88,8 +96,8 @@ Judge Mode provides synchronized Standard Raft and Dual-Loop topologies, four
 fault presets, step-by-step playback, the ten telemetry features, the frozen
 Horizon-H evidence queue, drift and convergence plots, safety-bound timeout
 decisions, FL handover state, all ten fail-closed checks, and the seeded RQ1–RQ5
-benchmark explorer. The interface labels the evidence as deterministic and
-synthetic so timing results are not mistaken for physical-device measurements.
+benchmark explorer. The interface separates illustrative playback from saved simulation studies and
+single-host process evidence. A missing study appears as unavailable.
 
 The backend contracts are available at:
 

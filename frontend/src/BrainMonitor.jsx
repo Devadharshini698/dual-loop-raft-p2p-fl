@@ -1,4 +1,4 @@
-import { Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 const tones = { link: '#f4a65d', crash: '#ff6577', healthy: '#4de0a5', unresolved: '#8d9a96' }
 const labels = { link: 'LINK FAILURE', crash: 'CRASH', healthy: 'HEALTHY-SLOW', unresolved: 'UNRESOLVED' }
@@ -20,10 +20,10 @@ export default function BrainMonitor({ state }) {
       </div>
       <div>
         {state.live_alarm && <div className="prob-card mb-3" aria-live="polite">
-          <strong>Live crash alarm · {state.live_alarm.active ? 'Active' : 'Clear'}</strong>
-          <p>Calibrated confidence {(100*state.live_alarm.confidence).toFixed(1)}% · raw score {state.live_alarm.raw_score.toFixed(2)} · threshold 0.60</p>
+          <strong>Demo crash alarm · {state.live_alarm.active ? 'Active' : 'Clear'}</strong>
+          <p>Uncalibrated score {state.live_alarm.raw_score.toFixed(2)} · threshold 0.60</p>
         </div>}
-        <p className="section-label">Scenario probabilities</p>
+        <p className="section-label">Scripted probabilities</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           {Object.entries(state.probabilities).map(([key, value]) => <div className="prob-card" key={key}>
             <div className="flex items-center justify-between gap-2">
@@ -38,8 +38,7 @@ export default function BrainMonitor({ state }) {
               <XAxis dataKey="tick" tick={{ fill: '#687d76', fontSize: 9 }} axisLine={false} tickLine={false} />
               <YAxis domain={[0, 1]} tick={{ fill: '#687d76', fontSize: 9 }} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={{ background: '#0b1715', border: '1px solid #25443e', borderRadius: 10, fontSize: 11 }} />
-              <ReferenceLine y={.72} stroke="#f4a65d" strokeDasharray="4 5" />
-              <Line type="monotone" dataKey="drift" stroke="#a981ff" strokeWidth={2.4} dot={false} isAnimationActive={false} />
+                  <Line type="monotone" dataKey="drift" stroke="#a981ff" strokeWidth={2.4} dot={false} isAnimationActive={false} />
               <Line type="monotone" dataKey="error" stroke="#ff6577" strokeWidth={1.5} dot={false} isAnimationActive={false} />
               <Line type="monotone" dataKey="accuracy" stroke="#4de0a5" strokeWidth={1.5} dot={false} isAnimationActive={false} />
             </LineChart>
@@ -47,7 +46,7 @@ export default function BrainMonitor({ state }) {
         </div>
         <div className="mt-2 flex gap-4 text-[10px] font-semibold uppercase tracking-wider text-mist/55">
           <Legend color="#a981ff" label="Drift"/><Legend color="#ff6577" label="Error"/><Legend color="#4de0a5" label="Accuracy"/>
-          <span className="ml-auto">Recovery {state.recovery_sample}/23</span>
+          <span className="ml-auto">Shift samples {state.recovery_sample}</span>
         </div>
       </div>
     </div>

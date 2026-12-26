@@ -1,0 +1,12 @@
+{
+  "command": [
+    "docker",
+    "info",
+    "--format",
+    "{{.OSType}} {{.ServerVersion}}"
+  ],
+  "observed_utc": "2026-12-25T19:43:24.045356+00:00",
+  "exit_code": 1,
+  "stdout": " \n",
+  "stderr": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.\n"
+}

@@ -10,6 +10,7 @@ import numpy as np
 
 from src.fl.planner_gate import ProvisionalAggregatorState
 from src.fl.update_receipts import RoundReceipts
+from .shards import make_non_iid_shards
 
 try:
     from flwr.client import NumPyClient as NumPyClientBase
@@ -64,7 +65,8 @@ class PeerFlowerClient(NumPyClientBase):
     """Linear softmax client matching Flower's NumPyClient signatures."""
 
     def __init__(self, x_train: np.ndarray, y_train: np.ndarray,
-                 classes: int = 3) -> None:
+                 classes: int = 3, *, holdouts=None) -> None:
+        self.holdouts = holdouts or {}
         self.x_train = np.asarray(x_train, dtype=float)
         self.y_train = np.asarray(y_train, dtype=int)
         if (self.x_train.ndim != 2 or not len(self.x_train)
@@ -106,12 +108,14 @@ class PeerFlowerClient(NumPyClientBase):
         return self.get_parameters(), len(self.x_train), {"loss": float(loss)}
 
     def evaluate(self, parameters: list[np.ndarray], config: dict[str, Any]) -> tuple:
-        self.set_parameters(parameters)
-        probabilities = _softmax(self.x_train @ self.W + self.b)
-        loss = -np.mean(np.log(np.clip(probabilities[
-            np.arange(len(self.y_train)), self.y_train], 1e-12, 1)))
-        accuracy = float(np.mean(np.argmax(probabilities, axis=1) == self.y_train))
-        return float(loss), len(self.x_train), {"accuracy": accuracy}
+        split = config.get("split", "validation")
+        if split not in ("validation", "test") or split not in self.holdouts:
+            raise ValueError("an independent evaluation split is required")
+        x, y = self.holdouts[split]
+        probabilities = _softmax(x @ parameters[0] + parameters[1])
+        loss = -np.mean(np.log(np.clip(probabilities[np.arange(len(y)), y], 1e-12, 1)))
+        accuracy = float(np.mean(np.argmax(probabilities, axis=1) == y))
+        return float(loss), len(y), {"accuracy": accuracy, "split": split}
 
 
 class RaftFedAvgStrategy(FedAvgBase):
@@ -162,10 +166,13 @@ class P2PFLTask:
         if not clients or round_duration_ms <= 0 or not 0 <= target_accuracy <= 1:
             raise ValueError("invalid FL task settings")
         self.clients = clients
-        self.x_test = np.asarray(test_data[0], dtype=float)
-        self.y_test = np.asarray(test_data[1], dtype=int)
-        if self.x_test.ndim != 2 or self.y_test.shape != (len(self.x_test),):
-            raise ValueError("test arrays must be aligned")
+        self.validation = tuple(map(np.asarray, test_data))
+        if all("test" in c.holdouts for c in clients.values()):
+            self.test = tuple(np.concatenate(values) for values in zip(
+                *(c.holdouts["test"] for c in clients.values())))
+        x, y = self.validation
+        if x.ndim != 2 or y.shape != (len(x),):
+            raise ValueError("validation arrays must be aligned")
         sample = next(iter(clients.values()))
         self.parameters = sample.get_parameters()
         self.strategy = RaftFedAvgStrategy()
@@ -215,8 +222,15 @@ class P2PFLTask:
         return True
 
     def accuracy(self) -> float:
-        probabilities = _softmax(self.x_test @ self.parameters[0] + self.parameters[1])
-        return float(np.mean(np.argmax(probabilities, axis=1) == self.y_test))
+        x, y = self.validation
+        probabilities = _softmax(x @ self.parameters[0] + self.parameters[1])
+        return float(np.mean(np.argmax(probabilities, axis=1) == y))
+
+    def test_accuracy(self) -> float:
+        if not hasattr(self, "test"):
+            raise ValueError("no reserved test split")
+        x, y = self.test
+        return float(np.mean(np.argmax(x @ self.parameters[0] + self.parameters[1], axis=1) == y))
 
     @property
     def model_bytes(self) -> int:
@@ -228,20 +242,3 @@ class P2PFLTask:
         self.metrics.round_accuracy.append(accuracy)
         if accuracy >= self.target_accuracy and self.metrics.virtual_time_to_target_ms is None:
             self.metrics.virtual_time_to_target_ms = self.virtual_time_ms
-
-
-def make_non_iid_shards(num_peers: int = 5, samples_per_peer: int = 90,
-                        feature_count: int = 6, seed: int = 42) -> tuple:
-    rng = np.random.default_rng(seed)
-    centers = np.zeros((3, feature_count))
-    centers[:, :3] = np.eye(3) * 3.0
-    clients = {}
-    for peer in range(num_peers):
-        dominant = peer % 3
-        labels = rng.choice(3, samples_per_peer, p=[0.7 if i == dominant else 0.15
-                                                    for i in range(3)])
-        features = centers[labels] + rng.normal(0, 0.55, (samples_per_peer, feature_count))
-        clients[str(peer)] = PeerFlowerClient(features, labels)
-    test_labels = np.repeat(np.arange(3), 100)
-    test_features = centers[test_labels] + rng.normal(0, 0.55, (300, feature_count))
-    return clients, (test_features, test_labels)

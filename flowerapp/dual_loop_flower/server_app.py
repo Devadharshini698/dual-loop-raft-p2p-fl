@@ -67,6 +67,20 @@ class RaftGatedFedAvg(FedAvg):
                 instruction.config = {**instruction.config,**self.receipt_context}
         return instructions
 
+    def _eligible_updates(self, results):
+        accepted = distinct_voter_signature(results, self.min_agreeing_peers)
+        if accepted is None:
+            return None, [], 'no_consensus'
+        stale = accepted[0] < self.accepted_term
+        conflict = (accepted[0] == self.accepted_term and self.accepted_leader
+                    and accepted[1] != self.accepted_leader)
+        if stale or conflict:
+            return None, [], 'stale_term' if stale else 'leader_conflict'
+        selected = [item for item in results if _signature(item[1].metrics) == accepted]
+        if len(selected) < self.min_fit_clients:
+            return None, selected, 'insufficient_consistent_clients'
+        return accepted, selected, None
+
     def aggregate_fit(self, server_round, results, failures):
         receipts, duplicates = [], 0
         context = self.receipt_context
@@ -81,16 +95,9 @@ class RaftGatedFedAvg(FedAvg):
             results,receipts,duplicates = deduplicate(results,context,self.checkpoint._validate)
             if results is None:
                 return None, {"raft_gate": "invalid_contribution", "accepted_updates": 0}
-        accepted = distinct_voter_signature(results, self.min_agreeing_peers)
-        if accepted is None:
-            return None, {"raft_gate": "no_consensus", "accepted_updates": 0}
-        stale = accepted[0] < self.accepted_term
-        conflict = (accepted[0] == self.accepted_term and self.accepted_leader
-                    and accepted[1] != self.accepted_leader)
-        if stale or conflict:
-            reason = "stale_term" if stale else "leader_conflict"
-            return None, {"raft_gate": reason, "accepted_updates": 0}
-        selected = [item for item in results if _signature(item[1].metrics) == accepted]
+        accepted, selected, reason = self._eligible_updates(results)
+        if reason:
+            return None, {"raft_gate": reason, "accepted_updates": len(selected)}
         if self.manifest_commit is not None:
             if not selected or (failures and not self.accept_failures):
                 return None, {"raft_gate": "aggregation_failed", "accepted_updates": 0}
@@ -118,6 +125,9 @@ class RaftGatedFedAvg(FedAvg):
 
     def _complete_manifest(self, context, staged, duplicates):
         manifest,records=staged
+        if len(records) < self.min_fit_clients:
+            return None, {"raft_gate": "insufficient_consistent_clients",
+                          "accepted_updates": len(records)}
         arrays=self.manifest_commit.aggregate(context,manifest,records)
         index,term=self.manifest_commit.authorize(manifest)
         accepted_term,leader=records[0]['signature'][:2]
@@ -133,6 +143,9 @@ class RaftGatedFedAvg(FedAvg):
 
 def aggregate_accuracy(metrics):
     """Weight valid client accuracies by their evaluation sample counts."""
+    splits = {values.get("split") for _, values in metrics}
+    if len(splits) > 1 or not splits <= {None, "validation", "test"}:
+        raise ValueError("mixed or invalid evaluation partitions")
     valid = []
     for count, values in metrics:
         accuracy = values.get("accuracy")
@@ -141,7 +154,12 @@ def aggregate_accuracy(metrics):
                 and math.isfinite(accuracy) and 0 <= accuracy <= 1):
             valid.append((count, accuracy))
     total = sum(count for count, _ in valid)
-    return {"accuracy": sum(n * a for n, a in valid) / total} if total else {}
+    if not total:
+        return {}
+    result = {"accuracy": sum(n * a for n, a in valid) / total}
+    if splits != {None}:
+        result["split"] = splits.pop()
+    return result
 
 
 def server_fn(context: Context) -> ServerAppComponents:
@@ -159,17 +177,24 @@ def server_fn(context: Context) -> ServerAppComponents:
     committer=ManifestCommit(checkpoint,inbox,states) if inbox else None
     if committer is not None:
         committer.verify_checkpoint()
+    rounds = int(run["num-rounds"])
+    def evaluation_config(round_id):
+        final = round_id == rounds and run.get("final-test", True)
+        return {"split": "test" if final else "validation"}
+
     strategy = RaftGatedFedAvg(
         checkpoint=checkpoint, manifest_commit=committer,
         fraction_fit=1.0, fraction_evaluate=1.0,
         min_fit_clients=clients, min_evaluate_clients=clients,
         min_available_clients=clients, min_agreeing_peers=minimum,
+        fit_metrics_aggregation_fn=lambda rows: {"training_examples": sum(n for n, _ in rows)},
         evaluate_metrics_aggregation_fn=aggregate_accuracy,
+        on_evaluate_config_fn=evaluation_config,
         on_fit_config_fn=lambda _: {"learning_rate": float(run["learning-rate"]),
                                     "local_epochs": int(run["local-epochs"])},
     )
     return ServerAppComponents(strategy=strategy,
-                               config=ServerConfig(num_rounds=int(run["num-rounds"])))
+                               config=ServerConfig(num_rounds=rounds))
 
 
 app = ServerApp(server_fn=server_fn)

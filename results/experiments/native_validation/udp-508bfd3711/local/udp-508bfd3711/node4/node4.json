@@ -1,0 +1,1 @@
+{"boot_id":1,"current_term":2,"voted_for":"node4","commit_index":0,"log":[[1,{"type":"flower_round","session":"udp-508bfd3711","round":1,"contributions":[],"purpose":"UDP manifest fixture without Flower execution"}]]}

@@ -91,6 +91,8 @@ def server_fn(context: Context) -> ServerAppComponents:
         fraction_fit=1.0, fraction_evaluate=1.0,
         min_fit_clients=minimum, min_evaluate_clients=minimum,
         min_available_clients=minimum, min_agreeing_peers=minimum,
+        on_evaluate_config_fn=lambda rnd: {"split": "test" if rnd == int(run["num-rounds"])
+                                          and run.get("final-test", True) else "validation"},
         on_fit_config_fn=lambda _: {
             "learning_rate": float(run["learning-rate"]),
             "local_epochs": int(run["local-epochs"]),

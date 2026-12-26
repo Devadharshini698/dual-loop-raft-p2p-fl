@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { BarChart3, Check, FlaskConical, X } from 'lucide-react'
 import { PanelTitle } from './BrainMonitor'
 
@@ -7,13 +7,13 @@ const apiRoot = ''
 export default function VerificationPanel({ state, verification }) {
   const [tab, setTab] = useState('checks')
   const [results, setResults] = useState(null)
-  useEffect(() => { fetch(`${apiRoot}/api/rq-results`).then((response) => response.json()).then(setResults).catch(() => {}) }, [])
+  useEffect(() => { fetch(`${apiRoot}/api/rq-results`).then((response) => response.json()).then(setResults).catch(() => setResults({qualification:'Experiment unavailable'})) }, [])
   useEffect(() => { if (verification) setTab('checks') }, [verification])
   return <section className="panel col-span-12">
-    <PanelTitle kicker="06 / FAIL-CLOSED EVIDENCE" title="Verification & benchmark explorer" aside={verification ? 'JUST VERIFIED · 10/10 PASS' : 'LIVE ARTIFACT EVIDENCE'} />
+    <PanelTitle kicker="06 / DEMO AND SAVED RESULTS" title="Verification & benchmark explorer" aside={verification ? `${verification.checks.filter(item => item.status === 'PASS').length}/${verification.checks.length} DEMO CHECKS PASSED` : 'SAVED ARTIFACTS'} />
     <div className="tab-bar">
       <button className={tab === 'checks' ? 'active' : ''} onClick={() => setTab('checks')}><Check size={14}/>10-check verification</button>
-      <button className={tab === 'rq' ? 'active' : ''} onClick={() => setTab('rq')}><BarChart3 size={14}/>Legacy synthetic fixtures</button>
+      <button className={tab === 'rq' ? 'active' : ''} onClick={() => setTab('rq')}><BarChart3 size={14}/>Measured RQ results</button>
     </div>
     {tab === 'checks' ? <CheckTable checks={verification?.checks || state.judge_checks}/> : <ResearchExplorer results={results}/>} 
   </section>
@@ -30,26 +30,16 @@ function CheckTable({ checks }) {
 }
 
 function ResearchExplorer({ results }) {
-  const highlights = useMemo(() => {
-    if (!results) return []
-    const find = (rq, variant, metric) => {
-      const value = results.metrics.find((row) => row.rq === rq && row.variant === variant && row.metric === metric)?.value
-      return Number.isFinite(value) ? value : 0
-    }
-    return [
-      ['RQ1', 'Protocol label noise', find('RQ1', 'DualLoop', 'label_noise_rate') * 100, 10, '%', 'Below the 10% ceiling'],
-      ['RQ2', 'Drift recovery', find('RQ2', 'DualLoop', 'recovery_samples'), 60, ' samples', 'Online recovery after Regime B'],
-      ['RQ3', 'Cold-start Macro-F1', find('RQ3', 'FullDualLoop', 'cold_start_macro_f1') * 100, 100, '%', 'Federated encoder transfer'],
-      ['RQ5', 'Planned crash timeout', find('RQ5', 'DualLoop + GatedProvisionalLeader', 'stall_duration'), 225, ' ms', 'Planner fixture'],
-    ]
-  }, [results])
-  if (!results) return <div className="rq-loading"><FlaskConical size={17}/>Loading seeded RQ evidence…</div>
-  return <div>
-    <div className="rq-grid">{highlights.map(([rq, label, value, scale, unit, note]) => <div className="rq-card" key={rq}>
-      <span>{rq}</span><strong>{Number(value).toFixed(unit === '%' ? 2 : 0)}{unit}</strong><p>{label}</p>
-      <div><i style={{ width: `${Math.min(100, value / scale * 100)}%` }}/></div><small>{note}</small>
-    </div>)}</div>
-    <div className="qualification"><FlaskConical size={16}/><p><b>Honest comparison boundary.</b> SWIM-Lifeguard and BanditTimeoutTuner have stronger timing-only points in this configured run; Dual-Loop adds protocol self-labelling, crash-versus-link discrimination, personalised adaptation, federated transfer, and Raft-gated FL handover.</p></div>
+  if (!results) return <p>Loading experiment…</p>
+  if (!results.metrics?.length) return <p>{results.qualification || results.detail}</p>
+  return <div className="study-scroll">
+    <p>Simulation · seed {results.seed} · Git HEAD {results.provenance.git_commit || 'unavailable'} · run {results.run_id}</p>
+    <p>RQ5 handovers count replacement leaders during link faults. Crash stalls include completed trials only. RQ3 counts five predictions per test example.</p>
+    <p>{results.provenance.measurement_method}</p>
+    <table><thead><tr><th>Study</th><th>Variant</th><th>Metric</th><th>Value</th><th>Unit</th></tr></thead>
+      <tbody>{results.metrics.map(row => <tr key={[row.rq,row.variant,row.metric].join('/')}>
+        <td>{row.rq}</td><td>{row.variant}</td><td>{row.metric}</td><td>{row.value ?? 'Unavailable'}</td><td>{row.unit}</td>
+      </tr>)}</tbody>
+    </table>
   </div>
 }
-

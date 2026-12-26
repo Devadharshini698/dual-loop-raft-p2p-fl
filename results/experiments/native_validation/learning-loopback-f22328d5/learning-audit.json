@@ -1,0 +1,58 @@
+{
+  "peers": {
+    "node1": {
+      "restores": 3,
+      "predictions": 2,
+      "ready": 0,
+      "applied": 0,
+      "after_install": 2,
+      "on_committed_weights": 2,
+      "trained": 2
+    },
+    "node2": {
+      "restores": 1,
+      "predictions": 7,
+      "ready": 0,
+      "applied": 0,
+      "after_install": 6,
+      "on_committed_weights": 5,
+      "trained": 4
+    },
+    "node3": {
+      "restores": 3,
+      "predictions": 5,
+      "ready": 0,
+      "applied": 0,
+      "after_install": 1,
+      "on_committed_weights": 1,
+      "trained": 3
+    },
+    "node4": {
+      "restores": 1,
+      "predictions": 16,
+      "ready": 0,
+      "applied": 0,
+      "after_install": 13,
+      "on_committed_weights": 5,
+      "trained": 9
+    },
+    "node5": {
+      "restores": 2,
+      "predictions": 5,
+      "ready": 0,
+      "applied": 0,
+      "after_install": 5,
+      "on_committed_weights": 5,
+      "trained": 1
+    }
+  },
+  "versions": [
+    "6c9af5e26da9f5c33fa9ebe12034bf3b286186c0161a3b32da87d1fc96f8fc11",
+    "f3917c34aea97924528f7f84243b3e5b37ca062538e993efe05e67e83f04f607",
+    "32b25194f3a0500d0afa3aa45923ac0a11d17942521fdd59d9f393a1ec8cbf04",
+    "a5380f794f4e78a3abd6b88c742be6b96ff9440e14d5cfebda9d0f88df32cc06"
+  ],
+  "errors": [],
+  "completed": true,
+  "flower_verified": false
+}

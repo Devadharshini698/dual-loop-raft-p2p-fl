@@ -16,6 +16,7 @@ clientapp = "dual_loop_flower.client_app:app"
 
 [tool.flwr.app.config]
 num-rounds = 10
+final-test = true
 num-partitions = 5
 samples-per-peer = 90
 feature-count = 6

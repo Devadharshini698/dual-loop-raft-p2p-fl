@@ -18,8 +18,14 @@ def _softmax(logits: np.ndarray) -> np.ndarray:
 
 
 def _shard(partition: int, peers: int, samples: int,
-           features: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
-    rng = np.random.default_rng(seed + partition)
+           features: int, seed: int, split: str = "train") -> tuple[np.ndarray, np.ndarray]:
+    if not 0 <= partition < peers or samples < 1 or features < 3 or seed < 0:
+        raise ValueError("invalid shard configuration")
+    if split not in ("train", "validation", "test"):
+        raise ValueError("unknown shard split")
+    # Independent named streams. Changing one split's size leaves the others intact.
+    key = ("train", "validation", "test").index(split)
+    rng = np.random.default_rng(np.random.SeedSequence(seed, spawn_key=(partition, key)))
     centers = np.zeros((3, features))
     centers[:, :3] = np.eye(3) * 3.0
     dominant = partition % 3
@@ -28,10 +34,26 @@ def _shard(partition: int, peers: int, samples: int,
     return centers[labels] + rng.normal(0, 0.55, (samples, features)), labels
 
 
+def partitions(partition, peers, samples, features, seed):
+    size = max(1, samples // 3)
+    return {split: _shard(partition, peers, samples if split == "train" else size,
+                          features, seed, split) for split in ("train", "validation", "test")}
+
+
 class PhysicalFlowerClient(NumPyClient):
     def __init__(self, x_train: np.ndarray, y_train: np.ndarray,
-                 node_id: str, status_path: str) -> None:
+                 node_id: str, status_path: str, *, validation, test) -> None:
         self.x_train, self.y_train = x_train, y_train
+        self.holdouts = {"validation": validation, "test": test}
+        splits = [(x_train, y_train), validation, test]
+        seen = set()
+        for x, y in splits:
+            if x.shape != (len(y), x_train.shape[1]) or not len(y):
+                raise ValueError("invalid client split")
+            rows = {tuple(row) for row in x}
+            if rows & seen:
+                raise ValueError("overlapping client partitions")
+            seen.update(rows)
         self.node_id, self.status_path = node_id, Path(status_path)
         self.weights = np.zeros((x_train.shape[1], 3))
         self.bias = np.zeros(3)
@@ -58,11 +80,14 @@ class PhysicalFlowerClient(NumPyClient):
         return self.get_parameters(), len(self.y_train), metrics
 
     def evaluate(self, parameters, config):
-        self.weights, self.bias = [np.asarray(item).copy() for item in parameters]
-        probabilities = _softmax(self.x_train @ self.weights + self.bias)
-        selected = np.clip(probabilities[np.arange(len(self.y_train)), self.y_train], 1e-12, 1)
-        accuracy = float(np.mean(probabilities.argmax(axis=1) == self.y_train))
-        return float(-np.log(selected).mean()), len(self.y_train), {"accuracy": accuracy}
+        split = config.get("split", "validation")
+        if split not in self.holdouts:
+            raise ValueError("evaluation requires a holdout")
+        x, y = self.holdouts[split]
+        probabilities = _softmax(x @ parameters[0] + parameters[1])
+        selected = np.clip(probabilities[np.arange(len(y)), y], 1e-12, 1)
+        accuracy = float(np.mean(probabilities.argmax(axis=1) == y))
+        return float(-np.log(selected).mean()), len(y), {"accuracy": accuracy, "split": split}
 
     def _status(self):
         try:
@@ -78,10 +103,10 @@ def client_fn(context: Context) -> Client:
     run = context.run_config
     if not 0 <= partition < int(run['num-partitions']):
         raise ValueError('partition-id must be within num-partitions')
-    x_train, y_train = _shard(partition, int(run["num-partitions"]),
-                              int(run["samples-per-peer"]),
-                              int(run["feature-count"]), int(run["seed"]))
-    return PhysicalFlowerClient(x_train, y_train, node_id, status_path).to_client()
+    data = partitions(partition, int(run["num-partitions"]), int(run["samples-per-peer"]),
+                      int(run["feature-count"]), int(run["seed"]))
+    return PhysicalFlowerClient(*data["train"], node_id, status_path,
+                                validation=data["validation"], test=data["test"]).to_client()
 
 
 app = ClientApp(client_fn=client_fn)

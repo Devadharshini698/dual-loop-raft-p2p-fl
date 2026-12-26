@@ -46,14 +46,14 @@ def batch(seed):
 def run():
     seeds=range(980100,980120)
     folder=ROOT/'double_retry_seeds'
-    folder.mkdir(exist_ok=True)
+    folder.mkdir(parents=True, exist_ok=True)
     todo=[seed for seed in seeds if not (folder/f'{seed}.json').exists()]
     with ProcessPoolExecutor(max_workers=4) as pool:
         tasks={pool.submit(batch,seed):seed for seed in todo}
         for task in as_completed(tasks):
             seed=tasks[task]
             rows=task.result()
-            (folder/f'{seed}.json').write_text(json.dumps(rows,allow_nan=False),encoding='utf8')
+            save(str(folder.name) + f'/{seed}.json', rows)
             print('finished',seed,'errors',sum(bool(r.get('error')) for r in rows),flush=True)
     all_rows=[r for seed in seeds for r in json.loads((folder/f'{seed}.json').read_text())]
     save('double_retry_factorial.json',all_rows)

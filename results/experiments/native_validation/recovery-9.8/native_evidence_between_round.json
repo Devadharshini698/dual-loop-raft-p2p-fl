@@ -1,0 +1,121 @@
+[
+  {
+    "case": "between_round_failed_before_fault",
+    "run_directory": "work/loopback-eed3c226",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "run_loopback_flower_resume.py",
+      "--raft-manifests",
+      "--replace-between-rounds",
+      "--recovery-policy",
+      "standard",
+      "--peer-seed",
+      "42",
+      "--port",
+      "23990"
+    ],
+    "seed": 42,
+    "source_snapshot": null,
+    "source_snapshot_sha256": null,
+    "source_provenance": "work/loopback-eed3c226/provenance.json",
+    "verification_status": "FAIL_BEFORE_FAULT",
+    "process_error": "AssertionError()",
+    "fault_delivered": false,
+    "fault_evidence": null,
+    "verified": null,
+    "events": {
+      "learning_restored": 5,
+      "node_started": 5,
+      "status": 707,
+      "observation": 5240,
+      "suspicion_started": 8,
+      "election_timeout": 7,
+      "label_resolved": 8,
+      "leader_elected": 2
+    },
+    "udp_payload_bytes_by_category_sampled": {
+      "VOTE_RESP": 5169,
+      "HEARTBEAT_ACK": 689415,
+      "WITNESS_REQ": 5208,
+      "VOTE_REQ": 3164,
+      "WITNESS_RESP": 7671,
+      "HEARTBEAT": 788753
+    },
+    "udp_payload_bytes_sampled_total": 1499380,
+    "node_process_cpu_ms_sampled_total": 17593.75,
+    "memory_bytes": null,
+    "flower_tcp_bytes": null
+  },
+  {
+    "case": "between_round_recovered",
+    "run_directory": "work/loopback-d267ebe8",
+    "command": [
+      ".venv/Scripts/python.exe",
+      "run_loopback_flower_resume.py",
+      "--raft-manifests",
+      "--replace-between-rounds",
+      "--recovery-policy",
+      "standard",
+      "--peer-seed",
+      "42",
+      "--port",
+      "24010"
+    ],
+    "seed": 42,
+    "source_snapshot": "results/experiments/native_validation/recovery-9.8/source-snapshot-between-round.zip",
+    "source_snapshot_sha256": "692fedd4a9ccf46acc4072f38dbbc436081d6814e2509ead0ca60c5545f87538",
+    "source_provenance": "work/loopback-d267ebe8/provenance.json",
+    "verification_status": "PASS",
+    "process_error": null,
+    "fault_delivered": true,
+    "fault_evidence": {
+      "old_leader": "node3",
+      "new_leader": "node4",
+      "old_pid": 29008,
+      "old_exit_code": 1,
+      "failover_s": 0.3119999999180436,
+      "committed_round": 1
+    },
+    "verified": {
+      "peers": 5,
+      "committed_index": 3,
+      "rounds": 2,
+      "clients_per_round": 5,
+      "accuracy": 1.0,
+      "accuracy_split": "test",
+      "digest": "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+      "fault_delivered": true,
+      "between_round_replacement": {
+        "old_leader": "node3",
+        "new_leader": "node4",
+        "old_pid": 29008,
+        "old_exit_code": 1,
+        "failover_s": 0.3119999999180436,
+        "committed_round": 1
+      }
+    },
+    "events": {
+      "learning_restored": 6,
+      "node_started": 6,
+      "status": 1160,
+      "observation": 8566,
+      "suspicion_started": 2,
+      "witness_observed": 5,
+      "label_resolved": 2,
+      "election_timeout": 2,
+      "leader_elected": 2
+    },
+    "udp_payload_bytes_by_category_sampled": {
+      "VOTE_RESP": 1340,
+      "HEARTBEAT_ACK": 1151666,
+      "WITNESS_RESP": 1882,
+      "WITNESS_REQ": 1206,
+      "VOTE_REQ": 1424,
+      "HEARTBEAT": 1334885
+    },
+    "udp_payload_bytes_sampled_total": 2492403,
+    "node_process_cpu_ms_sampled_total": 32031.25,
+    "memory_bytes": null,
+    "flower_tcp_bytes": null
+  }
+]

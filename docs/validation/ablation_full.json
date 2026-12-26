@@ -1,0 +1,18 @@
+{
+  "seeds": [16100,16101,16102,16103,16104,16105,16106,16107,16108,16109,16110,16111,16112,16113,16114,16115,16116,16117,16118,16119,16120,16121,16122,16123,16124,16125,16126,16127,16128,16129],
+  "cases": ["crash","isolation","partial","asymmetric","delay","slowdown","overlap","heterogeneous","drift","aggregation","checkpoint"],
+  "cells": [
+    {"peers": 3, "skew": "common", "observations": 4},
+    {"peers": 3, "skew": "common", "observations": 10},
+    {"peers": 3, "skew": "heterogeneous", "observations": 4},
+    {"peers": 3, "skew": "heterogeneous", "observations": 10},
+    {"peers": 5, "skew": "common", "observations": 4},
+    {"peers": 5, "skew": "common", "observations": 10},
+    {"peers": 5, "skew": "heterogeneous", "observations": 4},
+    {"peers": 5, "skew": "heterogeneous", "observations": 10},
+    {"peers": 7, "skew": "common", "observations": 4},
+    {"peers": 7, "skew": "common", "observations": 10},
+    {"peers": 7, "skew": "heterogeneous", "observations": 4},
+    {"peers": 7, "skew": "heterogeneous", "observations": 10}
+  ]
+}

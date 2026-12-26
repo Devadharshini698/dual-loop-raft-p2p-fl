@@ -13,6 +13,7 @@ class AlternateProbe:
         self.adaptive = False
         self.last_request = -1000
         self.first_request = None
+        self.request_id = 0
         self.net.register("leader", self.respond)
         self.net.register("observer", self.accept)
         for a,b in (("observer","leader"), ("leader","observer")):
@@ -25,18 +26,25 @@ class AlternateProbe:
         if self.adaptive and silence >= 3000 and self.confirmed < self.first_request and tick-self.last_request < 500:
             return
         self.last_request = tick
+        self.request_id += 1
         self.net.send(Message("observer","leader",1,MessageType.WITNESS_REQ,
-                              payload={"tick":tick}))
+                              payload={"tick":tick, "request_id": self.request_id}))
 
     def reset_gap(self):
         self.first_request = None
+        self.request_id += 1
 
     def respond(self, msg):
         self.net.send(Message("leader","observer",1,MessageType.WITNESS_RESP,
                               boot_id=self.net.boot_ids["leader"], payload=msg.payload.copy()))
 
     def accept(self, msg):
-        if msg.payload["tick"] >= self.confirmed:
+        if (msg.sender_id == "leader" and msg.receiver_id == "observer"
+                and msg.msg_type is MessageType.WITNESS_RESP
+                and msg.payload.get("request_id") == self.request_id
+                and msg.payload.get("tick") == self.last_request
+                and self.last_request > self.confirmed and self.first_request is not None
+                and self.net.clock.now_ms <= self.last_request + 100):
             self.confirmed = msg.payload["tick"]
             self.boot_id = msg.boot_id
 

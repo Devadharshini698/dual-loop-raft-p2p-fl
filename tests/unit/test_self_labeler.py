@@ -85,5 +85,4 @@ def test_protocol_label_noise_rate():
             labeler.observe_direct(started + 500, peer, 1, -1)
     quality = LabelQualityEvaluator().evaluate(labeler.training_labels, network)
     assert quality.evaluated == 200
-    assert quality.agreement > 0.90
-    assert quality.noise_rate < 0.10
+    assert quality.agreement == 1 and quality.noise_rate == 0  # Exact scripted evidence.

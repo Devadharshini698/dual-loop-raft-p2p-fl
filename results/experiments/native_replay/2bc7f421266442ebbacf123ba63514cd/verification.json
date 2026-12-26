@@ -1,0 +1,77 @@
+{
+  "peers": {
+    "node1": {
+      "predictions": 74,
+      "updates": 69,
+      "counts": [
+        6,
+        2,
+        61
+      ],
+      "restarts": 0,
+      "head": "ada811cf6d0a39585cab72803e3cdfdefacf4bb90f6039d9218e2db1df5713d2"
+    },
+    "node2": {
+      "predictions": 32,
+      "updates": 28,
+      "counts": [
+        4,
+        0,
+        24
+      ],
+      "restarts": 1,
+      "head": "9a5b8c67c0b4e8eab6cb9efd8b514b64f2a03c4906706a611e4c0c9a4a31e6f6"
+    },
+    "node3": {
+      "predictions": 26,
+      "updates": 24,
+      "counts": [
+        1,
+        0,
+        23
+      ],
+      "restarts": 2,
+      "head": "42b34740dfbc1234c479f581eeedbce46de16276d512a3fe5cbb2eeb283111cb"
+    },
+    "node4": {
+      "predictions": 57,
+      "updates": 53,
+      "counts": [
+        4,
+        1,
+        48
+      ],
+      "restarts": 0,
+      "head": "4f5dc7d69b1983d7e067564fc643304c58eca0095d7ae43cc55b42538bafdd53"
+    },
+    "node5": {
+      "predictions": 33,
+      "updates": 30,
+      "counts": [
+        3,
+        0,
+        27
+      ],
+      "restarts": 0,
+      "head": "14cd451050759303fbedf7d307fb526e3d65224dd263f6fc0cf88159d9d56549"
+    }
+  },
+  "contributing_peers": [
+    3,
+    5,
+    4,
+    3,
+    5,
+    5,
+    4,
+    4,
+    3,
+    5,
+    5,
+    4,
+    4,
+    5,
+    3,
+    5
+  ]
+}

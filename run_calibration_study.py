@@ -1,7 +1,8 @@
 """Fit on separate fault traces and validate scores and actions on held-out faults."""
 import numpy as np
 from src.ml.crash_calibration import CrashCalibrator
-from src.evaluation import failure_data,fit_model
+from src.evaluation import fit_model
+from src.evaluation_protocol import protocol_training
 from src.fault_stream import stream
 from run_partition_study import configure
 from run_flower_network_validation import evaluate
@@ -10,11 +11,13 @@ from run_matched_study import save
 
 def fit():
     cal=CrashCalibrator()
+    model = fit_model(*protocol_training()[:2], 17, 2, protocol_training()[2])
     for seed in range(101000,101060):
         case=('Short restart','Crash during partition','Variable partition','All paths blocked')[seed%4]
-        samples=stream(seed,'custom',guarded=True,plan=lambda net:configure(net,seed,case))[0][40:]
-        model=fit_model(*failure_data(180,'A',seed+40000),seed,2)
-        cal.fit_trace(np.array([model.predict_proba(s['vector'])[1] for s in samples]),samples)
+        samples, _, _, truth = stream(seed, 'custom', guarded=True, plan=lambda net: configure(net, seed, case))
+        scores = np.array([model.predict_proba(s['vector'])[1] for s in samples[40:]])
+        cal.fit_trace(scores, samples[40:], [state == 1 for state in truth[40:]],
+                      seed=seed, split="validation")
     return cal
 
 

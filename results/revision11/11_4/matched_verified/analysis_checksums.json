@@ -1,0 +1,42 @@
+[
+  {
+    "name": "checksums.json",
+    "sha256": "65a1d18eb19373b4a262e7d890b8c3abefde766a728f81c8d7c4daac23aa9a93"
+  },
+  {
+    "name": "comparisons.json",
+    "sha256": "37fea7636a27d4383f052e75d0d5fd6d3d07260acacb1a6c90094b0a11f0f38c"
+  },
+  {
+    "name": "diagnostics.json",
+    "sha256": "f8e79cde0d6742f1e9b352544048171dd853fb7db56ea47ad7f1085d66c35fbf"
+  },
+  {
+    "name": "environment.json",
+    "sha256": "cf417be253b381b46a90d6d9350c5df191919b59024c5271fc2ccae8cb1ff2d2"
+  },
+  {
+    "name": "forwarding_selections.json",
+    "sha256": "9bf47b5c37cf5e99e395a3c0248971c4447e2f97390001e301003499de578599"
+  },
+  {
+    "name": "manifest.json",
+    "sha256": "679271d76c6d5fdcb1853b6915008b32b0c450df77b049bb32e772a9dd9bef12"
+  },
+  {
+    "name": "raw_trials.jsonl",
+    "sha256": "94500cafce57e6f1f8c3344347a2d38427019cade4a91377182e8087eff34b5f"
+  },
+  {
+    "name": "scenario_summary.json",
+    "sha256": "9dde5b5996d43589c6f552a970f0de9eb1781ce3616e7ef05804275ca8cda60d"
+  },
+  {
+    "name": "source_snapshot.json",
+    "sha256": "d2fe8b666cb1fd67dc02f5bdee48d34a47bbae13582637a88f89006e6f98122c"
+  },
+  {
+    "name": "summary.json",
+    "sha256": "d9d5d420ad6d6d498f3b9b1b4b2f3392da96dff15d93df2e9eb0065cc6d74e16"
+  }
+]

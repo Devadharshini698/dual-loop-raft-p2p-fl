@@ -1,0 +1,394 @@
+{
+  "healthy": {
+    "A_direct": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "B_timeout": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "C_witness_relay": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "D_relay_timeout": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "E_generic_relay": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "F_pre_vote": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "G_check_quorum": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "H_conventional": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "I_conventional_generic": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "J_conventional_witness": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "K_ungated_generic": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "L_local_forward": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    },
+    "M_evidence_matched": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 205.61518931382238,
+      "mean_elections": 0,
+      "mean_bytes": 218894
+    }
+  },
+  "latency": {
+    "A_direct": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 233036
+    },
+    "B_timeout": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 242448
+    },
+    "C_witness_relay": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 244892
+    },
+    "D_relay_timeout": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 246943
+    },
+    "E_generic_relay": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 244892
+    },
+    "F_pre_vote": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 233036
+    },
+    "G_check_quorum": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 233036
+    },
+    "H_conventional": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 233036
+    },
+    "I_conventional_generic": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 235844
+    },
+    "J_conventional_witness": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 244892
+    },
+    "K_ungated_generic": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 235844
+    },
+    "L_local_forward": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 234550
+    },
+    "M_evidence_matched": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 240.31212349016073,
+      "mean_elections": 0,
+      "mean_bytes": 244892
+    }
+  },
+  "heartbeat_delay": {
+    "A_direct": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 315.14678819059463,
+      "mean_elections": 0,
+      "mean_bytes": 245958
+    },
+    "B_timeout": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 315.14678819059463,
+      "mean_elections": 0,
+      "mean_bytes": 255504
+    },
+    "C_witness_relay": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 296.2993884283778,
+      "mean_elections": 0,
+      "mean_bytes": 255334
+    },
+    "D_relay_timeout": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 296.2993884283778,
+      "mean_elections": 0,
+      "mean_bytes": 257272
+    },
+    "E_generic_relay": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 309.0097760790434,
+      "mean_elections": 0,
+      "mean_bytes": 254856
+    },
+    "F_pre_vote": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 315.14678819059463,
+      "mean_elections": 0,
+      "mean_bytes": 245958
+    },
+    "G_check_quorum": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 315.14678819059463,
+      "mean_elections": 0,
+      "mean_bytes": 245958
+    },
+    "H_conventional": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 315.14678819059463,
+      "mean_elections": 0,
+      "mean_bytes": 245958
+    },
+    "I_conventional_generic": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 309.0097760790434,
+      "mean_elections": 0,
+      "mean_bytes": 245699
+    },
+    "J_conventional_witness": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 296.2993884283778,
+      "mean_elections": 0,
+      "mean_bytes": 255334
+    },
+    "K_ungated_generic": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 309.0097760790434,
+      "mean_elections": 0,
+      "mean_bytes": 245699
+    },
+    "L_local_forward": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 301.13389344076677,
+      "mean_elections": 0,
+      "mean_bytes": 245702
+    },
+    "M_evidence_matched": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 309.0097760790434,
+      "mean_elections": 0,
+      "mean_bytes": 254856
+    }
+  },
+  "client_to_leader": {
+    "A_direct": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 604.644862305546,
+      "mean_elections": 0,
+      "mean_bytes": 246504
+    },
+    "B_timeout": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 604.644862305546,
+      "mean_elections": 0,
+      "mean_bytes": 246504
+    },
+    "C_witness_relay": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 296.2993884283778,
+      "mean_elections": 0,
+      "mean_bytes": 256155
+    },
+    "D_relay_timeout": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 296.2993884283778,
+      "mean_elections": 0,
+      "mean_bytes": 256155
+    },
+    "E_generic_relay": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 309.0097760790434,
+      "mean_elections": 0,
+      "mean_bytes": 256153
+    },
+    "F_pre_vote": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 604.644862305546,
+      "mean_elections": 0,
+      "mean_bytes": 246504
+    },
+    "G_check_quorum": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 604.644862305546,
+      "mean_elections": 0,
+      "mean_bytes": 246504
+    },
+    "H_conventional": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 604.644862305546,
+      "mean_elections": 0,
+      "mean_bytes": 246504
+    },
+    "I_conventional_generic": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 309.0097760790434,
+      "mean_elections": 0,
+      "mean_bytes": 247472
+    },
+    "J_conventional_witness": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 296.2993884283778,
+      "mean_elections": 0,
+      "mean_bytes": 256155
+    },
+    "K_ungated_generic": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 309.0097760790434,
+      "mean_elections": 0,
+      "mean_bytes": 247472
+    },
+    "L_local_forward": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 301.13389344076677,
+      "mean_elections": 0,
+      "mean_bytes": 247474
+    },
+    "M_evidence_matched": {
+      "completed": 1,
+      "trials": 1,
+      "restricted_mean_ms": 309.0097760790434,
+      "mean_elections": 0,
+      "mean_bytes": 256153
+    }
+  },
+  "leader_to_client": {},
+  "bidirectional": {},
+  "asymmetric": {},
+  "early_restore": {},
+  "late_restore": {},
+  "pending_before": {},
+  "pending_after": {},
+  "leader_crash": {},
+  "leader_isolation": {},
+  "witness_failure": {},
+  "witness_after_positive": {},
+  "leader_replacement": {},
+  "combined_failure": {},
+  "slow_client": {},
+  "follower_isolation": {},
+  "temporary_loss": {},
+  "persistent_partial": {},
+  "one_witness": {},
+  "no_witness": {},
+  "majority_loss": {}
+}

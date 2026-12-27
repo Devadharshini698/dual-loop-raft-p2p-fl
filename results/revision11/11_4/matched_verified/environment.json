@@ -1,0 +1,11 @@
+{
+  "python_executable": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\.venv\\Scripts\\python.exe",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dependencies": {
+    "numpy": "2.5.4",
+    "pytest": "9.1.1",
+    "flwr": "1.40.0",
+    "grpcio": "1.84.0"
+  }
+}

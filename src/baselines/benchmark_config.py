@@ -28,6 +28,8 @@ class Method:
     label_policy: str = "legacy"
     relay_mode: str = "none"
     delivery_ack: bool = False
+    pre_vote: bool = False
+    check_quorum: bool = False
 
 
 METHODS = (

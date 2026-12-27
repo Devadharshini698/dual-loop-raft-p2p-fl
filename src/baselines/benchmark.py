@@ -32,6 +32,10 @@ class Trial:
         leaders = [n for n in self.nodes.values() if n.role == Role.LEADER]
         if len(leaders) != 1:
             raise RuntimeError("no unique leader before experiment")
+        for node in self.nodes.values():
+            node.pre_vote, node.check_quorum = method.pre_vote, method.check_quorum
+            node._leader_since_ms = self.clock.now_ms
+            node._quorum_acks.clear()
         self.leader = leaders[0].node_id
         self.observer = next(p for p in peers if p != self.leader)
         self.events, self.slow = (schedule(seed, case, self.leader, self.observer, peers)
@@ -127,6 +131,12 @@ class Trial:
                     target=self.leader, observer=self.observer, faults=events, slowdown=self.slow,
                     schedule_id=sha256(encode([events, self.slow, work["releases"]])).hexdigest(),
                     recovery_ms=latency, handovers=unnecessary, elections=len(votes),
+                    pre_vote_attempts=sum(n.pre_vote_attempts for n in self.nodes.values()),
+                    failed_pre_vote_attempts=sum(n.pre_vote_attempts-n.pre_vote_successes
+                                                 for n in self.nodes.values()),
+                    check_quorum_stepdowns=sum(n.quorum_stepdowns for n in self.nodes.values()),
+                    protocol_events={p: n.protocol_events for p, n in self.nodes.items()},
+                    quorum_observations={p: n.quorum_observations for p, n in self.nodes.items()},
                     votes=votes, leaders=leaders, decisions=decisions, prefix_consistent=consistent,
                     funnel=funnel, training_accounting=training_accounting(self),
                     **timeline(self, funnel, votes),

@@ -1,0 +1,458 @@
+[
+  {
+    "seed": 57000,
+    "case": "latency",
+    "method": "C_witness_relay",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "witness"
+  },
+  {
+    "seed": 57000,
+    "case": "latency",
+    "method": "D_relay_timeout",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "witness"
+  },
+  {
+    "seed": 57000,
+    "case": "latency",
+    "method": "E_generic_relay",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "generic"
+  },
+  {
+    "seed": 57000,
+    "case": "latency",
+    "method": "I_conventional_generic",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 0,
+    "candidates": 3,
+    "mode": "generic_ungated"
+  },
+  {
+    "seed": 57000,
+    "case": "latency",
+    "method": "J_conventional_witness",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "witness"
+  },
+  {
+    "seed": 57000,
+    "case": "latency",
+    "method": "K_ungated_generic",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 0,
+    "candidates": 3,
+    "mode": "generic_ungated"
+  },
+  {
+    "seed": 57000,
+    "case": "latency",
+    "method": "L_local_forward",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "4",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 0,
+    "candidates": 3,
+    "mode": "local"
+  },
+  {
+    "seed": 57000,
+    "case": "latency",
+    "method": "M_evidence_matched",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "evidence_matched"
+  },
+  {
+    "seed": 57000,
+    "case": "heartbeat_delay",
+    "method": "C_witness_relay",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "3",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "witness"
+  },
+  {
+    "seed": 57000,
+    "case": "heartbeat_delay",
+    "method": "D_relay_timeout",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "3",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "witness"
+  },
+  {
+    "seed": 57000,
+    "case": "heartbeat_delay",
+    "method": "E_generic_relay",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "generic"
+  },
+  {
+    "seed": 57000,
+    "case": "heartbeat_delay",
+    "method": "I_conventional_generic",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 0,
+    "candidates": 3,
+    "mode": "generic_ungated"
+  },
+  {
+    "seed": 57000,
+    "case": "heartbeat_delay",
+    "method": "J_conventional_witness",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "3",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "witness"
+  },
+  {
+    "seed": 57000,
+    "case": "heartbeat_delay",
+    "method": "K_ungated_generic",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 0,
+    "candidates": 3,
+    "mode": "generic_ungated"
+  },
+  {
+    "seed": 57000,
+    "case": "heartbeat_delay",
+    "method": "L_local_forward",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "4",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 0,
+    "candidates": 3,
+    "mode": "local"
+  },
+  {
+    "seed": 57000,
+    "case": "heartbeat_delay",
+    "method": "M_evidence_matched",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "evidence_matched"
+  },
+  {
+    "seed": 57000,
+    "case": "client_to_leader",
+    "method": "C_witness_relay",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "3",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "witness"
+  },
+  {
+    "seed": 57000,
+    "case": "client_to_leader",
+    "method": "D_relay_timeout",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "3",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "witness"
+  },
+  {
+    "seed": 57000,
+    "case": "client_to_leader",
+    "method": "E_generic_relay",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "generic"
+  },
+  {
+    "seed": 57000,
+    "case": "client_to_leader",
+    "method": "I_conventional_generic",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 0,
+    "candidates": 3,
+    "mode": "generic_ungated"
+  },
+  {
+    "seed": 57000,
+    "case": "client_to_leader",
+    "method": "J_conventional_witness",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "3",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "witness"
+  },
+  {
+    "seed": 57000,
+    "case": "client_to_leader",
+    "method": "K_ungated_generic",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 0,
+    "candidates": 3,
+    "mode": "generic_ungated"
+  },
+  {
+    "seed": 57000,
+    "case": "client_to_leader",
+    "method": "L_local_forward",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "4",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 0,
+    "candidates": 3,
+    "mode": "local"
+  },
+  {
+    "seed": 57000,
+    "case": "client_to_leader",
+    "method": "M_evidence_matched",
+    "kind": "relay_attempt",
+    "at": 1080.0,
+    "peer": "0",
+    "witness": "2",
+    "leader": "1",
+    "key": [
+      "training",
+      1,
+      "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "0"
+    ],
+    "eligible": 3,
+    "candidates": 3,
+    "mode": "evidence_matched"
+  }
+]

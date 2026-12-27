@@ -88,7 +88,7 @@ class Network(CountedNetwork):
                 raise AssertionError("committed-prefix conflict")
 
 
-def cluster(seed, *, training=False, peers=PEERS):
+def cluster(seed, *, training=False, peers=PEERS, pre_vote=False, check_quorum=False):
     clock = VirtualClock()
     net = Network(clock, seed)
     for source in peers:
@@ -98,7 +98,7 @@ def cluster(seed, *, training=False, peers=PEERS):
                 net.set_link(source, target, latency, jitter, 0. if training else loss)
     nodes = {i: RaftNode(i, [p for p in peers if p != i], clock, net,
                          generator(seed, "election", i), heartbeat_interval_ms=HEARTBEAT,
-                         incremental=True) for i in peers}
+                         incremental=True, pre_vote=pre_vote, check_quorum=check_quorum) for i in peers}
     for node in nodes.values():
         node.replication.leader_barrier = True
         node.stop_crashed_heartbeats = True

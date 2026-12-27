@@ -25,6 +25,8 @@ class MessageType(Enum):
     HEARTBEAT_ACK = auto()
     VOTE_REQ = auto()
     VOTE_RESP = auto()
+    PRE_VOTE_REQ = auto()
+    PRE_VOTE_RESP = auto()
     WITNESS_REQ = auto()
     WITNESS_RESP = auto()
     MODEL_SYNC = auto()

@@ -44,13 +44,16 @@ class ContributionRelay:
             return
         if node.leader_id != leader or node.probes.seen_boot.get(leader) is None:
             return
-        node.query_witnesses(leader, 3)
-        if leader not in node.probes.requests:
-            return
-        request = node.probes.requests[leader]
+        ungated = self.work.method.relay_mode in ("generic_ungated", "local")
+        if not ungated:
+            node.query_witnesses(leader, 3)
+            if leader not in node.probes.requests:
+                return
+        request = node.probes.requests.get(leader)
         self.queried.add(key)
         self.counts["opportunities"] += 1
-        context = (peer, leader, node.current_term, node.probes.seen_boot[leader], request[0], key)
+        context = (peer, leader, node.current_term, node.probes.seen_boot[leader],
+                   None if ungated else request[0], key)
         self.work.clock.call_later(40, lambda: self.try_forward(context))
 
     def try_forward(self, context):
@@ -61,14 +64,22 @@ class ContributionRelay:
                 or node.role is not Role.FOLLOWER or node.current_term != term
                 or node.leader_id != leader or node.probes.seen_boot.get(leader) != boot):
             return self._event("ineligible_context", peer=peer)
-        request = node.probes.requests.get(leader)
-        if not request or request[0] != number or now - request[3] > 80:
+        request = node.probes.requests.get(leader) if number is not None else None
+        if number is not None and (not request or request[0] != number or now - request[3] > 80):
             return self._event("stale_probe", peer=peer)
-        fresh = self.fresh(node, leader, boot, request[3], now)
-        if not fresh:
+        fresh = self.fresh(node, leader, boot, request[3], now) if request else []
+        if number is not None and not fresh:
             return self._event("missing_fresh_witness", peer=peer)
         choices = sorted(p for p in node.peers if p != leader)
-        witness = (fresh[0][1] if work.method.relay_mode == "witness" else choices[0])
+        mode = work.method.relay_mode
+        if mode == "witness":
+            witness = fresh[0][1]
+        elif mode == "evidence_matched":
+            witness = sorted(peer for _, peer in fresh)[0]
+        elif mode == "local":
+            witness = max(choices, key=lambda p: (node.peer_heard_map.get(p, float("-inf")), p))
+        else:
+            witness = choices[0]
         command = work.updates.get(peer)
         if command is None or identity(command) != key:
             return self._event("missing_contribution", peer=peer)
@@ -78,7 +89,8 @@ class ContributionRelay:
         body = dict(study_kind="relay_first", leader=leader, leader_boot=boot,
                     original=peer, witness=witness, command=command, digest=digest(command))
         node.network.send(node._message(witness, MessageType.MODEL_SYNC, body))
-        self._event("relay_attempt", peer=peer, witness=witness, leader=leader, key=key)
+        self._event("relay_attempt", peer=peer, witness=witness, leader=leader, key=key,
+                    eligible=len(fresh), candidates=len(choices), mode=mode)
 
     def fresh(self, node, leader, boot, sent, now):
         window = 2 * node.heartbeat_interval_ms

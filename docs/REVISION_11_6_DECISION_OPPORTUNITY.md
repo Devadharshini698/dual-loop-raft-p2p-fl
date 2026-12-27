@@ -1,0 +1,19 @@
+# Revision 11.6: observed decision opportunity
+
+`analyze_revision11_6.py` pairs frozen 11.5 I (generic relay) and J (witness relay) rows by seed and case. Relay attempts are paired by owner peer; a separate identity/time inspection found the same contribution key and attempt timestamp in every shared attempt. The table counts **simulator** decisions. A 40 ms absolute checkpoint-time difference is the existing case-level practical margin. Positive benefit means J finished sooner than I.
+
+| Population | Paired cases / independent seeds | Opportunities I / J | Attempts I / J; all recorded attempts multi-candidate | Same-owner matched attempts; different peer | Second hop both / J only / I only / neither | J benefit >40 ms / harm >40 ms | Mean J checkpoint benefit | Extra J total / witness bytes per case |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Representative development | 85 / 5 | 116 / 116 | 114 / 69 | 69; 43 | 54 / 14 / 0 / 1 | 0 / 0 | −0.84 ms | 6,414 / 2,100 |
+| Independent validation | 85 / 5 | 116 / 116 | 114 / 69 | 69; 36 | 54 / 14 / 0 / 1 | 0 / 0 | +1.71 ms | 7,346 / 2,043 |
+| Constructed stress, development seeds | 45 / 5 | 35 / 35 | 35 / 30 | 30; 14 | 10 / 5 / 0 / 15 | 5 / 0 | +12.21 ms | 2,563 / 902 |
+
+In both representative populations, all 14 J-only second-hop deliveries occurred in `majority_loss` blocks and produced **no checkpoint gain**. A delivered relay is therefore not equivalent to a completed aggregation. Development and validation had no case with a >40 ms J advantage, and no case with a >40 ms disadvantage, despite extra communication. J's 45 fewer attempted relays in each representative cohort are part of the whole-treatment difference; do not infer pure route-selection effect.
+
+The targeted `witness_failure` scenario was deliberately constructed. Each of five development seeds gave J a 62.85–129.99 ms checkpoint benefit. In seed 59003, both arms had the same outstanding contribution at virtual 1,080 ms. I chose peer 1, which was unavailable, while J chose fresh respondent peer 3 and delivered via the second hop by 1,097.43 ms. Recovery was 616.45 ms for I and 486.46 ms for J, with 11,483 extra modeled bytes in J for that case. This proves a scenario-specific mechanism can matter, but gives no estimate of its real-world prevalence. The same seeds were used to construct and inspect this stress case.
+
+An offline **whole-treatment hindsight** choice of whichever I or J finished first yields mean gains over I of 0.24 ms in development, 1.75 ms in validation and 12.41 ms in targeted stress. This is a diagnostic, not a deployable policy or a bound on achievable per-decision improvement. It uses completed outcomes, and I/J may have different probe, relay and Raft trajectories. Unchosen peer delivery is not observed. A valid decision-level counterfactual and its causal feature history cannot be reconstructed from this ledger.
+
+As a simple-control check from frozen 11.4 records, choosing the most recently heard peer (L) instead of a fixed alternate (K) changed mean checkpoint benefit by −4.53 ms, seed-block bootstrap interval [−9.90, 0.84] ms, over 120 cases. Choosing the freshest positive witness (C) instead of the first positive witness (M) changed it by +1.48 ms [−1.08, 4.05] ms, with no >40 ms case difference. Only five independent seed blocks underlie each interval. These controls are whole-treatment comparisons with the same consensus/probe context within each pair; they are not proof that every passive feature is useless.
+
+Sources: [machine-readable I/J analysis](../results/revision11/11_6/decision_opportunity.json), [11.4 controls](../results/revision11/11_6/simple_controls.json), and original ledgers under `results/revision11/11_5/{development,validation,targeted}/raw_trials.jsonl` and `results/revision11/11_4/matched_verified/raw_trials.jsonl`. The analysis did not rerun the simulator.

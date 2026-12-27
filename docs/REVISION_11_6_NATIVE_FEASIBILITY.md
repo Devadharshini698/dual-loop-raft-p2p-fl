@@ -1,0 +1,15 @@
+# Revision 11.6: native-runtime feasibility boundary
+
+Native Raft and Flower are two execution paths. `physical_testbed/runtime.py`, `transport.py`, `telemetry.py` and `learning.py` provide local UDP Raft traffic, locally received heartbeat/ACK information, witness replies, term/leader state and an advisory failure-classification planner. `flowerapp/dual_loop_flower/client_app.py` runs the Flower workload over Flower's transport; its fit result can contain round/session/base digest and contributor identity. `physical_testbed/flower_manifest.py` records committed round/receipt manifests. These components do **not** presently expose a per-contribution alternate-peer Flower relay or a route selection action equivalent to `src/baselines/benchmark_relay.py`.
+
+| Requirement for a learned recovery action | Existing native evidence | Missing validation |
+|---|---|---|
+| Know leader, term, local Raft peers | UDP runtime status | Confirm same identity at contribution ingress and receipt commitment. |
+| Know a contribution is outstanding | Flower round/session/base digest and manifest identities | Correlated per-contribution pending, delivered, accepted and ACK timestamps at the client decision point. A socket send is not durable acceptance. |
+| Compare alternate routes | Existing Raft witness and recent-contact observations | Flower-capable candidate path, per-hop delivery/ACK and payload-bearing forwarding. Native forwarding must not be presumed from simulator events. |
+| Charge action cost | UDP serialized message counters and some process measurements | Per-category Flower transport bytes, relay payload bytes, probe bytes, CPU and memory, plus wall-clock delay on the actual critical path. |
+| Preserve correctness | Raft quorum commit, model receipts and duplicate checks already used for native recovery | Reconfirm at-most-once contribution application, exact checkpoint digest and committed-prefix consistency if a native relay were ever proposed. |
+
+Native training and learned encoder installation are real, but **native operational ML benefit was not shown** in the matched study: 35/40 attempted runs verified, five failed before the fault; 1,401 local and 1,308 dual trained-label counts, 1,115 encoder installations, yet zero model-fresh eligible ML decisions at measured faults and zero installed ML timeout changes. The 60-cycle native UDP pilot had 29 likely-link timer interventions, but its combined Flower rerun installed none. Neither result establishes that a learned selector can accelerate native Flower completion.
+
+Prompt 11.8 should first instrument existing healthy and interrupted native Flower executions to capture contribution identity, ACK/commit causality, timestamps, payload sizes, Flower and Raft bytes separately, local peer/witness histories and completed checkpoints. It should also compare the already existing simple recovery path on equivalent workloads. Do not add native forwarding or route-learning machinery merely to fill this table. Shared single-host storage, explicit Flower resubmission and host-loss limitations remain as documented in the native validation reports.

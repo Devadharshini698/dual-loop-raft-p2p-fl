@@ -1,0 +1,107 @@
+{
+  "source_commit": "86c1ef1ab0fb8349154116e99938eaa29d898e9b",
+  "current_parent": "86c1ef1ab0fb8349154116e99938eaa29d898e9b",
+  "branch": "revision11/prompt-11-6",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "method": "hash original frozen ledgers and new read-only analysis; no rerun",
+  "files": {
+    "results/revision11/11_4/matched_verified/raw_trials.jsonl": {
+      "sha256": "94500cafce57e6f1f8c3344347a2d38427019cade4a91377182e8087eff34b5f",
+      "bytes": 20007523,
+      "records": 1560,
+      "canonical_lf_sha256": "00830594a732edf58ef277712ebde0ce074a407d17cddd4df3f0da9b6ea9654d"
+    },
+    "results/revision11/11_5/development/raw_trials.jsonl": {
+      "sha256": "16a5602be76849f01575fbea9ac4e38c678055331de3b5c4f9a078e8e16d25b8",
+      "bytes": 8624686,
+      "records": 680,
+      "canonical_lf_sha256": "c4ed1d967c257468a29bd75c650c0cd1c4c1aeff1b90c9a707f8ac13297fdb42"
+    },
+    "results/revision11/11_5/validation/raw_trials.jsonl": {
+      "sha256": "6e1a9bfbaa35b4e007b5efb0d3243de33ce4065cfbc799548ec87739eb17c810",
+      "bytes": 8771085,
+      "records": 680,
+      "canonical_lf_sha256": "3f32cc7df94cf5ad2ced55df8e797e67b8de416af226fe56ad0cba54a74ccaff"
+    },
+    "results/revision11/11_5/targeted/raw_trials.jsonl": {
+      "sha256": "3bae99b9ed13a48d1fd4d70144b414ac2d65ca03f10eda079ca6ed04db7bdf54",
+      "bytes": 4679838,
+      "records": 360,
+      "canonical_lf_sha256": "bfb36f542c1b836cf8eb2ebd196436543e350ca16647ffdc86750e8855c75a7b"
+    },
+    "analyze_revision11_6.py": {
+      "sha256": "0737e6ff7b363bcb8667b4fcd3c7bca4eee9c2f8f759d3ba610d0f7999a9033c",
+      "bytes": 5888,
+      "records": null,
+      "canonical_lf_sha256": "0737e6ff7b363bcb8667b4fcd3c7bca4eee9c2f8f759d3ba610d0f7999a9033c"
+    },
+    "analyze_revision11_6_controls.py": {
+      "sha256": "d74ed6b114abfb7408482ce4f4c6f9691014c17bc4f4dffefcde700e58420491",
+      "bytes": 2560,
+      "records": null,
+      "canonical_lf_sha256": "d74ed6b114abfb7408482ce4f4c6f9691014c17bc4f4dffefcde700e58420491"
+    },
+    "docs/REVISION_11_6_CAUSAL_FEATURE_AUDIT.md": {
+      "sha256": "6f5c7538d770996d409b39f14a54f0a7bed10d6b101b702e63cfd3fcf790debd",
+      "bytes": 4142,
+      "records": null,
+      "canonical_lf_sha256": "6f5c7538d770996d409b39f14a54f0a7bed10d6b101b702e63cfd3fcf790debd"
+    },
+    "docs/REVISION_11_6_DATA_SUFFICIENCY.md": {
+      "sha256": "e27ac3d7ca0ced051c29d8b1b434d5c975fe8ef9fcb4a347b3cd0aedfcacf27a",
+      "bytes": 3953,
+      "records": null,
+      "canonical_lf_sha256": "e27ac3d7ca0ced051c29d8b1b434d5c975fe8ef9fcb4a347b3cd0aedfcacf27a"
+    },
+    "docs/REVISION_11_6_DECISION_OPPORTUNITY.md": {
+      "sha256": "8f58abadd297cc5c92873fe6495a0f2455a873607d857682c41b35b0de2d222f",
+      "bytes": 3899,
+      "records": null,
+      "canonical_lf_sha256": "8f58abadd297cc5c92873fe6495a0f2455a873607d857682c41b35b0de2d222f"
+    },
+    "docs/REVISION_11_6_DECISION_PROBLEM_ANALYSIS.md": {
+      "sha256": "d4e450762f12a657ac66c63960647bed285ffe8fec7b9c20712a595d89bd28fa",
+      "bytes": 5301,
+      "records": null,
+      "canonical_lf_sha256": "d4e450762f12a657ac66c63960647bed285ffe8fec7b9c20712a595d89bd28fa"
+    },
+    "docs/REVISION_11_6_EXISTING_AI_AUDIT.md": {
+      "sha256": "fdd760ba3098e537e7844a2e03ac195e7f82d38afaac2612a15ed300eea81f24",
+      "bytes": 6010,
+      "records": null,
+      "canonical_lf_sha256": "fdd760ba3098e537e7844a2e03ac195e7f82d38afaac2612a15ed300eea81f24"
+    },
+    "docs/REVISION_11_6_GO_NO_GO_VERDICT.md": {
+      "sha256": "d6ed4e0ccab408ac4dd66da948d3396cb9d0abebb85fab12036db40b45955213",
+      "bytes": 5663,
+      "records": null,
+      "canonical_lf_sha256": "d6ed4e0ccab408ac4dd66da948d3396cb9d0abebb85fab12036db40b45955213"
+    },
+    "docs/REVISION_11_6_NATIVE_FEASIBILITY.md": {
+      "sha256": "50c2fada7a31ff59b2e662740f0c4c3a956952dad527f17fdfbdfc35035fd2b5",
+      "bytes": 3137,
+      "records": null,
+      "canonical_lf_sha256": "50c2fada7a31ff59b2e662740f0c4c3a956952dad527f17fdfbdfc35035fd2b5"
+    },
+    "docs/REVISION_11_6_REPRODUCTION.md": {
+      "sha256": "f1790aa53f1ee82f49f85aad242cb0dddc503b92dc9ed08cde1f483c749f395a",
+      "bytes": 2878,
+      "records": null,
+      "canonical_lf_sha256": "f1790aa53f1ee82f49f85aad242cb0dddc503b92dc9ed08cde1f483c749f395a"
+    },
+    "results/revision11/11_6/decision_opportunity.json": {
+      "sha256": "6f140a1f5a755d3ed4adf1af451b48503fda894e12189b7f27020bb7a0ee99c9",
+      "bytes": 196518,
+      "records": null,
+      "canonical_lf_sha256": "179f23ba8416ce69ce5c19cc8dc4d2e22f9301b4582c1b27e8a57005da85a32e"
+    },
+    "results/revision11/11_6/simple_controls.json": {
+      "sha256": "dd28e9694f8241a5df126faa0a62f6a18b3ae21890074a934b8c63f074285b20",
+      "bytes": 1483,
+      "records": null,
+      "canonical_lf_sha256": "62961469cf82dfe09a33ea110a764ed7dad509f0f794d0d227234e96bbf85b80"
+    }
+  },
+  "hash_note": "sha256 hashes source Windows working-tree bytes; canonical_lf_sha256 normalizes CRLF to LF for cross-platform text checkout verification"
+}

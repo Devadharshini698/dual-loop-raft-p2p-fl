@@ -1,0 +1,47 @@
+{
+  "source": "results\\revision11\\11_4\\matched_verified\\raw_trials.jsonl",
+  "source_sha256": "94500cafce57e6f1f8c3344347a2d38427019cade4a91377182e8087eff34b5f",
+  "note": "5 seed blocks; whole-treatment comparisons, no new simulation",
+  "comparisons": {
+    "L_local_forward vs K_ungated_generic": {
+      "blocks": 120,
+      "seed_blocks": 5,
+      "mean_benefit_ms": -4.5301039189977566,
+      "median_benefit_ms": 0.0,
+      "seed_block_95ci_ms": [
+        -9.901412630657106,
+        0.8412047926615912
+      ],
+      "practically_beneficial": 10,
+      "practically_harmful": 5,
+      "mean_extra_bytes": 842.175,
+      "seed_means_ms": {
+        "57000": 2.544993366912962,
+        "57001": -9.296215438377933,
+        "57002": -12.194997512408207,
+        "57003": 2.820337240597638,
+        "57004": -6.524637251713244
+      }
+    },
+    "C_witness_relay vs M_evidence_matched": {
+      "blocks": 120,
+      "seed_blocks": 5,
+      "mean_benefit_ms": 1.4813835637362103,
+      "median_benefit_ms": 0.0,
+      "seed_block_95ci_ms": [
+        -1.0781264897730618,
+        4.045920627623806
+      ],
+      "practically_beneficial": 0,
+      "practically_harmful": 0,
+      "mean_extra_bytes": -273.09166666666664,
+      "seed_means_ms": {
+        "57000": 4.150847557102007,
+        "57001": -2.595675782149319,
+        "57002": 5.9513864860117,
+        "57003": -0.09964044228333553,
+        "57004": 0.0
+      }
+    }
+  }
+}

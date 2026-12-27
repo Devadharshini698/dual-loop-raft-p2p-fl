@@ -1,0 +1,4 @@
+Command: ..\..\.venv\Scripts\python.exe -m pytest tests/integration/test_revision11_3_relay.py tests/integration/test_baseline_benchmark.py -q -p no:cacheprovider --basetemp .pytest-revision11-3-focus-done
+......................................                                   [100%]
+38 passed in 7.48s
+Exit code: 0

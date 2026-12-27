@@ -12,7 +12,7 @@ from .benchmark_workload import Work
 
 
 class Trial:
-    def __init__(self, seed, case, method, learners=(), *, peers=PEERS):
+    def __init__(self, seed, case, method, learners=(), *, peers=PEERS, scenario_plan=None):
         self.seed, self.case, self.method = seed, case, method
         self.network, self.nodes = cluster(seed, peers=peers)
         self.clock = self.network.clock
@@ -34,7 +34,9 @@ class Trial:
             raise RuntimeError("no unique leader before experiment")
         self.leader = leaders[0].node_id
         self.observer = next(p for p in peers if p != self.leader)
-        self.events, self.slow = schedule(seed, case, self.leader, self.observer, peers)
+        self.events, self.slow = (schedule(seed, case, self.leader, self.observer, peers)
+                                  if scenario_plan is None else scenario_plan(
+                                      seed, case, self.leader, self.observer, peers, self.work))
         for event in self.events:
             self.network.add_fault(event)
         self.clock.call_at(START, lambda: self.work.snapshot(self.leader))
@@ -60,6 +62,9 @@ class Trial:
         monitor.observe_dispatch(lag)
         if kind == "client":
             self.work.receive(node, msg.payload["command"], msg.term)
+        elif kind in ("relay_first", "relay_second", "receipt_ack",
+                      "relay_ack_second", "relay_ack_first"):
+            self.work.relay.handle(node, msg)
         elif kind in ("ping", "pong"):
             monitor.echo(msg)
         else:

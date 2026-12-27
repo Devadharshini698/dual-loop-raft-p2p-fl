@@ -5,6 +5,7 @@ from ..fl.p2p_fl_task import P2PFLTask, make_non_iid_shards
 from ..fl.update_receipts import ReplicatedUpdates
 from ..fl.planner_gate import ProvisionalAggregatorState
 from .benchmark_config import workload
+from .benchmark_relay import ContributionRelay
 
 
 def task(seed, size=5):
@@ -31,6 +32,7 @@ class Work:
         self.stage = None
         self.applied = set()
         self.duplicates = 0
+        self.relay = ContributionRelay(self)
 
     def prepare(self, peer):
         self.updates[peer] = self.client.receipts.prepare(peer)
@@ -43,6 +45,8 @@ class Work:
     def dispatch(self, peer, monitor):
         node = self.nodes[peer]
         if peer not in self.updates or self.finished is not None:
+            return
+        if self.method.delivery_ack and self.relay.confirmed_key(peer):
             return
         leader = node.leader_id
         pending = self.queues[peer]
@@ -67,8 +71,9 @@ class Work:
         else:
             message = node._message(leader, MessageType.MODEL_SYNC, dict(study_kind="client", command=command))
             node.network.send(message)
+            self.relay.direct(peer, leader, command)
 
-    def receive(self, node, command, term):
+    def receive(self, node, command, term, via=None):
         if node.role != Role.LEADER or term != node.current_term:
             return
         session = self.sessions[node.node_id]
@@ -76,13 +81,24 @@ class Work:
         self.events.append(dict(kind="receipt", at=self.clock.now_ms, peer=node.node_id,
                                 client=command["client"], status=status))
         self.rejected += int(status in ("closed", "duplicate"))
+        if self.method.delivery_ack:
+            self.relay.record_route(node, command, via)
+            if status in ("closed", "duplicate"):
+                self.relay.ack_committed(node, command, via)
         self.observe(node)
+        return status
 
     def observe(self, node):
         session = self.sessions[node.node_id]
         before = session.book.round_id
         accepted = session.book.applied_count
+        cursor = session.cursor
         session.sync()
+        if self.method.delivery_ack and node.role is Role.LEADER:
+            for index in range(cursor, session.cursor):
+                command = node.log[index].value
+                if isinstance(command, dict) and command.get("type") == "fl_update":
+                    self.relay.committed(node, command, index)
         if session.book.applied_count > accepted:
             self.events.append(dict(kind="contribution_commit", at=self.clock.now_ms,
                                     peer=node.node_id, count=session.book.applied_count-accepted))
@@ -121,6 +137,7 @@ class Work:
         book = self.sessions[leader].book
         self.stage = dict(committed_contributions=book.applied_count, round=book.round_id,
                           pending_checkpoint=leader in self.checkpoints,
+                          outstanding_prepared=max(0, len(self.updates)-book.applied_count),
                           received_updates=len({e.value["client"] for e in self.nodes[leader].log
                                 if isinstance(e.value, dict) and e.value.get("type") == "fl_update"}))
 
@@ -129,7 +146,7 @@ class Work:
         reference.run_round()
         book = self.finished
         committed = max(s.book.applied_count for s in self.sessions.values())
-        return dict(stage_at_fault=self.stage, completion_at_ms=self.completion,
+        result = dict(stage_at_fault=self.stage, completion_at_ms=self.completion,
                     first_fit_ms=min((e["at"] for e in self.events if e["kind"] == "fit"), default=None),
                     first_submit_ms=min((e["at"] for e in self.events if e["kind"] == "submit_attempt"), default=None),
                     first_receipt_ms=min((e["at"] for e in self.events if e["kind"] == "receipt"), default=None),
@@ -143,3 +160,10 @@ class Work:
                     duplicate_applications=self.duplicates, retries=self.retried,
                     rejected_retries=self.rejected, cancelled_checkpoints=self.cancelled,
                     held_updates=len(self.buffers), events=self.events, releases=self.releases)
+        if self.method.delivery_ack:
+            report = self.relay.report()
+            fits = {e["peer"]: e["at"] for e in self.events if e["kind"] == "fit"}
+            report["readiness_to_commit_ms"] = [e["at"]-fits[e["peer"]]
+                for e in report["events"] if e["kind"] == "committed_update" and e["peer"] in fits]
+            result["relay"] = report
+        return result

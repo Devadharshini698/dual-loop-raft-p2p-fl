@@ -26,6 +26,8 @@ class Method:
     bounded_advice: bool = True
     min_witnesses: int = 2
     label_policy: str = "legacy"
+    relay_mode: str = "none"
+    delivery_ack: bool = False
 
 
 METHODS = (

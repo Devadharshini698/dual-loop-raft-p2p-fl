@@ -1,0 +1,5 @@
+# Revision 11.3: exploratory prototype review
+
+The named `raft-fl-intervention-study.zip` and `raft-relay-audit.zip` were not present in the checked repository, attachment directory or Downloads search. Their reported 48 settings, 19.16%/31.93% mean improvements and eight degraded settings therefore could not be independently audited or reproduced. These numbers are **unverified exploratory claims** and were not used for selection or tuning.
+
+The new implementation was derived from the repository's existing `Trial`, `WitnessRounds`, `SimNetwork` and `ReplicatedUpdates` interfaces. It does not use a direct client-to-leader handler call for relayed delivery; both hops are `MODEL_SYNC` transport messages subject to directional loss, delay and crashes. A generic alternate-peer comparator uses the same eligibility clock and one-attempt budget. The matched cohort uses seeds 56000–56005 and 17 cases. Previous raw evidence remains intact. Initial runs are retained in `results/revision11/11_3/matched`, `matched_final` and `matched_corrected`. The scenario-verified run used for conclusions is `matched_verified`.

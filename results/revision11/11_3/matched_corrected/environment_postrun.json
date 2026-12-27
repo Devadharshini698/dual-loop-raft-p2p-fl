@@ -1,0 +1,7 @@
+{
+  "note": "captured after run in same environment; not an independent native Flower run",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "pytest": "9.1.1",
+  "flwr": "1.40.0"
+}

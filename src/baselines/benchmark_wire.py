@@ -25,7 +25,8 @@ def packet_size(message):
     size = len(encode(packet)) + 28
     if message.msg_type is MessageType.ENCODER_REPORT:
         return 0, size, 0
-    if body.get("study_kind") == "client":
+    if body.get("study_kind") in ("client", "relay_first", "relay_second", "receipt_ack",
+                                  "relay_ack_second", "relay_ack_first"):
         return 0, 0, size
     ml = sum(len(encode(entry)) for term, entry in body.get("entries", ())
              if isinstance(entry, dict) and entry.get("type") == "encoder_version")

@@ -1,0 +1,898 @@
+{
+  "beneficial_relay": {
+    "seed": 56000,
+    "case": "client_to_leader",
+    "difference_ms": 305.808744184739,
+    "candidate": {
+      "status": "complete",
+      "recovery_ms": 297.1311781512661,
+      "leaders": [],
+      "votes": []
+    },
+    "control": {
+      "status": "complete",
+      "recovery_ms": 602.9399223360051,
+      "leaders": [],
+      "votes": []
+    },
+    "relay_events": [
+      {
+        "kind": "committed_update",
+        "at": 980.7747430467956,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 980.7747430467956,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 990.7747430467956,
+        "peer": "3",
+        "via": "3"
+      },
+      {
+        "kind": "committed_update",
+        "at": 1021.0472918212724,
+        "peer": "2",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1021.0472918212724,
+        "peer": "2",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "committed_update",
+        "at": 1021.1660683604235,
+        "peer": "1",
+        "via": null,
+        "index": 2
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1021.1660683604235,
+        "peer": "1",
+        "via": null,
+        "index": 2
+      },
+      {
+        "kind": "committed_update",
+        "at": 1024.2373801346987,
+        "peer": "4",
+        "via": null,
+        "index": 3
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1024.2373801346987,
+        "peer": "4",
+        "via": null,
+        "index": 3
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1030.443691059363,
+        "peer": "2",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1035.9432694749457,
+        "peer": "1",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1038.8338593293367,
+        "peer": "4",
+        "via": "3"
+      },
+      {
+        "kind": "relay_attempt",
+        "at": 1080.0,
+        "peer": "0",
+        "witness": "1",
+        "leader": "3",
+        "key": [
+          "training",
+          1,
+          "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+          "0"
+        ]
+      },
+      {
+        "kind": "first_hop_delivered",
+        "at": 1094.0201351205508,
+        "peer": "0",
+        "witness": "1"
+      },
+      {
+        "kind": "second_hop_delivered",
+        "at": 1100.0837178894246,
+        "peer": "0",
+        "witness": "1"
+      },
+      {
+        "kind": "committed_update",
+        "at": 1117.131178151266,
+        "peer": "0",
+        "via": "1",
+        "index": 4
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1117.131178151266,
+        "peer": "0",
+        "via": "1",
+        "index": 4
+      },
+      {
+        "kind": "ack_forwarded",
+        "at": 1126.2784604045257,
+        "peer": "0",
+        "via": "1"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1135.4052809954899,
+        "peer": "0",
+        "via": "1"
+      }
+    ]
+  },
+  "unnecessary_relay": {
+    "seed": 56000,
+    "case": "latency",
+    "difference_ms": 0.0,
+    "candidate": {
+      "status": "complete",
+      "recovery_ms": 235.887505111481,
+      "leaders": [],
+      "votes": []
+    },
+    "control": {
+      "status": "complete",
+      "recovery_ms": 235.887505111481,
+      "leaders": [],
+      "votes": []
+    },
+    "relay_events": [
+      {
+        "kind": "committed_update",
+        "at": 980.7747430467956,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 980.7747430467956,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1000.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "committed_update",
+        "at": 1021.0472918212724,
+        "peer": "2",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1021.0472918212724,
+        "peer": "2",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "committed_update",
+        "at": 1021.1660683604235,
+        "peer": "1",
+        "via": null,
+        "index": 2
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1021.1660683604235,
+        "peer": "1",
+        "via": null,
+        "index": 2
+      },
+      {
+        "kind": "committed_update",
+        "at": 1024.2373801346987,
+        "peer": "4",
+        "via": null,
+        "index": 3
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1024.2373801346987,
+        "peer": "4",
+        "via": null,
+        "index": 3
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1030.443691059363,
+        "peer": "2",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1035.9432694749457,
+        "peer": "1",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1038.8338593293367,
+        "peer": "4",
+        "via": "3"
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1040.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "committed_update",
+        "at": 1055.887505111481,
+        "peer": "0",
+        "via": null,
+        "index": 4
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1055.887505111481,
+        "peer": "0",
+        "via": null,
+        "index": 4
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1065.7747430467957,
+        "peer": "3",
+        "via": "3"
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1078.2303144912134,
+        "peer": "0",
+        "via": null,
+        "index": 4
+      },
+      {
+        "kind": "relay_attempt",
+        "at": 1080.0,
+        "peer": "0",
+        "witness": "4",
+        "leader": "3",
+        "key": [
+          "training",
+          1,
+          "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+          "0"
+        ]
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1085.0,
+        "peer": "3",
+        "via": "3"
+      },
+      {
+        "kind": "first_hop_delivered",
+        "at": 1090.8864538662615,
+        "peer": "0",
+        "witness": "4"
+      },
+      {
+        "kind": "second_hop_delivered",
+        "at": 1097.0934506599456,
+        "peer": "0",
+        "witness": "4"
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1097.0934506599456,
+        "peer": "0",
+        "via": "4",
+        "index": 4
+      },
+      {
+        "kind": "ack_forwarded",
+        "at": 1107.1102412218543,
+        "peer": "0",
+        "via": "4"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1112.3344487231088,
+        "peer": "0",
+        "via": "4"
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1119.846967870957,
+        "peer": "0",
+        "via": null,
+        "index": 4
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1125.0,
+        "peer": "3",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1142.6050869196558,
+        "peer": "0",
+        "via": "3"
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1161.737497785103,
+        "peer": "0",
+        "via": null,
+        "index": 4
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1165.2619909703124,
+        "peer": "0",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1207.6324446127544,
+        "peer": "0",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1248.9820857679056,
+        "peer": "0",
+        "via": "3"
+      }
+    ]
+  },
+  "harmful_timeout": {
+    "seed": 56000,
+    "case": "bidirectional",
+    "difference_ms": -76.12302884365226,
+    "candidate": {
+      "status": "complete",
+      "recovery_ms": 684.0434749631431,
+      "leaders": [
+        {
+          "term": 3,
+          "peer": "2",
+          "at": 1450.5629512497947
+        }
+      ],
+      "votes": [
+        {
+          "candidate": "0",
+          "term": 2,
+          "at": 1275.8138598445425
+        },
+        {
+          "candidate": "2",
+          "term": 3,
+          "at": 1434.315320055042
+        }
+      ]
+    },
+    "control": {
+      "status": "complete",
+      "recovery_ms": 607.9204461194909,
+      "leaders": [
+        {
+          "term": 3,
+          "peer": "4",
+          "at": 1382.6609592917457
+        }
+      ],
+      "votes": [
+        {
+          "candidate": "0",
+          "term": 2,
+          "at": 1102.3262237585095
+        },
+        {
+          "candidate": "4",
+          "term": 3,
+          "at": 1361.3677445591932
+        },
+        {
+          "candidate": "0",
+          "term": 3,
+          "at": 1361.7613477521627
+        }
+      ]
+    },
+    "relay_events": [
+      {
+        "kind": "committed_update",
+        "at": 980.7747430467956,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 980.7747430467956,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "committed_update",
+        "at": 993.5100317720126,
+        "peer": "1",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "ack_sent",
+        "at": 993.5100317720126,
+        "peer": "1",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1000.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1004.596545786619,
+        "peer": "1",
+        "via": "3"
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1007.3139515960046,
+        "peer": "1",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1019.7132017701302,
+        "peer": "1",
+        "via": "3"
+      },
+      {
+        "kind": "committed_update",
+        "at": 1021.0472918212724,
+        "peer": "2",
+        "via": null,
+        "index": 2
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1021.0472918212724,
+        "peer": "2",
+        "via": null,
+        "index": 2
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1030.443691059363,
+        "peer": "2",
+        "via": "3"
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1040.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "committed_update",
+        "at": 1062.3961538543185,
+        "peer": "4",
+        "via": null,
+        "index": 3
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1062.3961538543185,
+        "peer": "4",
+        "via": null,
+        "index": 3
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1074.4864012711716,
+        "peer": "4",
+        "via": "3"
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1080.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1120.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1160.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1200.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1240.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1280.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1320.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1360.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1400.0,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1410.0,
+        "peer": "3",
+        "via": "3"
+      },
+      {
+        "kind": "committed_update",
+        "at": 1504.0434749631431,
+        "peer": "0",
+        "via": null,
+        "index": 4
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1504.0434749631431,
+        "peer": "0",
+        "via": null,
+        "index": 4
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1512.448918823386,
+        "peer": "0",
+        "via": "2"
+      }
+    ]
+  },
+  "witness_slower_than_generic": {
+    "seed": 56000,
+    "case": "pending_after",
+    "difference_ms": -1.4071279513943864,
+    "candidate": {
+      "status": "complete",
+      "recovery_ms": 418.4987381860585,
+      "leaders": [],
+      "votes": []
+    },
+    "control": {
+      "status": "complete",
+      "recovery_ms": 417.09161023466413,
+      "leaders": [],
+      "votes": []
+    },
+    "relay_events": [
+      {
+        "kind": "committed_update",
+        "at": 982.7573133343554,
+        "peer": "2",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 982.7573133343554,
+        "peer": "2",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 986.9193262940289,
+        "peer": "2",
+        "via": "3"
+      },
+      {
+        "kind": "committed_update",
+        "at": 1018.4566766813475,
+        "peer": "3",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1018.4566766813475,
+        "peer": "3",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "committed_update",
+        "at": 1021.1660683604235,
+        "peer": "1",
+        "via": null,
+        "index": 2
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1021.1660683604235,
+        "peer": "1",
+        "via": null,
+        "index": 2
+      },
+      {
+        "kind": "committed_update",
+        "at": 1024.2373801346987,
+        "peer": "4",
+        "via": null,
+        "index": 3
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1024.2373801346987,
+        "peer": "4",
+        "via": null,
+        "index": 3
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1028.4566766813475,
+        "peer": "3",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1035.9432694749457,
+        "peer": "1",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1038.8338593293367,
+        "peer": "4",
+        "via": "3"
+      },
+      {
+        "kind": "relay_attempt",
+        "at": 1200.0,
+        "peer": "0",
+        "witness": "4",
+        "leader": "3",
+        "key": [
+          "training",
+          1,
+          "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+          "0"
+        ]
+      },
+      {
+        "kind": "first_hop_delivered",
+        "at": 1211.425105649663,
+        "peer": "0",
+        "witness": "4"
+      },
+      {
+        "kind": "second_hop_delivered",
+        "at": 1217.59790842376,
+        "peer": "0",
+        "witness": "4"
+      },
+      {
+        "kind": "committed_update",
+        "at": 1238.4987381860585,
+        "peer": "0",
+        "via": "4",
+        "index": 4
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1238.4987381860585,
+        "peer": "0",
+        "via": "4",
+        "index": 4
+      },
+      {
+        "kind": "ack_forwarded",
+        "at": 1245.100602248949,
+        "peer": "0",
+        "via": "4"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1252.1614319726696,
+        "peer": "0",
+        "via": "4"
+      }
+    ]
+  },
+  "failed_relay": {
+    "seed": 56000,
+    "case": "witness_after_positive",
+    "status": "complete",
+    "events": [
+      {
+        "kind": "committed_update",
+        "at": 980.7747430467956,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_sent",
+        "at": 980.7747430467956,
+        "peer": "3",
+        "via": null,
+        "index": 0
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 990.7747430467956,
+        "peer": "3",
+        "via": "3"
+      },
+      {
+        "kind": "committed_update",
+        "at": 1021.0472918212724,
+        "peer": "2",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1021.0472918212724,
+        "peer": "2",
+        "via": null,
+        "index": 1
+      },
+      {
+        "kind": "committed_update",
+        "at": 1021.1660683604235,
+        "peer": "1",
+        "via": null,
+        "index": 2
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1021.1660683604235,
+        "peer": "1",
+        "via": null,
+        "index": 2
+      },
+      {
+        "kind": "committed_update",
+        "at": 1024.2373801346987,
+        "peer": "4",
+        "via": null,
+        "index": 3
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1024.2373801346987,
+        "peer": "4",
+        "via": null,
+        "index": 3
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1030.443691059363,
+        "peer": "2",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1035.9432694749457,
+        "peer": "1",
+        "via": "3"
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1038.8338593293367,
+        "peer": "4",
+        "via": "3"
+      },
+      {
+        "kind": "relay_attempt",
+        "at": 1080.0,
+        "peer": "0",
+        "witness": "1",
+        "leader": "3",
+        "key": [
+          "training",
+          1,
+          "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+          "0"
+        ]
+      },
+      {
+        "kind": "committed_update",
+        "at": 1422.939922336005,
+        "peer": "0",
+        "via": null,
+        "index": 4
+      },
+      {
+        "kind": "ack_sent",
+        "at": 1422.939922336005,
+        "peer": "0",
+        "via": null,
+        "index": 4
+      },
+      {
+        "kind": "ack_delivered",
+        "at": 1435.3837275731291,
+        "peer": "0",
+        "via": "3"
+      }
+    ]
+  }
+}

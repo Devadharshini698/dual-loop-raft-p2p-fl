@@ -1,0 +1,3687 @@
+{
+  "B_timeout vs A_direct": {
+    "convention": "positive means candidate shorter restricted completion time",
+    "improved": 8,
+    "unchanged": 89,
+    "degraded": 5,
+    "mean_ms": 14.251885657798926,
+    "median_ms": 0.0,
+    "worst_degradation_ms": 249.50820434916272,
+    "seed_block_95ci_ms": [
+      5.5189741852350185,
+      22.445964690605898
+    ],
+    "seed_block_means_ms": [
+      -4.477825226097192,
+      23.41933554267182,
+      12.754940551761699,
+      30.09114066174041,
+      15.495632352736186,
+      8.228090063980638
+    ],
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "difference_ms": -76.12302884365226,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "bidirectional",
+        "difference_ms": 398.12870422542096,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_to_client",
+        "difference_ms": 417.1020826509109,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "bidirectional",
+        "difference_ms": -200.26809327096203,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "heartbeat_delay",
+        "difference_ms": 291.2526660303847,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_to_client",
+        "difference_ms": 419.3045012604432,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "bidirectional",
+        "difference_ms": -199.00777604124096,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "heartbeat_delay",
+        "difference_ms": 208.8700761181958,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_to_client",
+        "difference_ms": 255.14454705224512,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "bidirectional",
+        "difference_ms": -200.58887317392578,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "heartbeat_delay",
+        "difference_ms": 165.09766399812952,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_to_client",
+        "difference_ms": 224.28807143870404,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "bidirectional",
+        "difference_ms": -249.50820434916272,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      }
+    ]
+  },
+  "C_witness_relay vs A_direct": {
+    "convention": "positive means candidate shorter restricted completion time",
+    "improved": 44,
+    "unchanged": 58,
+    "degraded": 0,
+    "mean_ms": 108.28506168835395,
+    "median_ms": 0.0,
+    "worst_degradation_ms": 0,
+    "seed_block_95ci_ms": [
+      94.66603525054046,
+      126.37972981406807
+    ],
+    "seed_block_means_ms": [
+      118.12769934621734,
+      148.62172785019993,
+      92.51763428476818,
+      96.1578126613469,
+      90.57830396127964,
+      103.70719202631166
+    ],
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "difference_ms": 15.926278030747198,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "difference_ms": 305.808744184739,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "difference_ms": 310.78926796822475,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "difference_ms": 148.32466260617412,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "early_restore",
+        "difference_ms": 64.78111893865844,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "late_restore",
+        "difference_ms": 546.1922774774484,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_before",
+        "difference_ms": 348.06104124830244,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_after",
+        "difference_ms": 184.4411841499466,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_failure",
+        "difference_ms": 83.84631428145372,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "heartbeat_delay",
+        "difference_ms": 19.22298083660371,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "client_to_leader",
+        "difference_ms": 312.00797785540544,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "bidirectional",
+        "difference_ms": 831.0870217679794,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "asymmetric",
+        "difference_ms": 72.002435801817,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "early_restore",
+        "difference_ms": 74.48154890052297,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "late_restore",
+        "difference_ms": 554.9417007918821,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_before",
+        "difference_ms": 350.3444834314257,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_after",
+        "difference_ms": 189.23825616582235,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_failure",
+        "difference_ms": 123.24296790193989,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "heartbeat_delay",
+        "difference_ms": 13.987476601650997,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "client_to_leader",
+        "difference_ms": 303.550082350974,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "early_restore",
+        "difference_ms": 61.69000729917752,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "late_restore",
+        "difference_ms": 544.5444640446415,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_before",
+        "difference_ms": 340.5430242827629,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_after",
+        "difference_ms": 187.524652116457,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_failure",
+        "difference_ms": 120.9600761453953,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "client_to_leader",
+        "difference_ms": 319.77551992946405,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "early_restore",
+        "difference_ms": 76.70494769825314,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "late_restore",
+        "difference_ms": 554.9274438580594,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_before",
+        "difference_ms": 352.41159888878815,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_after",
+        "difference_ms": 202.6979198921665,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_failure",
+        "difference_ms": 128.16538497616602,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "client_to_leader",
+        "difference_ms": 306.6068733402974,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "early_restore",
+        "difference_ms": 67.50236611830633,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "late_restore",
+        "difference_ms": 545.6398455843753,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_before",
+        "difference_ms": 343.9087644175215,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_after",
+        "difference_ms": 190.271443886018,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_failure",
+        "difference_ms": 85.90187399523552,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "client_to_leader",
+        "difference_ms": 294.7937093587916,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "asymmetric",
+        "difference_ms": 295.9840675682635,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "early_restore",
+        "difference_ms": 57.420401407940744,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "late_restore",
+        "difference_ms": 540.9946046922546,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_before",
+        "difference_ms": 326.23226088414344,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_after",
+        "difference_ms": 175.4190631917361,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_failure",
+        "difference_ms": 72.17815734416831,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      }
+    ]
+  },
+  "D_relay_timeout vs B_timeout": {
+    "convention": "positive means candidate shorter restricted completion time",
+    "improved": 51,
+    "unchanged": 51,
+    "degraded": 0,
+    "mean_ms": 125.14362791663439,
+    "median_ms": 6.552696446511732,
+    "worst_degradation_ms": 0,
+    "seed_block_95ci_ms": [
+      121.2899205831127,
+      128.47043285817773
+    ],
+    "seed_block_means_ms": [
+      122.60552457231452,
+      125.2023923075281,
+      126.90228589574053,
+      129.80516860803814,
+      116.70881267026515,
+      129.63758344591986
+    ],
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "difference_ms": 15.926278030747198,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "difference_ms": 305.808744184739,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "difference_ms": 386.912296811877,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "difference_ms": 148.32466260617412,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "early_restore",
+        "difference_ms": 64.78111893865844,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "late_restore",
+        "difference_ms": 546.1922774774484,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_before",
+        "difference_ms": 348.06104124830244,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_after",
+        "difference_ms": 184.4411841499466,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_failure",
+        "difference_ms": 83.84631428145372,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "heartbeat_delay",
+        "difference_ms": 19.22298083660371,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "client_to_leader",
+        "difference_ms": 312.00797785540544,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "bidirectional",
+        "difference_ms": 432.95831754255846,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "asymmetric",
+        "difference_ms": 72.002435801817,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "early_restore",
+        "difference_ms": 74.48154890052297,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "late_restore",
+        "difference_ms": 554.9417007918821,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_before",
+        "difference_ms": 350.3444834314257,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_after",
+        "difference_ms": 189.23825616582235,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_failure",
+        "difference_ms": 123.24296790193989,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "heartbeat_delay",
+        "difference_ms": 13.987476601650997,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "client_to_leader",
+        "difference_ms": 303.550082350974,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "bidirectional",
+        "difference_ms": 584.5390773865299,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "early_restore",
+        "difference_ms": 61.69000729917752,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "late_restore",
+        "difference_ms": 544.5444640446415,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_before",
+        "difference_ms": 340.5430242827629,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_after",
+        "difference_ms": 187.524652116457,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_failure",
+        "difference_ms": 120.9600761453953,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "heartbeat_delay",
+        "difference_ms": 17.862294252517813,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "client_to_leader",
+        "difference_ms": 319.77551992946405,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "bidirectional",
+        "difference_ms": 554.1427568412334,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "early_restore",
+        "difference_ms": 76.70494769825314,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "late_restore",
+        "difference_ms": 554.9274438580594,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_before",
+        "difference_ms": 352.41159888878815,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_after",
+        "difference_ms": 202.6979198921665,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_failure",
+        "difference_ms": 128.16538497616602,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "heartbeat_delay",
+        "difference_ms": 18.134356640480746,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "client_to_leader",
+        "difference_ms": 306.6068733402974,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "bidirectional",
+        "difference_ms": 426.0842914122727,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "early_restore",
+        "difference_ms": 67.50236611830633,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "late_restore",
+        "difference_ms": 545.6398455843753,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_before",
+        "difference_ms": 343.9087644175215,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_after",
+        "difference_ms": 190.271443886018,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_failure",
+        "difference_ms": 85.90187399523552,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "heartbeat_delay",
+        "difference_ms": 13.105392893023463,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "client_to_leader",
+        "difference_ms": 294.7937093587916,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "bidirectional",
+        "difference_ms": 427.7112612403157,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "asymmetric",
+        "difference_ms": 295.9840675682635,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "early_restore",
+        "difference_ms": 57.420401407940744,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "late_restore",
+        "difference_ms": 540.9946046922546,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_before",
+        "difference_ms": 326.23226088414344,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_after",
+        "difference_ms": 175.4190631917361,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_failure",
+        "difference_ms": 72.17815734416831,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      }
+    ]
+  },
+  "D_relay_timeout vs C_witness_relay": {
+    "convention": "positive means candidate shorter restricted completion time",
+    "improved": 11,
+    "unchanged": 91,
+    "degraded": 0,
+    "mean_ms": 31.110451886079368,
+    "median_ms": 0.0,
+    "worst_degradation_ms": 0,
+    "seed_block_95ci_ms": [
+      12.630770424218417,
+      49.43402405170884
+    ],
+    "seed_block_means_ms": [
+      0.0,
+      0.0,
+      47.13959216273405,
+      63.73849660843166,
+      41.62614106172168,
+      34.15848148358882
+    ],
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_to_client",
+        "difference_ms": 417.1020826509109,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "bidirectional",
+        "difference_ms": 384.2709841155679,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "heartbeat_delay",
+        "difference_ms": 309.11496028290253,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_to_client",
+        "difference_ms": 419.3045012604432,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "bidirectional",
+        "difference_ms": 355.1349807999925,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "heartbeat_delay",
+        "difference_ms": 227.00443275867656,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_to_client",
+        "difference_ms": 255.14454705224512,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "bidirectional",
+        "difference_ms": 225.49541823834693,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "heartbeat_delay",
+        "difference_ms": 178.20305689115298,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_to_client",
+        "difference_ms": 224.28807143870404,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "bidirectional",
+        "difference_ms": 178.20305689115298,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      }
+    ]
+  },
+  "C_witness_relay vs E_generic_relay": {
+    "convention": "positive means candidate shorter restricted completion time",
+    "improved": 12,
+    "unchanged": 71,
+    "degraded": 19,
+    "mean_ms": 5.236851294533534,
+    "median_ms": 0.0,
+    "worst_degradation_ms": 14.391227904355219,
+    "seed_block_95ci_ms": [
+      3.183165297761084,
+      6.896872854419758
+    ],
+    "seed_block_means_ms": [
+      4.8493639017681955,
+      6.403649189848185,
+      5.331272268240823,
+      8.68132507344642,
+      5.156625736170273,
+      0.9988715977273093
+    ],
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_after",
+        "difference_ms": -1.4071279513943864,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_failure",
+        "difference_ms": 83.84631428145372,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "heartbeat_delay",
+        "difference_ms": -2.479113098705966,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "client_to_leader",
+        "difference_ms": -2.479113098705966,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "bidirectional",
+        "difference_ms": -2.479113098705966,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "asymmetric",
+        "difference_ms": -2.479113098705966,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "late_restore",
+        "difference_ms": -2.479113098705966,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_before",
+        "difference_ms": -1.9853661809909227,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_after",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_failure",
+        "difference_ms": 123.24296790193989,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56001,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "heartbeat_delay",
+        "difference_ms": -6.465680075956016,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "client_to_leader",
+        "difference_ms": -6.465680075956016,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "early_restore",
+        "difference_ms": -6.465680075956016,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "late_restore",
+        "difference_ms": -6.465680075956016,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_before",
+        "difference_ms": -7.898823225438946,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_after",
+        "difference_ms": 3.433095943961689,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_failure",
+        "difference_ms": 120.9600761453953,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56002,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "client_to_leader",
+        "difference_ms": 5.458220537635498,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "early_restore",
+        "difference_ms": 5.458220537635498,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "late_restore",
+        "difference_ms": 5.458220537635498,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_before",
+        "difference_ms": -5.755783622426634,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_after",
+        "difference_ms": 8.798263281943264,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_failure",
+        "difference_ms": 128.16538497616602,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56003,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "early_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "late_restore",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_before",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_after",
+        "difference_ms": 1.7607635196591218,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_failure",
+        "difference_ms": 85.90187399523552,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56004,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "client_to_leader",
+        "difference_ms": -9.009474147540232,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "asymmetric",
+        "difference_ms": -7.8191159380683075,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "early_restore",
+        "difference_ms": -9.009474147540232,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "late_restore",
+        "difference_ms": -9.009474147540232,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_before",
+        "difference_ms": -14.391227904355219,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_after",
+        "difference_ms": -5.958573897759834,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_crash",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_isolation",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_failure",
+        "difference_ms": 72.17815734416831,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_after_positive",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_replacement",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56005,
+        "case": "combined_failure",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      }
+    ]
+  }
+}

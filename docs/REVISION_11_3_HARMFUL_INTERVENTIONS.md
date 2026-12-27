@@ -1,0 +1,7 @@
+# Revision 11.3: harmful and neutral cases
+
+The exploratory ZIPs were unavailable, so their eight reported regressions cannot be attributed. In the verified cohort, B was slower than A in five `bidirectional` cases, worst **249.51 ms**. Timeout extension can postpone an election while offering no alternate application delivery path. D was never slower than C in this cohort but used more traffic; the factorial interaction interval included zero. Its added complexity is not established as necessary.
+
+C was slower than generic E in **19 of 102** pairs, worst **14.39 ms**. Witness selection can lose to a lucky fixed route. Its +5.24 ms mean advantage is concentrated in `witness_failure`, where the generic alternate is frequently unavailable. In `witness_after_positive`, the chosen witness replied, was selected at 1,080 ms and then crashed at 1,085 ms before the packet arrived; recent evidence did **not** guarantee future delivery. That targeted case succeeded only after direct retry and restoration. There is no universal witness superiority claim.
+
+`results/revision11/11_3/matched_verified/selected_traces_refined.json` preserves a 305.81 ms beneficial relay, a real relay attempt with no checkpoint-time improvement, a failed relay, a harmful timeout pair and a witness relay that lost to generic forwarding. The full raw ledger preserves packet categories, protocol outcomes and contribution/ACK events. First-hop delivery is not second-hop or quorum acceptance. Direct retry remains the fallback. No new alarm or adaptive repair was added to chase these cases.

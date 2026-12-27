@@ -1,0 +1,133 @@
+{
+  "A_direct": {
+    "counts": {
+      "accepted_direct": 510,
+      "ack_delivered": 728,
+      "ack_client_rejected": 3
+    },
+    "mean_category_bytes": {
+      "WITNESS_REQ": 0,
+      "WITNESS_RESP": 0,
+      "client": 11343.754901960785,
+      "relay_first": 0,
+      "relay_second": 0,
+      "receipt_ack": 4017.421568627451,
+      "relay_ack_second": 0,
+      "relay_ack_first": 0
+    },
+    "readiness_to_commit_mean_ms": 131.84035222199495,
+    "completed": 102,
+    "trials": 102,
+    "exact_models": 102,
+    "consistent_prefixes": 102
+  },
+  "B_timeout": {
+    "counts": {
+      "accepted_direct": 510,
+      "ack_delivered": 724
+    },
+    "mean_category_bytes": {
+      "WITNESS_REQ": 912.0882352941177,
+      "WITNESS_RESP": 1219.5196078431372,
+      "client": 11686.019607843138,
+      "relay_first": 0,
+      "relay_second": 0,
+      "receipt_ack": 4031.5196078431372,
+      "relay_ack_second": 0,
+      "relay_ack_first": 0
+    },
+    "readiness_to_commit_mean_ms": 132.8744056954332,
+    "completed": 102,
+    "trials": 102,
+    "exact_models": 102,
+    "consistent_prefixes": 102
+  },
+  "C_witness_relay": {
+    "counts": {
+      "accepted_direct": 463,
+      "ack_delivered": 719,
+      "opportunities": 120,
+      "attempts": 75,
+      "first_hop_delivered": 75,
+      "second_hop_delivered": 63,
+      "direct_relay_races": 16,
+      "accepted_or_pending": 48,
+      "accepted_relayed": 47,
+      "ack_client_rejected": 4,
+      "ack_witness_rejected": 1
+    },
+    "mean_category_bytes": {
+      "WITNESS_REQ": 762.4411764705883,
+      "WITNESS_RESP": 941.5686274509804,
+      "client": 8816.245098039215,
+      "relay_first": 747.5490196078431,
+      "relay_second": 720.4607843137255,
+      "receipt_ack": 3645.6176470588234,
+      "relay_ack_second": 290.421568627451,
+      "relay_ack_first": 261.4117647058824
+    },
+    "readiness_to_commit_mean_ms": 104.3020913514868,
+    "completed": 102,
+    "trials": 102,
+    "exact_models": 102,
+    "consistent_prefixes": 102
+  },
+  "D_relay_timeout": {
+    "counts": {
+      "accepted_direct": 459,
+      "ack_delivered": 713,
+      "opportunities": 120,
+      "attempts": 83,
+      "first_hop_delivered": 83,
+      "second_hop_delivered": 71,
+      "direct_relay_races": 20,
+      "accepted_or_pending": 52,
+      "accepted_relayed": 51
+    },
+    "mean_category_bytes": {
+      "WITNESS_REQ": 1840.9705882352941,
+      "WITNESS_RESP": 2271.7450980392155,
+      "client": 8900.460784313726,
+      "relay_first": 827.5882352941177,
+      "relay_second": 796.9901960784314,
+      "receipt_ack": 3525.2450980392155,
+      "relay_ack_second": 327.84313725490193,
+      "relay_ack_first": 299.578431372549
+    },
+    "readiness_to_commit_mean_ms": 102.06071009649648,
+    "completed": 102,
+    "trials": 102,
+    "exact_models": 102,
+    "consistent_prefixes": 102
+  },
+  "E_generic_relay": {
+    "counts": {
+      "accepted_direct": 475,
+      "ack_delivered": 719,
+      "opportunities": 122,
+      "attempts": 75,
+      "first_hop_delivered": 53,
+      "second_hop_delivered": 47,
+      "direct_relay_races": 12,
+      "accepted_or_pending": 36,
+      "accepted_relayed": 35,
+      "ack_client_rejected": 4,
+      "ack_witness_rejected": 1
+    },
+    "mean_category_bytes": {
+      "WITNESS_REQ": 773.6176470588235,
+      "WITNESS_RESP": 959.9607843137255,
+      "client": 9562.176470588236,
+      "relay_first": 747.5490196078431,
+      "relay_second": 508.1666666666667,
+      "receipt_ack": 3720.078431372549,
+      "relay_ack_second": 215.69607843137254,
+      "relay_ack_first": 191.65686274509804
+    },
+    "readiness_to_commit_mean_ms": 111.34459549351256,
+    "completed": 102,
+    "trials": 102,
+    "exact_models": 102,
+    "consistent_prefixes": 102
+  }
+}

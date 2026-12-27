@@ -1,0 +1,337 @@
+{
+  "B_timeout vs A_direct": {
+    "convention": "positive means candidate shorter restricted completion time",
+    "improved": 0,
+    "unchanged": 6,
+    "degraded": 1,
+    "mean_ms": -10.874718406236038,
+    "median_ms": 0.0,
+    "worst_degradation_ms": 76.12302884365226,
+    "seed_block_95ci_ms": [
+      -10.874718406236038,
+      -10.874718406236038
+    ],
+    "seed_block_means_ms": [
+      -10.874718406236038
+    ],
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "difference_ms": -76.12302884365226,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      }
+    ]
+  },
+  "C_witness_relay vs A_direct": {
+    "convention": "positive means candidate shorter restricted completion time",
+    "improved": 3,
+    "unchanged": 4,
+    "degraded": 0,
+    "mean_ms": 109.27466782273397,
+    "median_ms": 0.0,
+    "worst_degradation_ms": 0,
+    "seed_block_95ci_ms": [
+      109.27466782273397,
+      109.27466782273397
+    ],
+    "seed_block_means_ms": [
+      109.27466782273397
+    ],
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "difference_ms": 305.808744184739,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "difference_ms": 310.78926796822475,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "difference_ms": 148.32466260617412,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      }
+    ]
+  },
+  "D_relay_timeout vs B_timeout": {
+    "convention": "positive means candidate shorter restricted completion time",
+    "improved": 3,
+    "unchanged": 4,
+    "degraded": 0,
+    "mean_ms": 120.14938622897002,
+    "median_ms": 0.0,
+    "worst_degradation_ms": 0,
+    "seed_block_95ci_ms": [
+      120.14938622897002,
+      120.14938622897002
+    ],
+    "seed_block_means_ms": [
+      120.14938622897002
+    ],
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "difference_ms": 305.808744184739,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "difference_ms": 386.912296811877,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "difference_ms": 148.32466260617412,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      }
+    ]
+  },
+  "D_relay_timeout vs C_witness_relay": {
+    "convention": "positive means candidate shorter restricted completion time",
+    "improved": 0,
+    "unchanged": 7,
+    "degraded": 0,
+    "mean_ms": 0.0,
+    "median_ms": 0.0,
+    "worst_degradation_ms": 0,
+    "seed_block_95ci_ms": [
+      0.0,
+      0.0
+    ],
+    "seed_block_means_ms": [
+      0.0
+    ],
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      }
+    ]
+  },
+  "C_witness_relay vs E_generic_relay": {
+    "convention": "positive means candidate shorter restricted completion time",
+    "improved": 0,
+    "unchanged": 7,
+    "degraded": 0,
+    "mean_ms": 0.0,
+    "median_ms": 0.0,
+    "worst_degradation_ms": 0,
+    "seed_block_95ci_ms": [
+      0.0,
+      0.0
+    ],
+    "seed_block_means_ms": [
+      0.0
+    ],
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      },
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "difference_ms": 0.0,
+        "candidate_status": "complete",
+        "control_status": "complete"
+      }
+    ]
+  }
+}

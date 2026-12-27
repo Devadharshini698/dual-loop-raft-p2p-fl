@@ -1,0 +1,16 @@
+# Prompt 10 readiness: finite publication-scale plan
+
+**Execution update:** The [predeclared Prompt 10 matrix](FINAL_EVALUATION_PROTOCOL.md) has now run and is reported in [final statistical evaluation](FINAL_STATISTICAL_EVALUATION.md). The planning text below is retained as the pre-execution record, not as a statement that the matrix is still pending.
+
+**Status: PARTIAL.** The simulation runners are reusable, but the publication question must align with the revised scope: safe abstention, recovery integrity and workload continuity under uncertainty. The existing 9.8E native 40-trial study is complete and should remain frozen. Its negative ML intervention result is evidence, not a seed pool for tuning.
+
+| Runner | Reusable part | Required interpretation or gate |
+| --- | --- | --- |
+| `run_baseline_benchmark.py` | Seeded standard, witness and other shared Raft policies; raw status and resource rows | Predeclare one current-code configuration and compare equal fault schedules. Use incremental replication for each relevant policy; retain all failed runs. |
+| `run_ablation_study.py` | Component flags, paired per-seed outputs, pilot/full configurations | Treat collaborative ML as experimental. Match training and observation budgets, and report actual different cost and negative transfer. |
+| `run_classifier_calibration.py` | Disjoint training/validation/test sets, coverage and calibration metrics | Freeze thresholds on validation only. Test prequential predictions before delayed labels; exclude hidden oracle labels from deployable decisions. |
+| `run_repeated_evaluation.py` | Thirty seeded simulator repetitions and uncertainty summaries | Review legacy RQ definitions against corrected protocol before publication; old aggregate values are historical and not a substitute for fresh raw runs. |
+
+Finite plan: (1) freeze source and one predeclared simulator design with 30 independent test seeds, matched fault definitions and explicit failure denominators; (2) evaluate standard Raft, witness-only, local ML and dual-loop under the same incremental Raft, data access where applicable, and application workload; (3) report election safety checks, incomplete recovery, fault-to-successor and fault-to-committed-model times, missed and unnecessary handovers, model integrity, label quality and abstention/coverage, along with measured CPU and message-category bytes; (4) bootstrap paired differences by **seed block**, not packet or client update, and publish raw rows and uncertainty intervals; (5) run a bounded independent replication from a clean source archive. Stop after the declared budget regardless of sign. Do not add a physical-machine claim or repeat 9.8E to seek favorable results.
+
+Before Prompt 10, validate treatment isolation, model freshness measurement and equal exposure with a small dry run, then freeze all choices. The current native logs show zero installed ML advice, so native superiority is not an appropriate success criterion. Missing Flower TCP bytes, cross-host timings, independent checkpoint durability and a more challenging held-out application dataset must remain listed as missing rather than inferred. No full Prompt 10 matrix was executed in this phase.

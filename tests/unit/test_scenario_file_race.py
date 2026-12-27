@@ -9,11 +9,21 @@ import pytest
 from physical_testbed.dual_audit import audit, inspect_events
 from physical_testbed.store import replace_file
 from run_loopback_peer import attach, read_outage
+from loopback_scenario import validate_scenario
 
 
 def schedule(number):
     return dict(id=f"fault-{number}", start=1, end=1000,
                 **{"from": "node1", "to": ["node2"]})
+
+
+def test_standalone_directional_scenario_has_distinct_recovery_mode():
+    standalone = dict(trigger="between_rounds", source="leader",
+                      target="first_follower", duration_ms=300, recovery="none")
+    assert validate_scenario(standalone) == standalone
+    assert validate_scenario(dict(standalone, trigger="after_learning"))["trigger"] == "after_learning"
+    with pytest.raises(ValueError, match="unsupported trigger"):
+        validate_scenario(dict(standalone, recovery="consecutive_leader_crashes"))
 
 
 def test_outage_reader_retries_sharing_violation(tmp_path, monkeypatch):

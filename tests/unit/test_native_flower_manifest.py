@@ -196,6 +196,11 @@ def test_fault_verifier_rejects_missing_injection_and_incompatible_reference(tmp
     (run/'provenance.json').write_text(json.dumps(provenance))
     with pytest.raises(ValueError, match='incompatible seed'):
         audit.verify_fault(run, baseline)
+    provenance['seed'] = 42
+    provenance['configuration']['application_seed'] = 43
+    (run/'provenance.json').write_text(json.dumps(provenance))
+    with pytest.raises(ValueError, match='incompatible application seed'):
+        audit.verify_fault(run, baseline)
 
 
 def test_between_round_verifier_requires_stopped_peer_and_elected_successor(tmp_path, monkeypatch):

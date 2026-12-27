@@ -1,0 +1,101 @@
+[
+  {
+    "folder": "ml-9.8b",
+    "archive": "source-snapshot-final.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 222,
+    "mismatches": [],
+    "missing_count": 0
+  },
+  {
+    "folder": "ml-9.8b",
+    "archive": "native-evidence-sanitized-final.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 710,
+    "mismatches": [],
+    "missing_count": 0
+  },
+  {
+    "folder": "matched-policy-9.8c",
+    "archive": "source-snapshot-final.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 227,
+    "mismatches": [],
+    "missing_count": 0
+  },
+  {
+    "folder": "matched-policy-9.8c",
+    "archive": "pilot-evidence-sanitized-final.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 471,
+    "mismatches": [],
+    "missing_count": 0
+  },
+  {
+    "folder": "intervention-9.8d",
+    "archive": "source-snapshot-9.8d.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 231,
+    "mismatches": [],
+    "missing_count": 0
+  },
+  {
+    "folder": "intervention-9.8d",
+    "archive": "pilot-evidence-sanitized.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 255,
+    "mismatches": [],
+    "missing_count": 0
+  },
+  {
+    "folder": "intervention-9.8d1",
+    "archive": "source-snapshot-9.8d1.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 234,
+    "mismatches": [],
+    "missing_count": 0
+  },
+  {
+    "folder": "intervention-9.8d1",
+    "archive": "evidence-sanitized.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 774,
+    "mismatches": [],
+    "missing_count": 0
+  },
+  {
+    "folder": "native-matched-9.8e",
+    "archive": "source-snapshot-9.8e.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 244,
+    "mismatches": [],
+    "missing_count": 0
+  },
+  {
+    "folder": "native-matched-9.8e",
+    "archive": "evidence-sanitized.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 2897,
+    "mismatches": [],
+    "missing_count": 0
+  },
+  {
+    "folder": "native-matched-9.8e",
+    "archive": "posthoc-evidence-sanitized.zip",
+    "hash_ok": true,
+    "crc_bad": null,
+    "declared_files": 22,
+    "mismatches": [],
+    "missing_count": 0
+  }
+]

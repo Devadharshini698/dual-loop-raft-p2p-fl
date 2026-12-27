@@ -1,0 +1,41 @@
+seed,scenario,arm,port,sequence,original_status,status,error,original_error,controller_exit,posthoc,fault_to_successor_s,fault_to_sampled_manifest_upper_s,live_leader_handover,election_timeouts,delivered_drops,ready_peers,fresh_peers,eligible,proposed,installed,positive_witnesses,encoder_installs,training_labels,accuracy,digest,udp_payload_total,peer_cpu_ms
+101,directional,standard,32000,0,verified,verified,,,0,False,,17.801097,True,1,4,0,0,0,0,0,0,0,0,1.0,8e231941c2fcd5b451fca138ddb08fb036ddcea33c72ca2252f2607608d300e6,3986741,50453.125
+101,directional,dual,32300,1,verified,verified,,,0,False,,15.684225,True,1,4,5,0,0,0,0,1,110,125,1.0,8e231941c2fcd5b451fca138ddb08fb036ddcea33c72ca2252f2607608d300e6,17504626,73859.375
+101,directional,witness,32600,2,verified,verified,,,0,False,,17.012667,False,0,2,0,0,0,0,1,1,0,0,1.0,8e231941c2fcd5b451fca138ddb08fb036ddcea33c72ca2252f2607608d300e6,4258893,70500.0
+101,directional,local,32900,3,verified,verified,,,0,False,,18.041229,True,1,3,5,0,0,0,0,1,0,134,1.0,8e231941c2fcd5b451fca138ddb08fb036ddcea33c72ca2252f2607608d300e6,4138833,68687.5
+101,crash,local,33500,4,failed,verified,,ValueError: old leader process was not stopped,0,True,0.740482,14.095128,,1,,5,0,0,0,0,0,0,141,1.0,8e231941c2fcd5b451fca138ddb08fb036ddcea33c72ca2252f2607608d300e6,4155675,68375.0
+101,crash,witness,33800,5,failed,verified,,ValueError: old leader process was not stopped,0,True,0.636764,15.021279,,1,,0,0,0,0,1,1,0,0,1.0,8e231941c2fcd5b451fca138ddb08fb036ddcea33c72ca2252f2607608d300e6,4227337,73171.875
+101,crash,dual,34100,6,failed,verified,,ValueError: old leader process was not stopped,0,True,0.741129,15.513069,,2,,5,0,0,0,0,1,130,151,1.0,8e231941c2fcd5b451fca138ddb08fb036ddcea33c72ca2252f2607608d300e6,19542826,84406.25
+101,crash,standard,34400,7,failed,verified,,ValueError: old leader process was not stopped,0,True,0.626176,15.989234,,1,,0,0,0,0,0,0,0,0,1.0,8e231941c2fcd5b451fca138ddb08fb036ddcea33c72ca2252f2607608d300e6,3828693,44343.75
+102,crash,standard,36000,8,failed,verified,,ValueError: old leader process was not stopped,0,True,0.734628,14.614173,,2,,0,0,0,0,0,0,0,0,1.0,177eb76bbb7f69f9a672e78962e6971c3c63c0a40e5f29980144875173b80159,4081366,48203.125
+102,crash,local,36300,9,failed,verified,,ValueError: old leader process was not stopped,0,True,0.531118,13.941118,,2,,5,0,0,0,0,2,0,138,1.0,177eb76bbb7f69f9a672e78962e6971c3c63c0a40e5f29980144875173b80159,4190945,71828.125
+102,crash,witness,36600,10,failed,verified,,ValueError: old leader process was not stopped,0,True,0.629641,17.350268,,1,,0,0,0,0,1,1,0,0,1.0,177eb76bbb7f69f9a672e78962e6971c3c63c0a40e5f29980144875173b80159,4217264,75468.75
+102,crash,dual,36900,11,failed,verified,,ValueError: old leader process was not stopped,0,True,0.420409,14.187722,,1,,5,0,0,0,0,0,125,136,1.0,177eb76bbb7f69f9a672e78962e6971c3c63c0a40e5f29980144875173b80159,20186938,83687.5
+102,directional,dual,37500,12,verified,verified,,,0,False,,18.495315,True,1,5,5,0,0,0,0,1,135,145,1.0,177eb76bbb7f69f9a672e78962e6971c3c63c0a40e5f29980144875173b80159,19632297,84875.0
+102,directional,witness,37800,13,verified,verified,,,0,False,,20.801865,True,1,3,0,0,0,0,1,1,0,0,1.0,177eb76bbb7f69f9a672e78962e6971c3c63c0a40e5f29980144875173b80159,4144952,62171.875
+102,directional,local,38100,14,verified,verified,,,0,False,,16.58286,True,1,4,5,0,0,0,0,1,0,143,1.0,177eb76bbb7f69f9a672e78962e6971c3c63c0a40e5f29980144875173b80159,4332820,80890.625
+102,directional,standard,38400,15,verified,verified,,,0,False,,16.426028,True,1,4,0,0,0,0,0,0,0,0,1.0,177eb76bbb7f69f9a672e78962e6971c3c63c0a40e5f29980144875173b80159,3985457,48781.25
+103,directional,witness,40000,16,verified,verified,,,0,False,,14.790775,True,1,2,0,0,0,0,1,1,0,0,1.0,3584b970c9336a4c3499577431bb536e0c151dcd5305dc328c23a56c1daa214d,4126483,65765.625
+103,directional,local,40300,17,verified,verified,,,0,False,,16.938892,True,1,4,5,0,0,0,0,0,0,152,1.0,3584b970c9336a4c3499577431bb536e0c151dcd5305dc328c23a56c1daa214d,4191907,73609.375
+103,directional,standard,40600,18,verified,verified,,,0,False,,17.037453,True,1,4,0,0,0,0,0,0,0,0,1.0,3584b970c9336a4c3499577431bb536e0c151dcd5305dc328c23a56c1daa214d,3774936,46312.5
+103,directional,dual,40900,19,verified,verified,,,0,False,,17.67494,True,1,5,5,0,0,0,0,1,110,140,1.0,3584b970c9336a4c3499577431bb536e0c151dcd5305dc328c23a56c1daa214d,16654549,80328.125
+103,crash,dual,41500,20,failed,verified,,ValueError: old leader process was not stopped,0,True,0.526251,14.386967,,1,,5,0,0,0,0,0,130,147,1.0,3584b970c9336a4c3499577431bb536e0c151dcd5305dc328c23a56c1daa214d,19903626,88937.5
+103,crash,standard,41800,21,failed,failed,RuntimeError: native controller exited 1,RuntimeError: native controller exited 1,1,False,,,,,,,,,,,,,,,,,
+103,crash,local,42100,22,failed,verified,,ValueError: old leader process was not stopped,0,True,0.323642,15.144035,,1,,5,0,0,0,0,3,0,140,1.0,3584b970c9336a4c3499577431bb536e0c151dcd5305dc328c23a56c1daa214d,3981983,68921.875
+103,crash,witness,42400,23,failed,verified,,ValueError: old leader process was not stopped,0,True,0.421335,13.650887,,1,,0,0,0,0,0,0,0,0,1.0,3584b970c9336a4c3499577431bb536e0c151dcd5305dc328c23a56c1daa214d,4108541,68968.75
+104,crash,witness,44000,24,failed,verified,,ValueError: old leader process was not stopped,0,True,0.421086,16.437965,,1,,0,0,0,0,0,0,0,0,1.0,6a1c710e79df50e5c7b5f1b2d5da2cd02ab8a27c19ec4db6b87d23e22b271594,4065841,70046.875
+104,crash,dual,44300,25,failed,verified,,ValueError: old leader process was not stopped,0,True,0.735789,14.248564,,1,,5,0,0,0,0,3,115,154,1.0,6a1c710e79df50e5c7b5f1b2d5da2cd02ab8a27c19ec4db6b87d23e22b271594,17907555,78875.0
+104,crash,standard,44600,26,failed,verified,,ValueError: old leader process was not stopped,0,True,0.431044,25.969575,,1,,0,0,0,0,0,0,0,0,1.0,6a1c710e79df50e5c7b5f1b2d5da2cd02ab8a27c19ec4db6b87d23e22b271594,4803013,68718.75
+104,crash,local,44900,27,failed,verified,,ValueError: old leader process was not stopped,0,True,0.527083,18.266236,,2,,5,0,0,0,0,0,0,141,1.0,6a1c710e79df50e5c7b5f1b2d5da2cd02ab8a27c19ec4db6b87d23e22b271594,4451204,88890.625
+104,directional,local,45500,28,verified,verified,,,0,False,,18.81286,True,1,4,4,0,0,0,0,1,0,142,1.0,6a1c710e79df50e5c7b5f1b2d5da2cd02ab8a27c19ec4db6b87d23e22b271594,4408322,76609.375
+104,directional,standard,45800,29,verified,verified,,,0,False,,19.095772,True,1,4,0,0,0,0,0,0,0,0,1.0,6a1c710e79df50e5c7b5f1b2d5da2cd02ab8a27c19ec4db6b87d23e22b271594,4294490,59328.125
+104,directional,dual,46100,30,verified,verified,,,0,False,,26.86224,True,1,5,5,0,0,0,0,1,135,155,1.0,6a1c710e79df50e5c7b5f1b2d5da2cd02ab8a27c19ec4db6b87d23e22b271594,20483426,153296.875
+104,directional,witness,46400,31,verified,verified,,,0,False,,27.368691,True,1,3,0,0,0,0,1,1,0,0,1.0,6a1c710e79df50e5c7b5f1b2d5da2cd02ab8a27c19ec4db6b87d23e22b271594,5693123,129187.5
+105,directional,standard,48000,32,failed,failed,RuntimeError: native controller exited 1,RuntimeError: native controller exited 1,1,False,,,,,,,,,,,,,,,,,
+105,directional,dual,48300,33,failed,failed,RuntimeError: native controller exited 1,RuntimeError: native controller exited 1,1,False,,,,,,,,,,,,,,,,,
+105,directional,witness,48600,34,failed,failed,RuntimeError: native controller exited 1,RuntimeError: native controller exited 1,1,False,,,,,,,,,,,,,,,,,
+105,directional,local,48900,35,verified,verified,,,0,False,,19.158299,True,1,4,5,0,0,0,0,1,0,138,1.0,e8415e47b1f54736d9a92bc41c8730d0e0b4b18cd1b907d3ad62bdeed1c5c2a1,4450707,96046.875
+105,crash,local,49500,36,failed,verified,,ValueError: old leader process was not stopped,0,True,0.74991,26.399382,,1,,5,0,0,0,0,0,0,132,1.0,e8415e47b1f54736d9a92bc41c8730d0e0b4b18cd1b907d3ad62bdeed1c5c2a1,5449394,113843.75
+105,crash,witness,49800,37,failed,failed,RuntimeError: native controller exited 1,RuntimeError: native controller exited 1,1,False,,,,,,,,,,,,,,,,,
+105,crash,dual,50100,38,failed,verified,,ValueError: old leader process was not stopped,0,True,0.423602,17.433056,,1,,5,0,0,0,0,0,125,155,1.0,e8415e47b1f54736d9a92bc41c8730d0e0b4b18cd1b907d3ad62bdeed1c5c2a1,16974079,101875.0
+105,crash,standard,50400,39,failed,verified,,ValueError: old leader process was not stopped,0,True,0.435324,25.764167,,1,,0,0,0,0,0,0,0,0,1.0,e8415e47b1f54736d9a92bc41c8730d0e0b4b18cd1b907d3ad62bdeed1c5c2a1,4930972,65031.25

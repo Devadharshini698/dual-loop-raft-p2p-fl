@@ -1,0 +1,28 @@
+{
+  "archive": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\github-publication\\results\\experiments\\native_validation\\native-matched-9.8e\\source-snapshot-9.8e.zip",
+  "extracted_to": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\github-publication\\work\\formal9_10-source-b92ee7d3",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_fast_loop.py",
+        "tests/unit/test_native_matched_evaluation.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "........                                                                 [100%]\n8 passed in 1.42s\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\.venv\\Scripts\\python.exe",
+        "formal/check_raft_safety.py"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "{'passed': True, 'states_checked': 103000, 'layers': [1, 16, 132, 772, 3367, 11202, 28158, 59352], 'depth': 7, 'actions': {'crash': 95694, 'elect': 11388, 'advice': 43648, 'append': 37932, 'send': 70668, 'restart': 35250, 'deliver': 20922, 'commit': 2892, 'begin_apply': 708, 'finish_apply': 48}, 'failures': [], 'invariants': ('election_safety', 'log_matching', 'committed_log_prefix', 'commit_bounds', 'at_most_once_fl', 'encoder_version', 'term_monotonicity', 'vote_once_per_term', 'leader_completeness', 'committed_prefix_persists', 'leader_append_only', 'durable_restart', 'advisory_only')}\n",
+      "stderr_tail": ""
+    }
+  ]
+}

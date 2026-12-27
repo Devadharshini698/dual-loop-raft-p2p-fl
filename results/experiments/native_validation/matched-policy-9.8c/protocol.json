@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "study": "matched_native_policy_pilot",
+  "baseline_commit": "bce5a26076c93eb5b1ab252dd92a69e1ba2597a2",
+  "development_seeds": [42],
+  "calibration_seeds": [52],
+  "evaluation_seeds": [101, 102, 103],
+  "application_seed_offset": 10000,
+  "peers": 5,
+  "flower_clients": 5,
+  "logical_rounds": 2,
+  "application": {
+    "dataset": "synthetic_non_iid",
+    "train_per_client": 90,
+    "validation_per_client": 30,
+    "test_per_client": 30,
+    "features": 6,
+    "local_epochs": 2,
+    "learning_rate": 0.2,
+    "initialization": "flower_app_seeded_default",
+    "aggregation": "FedAvg"
+  },
+  "warmup": {
+    "local_and_dual_cycles": 60,
+    "standard_and_witness_cycles": 0,
+    "selection_basis": "Prompt 9.8B development pilots: 8 and 30 had zero ready predictions; 60 produced readiness",
+    "measure_separately": true,
+    "include_in_system_cost": true
+  },
+  "arms": {
+    "standard": {"recovery_policy": "standard", "share_encoder": false, "learn_cycles": 0},
+    "witness": {"recovery_policy": "witness", "share_encoder": false, "learn_cycles": 0},
+    "local": {"recovery_policy": "ml", "share_encoder": false, "learn_cycles": 60},
+    "dual": {"recovery_policy": "ml", "share_encoder": true, "learn_cycles": 60}
+  },
+  "initial_pilot": {
+    "seed": 42,
+    "fault": "compound_raft_flower",
+    "healthy_reference_per_arm": true,
+    "balanced_order": ["standard", "dual", "witness", "local"]
+  },
+  "planned_faults": [
+    "healthy",
+    "compound_raft_flower",
+    "directional_loss",
+    "between_round_leader_replacement",
+    "checkpoint_transaction_interruption"
+  ],
+  "primary_outcomes": ["verified_recovery_success", "fault_to_manifest_seconds", "flower_model_digest_match"],
+  "secondary_outcomes": ["actual_recovery_phase_advice", "elections", "unnecessary_elections", "held_out_accuracy", "udp_payload_bytes", "cpu_ms", "peak_memory_bytes"],
+  "fault_delivery": "require_marker_order_and_independent_verifier",
+  "timeouts": {"leader_ready_seconds": 12, "convergence_seconds": 15},
+  "measurement": "native_process_logs_and_monotonic_fault_markers",
+  "failure_handling": "retain_every_attempt; timeout_or_missing_fault_is_failure; no_selective_exclusion",
+  "statistics": "paired_differences_by_independent_seed; descriptive_only_for_single_seed; no_significance_claim",
+  "test_outcome_access": "do_not_tune_on_evaluation_seeds"
+}

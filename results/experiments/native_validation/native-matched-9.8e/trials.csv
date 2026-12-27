@@ -1,0 +1,41 @@
+sequence,seed,scenario,arm,status,error,exit_code,delivered_drops,positive_witnesses,pre_fault_ready_peers,pre_fault_fresh_peers,fault_to_successor_s,fault_to_sampled_manifest_upper_s,live_leader_handover,election_timeouts,installed,udp_payload_total,peer_cpu_ms
+0,101,directional,standard,verified,,0,4,0,0,0,,17.801097,True,1,0,3986741,50453.125
+1,101,directional,dual,verified,,0,4,1,5,0,,15.684225,True,1,0,17504626,73859.375
+2,101,directional,witness,verified,,0,2,1,0,0,,17.012667,False,0,1,4258893,70500.0
+3,101,directional,local,verified,,0,3,1,5,0,,18.041229,True,1,0,4138833,68687.5
+4,101,crash,local,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+5,101,crash,witness,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+6,101,crash,dual,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+7,101,crash,standard,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+8,102,crash,standard,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+9,102,crash,local,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+10,102,crash,witness,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+11,102,crash,dual,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+12,102,directional,dual,verified,,0,5,1,5,0,,18.495315,True,1,0,19632297,84875.0
+13,102,directional,witness,verified,,0,3,1,0,0,,20.801865,True,1,1,4144952,62171.875
+14,102,directional,local,verified,,0,4,1,5,0,,16.58286,True,1,0,4332820,80890.625
+15,102,directional,standard,verified,,0,4,0,0,0,,16.426028,True,1,0,3985457,48781.25
+16,103,directional,witness,verified,,0,2,1,0,0,,14.790775,True,1,1,4126483,65765.625
+17,103,directional,local,verified,,0,4,0,5,0,,16.938892,True,1,0,4191907,73609.375
+18,103,directional,standard,verified,,0,4,0,0,0,,17.037453,True,1,0,3774936,46312.5
+19,103,directional,dual,verified,,0,5,1,5,0,,17.67494,True,1,0,16654549,80328.125
+20,103,crash,dual,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+21,103,crash,standard,failed,RuntimeError: native controller exited 1,1,,,,,,,,,,,
+22,103,crash,local,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+23,103,crash,witness,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+24,104,crash,witness,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+25,104,crash,dual,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+26,104,crash,standard,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+27,104,crash,local,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+28,104,directional,local,verified,,0,4,1,4,0,,18.81286,True,1,0,4408322,76609.375
+29,104,directional,standard,verified,,0,4,0,0,0,,19.095772,True,1,0,4294490,59328.125
+30,104,directional,dual,verified,,0,5,1,5,0,,26.86224,True,1,0,20483426,153296.875
+31,104,directional,witness,verified,,0,3,1,0,0,,27.368691,True,1,1,5693123,129187.5
+32,105,directional,standard,failed,RuntimeError: native controller exited 1,1,,,,,,,,,,,
+33,105,directional,dual,failed,RuntimeError: native controller exited 1,1,,,,,,,,,,,
+34,105,directional,witness,failed,RuntimeError: native controller exited 1,1,,,,,,,,,,,
+35,105,directional,local,verified,,0,4,1,5,0,,19.158299,True,1,0,4450707,96046.875
+36,105,crash,local,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+37,105,crash,witness,failed,RuntimeError: native controller exited 1,1,,,,,,,,,,,
+38,105,crash,dual,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,
+39,105,crash,standard,failed,ValueError: old leader process was not stopped,0,,,,,,,,,,,

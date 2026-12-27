@@ -101,7 +101,8 @@ class Trial:
         leaders = [dict(term=t, peer=p, at=at) for t,(p,at) in net.leaders.items() if at >= START]
         crashed = any(f.fault_type == FaultType.NODE_CRASH and self.leader in f.target_nodes
                       for f in self.events)
-        end = max([f.end_time for f in self.events]+[s[2] for s in self.slow])
+        end = max([f.end_time for f in self.events]+[s[2] for s in self.slow],
+                  default=START+HORIZON)
         unnecessary = sum(item["peer"] != self.leader and item["at"] < end
                           for item in leaders) if not crashed else 0
         decisions = [dict(row, truth=self.truth(row)) for m in self.monitors.values()

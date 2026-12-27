@@ -1,0 +1,50 @@
+{
+  "checker": "formal/check_raft_safety.py",
+  "result": {
+    "passed": true,
+    "states_checked": 103000,
+    "layers": [
+      1,
+      16,
+      132,
+      772,
+      3367,
+      11202,
+      28158,
+      59352
+    ],
+    "depth": 7,
+    "actions": {
+      "crash": 95694,
+      "elect": 11388,
+      "advice": 43648,
+      "append": 37932,
+      "send": 70668,
+      "restart": 35250,
+      "deliver": 20922,
+      "commit": 2892,
+      "begin_apply": 708,
+      "finish_apply": 48
+    },
+    "failures": [],
+    "invariants": [
+      "election_safety",
+      "log_matching",
+      "committed_log_prefix",
+      "commit_bounds",
+      "at_most_once_fl",
+      "encoder_version",
+      "term_monotonicity",
+      "vote_once_per_term",
+      "leader_completeness",
+      "committed_prefix_persists",
+      "leader_append_only",
+      "durable_restart",
+      "advisory_only"
+    ]
+  },
+  "duration_s": 11.734695099992678,
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "source_sha256": "6b808aea27845b335d002fdc06ba5abea2b955ce0c93c6dd55b11ebd3f53e3ae"
+}

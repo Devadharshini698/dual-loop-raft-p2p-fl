@@ -1,0 +1,1410 @@
+[
+  {
+    "scenario": "directional",
+    "comparison": "dual-standard",
+    "metric": "fault_to_successor_s",
+    "scheduled_n": 5,
+    "paired_n": 0,
+    "missing_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "per_seed": [],
+    "median_delta": null,
+    "min_delta": null,
+    "max_delta": null
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-standard",
+    "metric": "fault_to_sampled_manifest_upper_s",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 15.684225,
+        "right": 17.801097,
+        "delta": -2.116871999999999
+      },
+      {
+        "seed": 102,
+        "left": 18.495315,
+        "right": 16.426028,
+        "delta": 2.0692870000000028
+      },
+      {
+        "seed": 103,
+        "left": 17.67494,
+        "right": 17.037453,
+        "delta": 0.6374870000000001
+      },
+      {
+        "seed": 104,
+        "left": 26.86224,
+        "right": 19.095772,
+        "delta": 7.766468
+      }
+    ],
+    "median_delta": 1.3533870000000014,
+    "min_delta": -2.116871999999999,
+    "max_delta": 7.766468
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-standard",
+    "metric": "live_leader_handover",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      },
+      {
+        "seed": 102,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 0.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-standard",
+    "metric": "election_timeouts",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 102,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 0.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-standard",
+    "metric": "installed",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 102,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 0.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-witness",
+    "metric": "fault_to_successor_s",
+    "scheduled_n": 5,
+    "paired_n": 0,
+    "missing_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "per_seed": [],
+    "median_delta": null,
+    "min_delta": null,
+    "max_delta": null
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-witness",
+    "metric": "fault_to_sampled_manifest_upper_s",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 15.684225,
+        "right": 17.012667,
+        "delta": -1.3284420000000008
+      },
+      {
+        "seed": 102,
+        "left": 18.495315,
+        "right": 20.801865,
+        "delta": -2.306549999999998
+      },
+      {
+        "seed": 103,
+        "left": 17.67494,
+        "right": 14.790775,
+        "delta": 2.8841649999999994
+      },
+      {
+        "seed": 104,
+        "left": 26.86224,
+        "right": 27.368691,
+        "delta": -0.5064509999999984
+      }
+    ],
+    "median_delta": -0.9174464999999996,
+    "min_delta": -2.306549999999998,
+    "max_delta": 2.8841649999999994
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-witness",
+    "metric": "live_leader_handover",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": true,
+        "right": false,
+        "delta": 1.0
+      },
+      {
+        "seed": 102,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 1.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-witness",
+    "metric": "election_timeouts",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 1,
+        "right": 0,
+        "delta": 1.0
+      },
+      {
+        "seed": 102,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 1.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-witness",
+    "metric": "installed",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      },
+      {
+        "seed": 102,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      },
+      {
+        "seed": 103,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      },
+      {
+        "seed": 104,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      }
+    ],
+    "median_delta": -1.0,
+    "min_delta": -1.0,
+    "max_delta": -1.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-local",
+    "metric": "fault_to_successor_s",
+    "scheduled_n": 5,
+    "paired_n": 0,
+    "missing_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "per_seed": [],
+    "median_delta": null,
+    "min_delta": null,
+    "max_delta": null
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-local",
+    "metric": "fault_to_sampled_manifest_upper_s",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 15.684225,
+        "right": 18.041229,
+        "delta": -2.3570040000000017
+      },
+      {
+        "seed": 102,
+        "left": 18.495315,
+        "right": 16.58286,
+        "delta": 1.9124550000000013
+      },
+      {
+        "seed": 103,
+        "left": 17.67494,
+        "right": 16.938892,
+        "delta": 0.7360480000000003
+      },
+      {
+        "seed": 104,
+        "left": 26.86224,
+        "right": 18.81286,
+        "delta": 8.04938
+      }
+    ],
+    "median_delta": 1.3242515000000008,
+    "min_delta": -2.3570040000000017,
+    "max_delta": 8.04938
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-local",
+    "metric": "live_leader_handover",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      },
+      {
+        "seed": 102,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 0.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-local",
+    "metric": "election_timeouts",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 102,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 0.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "dual-local",
+    "metric": "installed",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 102,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 0.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "local-witness",
+    "metric": "fault_to_successor_s",
+    "scheduled_n": 5,
+    "paired_n": 0,
+    "missing_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "per_seed": [],
+    "median_delta": null,
+    "min_delta": null,
+    "max_delta": null
+  },
+  {
+    "scenario": "directional",
+    "comparison": "local-witness",
+    "metric": "fault_to_sampled_manifest_upper_s",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 18.041229,
+        "right": 17.012667,
+        "delta": 1.0285620000000009
+      },
+      {
+        "seed": 102,
+        "left": 16.58286,
+        "right": 20.801865,
+        "delta": -4.219004999999999
+      },
+      {
+        "seed": 103,
+        "left": 16.938892,
+        "right": 14.790775,
+        "delta": 2.148116999999999
+      },
+      {
+        "seed": 104,
+        "left": 18.81286,
+        "right": 27.368691,
+        "delta": -8.555830999999998
+      }
+    ],
+    "median_delta": -1.5952214999999992,
+    "min_delta": -8.555830999999998,
+    "max_delta": 2.148116999999999
+  },
+  {
+    "scenario": "directional",
+    "comparison": "local-witness",
+    "metric": "live_leader_handover",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": true,
+        "right": false,
+        "delta": 1.0
+      },
+      {
+        "seed": 102,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": true,
+        "right": true,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 1.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "local-witness",
+    "metric": "election_timeouts",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 1,
+        "right": 0,
+        "delta": 1.0
+      },
+      {
+        "seed": 102,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 1.0
+  },
+  {
+    "scenario": "directional",
+    "comparison": "local-witness",
+    "metric": "installed",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      },
+      {
+        "seed": 102,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      },
+      {
+        "seed": 103,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      },
+      {
+        "seed": 104,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      }
+    ],
+    "median_delta": -1.0,
+    "min_delta": -1.0,
+    "max_delta": -1.0
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-standard",
+    "metric": "fault_to_successor_s",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      103
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0.741129,
+        "right": 0.626176,
+        "delta": 0.11495300000000008
+      },
+      {
+        "seed": 102,
+        "left": 0.420409,
+        "right": 0.734628,
+        "delta": -0.31421899999999997
+      },
+      {
+        "seed": 104,
+        "left": 0.735789,
+        "right": 0.431044,
+        "delta": 0.30474500000000004
+      },
+      {
+        "seed": 105,
+        "left": 0.423602,
+        "right": 0.435324,
+        "delta": -0.01172200000000001
+      }
+    ],
+    "median_delta": 0.051615500000000036,
+    "min_delta": -0.31421899999999997,
+    "max_delta": 0.30474500000000004
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-standard",
+    "metric": "fault_to_sampled_manifest_upper_s",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      103
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 15.513069,
+        "right": 15.989234,
+        "delta": -0.47616499999999995
+      },
+      {
+        "seed": 102,
+        "left": 14.187722,
+        "right": 14.614173,
+        "delta": -0.42645099999999836
+      },
+      {
+        "seed": 104,
+        "left": 14.248564,
+        "right": 25.969575,
+        "delta": -11.721010999999999
+      },
+      {
+        "seed": 105,
+        "left": 17.433056,
+        "right": 25.764167,
+        "delta": -8.331111
+      }
+    ],
+    "median_delta": -4.403638,
+    "min_delta": -11.721010999999999,
+    "max_delta": -0.42645099999999836
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-standard",
+    "metric": "live_leader_handover",
+    "scheduled_n": 5,
+    "paired_n": 0,
+    "missing_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "per_seed": [],
+    "median_delta": null,
+    "min_delta": null,
+    "max_delta": null
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-standard",
+    "metric": "election_timeouts",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      103
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 2,
+        "right": 1,
+        "delta": 1.0
+      },
+      {
+        "seed": 102,
+        "left": 1,
+        "right": 2,
+        "delta": -1.0
+      },
+      {
+        "seed": 104,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 105,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": -1.0,
+    "max_delta": 1.0
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-standard",
+    "metric": "installed",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      103
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 102,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 105,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 0.0
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-witness",
+    "metric": "fault_to_successor_s",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0.741129,
+        "right": 0.636764,
+        "delta": 0.10436500000000004
+      },
+      {
+        "seed": 102,
+        "left": 0.420409,
+        "right": 0.629641,
+        "delta": -0.20923200000000003
+      },
+      {
+        "seed": 103,
+        "left": 0.526251,
+        "right": 0.421335,
+        "delta": 0.10491600000000001
+      },
+      {
+        "seed": 104,
+        "left": 0.735789,
+        "right": 0.421086,
+        "delta": 0.314703
+      }
+    ],
+    "median_delta": 0.10464050000000003,
+    "min_delta": -0.20923200000000003,
+    "max_delta": 0.314703
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-witness",
+    "metric": "fault_to_sampled_manifest_upper_s",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 15.513069,
+        "right": 15.021279,
+        "delta": 0.49178999999999995
+      },
+      {
+        "seed": 102,
+        "left": 14.187722,
+        "right": 17.350268,
+        "delta": -3.162545999999999
+      },
+      {
+        "seed": 103,
+        "left": 14.386967,
+        "right": 13.650887,
+        "delta": 0.7360799999999994
+      },
+      {
+        "seed": 104,
+        "left": 14.248564,
+        "right": 16.437965,
+        "delta": -2.1894009999999984
+      }
+    ],
+    "median_delta": -0.8488054999999992,
+    "min_delta": -3.162545999999999,
+    "max_delta": 0.7360799999999994
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-witness",
+    "metric": "live_leader_handover",
+    "scheduled_n": 5,
+    "paired_n": 0,
+    "missing_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "per_seed": [],
+    "median_delta": null,
+    "min_delta": null,
+    "max_delta": null
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-witness",
+    "metric": "election_timeouts",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 2,
+        "right": 1,
+        "delta": 1.0
+      },
+      {
+        "seed": 102,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 1.0
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-witness",
+    "metric": "installed",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      },
+      {
+        "seed": 102,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      },
+      {
+        "seed": 103,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": -0.5,
+    "min_delta": -1.0,
+    "max_delta": 0.0
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-local",
+    "metric": "fault_to_successor_s",
+    "scheduled_n": 5,
+    "paired_n": 5,
+    "missing_seeds": [],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0.741129,
+        "right": 0.740482,
+        "delta": 0.0006470000000000642
+      },
+      {
+        "seed": 102,
+        "left": 0.420409,
+        "right": 0.531118,
+        "delta": -0.110709
+      },
+      {
+        "seed": 103,
+        "left": 0.526251,
+        "right": 0.323642,
+        "delta": 0.20260900000000004
+      },
+      {
+        "seed": 104,
+        "left": 0.735789,
+        "right": 0.527083,
+        "delta": 0.20870600000000006
+      },
+      {
+        "seed": 105,
+        "left": 0.423602,
+        "right": 0.74991,
+        "delta": -0.326308
+      }
+    ],
+    "median_delta": 0.0006470000000000642,
+    "min_delta": -0.326308,
+    "max_delta": 0.20870600000000006
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-local",
+    "metric": "fault_to_sampled_manifest_upper_s",
+    "scheduled_n": 5,
+    "paired_n": 5,
+    "missing_seeds": [],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 15.513069,
+        "right": 14.095128,
+        "delta": 1.417940999999999
+      },
+      {
+        "seed": 102,
+        "left": 14.187722,
+        "right": 13.941118,
+        "delta": 0.24660400000000138
+      },
+      {
+        "seed": 103,
+        "left": 14.386967,
+        "right": 15.144035,
+        "delta": -0.7570680000000003
+      },
+      {
+        "seed": 104,
+        "left": 14.248564,
+        "right": 18.266236,
+        "delta": -4.017671999999999
+      },
+      {
+        "seed": 105,
+        "left": 17.433056,
+        "right": 26.399382,
+        "delta": -8.966325999999999
+      }
+    ],
+    "median_delta": -0.7570680000000003,
+    "min_delta": -8.966325999999999,
+    "max_delta": 1.417940999999999
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-local",
+    "metric": "live_leader_handover",
+    "scheduled_n": 5,
+    "paired_n": 0,
+    "missing_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "per_seed": [],
+    "median_delta": null,
+    "min_delta": null,
+    "max_delta": null
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-local",
+    "metric": "election_timeouts",
+    "scheduled_n": 5,
+    "paired_n": 5,
+    "missing_seeds": [],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 2,
+        "right": 1,
+        "delta": 1.0
+      },
+      {
+        "seed": 102,
+        "left": 1,
+        "right": 2,
+        "delta": -1.0
+      },
+      {
+        "seed": 103,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 1,
+        "right": 2,
+        "delta": -1.0
+      },
+      {
+        "seed": 105,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": -1.0,
+    "max_delta": 1.0
+  },
+  {
+    "scenario": "crash",
+    "comparison": "dual-local",
+    "metric": "installed",
+    "scheduled_n": 5,
+    "paired_n": 5,
+    "missing_seeds": [],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 102,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 103,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 105,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": 0.0,
+    "min_delta": 0.0,
+    "max_delta": 0.0
+  },
+  {
+    "scenario": "crash",
+    "comparison": "local-witness",
+    "metric": "fault_to_successor_s",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0.740482,
+        "right": 0.636764,
+        "delta": 0.10371799999999998
+      },
+      {
+        "seed": 102,
+        "left": 0.531118,
+        "right": 0.629641,
+        "delta": -0.09852300000000003
+      },
+      {
+        "seed": 103,
+        "left": 0.323642,
+        "right": 0.421335,
+        "delta": -0.09769300000000003
+      },
+      {
+        "seed": 104,
+        "left": 0.527083,
+        "right": 0.421086,
+        "delta": 0.10599699999999995
+      }
+    ],
+    "median_delta": 0.0030124999999999735,
+    "min_delta": -0.09852300000000003,
+    "max_delta": 0.10599699999999995
+  },
+  {
+    "scenario": "crash",
+    "comparison": "local-witness",
+    "metric": "fault_to_sampled_manifest_upper_s",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 14.095128,
+        "right": 15.021279,
+        "delta": -0.9261509999999991
+      },
+      {
+        "seed": 102,
+        "left": 13.941118,
+        "right": 17.350268,
+        "delta": -3.4091500000000003
+      },
+      {
+        "seed": 103,
+        "left": 15.144035,
+        "right": 13.650887,
+        "delta": 1.4931479999999997
+      },
+      {
+        "seed": 104,
+        "left": 18.266236,
+        "right": 16.437965,
+        "delta": 1.8282710000000009
+      }
+    ],
+    "median_delta": 0.2834985000000003,
+    "min_delta": -3.4091500000000003,
+    "max_delta": 1.8282710000000009
+  },
+  {
+    "scenario": "crash",
+    "comparison": "local-witness",
+    "metric": "live_leader_handover",
+    "scheduled_n": 5,
+    "paired_n": 0,
+    "missing_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "per_seed": [],
+    "median_delta": null,
+    "min_delta": null,
+    "max_delta": null
+  },
+  {
+    "scenario": "crash",
+    "comparison": "local-witness",
+    "metric": "election_timeouts",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 102,
+        "left": 2,
+        "right": 1,
+        "delta": 1.0
+      },
+      {
+        "seed": 103,
+        "left": 1,
+        "right": 1,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 2,
+        "right": 1,
+        "delta": 1.0
+      }
+    ],
+    "median_delta": 0.5,
+    "min_delta": 0.0,
+    "max_delta": 1.0
+  },
+  {
+    "scenario": "crash",
+    "comparison": "local-witness",
+    "metric": "installed",
+    "scheduled_n": 5,
+    "paired_n": 4,
+    "missing_seeds": [
+      105
+    ],
+    "per_seed": [
+      {
+        "seed": 101,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      },
+      {
+        "seed": 102,
+        "left": 0,
+        "right": 1,
+        "delta": -1.0
+      },
+      {
+        "seed": 103,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      },
+      {
+        "seed": 104,
+        "left": 0,
+        "right": 0,
+        "delta": 0.0
+      }
+    ],
+    "median_delta": -0.5,
+    "min_delta": -1.0,
+    "max_delta": 0.0
+  }
+]

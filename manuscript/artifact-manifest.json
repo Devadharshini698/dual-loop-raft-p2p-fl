@@ -1,0 +1,20 @@
+{
+  "manuscript/main.md": "94cbec7bf4e7161fd7993004d8a57c7c9e637bc7689da21156b51e2c400e47bd",
+  "manuscript/main.tex": "49b7dd03a247e8a8cb54ca8ca96df67adf3cbf014152ba24f261e05da2f4ebfe",
+  "manuscript/main.pdf": "486acf6e64d110d7ffd1b41cf88c923c792fb43e4c29c99bd28d4328ec2c8967",
+  "manuscript/references.bib": "37810a996a9bbb33aaa476229342d68cd85932c7a9cc06ce1156cca98f476cc7",
+  "manuscript/literature-verification.json": "affe76a6f28cadeb075aaa8fa595d95e3256468e58b8dc8d0ff11eb0be3da953",
+  "manuscript/figures/01-architecture.pdf": "1967f712b12b6242a83baf13a1ee0b34d232cc1cf4498be014ce6cc57713b0a6",
+  "manuscript/figures/02-learning.pdf": "3df20b9072eceefc336bd4a325df45dce1d77b107eb299b11aed9f7eed61bf3d",
+  "manuscript/figures/03-witness.pdf": "bf9406e82c16bdd6a4bc0bb8d31633c61ee465d741bfab20d9b8d75224de3be7",
+  "manuscript/figures/04-safety.pdf": "9875615cce156129f23f12efab946efc0dc49213a2146ed846955b7680f408ba",
+  "manuscript/figures/05-checkpoint.pdf": "c95b061eb9967bca1498205003ba76c91b09f0cba961eee4c9dc5ea866222a7b",
+  "manuscript/figures/06-design.pdf": "63e981ed39cc35aa4e8947ca5360528ce5af2a646b01c19f9dd5d77ac7fbb6b1",
+  "manuscript/figures/07-handovers.pdf": "1b7ad1360ca562be4e89f3a27c54dcfa628dbde6684fba492b10befec019afd9",
+  "manuscript/figures/08-crash.pdf": "e0a6fd7558cb82f238d038118dbbc7e0a2e881e678893a44285f579912d518a8",
+  "manuscript/figures/09-classifier.pdf": "67fc694e03a33221e0556b8abdebc41ab366fea6affab4463afa1e27356c536e",
+  "manuscript/figures/10-confusion.pdf": "6847bf3adc4a0a487605d1f48d52f7e204f0f59db69699b3189eab06ac61c9ff",
+  "manuscript/figures/10b-calibration.pdf": "a2725ac5d3c5c3b6b719c28b0dbca25a32dca56e0e4ff32d41c2c48bedf5b671",
+  "manuscript/figures/11-native.pdf": "35f62595f8c436d7f4f0a3b14bc53830610227c2f86f93ddada821cb68725a3d",
+  "manuscript/figures/12-formal.pdf": "d92501d94d0e779e5d76508b808f7adae7ef8d20410c457537fed49d8874ebff"
+}

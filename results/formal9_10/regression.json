@@ -1,0 +1,11 @@
+{
+  "command": "project .venv Python -m pytest -q",
+  "exit_code": 0,
+  "stdout_final": "270 passed in 44.87s",
+  "warnings": 0,
+  "source_modules": 55,
+  "max_module_lines": 249,
+  "modules_at_or_above_250": [],
+  "max_function_lines": 44,
+  "functions_at_or_above_45": []
+}

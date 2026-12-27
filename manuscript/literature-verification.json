@@ -1,0 +1,157 @@
+{
+  "retrieved_utc": "2026-12-26T17:45:53.093327+00:00",
+  "records": {
+    "DautovHusom2024": {
+      "source": "https://api.crossref.org/works/10.1145/3643915.3644093",
+      "doi": "10.1145/3643915.3644093",
+      "title": "Raft Protocol for Fault Tolerance and Self-Recovery in Federated Learning",
+      "authors": [
+        "Rustem Dautov",
+        "Erik Johannes Husom"
+      ],
+      "year": 2024,
+      "venue": "Proceedings of the 19th International Symposium on Software Engineering for Adaptive and Self-Managing Systems"
+    },
+    "ChandraToueg1996": {
+      "source": "https://api.crossref.org/works/10.1145/226643.226647",
+      "doi": "10.1145/226643.226647",
+      "title": "Unreliable failure detectors for reliable distributed systems",
+      "authors": [
+        "Tushar Deepak Chandra",
+        "Sam Toueg"
+      ],
+      "year": 1996,
+      "venue": "Journal of the ACM"
+    },
+    "Hayashibara2004": {
+      "source": "https://api.crossref.org/works/10.1109/reldis.2004.1353004",
+      "doi": "10.1109/reldis.2004.1353004",
+      "title": "The /spl phi/ accrual failure detector",
+      "authors": [
+        "N. Hayashibara",
+        "X. Defago",
+        "R. Yared",
+        "T. Katayama"
+      ],
+      "year": 2004,
+      "venue": "Proceedings of the 23rd IEEE International Symposium on Reliable Distributed Systems, 2004."
+    },
+    "Das2002": {
+      "source": "https://api.crossref.org/works/10.1109/dsn.2002.1028914",
+      "doi": "10.1109/dsn.2002.1028914",
+      "title": "SWIM: scalable weakly-consistent infection-style process group membership protocol",
+      "authors": [
+        "A. Das",
+        "I. Gupta",
+        "A. Motivala"
+      ],
+      "year": 2002,
+      "venue": "Proceedings International Conference on Dependable Systems and Networks",
+      "year_source": "https://api.openalex.org/works/https://doi.org/10.1109/dsn.2002.1028914"
+    },
+    "Dadgar2018": {
+      "source": "https://api.crossref.org/works/10.1109/dsn-w.2018.00017",
+      "doi": "10.1109/dsn-w.2018.00017",
+      "title": "Lifeguard: Local Health Awareness for More Accurate Failure Detection",
+      "authors": [
+        "Armon Dadgar",
+        "James Phillips",
+        "Jon Currey"
+      ],
+      "year": 2018,
+      "venue": "2018 48th Annual IEEE/IFIP International Conference on Dependable Systems and Networks Workshops (DSN-W)"
+    },
+    "Bifet2007": {
+      "source": "https://api.crossref.org/works/10.1137/1.9781611972771.42",
+      "doi": "10.1137/1.9781611972771.42",
+      "title": "Learning from Time-Changing Data with Adaptive Windowing",
+      "authors": [
+        "Albert Bifet",
+        "Ricard Gavaldà"
+      ],
+      "year": 2007,
+      "venue": "Proceedings of the 2007 SIAM International Conference on Data Mining"
+    },
+    "Shiozaki2025": {
+      "source": "https://api.crossref.org/works/10.1109/ipdpsw66978.2025.00091",
+      "doi": "10.1109/ipdpsw66978.2025.00091",
+      "title": "Dynatune: Dynamic Tuning of Raft Election Parameters Using Network Measurement",
+      "authors": [
+        "Kohya Shiozaki",
+        "Junya Nakamura"
+      ],
+      "year": 2025,
+      "venue": "2025 IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW)"
+    },
+    "Ongaro2014": {
+      "source": "https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro",
+      "doi": null,
+      "title": "In Search of an Understandable Consensus Algorithm",
+      "authors": [
+        "Diego Ongaro",
+        "John Ousterhout"
+      ],
+      "year": 2014,
+      "venue": "2014 USENIX Annual Technical Conference (USENIX ATC 14)"
+    },
+    "McMahan2017": {
+      "source": "https://proceedings.mlr.press/v54/mcmahan17a.html",
+      "doi": null,
+      "title": "Communication-Efficient Learning of Deep Networks from Decentralized Data",
+      "authors": [
+        "Brendan McMahan",
+        "Eider Moore",
+        "Daniel Ramage",
+        "Seth Hampson",
+        "Blaise Aguera y Arcas"
+      ],
+      "year": 2017,
+      "venue": "Artificial Intelligence and Statistics"
+    },
+    "Collins2021": {
+      "source": "https://proceedings.mlr.press/v139/collins21a.html",
+      "doi": null,
+      "title": "Exploiting Shared Representations for Personalized Federated Learning",
+      "authors": [
+        "Liam Collins",
+        "Hamed Hassani",
+        "Aryan Mokhtari",
+        "Sanjay Shakkottai"
+      ],
+      "year": 2021,
+      "venue": "International Conference on Machine Learning"
+    },
+    "Geifman2019": {
+      "source": "https://proceedings.mlr.press/v97/geifman19a.html",
+      "doi": null,
+      "title": "SelectiveNet: A Deep Neural Network with an Integrated Reject Option",
+      "authors": [
+        "Yonatan Geifman",
+        "Ran El-Yaniv"
+      ],
+      "year": 2019,
+      "venue": "International Conference on Machine Learning"
+    },
+    "Beutel2020": {
+      "source": "https://arxiv.org/abs/2007.14390",
+      "doi": null,
+      "title": "Flower: A Friendly Federated Learning Research Framework",
+      "authors": [
+        "Beutel, Daniel J.",
+        "Topal, Taner",
+        "Mathur, Akhil",
+        "Qiu, Xinchi",
+        "Fernandez-Marques, Javier",
+        "Gao, Yan",
+        "Sani, Lorenzo",
+        "Li, Kwing Hei",
+        "Parcollet, Titouan",
+        "de Gusmão, Pedro Porto Buarque",
+        "Lane, Nicholas D."
+      ],
+      "year": 2020,
+      "venue": "preprint"
+    }
+  },
+  "note": "SWIM Crossref issued year missing; 2002 corroborated by the linked OpenAlex DOI record."
+}

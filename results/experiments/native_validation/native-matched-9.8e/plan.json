@@ -1,0 +1,282 @@
+[
+  {
+    "seed": 101,
+    "scenario": "directional",
+    "arm": "standard",
+    "port": 32000,
+    "sequence": 0
+  },
+  {
+    "seed": 101,
+    "scenario": "directional",
+    "arm": "dual",
+    "port": 32300,
+    "sequence": 1
+  },
+  {
+    "seed": 101,
+    "scenario": "directional",
+    "arm": "witness",
+    "port": 32600,
+    "sequence": 2
+  },
+  {
+    "seed": 101,
+    "scenario": "directional",
+    "arm": "local",
+    "port": 32900,
+    "sequence": 3
+  },
+  {
+    "seed": 101,
+    "scenario": "crash",
+    "arm": "local",
+    "port": 33500,
+    "sequence": 4
+  },
+  {
+    "seed": 101,
+    "scenario": "crash",
+    "arm": "witness",
+    "port": 33800,
+    "sequence": 5
+  },
+  {
+    "seed": 101,
+    "scenario": "crash",
+    "arm": "dual",
+    "port": 34100,
+    "sequence": 6
+  },
+  {
+    "seed": 101,
+    "scenario": "crash",
+    "arm": "standard",
+    "port": 34400,
+    "sequence": 7
+  },
+  {
+    "seed": 102,
+    "scenario": "crash",
+    "arm": "standard",
+    "port": 36000,
+    "sequence": 8
+  },
+  {
+    "seed": 102,
+    "scenario": "crash",
+    "arm": "local",
+    "port": 36300,
+    "sequence": 9
+  },
+  {
+    "seed": 102,
+    "scenario": "crash",
+    "arm": "witness",
+    "port": 36600,
+    "sequence": 10
+  },
+  {
+    "seed": 102,
+    "scenario": "crash",
+    "arm": "dual",
+    "port": 36900,
+    "sequence": 11
+  },
+  {
+    "seed": 102,
+    "scenario": "directional",
+    "arm": "dual",
+    "port": 37500,
+    "sequence": 12
+  },
+  {
+    "seed": 102,
+    "scenario": "directional",
+    "arm": "witness",
+    "port": 37800,
+    "sequence": 13
+  },
+  {
+    "seed": 102,
+    "scenario": "directional",
+    "arm": "local",
+    "port": 38100,
+    "sequence": 14
+  },
+  {
+    "seed": 102,
+    "scenario": "directional",
+    "arm": "standard",
+    "port": 38400,
+    "sequence": 15
+  },
+  {
+    "seed": 103,
+    "scenario": "directional",
+    "arm": "witness",
+    "port": 40000,
+    "sequence": 16
+  },
+  {
+    "seed": 103,
+    "scenario": "directional",
+    "arm": "local",
+    "port": 40300,
+    "sequence": 17
+  },
+  {
+    "seed": 103,
+    "scenario": "directional",
+    "arm": "standard",
+    "port": 40600,
+    "sequence": 18
+  },
+  {
+    "seed": 103,
+    "scenario": "directional",
+    "arm": "dual",
+    "port": 40900,
+    "sequence": 19
+  },
+  {
+    "seed": 103,
+    "scenario": "crash",
+    "arm": "dual",
+    "port": 41500,
+    "sequence": 20
+  },
+  {
+    "seed": 103,
+    "scenario": "crash",
+    "arm": "standard",
+    "port": 41800,
+    "sequence": 21
+  },
+  {
+    "seed": 103,
+    "scenario": "crash",
+    "arm": "local",
+    "port": 42100,
+    "sequence": 22
+  },
+  {
+    "seed": 103,
+    "scenario": "crash",
+    "arm": "witness",
+    "port": 42400,
+    "sequence": 23
+  },
+  {
+    "seed": 104,
+    "scenario": "crash",
+    "arm": "witness",
+    "port": 44000,
+    "sequence": 24
+  },
+  {
+    "seed": 104,
+    "scenario": "crash",
+    "arm": "dual",
+    "port": 44300,
+    "sequence": 25
+  },
+  {
+    "seed": 104,
+    "scenario": "crash",
+    "arm": "standard",
+    "port": 44600,
+    "sequence": 26
+  },
+  {
+    "seed": 104,
+    "scenario": "crash",
+    "arm": "local",
+    "port": 44900,
+    "sequence": 27
+  },
+  {
+    "seed": 104,
+    "scenario": "directional",
+    "arm": "local",
+    "port": 45500,
+    "sequence": 28
+  },
+  {
+    "seed": 104,
+    "scenario": "directional",
+    "arm": "standard",
+    "port": 45800,
+    "sequence": 29
+  },
+  {
+    "seed": 104,
+    "scenario": "directional",
+    "arm": "dual",
+    "port": 46100,
+    "sequence": 30
+  },
+  {
+    "seed": 104,
+    "scenario": "directional",
+    "arm": "witness",
+    "port": 46400,
+    "sequence": 31
+  },
+  {
+    "seed": 105,
+    "scenario": "directional",
+    "arm": "standard",
+    "port": 48000,
+    "sequence": 32
+  },
+  {
+    "seed": 105,
+    "scenario": "directional",
+    "arm": "dual",
+    "port": 48300,
+    "sequence": 33
+  },
+  {
+    "seed": 105,
+    "scenario": "directional",
+    "arm": "witness",
+    "port": 48600,
+    "sequence": 34
+  },
+  {
+    "seed": 105,
+    "scenario": "directional",
+    "arm": "local",
+    "port": 48900,
+    "sequence": 35
+  },
+  {
+    "seed": 105,
+    "scenario": "crash",
+    "arm": "local",
+    "port": 49500,
+    "sequence": 36
+  },
+  {
+    "seed": 105,
+    "scenario": "crash",
+    "arm": "witness",
+    "port": 49800,
+    "sequence": 37
+  },
+  {
+    "seed": 105,
+    "scenario": "crash",
+    "arm": "dual",
+    "port": 50100,
+    "sequence": 38
+  },
+  {
+    "seed": 105,
+    "scenario": "crash",
+    "arm": "standard",
+    "port": 50400,
+    "sequence": 39
+  }
+]

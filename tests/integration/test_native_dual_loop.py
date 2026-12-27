@@ -11,6 +11,7 @@ from physical_testbed.store import StableStateStore
 from src.core.clock_network import VirtualClock
 from src.core.types import LogEntry, Message, MessageType, Role
 from src.ml.features import TelemetryExtractor
+from src.ml.self_labeler import FailureLabel, ResolvedLabel
 
 
 def local_peer(tmp_path):
@@ -29,6 +30,29 @@ def local_peer(tmp_path):
 def heartbeat(node, request, boot=1):
     body = dict(protocol=2, request=request, prev_index=-1, prev_term=0, leader_commit=-1, entries=[])
     node.receive(Message("b", "a", 1, MessageType.HEARTBEAT, boot_id=boot, payload=body))
+
+
+def ready_checkpoint(tmp_path):
+    node, loop, _, _ = local_peer(tmp_path)
+    node.clock.advance_to(800)
+    vector = np.zeros(10)
+    for label in [FailureLabel.LINK_FAILURE] * 13 + [FailureLabel.CRASH] * 2:
+        loop._train_and_log(ResolvedLabel(700, 800, "c", vector, label, .8))
+    assert loop.fast_engine.is_ready and loop.last_update == 800
+    return node, loop
+
+
+def prepare_link_prediction(node, loop, monkeypatch):
+    for when, request in ((0, 1), (100, 2), (200, 3)):
+        node.clock.advance_to(when)
+        heartbeat(node, request)
+    node.clock.advance_to(210)
+    vector = loop.features.vector("b")
+    loop.labeler.suspect(210, "b", vector, 1, -1, 100, 1)
+    monkeypatch.setattr(loop.fast_engine.classifier, "predict_proba",
+                        lambda _x: np.array([.85, .08, .07]))
+    assert all(loop.features.availability("b")[:2])
+    return vector
 
 
 def test_missing_measurement_and_measured_zero_are_distinct():
@@ -113,14 +137,50 @@ def test_report_and_checkpoint_obey_committed_version(tmp_path):
     node.log.append(LogEntry(1, entry))
     node._persist()
     assert loop.version == INITIAL
+    previous_update = loop.last_update
+    node.clock.advance_to(400)
     node.commit_index = 0
     node._persist()
     assert loop.version == entry["version_id"]
+    assert loop.last_update == 400 and loop.last_update != previous_update
+    assert loop.status()["model_fresh"] and loop.status()["model_age_ms"] == 0
     _, restored, _, _ = local_peer(tmp_path)
     assert restored.version == loop.version
     assert restored.fast_engine.trained_labels == 1
     assert np.array_equal(restored.fast_engine.classifier.Wh, loop.fast_engine.classifier.Wh)
     assert not restored.fast_engine.is_ready
+    assert restored.last_update is None
+    assert restored.status()["model_fresh"] is False
+
+
+def test_ready_restored_model_stays_stale_until_new_local_label(tmp_path, monkeypatch):
+    original, _ = ready_checkpoint(tmp_path)
+    node, loop, _, events = local_peer(tmp_path)
+    assert original.clock.now_ms == 800 and node.clock.now_ms == 0
+    assert loop.fast_engine.is_ready and loop.last_update is None
+    assert loop.status()["model_fresh"] is False
+    vector = prepare_link_prediction(node, loop, monkeypatch)
+    epoch = node._election_epoch
+    loop._predict("b", vector, confirmed=True)
+    stale = [row for name, row in events if name == "prediction"][-1]
+    assert stale["fallback_reason"] == "stale_model"
+    assert stale["model_fresh"] is False and stale["model_age_ms"] is None
+    assert stale["classifier_ready"] and not stale["timer_applied"]
+    assert node._election_epoch == epoch
+    node.clock.advance_to(220)
+    loop._train_and_log(ResolvedLabel(210, 220, "c", np.zeros(10),
+                                      FailureLabel.LINK_FAILURE, .8))
+    assert loop.last_update == 220
+    assert loop.status()["model_fresh"] is True
+    loop._predict("b", vector, confirmed=True)
+    fresh = [row for name, row in events if name == "prediction"][-1]
+    assert fresh["planner"] == "likely_link" and fresh["timer_applied"]
+    assert fresh["model_fresh"] is True and fresh["model_age_ms"] == 0
+    assert node._election_epoch == epoch + 1
+    node.role = Role.CANDIDATE
+    loop._predict("b", vector, confirmed=True)
+    assert [row for name, row in events if name == "prediction"][-1]["fallback_reason"] == "leadership_changed"
+    assert node._election_epoch == epoch + 1
 
 
 def test_unresolved_silence_preserves_raft_timeout_without_training(tmp_path):

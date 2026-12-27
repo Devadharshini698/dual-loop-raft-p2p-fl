@@ -1,0 +1,904 @@
+[
+  {
+    "arm": "training-majority-link",
+    "macro_f1": 0.16977928692699493,
+    "support": [
+      150,
+      45,
+      244
+    ],
+    "definition": "Always predict the most frequent training class (link); no fitted classifier"
+  },
+  {
+    "arm": "local",
+    "macro_f1": 0.43909629092666425,
+    "balanced_accuracy": 0.5571584699453552,
+    "brier": 0.8305156791439283,
+    "ece": 0.427708666451267,
+    "matrix": [
+      [
+        54,
+        60,
+        36,
+        0
+      ],
+      [
+        0,
+        45,
+        0,
+        0
+      ],
+      [
+        168,
+        0,
+        76,
+        0
+      ]
+    ],
+    "per_class": [
+      {
+        "precision": 0.24324324324324326,
+        "recall": 0.36,
+        "f1": 0.2903225806451613,
+        "support": 150
+      },
+      {
+        "precision": 0.42857142857142855,
+        "recall": 1.0,
+        "f1": 0.6,
+        "support": 45
+      },
+      {
+        "precision": 0.6785714285714286,
+        "recall": 0.3114754098360656,
+        "f1": 0.42696629213483145,
+        "support": 244
+      }
+    ],
+    "support": [
+      150,
+      45,
+      244
+    ],
+    "training_installs": 0,
+    "training_counts": [
+      [
+        41,
+        4,
+        19
+      ],
+      [
+        41,
+        4,
+        16
+      ],
+      [
+        39,
+        4,
+        11
+      ],
+      [
+        39,
+        4,
+        23
+      ],
+      [
+        37,
+        4,
+        18
+      ]
+    ],
+    "training_traffic": {
+      "protocol_bytes": 0,
+      "ml_bytes": 0,
+      "application_bytes": 0,
+      "total_bytes": 0
+    },
+    "peer_macro_f1": [
+      0.48266666666666663,
+      0.3762452107279694,
+      0.32179487179487176,
+      0.3304347826086957,
+      0.32318840579710145
+    ],
+    "risk_curve": [
+      {
+        "threshold": 0.34,
+        "total": 439,
+        "issued": 439,
+        "abstentions": 0,
+        "errors": 264,
+        "coverage": 1.0,
+        "abstention_rate": 0.0,
+        "risk": 0.6013667425968109,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 150,
+            "abstentions": 0,
+            "errors": 96,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.64
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 244,
+            "abstentions": 0,
+            "errors": 168,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.6885245901639344
+          }
+        ]
+      },
+      {
+        "threshold": 0.45,
+        "total": 439,
+        "issued": 421,
+        "abstentions": 18,
+        "errors": 247,
+        "coverage": 0.958997722095672,
+        "abstention_rate": 0.04100227790432798,
+        "risk": 0.5866983372921615,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 142,
+            "abstentions": 8,
+            "errors": 88,
+            "coverage": 0.9466666666666667,
+            "abstention_rate": 0.053333333333333344,
+            "risk": 0.6197183098591549
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 234,
+            "abstentions": 10,
+            "errors": 159,
+            "coverage": 0.9590163934426229,
+            "abstention_rate": 0.040983606557377095,
+            "risk": 0.6794871794871795
+          }
+        ]
+      },
+      {
+        "threshold": 0.5,
+        "total": 439,
+        "issued": 395,
+        "abstentions": 44,
+        "errors": 224,
+        "coverage": 0.8997722095671982,
+        "abstention_rate": 0.10022779043280183,
+        "risk": 0.5670886075949367,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 134,
+            "abstentions": 16,
+            "errors": 80,
+            "coverage": 0.8933333333333333,
+            "abstention_rate": 0.10666666666666669,
+            "risk": 0.5970149253731343
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 216,
+            "abstentions": 28,
+            "errors": 144,
+            "coverage": 0.8852459016393442,
+            "abstention_rate": 0.11475409836065575,
+            "risk": 0.6666666666666666
+          }
+        ]
+      },
+      {
+        "threshold": 0.6,
+        "total": 439,
+        "issued": 287,
+        "abstentions": 152,
+        "errors": 204,
+        "coverage": 0.6537585421412301,
+        "abstention_rate": 0.3462414578587699,
+        "risk": 0.710801393728223,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 98,
+            "abstentions": 52,
+            "errors": 60,
+            "coverage": 0.6533333333333333,
+            "abstention_rate": 0.3466666666666667,
+            "risk": 0.6122448979591837
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 144,
+            "abstentions": 100,
+            "errors": 144,
+            "coverage": 0.5901639344262295,
+            "abstention_rate": 0.4098360655737705,
+            "risk": 1.0
+          }
+        ]
+      },
+      {
+        "threshold": 0.7,
+        "total": 439,
+        "issued": 237,
+        "abstentions": 202,
+        "errors": 180,
+        "coverage": 0.5398633257403189,
+        "abstention_rate": 0.4601366742596811,
+        "risk": 0.759493670886076,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 72,
+            "abstentions": 78,
+            "errors": 60,
+            "coverage": 0.48,
+            "abstention_rate": 0.52,
+            "risk": 0.8333333333333334
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 120,
+            "abstentions": 124,
+            "errors": 120,
+            "coverage": 0.4918032786885246,
+            "abstention_rate": 0.5081967213114754,
+            "risk": 1.0
+          }
+        ]
+      },
+      {
+        "threshold": 0.8,
+        "total": 439,
+        "issued": 141,
+        "abstentions": 298,
+        "errors": 102,
+        "coverage": 0.3211845102505695,
+        "abstention_rate": 0.6788154897494305,
+        "risk": 0.723404255319149,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 57,
+            "abstentions": 93,
+            "errors": 54,
+            "coverage": 0.38,
+            "abstention_rate": 0.62,
+            "risk": 0.9473684210526315
+          },
+          {
+            "total": 45,
+            "issued": 36,
+            "abstentions": 9,
+            "errors": 0,
+            "coverage": 0.8,
+            "abstention_rate": 0.19999999999999996,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 48,
+            "abstentions": 196,
+            "errors": 48,
+            "coverage": 0.19672131147540983,
+            "abstention_rate": 0.8032786885245902,
+            "risk": 1.0
+          }
+        ]
+      },
+      {
+        "threshold": 0.9,
+        "total": 439,
+        "issued": 24,
+        "abstentions": 415,
+        "errors": 24,
+        "coverage": 0.05466970387243736,
+        "abstention_rate": 0.9453302961275627,
+        "risk": 1.0,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 24,
+            "abstentions": 126,
+            "errors": 24,
+            "coverage": 0.16,
+            "abstention_rate": 0.84,
+            "risk": 1.0
+          },
+          {
+            "total": 45,
+            "issued": 0,
+            "abstentions": 45,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          },
+          {
+            "total": 244,
+            "issued": 0,
+            "abstentions": 244,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          }
+        ]
+      },
+      {
+        "threshold": 0.95,
+        "total": 439,
+        "issued": 24,
+        "abstentions": 415,
+        "errors": 24,
+        "coverage": 0.05466970387243736,
+        "abstention_rate": 0.9453302961275627,
+        "risk": 1.0,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 24,
+            "abstentions": 126,
+            "errors": 24,
+            "coverage": 0.16,
+            "abstention_rate": 0.84,
+            "risk": 1.0
+          },
+          {
+            "total": 45,
+            "issued": 0,
+            "abstentions": 45,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          },
+          {
+            "total": 244,
+            "issued": 0,
+            "abstentions": 244,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          }
+        ]
+      },
+      {
+        "threshold": 1.0,
+        "total": 439,
+        "issued": 0,
+        "abstentions": 439,
+        "errors": 0,
+        "coverage": 0.0,
+        "abstention_rate": 1.0,
+        "risk": null,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 0,
+            "abstentions": 150,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          },
+          {
+            "total": 45,
+            "issued": 0,
+            "abstentions": 45,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          },
+          {
+            "total": 244,
+            "issued": 0,
+            "abstentions": 244,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "dual",
+    "macro_f1": 0.3697257865259978,
+    "balanced_accuracy": 0.538943533697632,
+    "brier": 0.8829577498900637,
+    "ece": 0.3979812455341708,
+    "matrix": [
+      [
+        79,
+        60,
+        11,
+        0
+      ],
+      [
+        0,
+        45,
+        0,
+        0
+      ],
+      [
+        222,
+        0,
+        22,
+        0
+      ]
+    ],
+    "per_class": [
+      {
+        "precision": 0.26245847176079734,
+        "recall": 0.5266666666666666,
+        "f1": 0.35033259423503327,
+        "support": 150
+      },
+      {
+        "precision": 0.42857142857142855,
+        "recall": 1.0,
+        "f1": 0.6,
+        "support": 45
+      },
+      {
+        "precision": 0.6666666666666666,
+        "recall": 0.09016393442622951,
+        "f1": 0.1588447653429603,
+        "support": 244
+      }
+    ],
+    "support": [
+      150,
+      45,
+      244
+    ],
+    "training_installs": 5,
+    "training_counts": [
+      [
+        41,
+        4,
+        19
+      ],
+      [
+        41,
+        4,
+        16
+      ],
+      [
+        39,
+        4,
+        11
+      ],
+      [
+        39,
+        4,
+        23
+      ],
+      [
+        37,
+        4,
+        18
+      ]
+    ],
+    "training_traffic": {
+      "protocol_bytes": 90249,
+      "ml_bytes": 175436,
+      "application_bytes": 0,
+      "total_bytes": 265685
+    },
+    "peer_macro_f1": [
+      0.4467331118493909,
+      0.3218637992831541,
+      0.32179487179487176,
+      0.3304347826086957,
+      0.32318840579710145
+    ],
+    "risk_curve": [
+      {
+        "threshold": 0.34,
+        "total": 439,
+        "issued": 439,
+        "abstentions": 0,
+        "errors": 293,
+        "coverage": 1.0,
+        "abstention_rate": 0.0,
+        "risk": 0.6674259681093394,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 150,
+            "abstentions": 0,
+            "errors": 71,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.47333333333333333
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 244,
+            "abstentions": 0,
+            "errors": 222,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.9098360655737705
+          }
+        ]
+      },
+      {
+        "threshold": 0.45,
+        "total": 439,
+        "issued": 423,
+        "abstentions": 16,
+        "errors": 293,
+        "coverage": 0.9635535307517085,
+        "abstention_rate": 0.036446469248291535,
+        "risk": 0.6926713947990544,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 134,
+            "abstentions": 16,
+            "errors": 71,
+            "coverage": 0.8933333333333333,
+            "abstention_rate": 0.10666666666666669,
+            "risk": 0.5298507462686567
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 244,
+            "abstentions": 0,
+            "errors": 222,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.9098360655737705
+          }
+        ]
+      },
+      {
+        "threshold": 0.5,
+        "total": 439,
+        "issued": 354,
+        "abstentions": 85,
+        "errors": 255,
+        "coverage": 0.806378132118451,
+        "abstention_rate": 0.193621867881549,
+        "risk": 0.7203389830508474,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 114,
+            "abstentions": 36,
+            "errors": 60,
+            "coverage": 0.76,
+            "abstention_rate": 0.24,
+            "risk": 0.5263157894736842
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 195,
+            "abstentions": 49,
+            "errors": 195,
+            "coverage": 0.7991803278688525,
+            "abstention_rate": 0.2008196721311475,
+            "risk": 1.0
+          }
+        ]
+      },
+      {
+        "threshold": 0.6,
+        "total": 439,
+        "issued": 289,
+        "abstentions": 150,
+        "errors": 214,
+        "coverage": 0.6583143507972665,
+        "abstention_rate": 0.3416856492027335,
+        "risk": 0.740484429065744,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 90,
+            "abstentions": 60,
+            "errors": 60,
+            "coverage": 0.6,
+            "abstention_rate": 0.4,
+            "risk": 0.6666666666666666
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 154,
+            "abstentions": 90,
+            "errors": 154,
+            "coverage": 0.6311475409836066,
+            "abstention_rate": 0.3688524590163934,
+            "risk": 1.0
+          }
+        ]
+      },
+      {
+        "threshold": 0.7,
+        "total": 439,
+        "issued": 264,
+        "abstentions": 175,
+        "errors": 198,
+        "coverage": 0.6013667425968109,
+        "abstention_rate": 0.3986332574031891,
+        "risk": 0.75,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 81,
+            "abstentions": 69,
+            "errors": 60,
+            "coverage": 0.54,
+            "abstention_rate": 0.45999999999999996,
+            "risk": 0.7407407407407407
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 138,
+            "abstentions": 106,
+            "errors": 138,
+            "coverage": 0.5655737704918032,
+            "abstention_rate": 0.43442622950819676,
+            "risk": 1.0
+          }
+        ]
+      },
+      {
+        "threshold": 0.8,
+        "total": 439,
+        "issued": 120,
+        "abstentions": 319,
+        "errors": 75,
+        "coverage": 0.2733485193621868,
+        "abstention_rate": 0.7266514806378133,
+        "risk": 0.625,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 60,
+            "abstentions": 90,
+            "errors": 60,
+            "coverage": 0.4,
+            "abstention_rate": 0.6,
+            "risk": 1.0
+          },
+          {
+            "total": 45,
+            "issued": 45,
+            "abstentions": 0,
+            "errors": 0,
+            "coverage": 1.0,
+            "abstention_rate": 0.0,
+            "risk": 0.0
+          },
+          {
+            "total": 244,
+            "issued": 15,
+            "abstentions": 229,
+            "errors": 15,
+            "coverage": 0.06147540983606557,
+            "abstention_rate": 0.9385245901639344,
+            "risk": 1.0
+          }
+        ]
+      },
+      {
+        "threshold": 0.9,
+        "total": 439,
+        "issued": 30,
+        "abstentions": 409,
+        "errors": 30,
+        "coverage": 0.0683371298405467,
+        "abstention_rate": 0.9316628701594533,
+        "risk": 1.0,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 30,
+            "abstentions": 120,
+            "errors": 30,
+            "coverage": 0.2,
+            "abstention_rate": 0.8,
+            "risk": 1.0
+          },
+          {
+            "total": 45,
+            "issued": 0,
+            "abstentions": 45,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          },
+          {
+            "total": 244,
+            "issued": 0,
+            "abstentions": 244,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          }
+        ]
+      },
+      {
+        "threshold": 0.95,
+        "total": 439,
+        "issued": 30,
+        "abstentions": 409,
+        "errors": 30,
+        "coverage": 0.0683371298405467,
+        "abstention_rate": 0.9316628701594533,
+        "risk": 1.0,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 30,
+            "abstentions": 120,
+            "errors": 30,
+            "coverage": 0.2,
+            "abstention_rate": 0.8,
+            "risk": 1.0
+          },
+          {
+            "total": 45,
+            "issued": 0,
+            "abstentions": 45,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          },
+          {
+            "total": 244,
+            "issued": 0,
+            "abstentions": 244,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          }
+        ]
+      },
+      {
+        "threshold": 1.0,
+        "total": 439,
+        "issued": 0,
+        "abstentions": 439,
+        "errors": 0,
+        "coverage": 0.0,
+        "abstention_rate": 1.0,
+        "risk": null,
+        "classes": [
+          {
+            "total": 150,
+            "issued": 0,
+            "abstentions": 150,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          },
+          {
+            "total": 45,
+            "issued": 0,
+            "abstentions": 45,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          },
+          {
+            "total": 244,
+            "issued": 0,
+            "abstentions": 244,
+            "errors": 0,
+            "coverage": 0.0,
+            "abstention_rate": 1.0,
+            "risk": null
+          }
+        ]
+      }
+    ]
+  }
+]

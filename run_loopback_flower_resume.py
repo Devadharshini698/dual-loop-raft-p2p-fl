@@ -1,7 +1,14 @@
 import argparse, json, os, shutil, subprocess as sp, sys, time, uuid, sqlite3
+from datetime import datetime, timezone
 from pathlib import Path
 from sysconfig import get_path
 from physical_testbed.supervise_flower import check_worker_logs, prefer_flower_scripts, wait_for_listener
+
+
+def flower_run_config(rounds, session, checkpoint, application_seed):
+    return (f"num-rounds={rounds} min-training-clients=5 seed={application_seed} "
+            f"experiment-id='{session}' checkpoint-path='{checkpoint}'")
+
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--kill-before-aggregation', action='store_true')
@@ -16,23 +23,32 @@ parser.add_argument('--healthy-only', action='store_true',
                     help='verify two committed Flower rounds without injecting faults')
 parser.add_argument('--recovery-policy', choices=('standard', 'witness', 'ml'))
 parser.add_argument('--scenario',type=Path)
+parser.add_argument('--post-restoration-evidence', action='store_true',
+                    help='observe one fixed real UDP outage before the measured directional fault')
 parser.add_argument('--validation-encoder',choices=['original','lossless','int16'])
 parser.add_argument('--port', type=int, default=18700)
 parser.add_argument('--learn-cycles', type=int, default=0,
                     help='exercise native online learning before starting Flower')
+parser.add_argument('--matched-preconditioning', action='store_true',
+                    help='give every policy the same final follower restart after network exposure')
 parser.add_argument('--udp-only', action='store_true', help='run the learning experiment without Flower')
 parser.add_argument('--peer-seed', type=int, default=42)
+parser.add_argument('--application-seed', type=int, default=42)
 parser.add_argument('--learning-options', type=Path, help='JSON with native learning settings')
 args = parser.parse_args()
 if args.peer_seed < 0:
     parser.error("peer seed must be nonnegative")
+if args.application_seed < 0:
+    parser.error("application seed must be nonnegative")
 options = json.loads(args.learning_options.read_text(encoding="utf8")) if args.learning_options else {}
 if not isinstance(options, dict) or not set(options) <= {
         "class_weighting", "replay_per_class", "slow_observations", "witness_weighting",
         "min_witnesses", "temperature", "link_threshold", "crash_threshold", "share_encoder"}:
     parser.error("invalid native learning settings")
-if not 0 <= args.learn_cycles <= 100 or (args.udp_only and not args.learn_cycles):
-    parser.error("use 1–100 learning cycles for --udp-only")
+if not 0 <= args.learn_cycles <= 100 or (args.udp_only and not args.learn_cycles and not args.scenario):
+    parser.error("use 1–100 learning cycles or a scenario for --udp-only")
+if args.matched_preconditioning and args.learn_cycles != 60:
+    parser.error("matched preconditioning requires 60 network cycles")
 if args.learn_cycles and (args.validation_encoder or (not args.udp_only and not args.raft_manifests)):
     parser.error("learned encoders require a separate run and manifest mode for Flower")
 if args.raft_faults and (not args.raft_manifests or args.kill_during_checkpoint or args.kill_before_aggregation):
@@ -56,8 +72,15 @@ if not 1024<=args.port<=65000:
     parser.error("invalid loopback port base")
 from loopback_scenario import read_scenario
 scenario=read_scenario(args.scenario) if args.scenario else None
-if scenario and not args.raft_faults:
-    parser.error("--scenario requires --raft-faults")
+if scenario and scenario['trigger'] == 'after_learning':
+    if not args.udp_only or args.raft_manifests or args.raft_faults:
+        parser.error("after_learning scenario requires standalone UDP mode")
+elif scenario and (not args.raft_manifests or
+                   (scenario['recovery'] == 'consecutive_leader_crashes') != args.raft_faults):
+    parser.error("--scenario recovery must match --raft-faults and requires manifests")
+if args.post_restoration_evidence and (not scenario or scenario['recovery'] != 'none'
+                                        or args.healthy_only):
+    parser.error("post-restoration evidence requires a directional fault trial")
 root = Path.cwd()
 run = root / 'work' / ('loopback-' + uuid.uuid4().hex[:8])
 run.mkdir(parents=True)
@@ -65,6 +88,7 @@ print(run, flush=True)
 from experiment_artifacts import provenance, sidecar
 metadata = provenance("native_dual_loop" if args.learn_cycles else "native_loopback", args.peer_seed,
                       {"arguments": sys.argv[1:], "peers": 5, "clients": 0 if args.udp_only else 5,
+                       "peer_seed": args.peer_seed, "application_seed": args.application_seed,
                        "learning_options": options,
                        "data_splits": {"train": 90, "validation": 30, "test": 30},
                        "scenario": globals().get("scenario"), "run": run.name},
@@ -190,16 +214,66 @@ def fault_app(staged, request, committed, release):
 def directed_outage(leader, others):
     if not scenario:
         return leader, others
+    before=status()
     start_ns=time.monotonic_ns()
-    event=dict(start=start_ns,end=start_ns+scenario['duration_ms']*1000000,
+    started_utc=datetime.now(timezone.utc).isoformat()
+    event=dict(id=f"{scenario['trigger']}-directional-{scenario['duration_ms']}",
+               start=start_ns,end=start_ns+scenario['duration_ms']*1000000,
                **{'from':leader['node_id'],'to':others[0]['node_id']})
     temporary=run/'outage.tmp'
     temporary.write_text(json.dumps(event))
     from physical_testbed.store import replace_file
     replace_file(temporary,run/'outage.json')
     time.sleep(scenario['duration_ms']/1000)
+    (run/'directional-fault.json').write_text(json.dumps(dict(
+        **event, started_utc=started_utc, ended_utc=datetime.now(timezone.utc).isoformat(),
+        pre_fault_status=before)))
     leader=wait_for(live_leader,'no leader after directed outage',timeout=15)
     return leader,[n for n in nodes if n is not leader]
+
+
+def post_restoration_evidence():
+    if not args.post_restoration_evidence:
+        return
+    from physical_testbed.dual_trial import outage
+    leader=wait_for(live_leader,'no leader before post-restoration evidence')
+    observer=next(n for n in nodes if n is not leader)
+    before=status()
+    started=datetime.now(timezone.utc).isoformat()
+    outage(run,leader['node_id'],[observer['node_id']],lambda *a,**k: None,'refresh')
+    time.sleep(.8)
+    after=status()
+    (run/'post-restoration-evidence.json').write_text(json.dumps(dict(
+        id='learning-refresh',source=leader['node_id'],observer=observer['node_id'],
+        started_utc=started,ended_utc=datetime.now(timezone.utc).isoformat(),
+        pre_status=before,post_status=after),indent=2))
+
+
+def udp_intervention():
+    original=wait_for(live_leader,'no leader before UDP intervention')
+    others=[n for n in nodes if n is not original]
+    directed_outage(original, others)
+    time.sleep(.8)
+    current=wait_for(live_leader,'no leader after UDP outage',timeout=15)
+    marker=run/'directional-fault.json'
+    fault=json.loads(marker.read_text(encoding='utf8'))
+    fault['post_window_utc']=datetime.now(timezone.utc).isoformat()
+    fault['leader_after_window']=current['node_id']
+    marker.write_text(json.dumps(fault,indent=2))
+    before=status()
+    started=datetime.now(timezone.utc).isoformat()
+    old_pid=current['process'].pid
+    stop_node(current)
+    old_exit_code=current['process'].returncode
+    successor=wait_for(live_leader,'no successor after UDP leader crash',timeout=20)
+    observed=datetime.now(timezone.utc).isoformat()
+    launch_node(current,'-udp-restart')
+    wait_for(lambda: len(status()) == 5 and current['process'].poll() is None,
+             'UDP peer did not restart',timeout=15)
+    (run/'leader-crash-fault.json').write_text(json.dumps(dict(
+        old_leader=current['node_id'], new_leader=successor['node_id'],
+        old_pid=old_pid, started_utc=started, successor_utc=observed,
+        pre_fault_status=before, old_exit_code=old_exit_code),indent=2))
 
 
 def restore_after_fault(leader, halted, committed, release, app, fault_time):
@@ -266,11 +340,15 @@ try:
     wait_for(live_leader, 'no verified initial Raft leader', timeout=20)
     if args.learn_cycles:
         from physical_testbed.dual_trial import exercise
-        exercise(run, nodes, args.learn_cycles, launch_node, stop_node, status, wait_for)
-        if args.udp_only:
-            from physical_testbed.dual_trial import finish_udp_trial
-            finish_udp_trial(run, status, wait_for)
-            sys.exit(0)
+        exercise(run, nodes, args.learn_cycles, launch_node, stop_node, status, wait_for,
+                 final_restart="always" if args.matched_preconditioning else "versioned")
+    if args.udp_only:
+        if scenario:
+            post_restoration_evidence()
+            udp_intervention()
+        from physical_testbed.dual_trial import finish_udp_trial
+        finish_udp_trial(run, status, wait_for)
+        sys.exit(0)
     link = start('superlink',[command('flower-superlink'),'--insecure','--host','127.0.0.1','--port',str(args.port),'--database',str(run/'flower.db'),'--disable-runtime-dependency-installation'])
     wait_for_listener(link, '127.0.0.1', args.port, 'Flower SuperLink')
     print([(s["node_id"],s["role"]) for s in status()],flush=True)
@@ -284,7 +362,7 @@ try:
 
     def submit(name, rounds=2, log_name=None, app_path="flowerapp", checkpoint_name=None):
         checkpoint=(run/f'{checkpoint_name or name}.db').as_posix()
-        cfg=f"num-rounds={rounds} min-training-clients=5 experiment-id='{name}' checkpoint-path='{checkpoint}'"
+        cfg=flower_run_config(rounds, name, checkpoint, args.application_seed)
         if log_name == 'resume-first':
             cfg += " final-test=false"
         if args.raft_manifests:
@@ -329,11 +407,14 @@ try:
         original=wait_for(live_leader,'no leader between Flower rounds')
         wait_for(lambda: len(committed_manifests('resume',1))==5,
                  'round-1 manifest did not converge before leader replacement',timeout=20)
+        pre_fault_status=status()
+        started_utc=datetime.now(timezone.utc).isoformat()
         failure_time=time.monotonic()
         old_process=original['process']
         stop_node(original)
         successor=wait_for(live_leader,'no successor between Flower rounds',timeout=20)
         assert successor is not original
+        successor_utc=datetime.now(timezone.utc).isoformat()
         failover_s=time.monotonic()-failure_time
         launch_node(original,'-between-round-restart')
         wait_for(lambda: original['process'].poll() is None and
@@ -342,8 +423,21 @@ try:
         between_round_evidence=dict(old_leader=original['node_id'],
                                     new_leader=successor['node_id'],old_pid=old_process.pid,
                                     old_exit_code=old_process.returncode,
+                                    started_utc=started_utc, successor_utc=successor_utc,
+                                    pre_fault_status=pre_fault_status,
                                     failover_s=failover_s,committed_round=1)
         (run/'between-round-fault.json').write_text(json.dumps(between_round_evidence,indent=2))
+    if scenario and scenario['recovery'] == 'none':
+        post_restoration_evidence()
+        original=wait_for(live_leader,'no leader before directed outage')
+        others=[n for n in nodes if n is not original]
+        directed_outage(original, others)
+        time.sleep(.8)
+        after=wait_for(live_leader,'no leader after directed outage',timeout=15)
+        fault=json.loads((run/'directional-fault.json').read_text(encoding='utf8'))
+        fault['post_window_utc']=datetime.now(timezone.utc).isoformat()
+        fault['leader_after_window']=after['node_id']
+        (run/'directional-fault.json').write_text(json.dumps(fault,indent=2))
     if args.kill_during_checkpoint:
         injected=run/'fault-app'
         shutil.copytree(root/'flowerapp',injected,ignore=shutil.ignore_patterns('__pycache__'))
@@ -472,6 +566,9 @@ finally:
         if result["errors"] and sys.exc_info()[0] in (None, SystemExit):
             raise RuntimeError("native learning audit failed")
     for name in ("fault-event.json", "final-raft.json", "matched_resume_evidence.json",
+                 "directional-fault.json",
+                 "leader-crash-fault.json",
+                 "post-restoration-evidence.json",
                  "outage.json", "healthy-interval.json", "interrupted-interval.json", "interval.json",
                  "processes.json", "healthy-evidence.json", "between-round-fault.json"):
         if (run/name).is_file():

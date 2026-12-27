@@ -1,13 +1,15 @@
 # Checkpoint durability analysis
 
+**Current evidence boundary:** Prompt 9.8E verified exact same-seed Flower model recovery after leader **process** replacement in 35 single-host attempts, with five pre-fault failures retained. The coordinator's SQLite database remained available and Flower was explicitly resubmitted. Independent physical-machine experiments were intentionally deferred. A committed Raft manifest alone does not supply missing tensors or checkpoints, so coordinator-host or disk-loss recovery is unverified.
+
 Raft persists each node's term, vote, log and committed index locally. The native learning checkpoint is a separate file with the node identity, installed encoder version, personalized head and training state. Installation depends on the local committed prefix. In the validation topology, each peer has a separate inbox and writes its own durable state. The controller reads remote state via SSH and writes per-peer mirrors. The relay forwards requests and reads commitment evidence. It cannot vote, promote a Raft leader or write peer Raft logs.
 
 A Flower round stages contributions in the coordinator's SQLite database. Its manifest carries the session, logical round, base digest, and accepted contribution identities and payload digests. Raft replicates that manifest. The Flower ServerApp reconstructs aggregation from local staged payloads and completes the round journal and model checkpoint transaction after commitment. The audit independently checks the journal sequence, contribution identities, committed evidence, replayed model digest and optional uninterrupted reference digest.
 
 | Failure | Payload availability and recovery | Status |
 | --- | --- | --- |
-| Raft process loss with local disks intact | Another eligible Raft peer can commit manifests. The same Flower coordinator still owns its payload database. | Raft mechanism verified on loopback; live Flower recovery unexecuted here |
-| Flower process loss with coordinator disk intact | Explicitly resubmit the same experiment and checkpoint. A staged or committed but unfinished round can be reconciled from its payloads. | Local transaction and adapter tests; native recoverability not established by this run |
+| Raft process loss with local disks intact | Another eligible Raft peer can commit manifests. The same Flower coordinator still owns its payload database. | Single-host 9.8E process replacement and exact native Flower model recovery verified in 35/40 attempted runs; five failed before fault delivery |
+| Flower process loss with coordinator disk intact | Explicitly resubmit the same experiment and checkpoint. A staged or committed but unfinished round can be reconciled from its payloads. | Local transaction and adapter tests plus earlier single-host interrupted native runs; not autonomous ServerApp transfer |
 | Coordinator host or disk loss | A separately stored consistent SQLite backup can supply the checkpoint and staged payloads it contains. Verify against committed manifests before resubmission. A stale backup may lack a committed payload, in which case recovery fails closed. | Independent-host recovery unexecuted |
 | Partition between voters | A surviving Raft quorum is required. The coordinator still needs validated commitment evidence and local payloads. | Multi-host partition unexecuted |
 

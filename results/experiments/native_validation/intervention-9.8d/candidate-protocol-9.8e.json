@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "CANDIDATE_NOT_APPROVED_OR_EXECUTED",
+  "purpose": "Independent matched native intervention evaluation only after 9.8D gates are resolved",
+  "reference_commit": "bce5a26076c93eb5b1ab252dd92a69e1ba2597a2",
+  "reference_policy": "unchanged adaptive advisory and Raft safety rules",
+  "development_seed": 42,
+  "calibration_seed": 52,
+  "reserved_evaluation_seeds": [101, 102, 103],
+  "application_seed_offset": 10000,
+  "arms": {
+    "standard": {"recovery_policy": "standard", "share_encoder": false, "learning_cycles": 0},
+    "witness": {"recovery_policy": "witness", "share_encoder": false, "learning_cycles": 0},
+    "local": {"recovery_policy": "ml", "share_encoder": false, "learning_cycles": 60},
+    "dual": {"recovery_policy": "ml", "share_encoder": true, "learning_cycles": 60}
+  },
+  "candidate_directional_full_drop_durations_ms": [100, 150, 225, 300, 450, 600],
+  "faults": ["healthy", "standalone_leader_crash", "standalone_directional_loss", "compound_raft_flower_recovery"],
+  "minimum_pre_evaluation_gates": [
+    "Resolve or reproducibly characterize the Flower healthy-gate failures before a directional Flower comparison",
+    "Retain every scheduled run, including no-drop, no-witness, stale-model and unsuccessful runs",
+    "Predeclare treatment order and identical case rules without selecting on observed outcomes",
+    "Verify source snapshot and raw evidence integrity",
+    "Specify whether model freshness after peer restart is intentionally conservative or a lifecycle defect",
+    "Do not require an ML timer intervention as a pass condition; abstention is an outcome"
+  ],
+  "observations": [
+    "delivered UDP drops and correlated witness replies",
+    "per-suspicion readiness, class counts, model version, probabilities, entropy and fallback reason",
+    "proposed and installed timeout, timer epoch, subsequent heartbeat and actual election",
+    "Raft term, vote, quorum, committed prefix and leader replacement",
+    "Flower round contributions, checkpoint contents, digest, held-out accuracy and explicit resubmission",
+    "sampled UDP message-category bytes and CPU; Flower TCP and peak memory only if directly instrumented"
+  ],
+  "validity_rule": "Do not credit scheduled faults without observed delivery or advice without an installed timer; do not call an installed timer a prevented election",
+  "analysis": "Paired per-seed descriptive outcomes with all failures retained; no superiority gate; no confidence interval from one seed",
+  "limitations": [
+    "Single-host shared local storage and explicit Flower resubmission",
+    "Leader-targeted schedules share a rule, not identical packet histories",
+    "One-way full-drop mechanism is not latency, jitter or partial-loss emulation",
+    "No physical independent-host result is implied"
+  ]
+}

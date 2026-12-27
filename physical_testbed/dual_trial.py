@@ -5,7 +5,7 @@ import time
 from .store import EvidenceLogger, replace_file
 
 
-def exercise(run, nodes, cycles, launch, stop, status, wait_for):
+def exercise(run, nodes, cycles, launch, stop, status, wait_for, *, final_restart="versioned"):
     log = EvidenceLogger(run / "runs/demo/fault-events.jsonl", "demo", "controller")
     start = time.monotonic()
 
@@ -40,7 +40,7 @@ def exercise(run, nodes, cycles, launch, stop, status, wait_for):
             outage(run, source, targets, record, i)
         time.sleep(.6)
     leader = wait_for(agreed, "cluster did not converge", timeout=15)
-    if leader["model_version"] != "initial":
+    if final_restart == "always" or leader["model_version"] != "initial":
         follower = next(n for n in nodes if n["node_id"] != leader["node_id"])
         restart(follower, cycles, launch, stop, status, wait_for, record)
     wait_for(agreed, "cluster did not converge after restart", timeout=15)

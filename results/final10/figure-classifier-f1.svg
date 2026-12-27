@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="450" viewBox="0 0 860 450">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="100" y="38" font-family="Arial" font-size="23" font-weight="bold">Held-out failure discrimination</text>
+<text x="100" y="63" font-family="Arial" font-size="14" fill="#555">One independent synthetic cohort; support link=150, crash=45, healthy/slow=244</text>
+<text x="18" y="240" transform="rotate(-90 18 240)" font-family="Arial" font-size="14">Macro-F1</text>
+<line x1="100" y1="370.0" x2="810" y2="370.0" stroke="#ddd"/>
+<text x="90" y="375.0" text-anchor="end" font-family="Arial" font-size="12">0.0</text>
+<line x1="100" y1="305.0" x2="810" y2="305.0" stroke="#ddd"/>
+<text x="90" y="310.0" text-anchor="end" font-family="Arial" font-size="12">0.1</text>
+<line x1="100" y1="240.0" x2="810" y2="240.0" stroke="#ddd"/>
+<text x="90" y="245.0" text-anchor="end" font-family="Arial" font-size="12">0.3</text>
+<line x1="100" y1="175.0" x2="810" y2="175.0" stroke="#ddd"/>
+<text x="90" y="180.0" text-anchor="end" font-family="Arial" font-size="12">0.4</text>
+<line x1="100" y1="110.0" x2="810" y2="110.0" stroke="#ddd"/>
+<text x="90" y="115.0" text-anchor="end" font-family="Arial" font-size="12">0.6</text>
+<rect x="135" y="296.42897566496885" width="110" height="73.57102433503114" fill="#235789"/>
+<text x="190.0" y="288.42897566496885" text-anchor="middle" font-family="Arial" font-size="14">0.170</text>
+<text x="190.0" y="396" text-anchor="middle" font-family="Arial" font-size="14">Majority</text>
+<rect x="305" y="179.72494059844547" width="110" height="190.27505940155453" fill="#2a9d8f"/>
+<text x="360.0" y="171.72494059844547" text-anchor="middle" font-family="Arial" font-size="14">0.439</text>
+<text x="360.0" y="396" text-anchor="middle" font-family="Arial" font-size="14">Local</text>
+<rect x="475" y="209.78549250540095" width="110" height="160.21450749459905" fill="#e9a23b"/>
+<text x="530.0" y="201.78549250540095" text-anchor="middle" font-family="Arial" font-size="14">0.370</text>
+<text x="530.0" y="396" text-anchor="middle" font-family="Arial" font-size="14">Dual</text>
+</svg>

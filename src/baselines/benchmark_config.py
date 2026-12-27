@@ -47,7 +47,7 @@ METHODS = (
     Method("dual_original", "ml", "dual_robust", codec="original"),
     Method("dual_int16", "ml", "dual_robust", codec="int16"),
 )
-CASES = ("crash", "isolation", "partial", "asymmetric", "delay", "slowdown",
+CASES = ("healthy", "crash", "isolation", "partial", "asymmetric", "delay", "slowdown",
          "overlap", "heterogeneous", "drift", "aggregation", "checkpoint")
 START = 900
 HORIZON = 2200

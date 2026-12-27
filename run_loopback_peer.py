@@ -66,7 +66,8 @@ def outage_sender(runtime, path, send):
 
 def witness_observer(runtime, observe):
     def receive(msg):
-        observe(msg)
+        if observe is not None:
+            observe(msg)
         if msg.msg_type is MessageType.WITNESS_RESP:
             runtime.logger.write('witness_reply',runtime.clock.now_ms,
                                  witness_id=msg.sender_id,target=msg.payload.get('target'),
@@ -82,7 +83,8 @@ def attach(runtime, directory):
     path=directory/'outage.json'
 
     runtime.network.send=outage_sender(runtime, path, send)
-    runtime.node.protocol_observer=witness_observer(runtime, observe)
+    if observe is not None:
+        runtime.node.protocol_observer=witness_observer(runtime, observe)
     def stop_learning():
         if (directory / 'drain-learning').exists():
             runtime.learning.drain()

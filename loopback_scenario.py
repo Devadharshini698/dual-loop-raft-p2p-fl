@@ -11,7 +11,9 @@ def read_scenario(path):
 def validate_scenario(data):
     if not isinstance(data,dict) or set(data)!={'trigger','source','target','duration_ms','recovery'}:
         raise ValueError('expected a single directed outage and recovery schedule')
-    if data['trigger']!='round_2_staged' or data['recovery']!='consecutive_leader_crashes':
+    supported = {('round_2_staged', 'consecutive_leader_crashes'),
+                 ('between_rounds', 'none'), ('after_learning', 'none')}
+    if (data['trigger'], data['recovery']) not in supported:
         raise ValueError('unsupported trigger or recovery')
     if data['source']!='leader' or data['target']!='first_follower':
         raise ValueError('unsupported endpoint selector')

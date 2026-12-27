@@ -69,8 +69,9 @@ class PhysicalLearningLoop:
                 self.event("learning_disabled", reason=str(error), error_type=type(error).__name__)
 
     def start(self):
-        self._active = True
-        self._schedule()
+        self._active = self.policy != "standard"
+        if self._active:
+            self._schedule()
 
     def _schedule(self):
         due = self.clock.now_ms + self.heartbeat_ms / 2
@@ -85,8 +86,11 @@ class PhysicalLearningLoop:
 
     def status(self):
         engine = self.fast_engine
+        age = None if self.last_update is None else self.clock.now_ms - self.last_update
+        fresh = age is not None and 0 <= age <= 30 * self.labeler.horizon_ms
         return dict(classifier_ready=engine.is_ready and self.available, learning_draining=self.draining,
                     learning_available=self.available, model_version=self.version,
+                    model_fresh=fresh, model_age_ms=round(age, 3) if age is not None else None,
                     encoder_index=self.index, local_updates=engine.trained_labels,
                     class_counts=engine.class_counts.tolist(), calibration=self.calibration,
                     temperature=self.temperature, replay_updates=self.learner.replays,
@@ -151,11 +155,16 @@ class PhysicalLearningLoop:
         node.query_witnesses(peer, count)
 
     def _predict(self, peer, vector, confirmed):
+        if self.policy == "witness":
+            self._predict_witness(peer, vector, confirmed)
+            return
         node, engine = self.node, self.fast_engine
         model = engine.classifier
         raw = model.predict_proba(vector)
         probs = temperature_scale([raw], self.temperature)[0]
         entropy = model.predictive_entropy(probs)
+        age = None if self.last_update is None else self.clock.now_ms - self.last_update
+        fresh = age is not None and 0 <= age <= 30 * self.labeler.horizon_ms
         reason = None
         if not confirmed:
             reason = "ambiguous_silence"
@@ -180,15 +189,39 @@ class PhysicalLearningLoop:
                    started_ms=self.labeler.pending_suspicions[peer].started_ms,
                    available=self.features.availability(peer),
                    features=vector.tolist(), prediction=probs.tolist(), entropy=entropy,
-                   classifier_ready=engine.is_ready, prior_updates=engine.trained_labels,
+                   classifier_ready=engine.is_ready, model_fresh=fresh,
+                   model_age_ms=round(age, 3) if age is not None else None,
+                   prior_updates=engine.trained_labels,
                    counts=engine.class_counts.tolist(), calibration=self.calibration,
                    raw_prediction=raw.tolist(), temperature=self.temperature,
                    thresholds=self.thresholds,
                    planner=decision.mode, fallback_reason="expired" if eligible and not applied
                    else decision.fallback_reason,
-                   timer_applied=applied, timeout_ms=timeout, recovery_policy=self.policy,
+                   timer_applied=applied, timeout_ms=timeout,
+                   installed_remaining_ms=remaining if applied else None,
+                   advice_epoch=node._election_epoch if applied else None,
+                   recovery_policy=self.policy,
                    head=digest(head(model)), checksum=self.exchange.aggregator.checksum(
                        model.get_encoder_weights()))
+
+    def _predict_witness(self, peer, vector, confirmed):
+        node = self.node
+        eligible = confirmed and node.role is Role.FOLLOWER and node.leader_id == peer
+        remaining = 375. - (self.clock.now_ms - self.telemetry.last[peer]) if eligible else 0.
+        applied = remaining >= 1.
+        if applied:
+            node.schedule_follower_timeout(peer, node.current_term, remaining)
+        self.event("prediction" if confirmed else "suspicion_started", peer_id=peer,
+                   started_ms=self.labeler.pending_suspicions[peer].started_ms,
+                   available=self.features.availability(peer), features=vector.tolist(),
+                   prediction=None, entropy=None, classifier_ready=False,
+                   model_fresh=None, model_age_ms=None,
+                   prior_updates=0, counts=[0, 0, 0], calibration="not_used",
+                   planner="witness", fallback_reason=None if applied else "no_fresh_positive_witness",
+                   timer_applied=applied, timeout_ms=375. if eligible else 0.,
+                   installed_remaining_ms=remaining if applied else None,
+                   advice_epoch=node._election_epoch if applied else None,
+                   recovery_policy=self.policy, head=None, checksum=None)
 
     def _advice_timeout(self, peer, confirmed, decision):
         if self.policy == "witness":
@@ -240,7 +273,7 @@ class PhysicalLearningLoop:
         self.event("election_timeout", leader=self.node.leader_id, epoch=self.node._election_epoch)
 
     def _train_and_log(self, resolved):
-        trained = resolved.label is not FailureLabel.UNRESOLVED
+        trained = resolved.label is not FailureLabel.UNRESOLVED and self.policy == "ml"
         engine = self.fast_engine
         model = engine.classifier
         before = self.exchange.aggregator.checksum(model.get_encoder_weights())

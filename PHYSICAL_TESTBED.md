@@ -1,5 +1,7 @@
 # Physical Testbed and Judge Demonstration Guide
 
+**Status (Prompt 9.10): deployment guidance only.** The researcher intentionally deferred independent physical-machine experiments. The verified native results used separate local processes and real sockets on one host; see [the final scope statement](docs/RESEARCH_SCOPE_AND_LIMITATIONS.md). The procedures below describe a possible future lab experiment and are not evidence that it has run.
+
 ## Purpose and claim boundary
 
 The repository now has two execution paths:

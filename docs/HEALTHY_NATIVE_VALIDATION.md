@@ -16,9 +16,9 @@ It exited **0** and retained `work/loopback-b604191e/`. Filesystem creation and 
 
 | Check | Observed result |
 | --- | --- |
-| Python | `C:\Users\devad\Documents\Codex\2026-10-19\files-mentioned-by-the-user-working\.venv\Scripts\python.exe`, Python 3.12.10 |
+| Python | `<PROJECT_ROOT>\.venv\Scripts\python.exe`, Python 3.12.10; exact local path retained in the original run artifacts |
 | Dependencies | Flower 1.40.0, NumPy 2.5.4, pytest 9.1.1; declared requirements compatible |
-| Flower executable directory | `C:\Users\devad\Documents\Codex\2026-10-19\files-mentioned-by-the-user-working\.venv\Scripts` |
+| Flower executable directory | `<PROJECT_ROOT>\.venv\Scripts`; exact local path retained in the original run artifacts |
 | Resolved entry points | `flower-superlink.EXE`, `flower-supernode.EXE`, `flower-superexec.EXE`, `flwr-clientapp.EXE`, `flwr-serverapp.EXE`, `flwr.EXE` — **all in the directory above** under the corrected launcher `PATH` |
 | Application Control | The virtual-environment `flower-superexec`, `flwr-clientapp` and `flwr-serverapp` each exited 0 with `--help`. The native run then launched actual ClientApp workers without WinError 4551. No policy was disabled or bypassed. The earlier global-install failure remains in `work/loopback-e6bf0627/`. |
 | Storage and ports | `work/` write probe passed; `127.0.0.1` ports 23860, 23880–23884 and 23960–23964 were available before the run and released afterward. |

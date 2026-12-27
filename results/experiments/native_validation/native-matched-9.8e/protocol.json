@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "study": "independent_seed_native_policy_benchmark_9_8e",
+  "status": "FROZEN_BEFORE_EVALUATION",
+  "baseline_git_head": "bce5a26076c93eb5b1ab252dd92a69e1ba2597a2",
+  "development_seed": 42,
+  "calibration_seed": 52,
+  "evaluation_seeds": [101, 102, 103, 104, 105],
+  "application_seed_offset": 10000,
+  "execution_environment": "project .venv, Python 3.12.10, Flower 1.40.0; record exact dependency versions per run",
+  "peers": 5,
+  "flower_clients": 5,
+  "logical_rounds": 2,
+  "client_data": {"train": 90, "validation": 30, "test": 30,
+                  "dataset": "seeded_synthetic_non_iid", "local_epochs": 2},
+  "shared_network_preconditioning_cycles": 60,
+  "final_preconditioning_follower_restart": "always_for_all_arms",
+  "learning_cycles": {"standard": 0, "witness": 0, "local": 60, "dual": 60},
+  "arms": {
+    "standard": {"recovery_policy": "standard", "share_encoder": false},
+    "witness": {"recovery_policy": "witness", "share_encoder": false},
+    "local": {"recovery_policy": "ml", "share_encoder": false},
+    "dual": {"recovery_policy": "ml", "share_encoder": true}
+  },
+  "scenarios": {
+    "directional": {"trigger": "between_rounds", "source": "current_leader",
+                    "target": "first_follower", "duration_ms": 300,
+                    "fault": "complete_one_way_raft_udp_drop"},
+    "crash": {"trigger": "between_rounds", "target": "current_leader",
+              "fault": "real_process_stop_restart_after_successor"}
+  },
+  "arm_orders": [
+    ["standard", "dual", "witness", "local"],
+    ["dual", "witness", "local", "standard"],
+    ["witness", "local", "standard", "dual"],
+    ["local", "standard", "dual", "witness"],
+    ["standard", "dual", "witness", "local"]
+  ],
+  "scenario_order_by_seed": {
+    "101": ["directional", "crash"],
+    "102": ["crash", "directional"],
+    "103": ["directional", "crash"],
+    "104": ["crash", "directional"],
+    "105": ["directional", "crash"]
+  },
+  "trial_timeout_seconds": 600,
+  "attempt_policy": "one scheduled attempt per seed, scenario and arm; preserve failures and do not replace",
+  "analysis_unit": "independent_seed_block",
+  "no_outcome_gate": "do not require ML advice or superiority for trial acceptance",
+  "resource_scope": "sampled peer UDP payload and CPU; Flower TCP and peak RAM unavailable unless directly measured",
+  "storage_scope": "single host with shared local SQLite and explicit Flower resubmission"
+}

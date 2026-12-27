@@ -1,0 +1,3 @@
+# Transient raster previews and temporary render directories.
+*.png
+manuscript-figures-*/

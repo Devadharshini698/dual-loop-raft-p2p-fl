@@ -122,6 +122,8 @@ def verify_fault(root, reference):
         require(run[key] == baseline[key], f'incompatible {key}')
     for key in ('peers', 'clients', 'data_splits', 'learning_options'):
         require(run['configuration'][key] == baseline['configuration'][key], f'incompatible {key}')
+    require(run['configuration'].get('application_seed', 42) ==
+            baseline['configuration'].get('application_seed', 42), 'incompatible application seed')
     relevant = lambda name: name.startswith(('src/', 'physical_testbed/', 'flowerapp/')) or name in (
         'run_loopback_flower_resume.py', 'loopback_scenario.py', 'experiment_artifacts.py')
     for name, digest in baseline['source_sha256'].items():

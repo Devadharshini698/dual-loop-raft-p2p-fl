@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "experiment_type": "bounded_native_development_pilot",
+  "baseline_commit": "bce5a26076c93eb5b1ab252dd92a69e1ba2597a2",
+  "peer_seed": 42,
+  "application_seed": 10042,
+  "directional_duration_ms": 300,
+  "scope": "single-host real UDP peers; Flower was not run in verified UDP trials",
+  "methods": "Direct event counts, status snapshots and committed-prefix verification; no causal estimate",
+  "trials": [
+    {
+      "arm": "standard",
+      "status": "verified",
+      "trial_sha256": "882c5db7c059e82773f7bdbaddeaa8af2adfc1c962bda6c2cfec58313bf2f12c",
+      "trial_path": "runs/development/seed-42/udp_mechanism/duration-300/standard/trial.json",
+      "run_id": "loopback-fa788d8b",
+      "delivered_drops": 4,
+      "observer_suspicions": 0,
+      "positive_witnesses": 0,
+      "installed_outage_advice": 0,
+      "outage_election_timeouts": 1,
+      "crash_election_timeouts": 2,
+      "outage_leader_changed": true,
+      "leader_crash_failover_seconds": 0.431972,
+      "observer_ready_before_outage": false,
+      "observer_class_counts_before_outage": [
+        0,
+        0,
+        0
+      ],
+      "training_updates": 0,
+      "resolved_label_counts": {
+        "LINK_FAILURE": 0,
+        "CRASH": 0,
+        "HEALTHY_SLOW": 0,
+        "UNRESOLVED": 0
+      },
+      "encoder_installs": 0,
+      "sampled_cpu_ms": 3640.625,
+      "sampled_udp_payload_bytes": {
+        "VOTE_RESP": 2545,
+        "HEARTBEAT_ACK": 22203,
+        "VOTE_REQ": 2628,
+        "HEARTBEAT": 21441
+      },
+      "raft_committed_prefix_length": 0,
+      "flower_completed_rounds": null
+    },
+    {
+      "arm": "witness",
+      "status": "verified",
+      "trial_sha256": "44629f77d68aece6f6562971df61f7c112a68428880aa54f524ed0abbd19efc4",
+      "trial_path": "runs/development/seed-42/udp_mechanism/duration-300/witness/trial.json",
+      "run_id": "loopback-0aa0c5c1",
+      "delivered_drops": 3,
+      "observer_suspicions": 1,
+      "positive_witnesses": 1,
+      "installed_outage_advice": 1,
+      "outage_election_timeouts": 1,
+      "crash_election_timeouts": 2,
+      "outage_leader_changed": true,
+      "leader_crash_failover_seconds": 0.327962,
+      "observer_ready_before_outage": false,
+      "observer_class_counts_before_outage": [
+        0,
+        0,
+        0
+      ],
+      "training_updates": 0,
+      "resolved_label_counts": {
+        "LINK_FAILURE": 2,
+        "CRASH": 0,
+        "HEALTHY_SLOW": 0,
+        "UNRESOLVED": 0
+      },
+      "encoder_installs": 0,
+      "sampled_cpu_ms": 3984.375,
+      "sampled_udp_payload_bytes": {
+        "VOTE_REQ": 3624,
+        "VOTE_RESP": 3621,
+        "HEARTBEAT": 25975,
+        "WITNESS_REQ": 4107,
+        "HEARTBEAT_ACK": 26931,
+        "WITNESS_RESP": 5866
+      },
+      "raft_committed_prefix_length": 0,
+      "flower_completed_rounds": null
+    },
+    {
+      "arm": "local",
+      "status": "verified",
+      "trial_sha256": "8f6dd5096a50b450f74a02519f30080d53b2f465130c413b06e77975c2f6fa53",
+      "trial_path": "runs/development/seed-42/udp_mechanism/duration-300/local/trial.json",
+      "run_id": "loopback-4d03bf4d",
+      "delivered_drops": 3,
+      "observer_suspicions": 1,
+      "positive_witnesses": 1,
+      "installed_outage_advice": 0,
+      "outage_election_timeouts": 1,
+      "crash_election_timeouts": 1,
+      "outage_leader_changed": true,
+      "leader_crash_failover_seconds": 0.538585,
+      "observer_ready_before_outage": true,
+      "observer_class_counts_before_outage": [
+        20,
+        4,
+        0
+      ],
+      "training_updates": 142,
+      "resolved_label_counts": {
+        "LINK_FAILURE": 118,
+        "CRASH": 24,
+        "HEALTHY_SLOW": 0,
+        "UNRESOLVED": 11
+      },
+      "encoder_installs": 0,
+      "sampled_cpu_ms": 35156.25,
+      "sampled_udp_payload_bytes": {
+        "VOTE_RESP": 46113,
+        "HEARTBEAT_ACK": 656091,
+        "WITNESS_RESP": 142135,
+        "WITNESS_REQ": 105616,
+        "VOTE_REQ": 54736,
+        "HEARTBEAT": 700025
+      },
+      "raft_committed_prefix_length": 0,
+      "flower_completed_rounds": null
+    },
+    {
+      "arm": "dual",
+      "status": "verified",
+      "trial_sha256": "09afb48569364f6272ce6649d4a1c7c26be78e8c71102e668875a54b3b7288b4",
+      "trial_path": "runs/development/seed-42/udp_mechanism/duration-300/dual/trial.json",
+      "run_id": "loopback-2557a49d",
+      "delivered_drops": 4,
+      "observer_suspicions": 1,
+      "positive_witnesses": 1,
+      "installed_outage_advice": 0,
+      "outage_election_timeouts": 1,
+      "crash_election_timeouts": 1,
+      "outage_leader_changed": true,
+      "leader_crash_failover_seconds": 0.431909,
+      "observer_ready_before_outage": true,
+      "observer_class_counts_before_outage": [
+        16,
+        6,
+        0
+      ],
+      "training_updates": 123,
+      "resolved_label_counts": {
+        "LINK_FAILURE": 99,
+        "CRASH": 24,
+        "HEALTHY_SLOW": 0,
+        "UNRESOLVED": 16
+      },
+      "encoder_installs": 100,
+      "sampled_cpu_ms": 43234.375,
+      "sampled_udp_payload_bytes": {
+        "VOTE_RESP": 40734,
+        "HEARTBEAT_ACK": 684157,
+        "WITNESS_REQ": 97362,
+        "WITNESS_RESP": 131765,
+        "VOTE_REQ": 48892,
+        "HEARTBEAT": 13058412,
+        "ENCODER_REPORT": 644918
+      },
+      "raft_committed_prefix_length": 21,
+      "flower_completed_rounds": null
+    }
+  ],
+  "unsuccessful_flower_attempts": [
+    {
+      "status": "failed",
+      "error": "RuntimeError: native trial exited 1",
+      "trial_path": "runs/development/seed-42/directional/duration-300/standard/attempt-2/trial.json",
+      "trial_sha256": "f2ef47d458e9d2d821f0868a3e67b5c8927548db26f0df7143df06813299ac2c",
+      "run_id": "loopback-170f96dc"
+    },
+    {
+      "status": "failed",
+      "error": "RuntimeError: native trial exited 1",
+      "trial_path": "runs/development/seed-42/directional/duration-300/standard/trial.json",
+      "trial_sha256": "5b738cb404134301554a5ffd9e57fc6cdae76c3a1f4a64faca5855492c53d78f",
+      "run_id": "loopback-1ed2025a"
+    }
+  ],
+  "limitations": [
+    "one development seed and one duration executed",
+    "current-leader targeting causes different leader identities across arms",
+    "CPU and UDP counters include unequal learning warm-up",
+    "Flower TCP, peak memory and checkpoint recovery not measured in verified UDP trials"
+  ]
+}

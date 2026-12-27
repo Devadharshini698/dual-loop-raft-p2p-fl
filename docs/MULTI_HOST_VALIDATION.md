@@ -1,5 +1,7 @@
 # Independent-machine validation
 
+**Research scope decision (Prompt 9.10): independent physical-machine experiments are intentionally deferred.** This file is an unexecuted deployment guide. No template or localhost run establishes independent-machine durability. The current authoritative single-host results are in [Prompt 9.8E](NATIVE_MATCHED_EVALUATION_RESULTS.md). The earlier Windows capability probe returned `WSL/E_ACCESSDENIED`; do not alter security controls to run this guide.
+
 Use [three](../physical_testbed/configs/multi-host-3.json), [five](../physical_testbed/configs/multi-host-5.json) or [seven](../physical_testbed/configs/multi-host-7.json) voters. These are deployment templates. Only single-host loopback trials have executed. For independent-machine evidence, run one voter and one Flower SuperNode per host or VM, with separate writable local disks. Record which VMs share a physical host.
 
 ## Setup

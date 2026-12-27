@@ -201,9 +201,10 @@ class PhysicalNodeRuntime:
             model_seed=int(generator(seed, "native_model", node_id).integers(2**32))
             if config.isolate_run else 42)
         self.node.learning = self.learning
-        self.network.on_send = self.learning.sent
-        self.network.on_receive = self.learning.arrived
-        self.node.protocol_observer = self.learning.observe_message
+        if config.recovery_policy != "standard":
+            self.network.on_send = self.learning.sent
+            self.network.on_receive = self.learning.arrived
+            self.node.protocol_observer = self.learning.observe_message
         self._closed = False
 
     def start(self) -> None:

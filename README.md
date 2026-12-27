@@ -20,22 +20,44 @@ Install the lightweight test and runtime dependencies with:
 python -m pip install -r requirements.txt
 ```
 
-## Latest native validation
+## Current research status
 
-The reviewed Prompt 9.8B source passed **252 tests** with no warning summary in both
-the active worktree and an isolated source snapshot. Five native Raft UDP peers
-trained local classifiers, exchanged learned encoders, and installed committed
-versions. A combined single-host Raft and Flower run recovered two logical
-training rounds after delivered leader and ServerApp faults. Its final model
-digest matched a compatible healthy run exactly.
+The [evidence-aligned manuscript draft](manuscript/main.pdf) and its
+[editable source](manuscript/main.md) summarize the final research findings.
+The [claim ledger](docs/FINAL_MANUSCRIPT_CLAIM_LEDGER.md),
+[reproduction guide](docs/FINAL_REPRODUCTION_GUIDE.md), and
+[publication-readiness report](docs/PUBLICATION_READINESS_REPORT.md) identify
+the evidence and remaining venue review. The PDF is an offline content-review
+preview, not a LaTeX-compiled paper. The twelve named scholarly records have
+checked metadata; a broader literature survey and supervisor review remain.
 
-This establishes process-level recovery with shared local SQLite storage. It
-does **not** establish that ML advice improves recovery over standard Raft:
-the final combined run applied no ML timer intervention. Independent-machine
-checkpoint availability and physical-network fault tolerance remain unverified.
-See the [remediation report](docs/NATIVE_ML_RECOVERY_REMEDIATION.md),
-[source manifest](results/experiments/native_validation/ml-9.8b/source-manifest-final.json),
-and [sanitized evidence manifest](results/experiments/native_validation/ml-9.8b/evidence-manifest-final.json).
+The final Prompt 10 virtual-clock comparison completed **600/600 predeclared
+trials** across 30 independent seeds, five conditions and four treatments.
+Witness corroboration avoided four live-leader handovers under delay and
+asymmetric loss, while full leader isolation remained difficult. Local and
+dual-loop ML made no operational advisory actions in that comparison; the dual
+classifier's held-out macro-F1 was lower than the comparable local model's.
+See the [final protocol](docs/FINAL_EVALUATION_PROTOCOL.md), [statistical results](docs/FINAL_STATISTICAL_EVALUATION.md),
+[classifier results](docs/FINAL_CLASSIFIER_EVALUATION.md) and [research verdicts](docs/RESEARCH_QUESTION_VERDICTS.md).
+These are simulated results and are not pooled with the native evidence below.
+
+The frozen 9.8E study attempted **40 matched single-host native trials** across five
+independent seeds. A separately documented process-name verifier correction left
+**35 verified recoveries and five pre-fault Flower failures**. Local learning and
+Raft-committed collaborative encoder installation occurred, but no ML timeout
+intervention was installed during the measured faults. The evidence supports a
+research focus on uncertainty-aware, consensus-preserving recovery; it does not
+establish ML recovery superiority. Recovery used actual local Raft and Flower
+processes with shared local SQLite storage and explicit Flower resubmission.
+
+The project `.venv` passed **270 regression tests with zero warnings** after
+the final evaluation. The Python
+bounded safety checker explored 103,000 abstract states through depth seven;
+TLC was not executed because the tool JAR is absent. Independent physical-machine
+experiments are intentionally deferred. See the [matched results](docs/NATIVE_MATCHED_EVALUATION_RESULTS.md),
+[research decision](docs/RESEARCH_DIRECTION_DECISION.md), [formal report](docs/FINAL_FORMAL_VERIFICATION_REPORT.md)
+and [scope statement](docs/RESEARCH_SCOPE_AND_LIMITATIONS.md). The older
+[9.8B report](docs/NATIVE_ML_RECOVERY_REMEDIATION.md) remains historical evidence.
 
 ## Verify the implementation
 

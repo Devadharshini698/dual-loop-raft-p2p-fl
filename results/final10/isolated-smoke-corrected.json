@@ -1,0 +1,43 @@
+{
+  "snapshot": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\github-publication\\results\\final10\\source-snapshot-complete.zip",
+  "extracted_to": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\github-publication\\work\\final10-source-455eee77",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_fast_loop.py",
+        "tests/unit/test_native_matched_evaluation.py",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "........                                                                 [100%]\n8 passed in 1.21s\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\.venv\\Scripts\\python.exe",
+        "run_baseline_benchmark.py",
+        "--methods",
+        "standard",
+        "witness",
+        "local",
+        "dual",
+        "--cases",
+        "healthy",
+        "delay",
+        "asymmetric",
+        "crash",
+        "isolation",
+        "--start-seed",
+        "9250",
+        "--seeds",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\github-publication\\work\\final10-source-455eee77\\results\\experiments\\baseline_benchmark\\d7dc27099c6f4e11bccc6cfb93a41a85\ncompleted seed 9250\ntrials 20 failed or incomplete 0\n",
+      "stderr_tail": ""
+    }
+  ]
+}

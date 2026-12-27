@@ -1,0 +1,43 @@
+{
+  "snapshot": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\github-publication\\results\\final10\\source-snapshot.zip",
+  "extracted_to": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\github-publication\\work\\final10-source-6800091b",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/unit/test_fast_loop.py",
+        "tests/unit/test_native_matched_evaluation.py",
+        "-q"
+      ],
+      "exit_code": 1,
+      "stdout_tail": "ing = 'utf8', errors = None, newline = None\n\n    def open(self, mode='r', buffering=-1, encoding=None,\n             errors=None, newline=None):\n        \"\"\"\n        Open the file pointed to by this path and return a file object, as\n        the built-in open() function does.\n        \"\"\"\n        if \"b\" not in mode:\n            encoding = io.text_encoding(encoding)\n>       return io.open(self, mode, buffering, encoding, errors, newline)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\devad\\\\Documents\\\\Codex\\\\2026-10-19\\\\files-mentioned-by-the-user-working\\\\work\\\\github-publication\\\\work\\\\final10-source-6800091b\\\\results\\\\experiments\\\\native_validation\\\\native-matched-9.8e\\\\protocol.json'\n\nC:\\Users\\devad\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py:1013: FileNotFoundError\n=========================== short test summary info ===========================\nFAILED tests/unit/test_native_matched_evaluation.py::test_frozen_plan_has_five_independent_matched_blocks\nFAILED tests/unit/test_native_matched_evaluation.py::test_missing_trials_keep_paired_denominator\n2 failed, 6 passed in 1.34s\n",
+      "stderr_tail": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\.venv\\Scripts\\python.exe",
+        "run_baseline_benchmark.py",
+        "--methods",
+        "standard",
+        "witness",
+        "local",
+        "dual",
+        "--cases",
+        "healthy",
+        "delay",
+        "asymmetric",
+        "crash",
+        "isolation",
+        "--start-seed",
+        "9250",
+        "--seeds",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout_tail": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\github-publication\\work\\final10-source-6800091b\\results\\experiments\\baseline_benchmark\\ee3c311e28e4489f907ffa05640ccbdb\ncompleted seed 9250\ntrials 20 failed or incomplete 0\n",
+      "stderr_tail": ""
+    }
+  ]
+}

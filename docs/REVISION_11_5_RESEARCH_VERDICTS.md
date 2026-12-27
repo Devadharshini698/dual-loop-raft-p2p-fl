@@ -1,0 +1,13 @@
+# Revision 11.5: H16–H20 and architecture verdict
+
+| Hypothesis | Verdict | Evidence and scope |
+|---|---|---|
+| H16: identifiable harmful mechanisms | Supported, bounded | Historical matched traces show timeout-extension delays and a PreVote partial-connectivity case with delayed useful leadership and checkpoint. These are mechanisms under the modeled schedules, not prevalence estimates. |
+| H17: simplification retains recovery benefit | Supported in representative simulator cohorts | I's generic forwarding improves mean checkpoint time by 131.08 ms over H in independent validation. J is only 1.71 ms faster than I on average but uses 7,346 more bytes/trial. This does not establish universal equivalence; the targeted witness-failure case favors J by up to 129.99 ms. |
+| H18: contribution awareness removes harm | Inconclusive as a separate causal claim | The existing relay already checks outstanding prepared work, direct-attempt timing and bounded retry status. Targeted no-work/already-delivered controls had zero relays. There is no new one-factor ablation of this existing gate. |
+| H19: a new minimal policy improves the trade-off | Inconclusive / not tested | No additional K or L policy was scientifically justified or implemented. No improvement is manufactured. |
+| H20: integrity survives simplification | Supported as bounded empirical validation | All new 1,736 simulator trials completed with exact reference model, consistent committed prefix and zero duplicate model applications. No core safety algorithm was modified. This is not formal proof or native relay validation. |
+
+**Recommendation:** retain Arm I unchanged as the provisional representative engineering reference, with J available for a demonstrated failed-first-alternate topology where dedicated witness cost is acceptable. I preserves the substantial forwarding benefit over H and avoids most J witness overhead. D sometimes has slightly lower duration but adds timeout-extension and witness traffic with mixed historical effects. These results do not authorize a universal default change in native code; Arm I is a research recommendation from virtual-time trials.
+
+The remaining gap is not a demonstrated need for AI. A model or agent that predicts a better relay from unobserved future connectivity would violate causal deployment assumptions. Further AI investigation is justified only after a separately defined, observable decision problem and native cost model exist. Prompt 11.6 may be reviewed, but this revision does not supply an evidence-based mandate to implement it. Native Flower forwarding, physical network benefit, congestion sensitivity and long-term workload prevalence remain unverified.

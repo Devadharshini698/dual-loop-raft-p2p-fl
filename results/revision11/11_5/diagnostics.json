@@ -1,0 +1,4447 @@
+{
+  "development": {
+    "methods": {
+      "A_direct": {
+        "mean_readiness_to_acceptance_ms": 89.34531478683232,
+        "communication": {
+          "consensus": 199390.98823529412,
+          "prevote": 0,
+          "witness": 0,
+          "direct": 10196.75294117647,
+          "relay": 0,
+          "ack": 4685.635294117647,
+          "retransmission_candidate": 21045.45882352941
+        },
+        "relay_attempts": 0,
+        "accepted_relayed": 0,
+        "relay_bytes_per_accepted": null,
+        "cancelled_checkpoints": 3
+      },
+      "B_timeout": {
+        "mean_readiness_to_acceptance_ms": 90.3639789171931,
+        "communication": {
+          "consensus": 203841.61176470589,
+          "prevote": 0,
+          "witness": 1701.5764705882352,
+          "direct": 10848.35294117647,
+          "relay": 0,
+          "ack": 4835.423529411764,
+          "retransmission_candidate": 22920.44705882353
+        },
+        "relay_attempts": 0,
+        "accepted_relayed": 0,
+        "relay_bytes_per_accepted": null,
+        "cancelled_checkpoints": 0
+      },
+      "C_witness_relay": {
+        "mean_readiness_to_acceptance_ms": 66.75885409761837,
+        "communication": {
+          "consensus": 205811.30588235293,
+          "prevote": 0,
+          "witness": 1890.164705882353,
+          "direct": 8280.835294117647,
+          "relay": 1382.6235294117646,
+          "ack": 4876.882352941177,
+          "retransmission_candidate": 22557.50588235294
+        },
+        "relay_attempts": 60,
+        "accepted_relayed": 32,
+        "relay_bytes_per_accepted": 3672.59375,
+        "cancelled_checkpoints": 3
+      },
+      "D_relay_timeout": {
+        "mean_readiness_to_acceptance_ms": 61.455436343667294,
+        "communication": {
+          "consensus": 208308.63529411764,
+          "prevote": 0,
+          "witness": 3721.6235294117646,
+          "direct": 8418.517647058823,
+          "relay": 1535.235294117647,
+          "ack": 4822.129411764706,
+          "retransmission_candidate": 24410.58823529412
+        },
+        "relay_attempts": 65,
+        "accepted_relayed": 42,
+        "relay_bytes_per_accepted": 3107.0238095238096,
+        "cancelled_checkpoints": 0
+      },
+      "E_generic_relay": {
+        "mean_readiness_to_acceptance_ms": 66.73842468204334,
+        "communication": {
+          "consensus": 204859.89411764705,
+          "prevote": 0,
+          "witness": 1890.164705882353,
+          "direct": 8270.541176470588,
+          "relay": 1359.1411764705883,
+          "ack": 4860.141176470588,
+          "retransmission_candidate": 21653.63529411765
+        },
+        "relay_attempts": 60,
+        "accepted_relayed": 32,
+        "relay_bytes_per_accepted": 3610.21875,
+        "cancelled_checkpoints": 3
+      },
+      "H_conventional": {
+        "mean_readiness_to_acceptance_ms": 110.97662384951379,
+        "communication": {
+          "consensus": 194623.14117647058,
+          "prevote": 2250.2235294117645,
+          "witness": 0,
+          "direct": 14069.717647058824,
+          "relay": 0,
+          "ack": 4718.305882352941,
+          "retransmission_candidate": 17906.34117647059
+        },
+        "relay_attempts": 0,
+        "accepted_relayed": 0,
+        "relay_bytes_per_accepted": null,
+        "cancelled_checkpoints": 0
+      },
+      "I_conventional_generic": {
+        "mean_readiness_to_acceptance_ms": 84.62650135743469,
+        "communication": {
+          "consensus": 196248.16470588234,
+          "prevote": 2250.247058823529,
+          "witness": 0,
+          "direct": 11278.494117647058,
+          "relay": 2638.258823529412,
+          "ack": 4581.576470588236,
+          "retransmission_candidate": 18647.317647058822
+        },
+        "relay_attempts": 114,
+        "accepted_relayed": 42,
+        "relay_bytes_per_accepted": 5339.333333333333,
+        "cancelled_checkpoints": 0
+      },
+      "J_conventional_witness": {
+        "mean_readiness_to_acceptance_ms": 78.89488242234235,
+        "communication": {
+          "consensus": 199790.6588235294,
+          "prevote": 2345.1294117647058,
+          "witness": 2099.8,
+          "direct": 11404.588235294117,
+          "relay": 1619.4588235294118,
+          "ack": 4598.270588235294,
+          "retransmission_candidate": 18028.647058823528
+        },
+        "relay_attempts": 69,
+        "accepted_relayed": 42,
+        "relay_bytes_per_accepted": 3277.4761904761904,
+        "cancelled_checkpoints": 0
+      }
+    },
+    "scenarios": {
+      "asymmetric": {
+        "I_vs_H_ms": 60.07194359710716,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "bidirectional": {
+        "I_vs_H_ms": 313.1997306141873,
+        "J_vs_I_ms": -3.688358992000076,
+        "D_vs_I_ms": -3.688358992000076
+      },
+      "client_to_leader": {
+        "I_vs_H_ms": 313.1997306141873,
+        "J_vs_I_ms": -1.7327586321161106,
+        "D_vs_I_ms": -1.7327586321161106
+      },
+      "early_restore": {
+        "I_vs_H_ms": 82.5594627086527,
+        "J_vs_I_ms": -1.7327586321161106,
+        "D_vs_I_ms": -1.7327586321161106
+      },
+      "follower_isolation": {
+        "I_vs_H_ms": 291.50920362223167,
+        "J_vs_I_ms": 1.067517477681895,
+        "D_vs_I_ms": 1.067517477681895
+      },
+      "healthy": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "heartbeat_delay": {
+        "I_vs_H_ms": 26.061039055197035,
+        "J_vs_I_ms": -1.7327586321161106,
+        "D_vs_I_ms": -1.7327586321161106
+      },
+      "late_restore": {
+        "I_vs_H_ms": 554.2120405879658,
+        "J_vs_I_ms": -1.7327586321161106,
+        "D_vs_I_ms": -1.7327586321161106
+      },
+      "latency": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "leader_crash": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 13.045799141952283
+      },
+      "leader_isolation": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 9.547931327382866
+      },
+      "leader_to_client": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "majority_loss": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 63.00231717986985
+      },
+      "pending_after": {
+        "I_vs_H_ms": 193.8528078508062,
+        "J_vs_I_ms": -4.701243476874742,
+        "D_vs_I_ms": -4.701243476874742
+      },
+      "pending_before": {
+        "I_vs_H_ms": 350.8470035294884,
+        "J_vs_I_ms": 0.048210718656491736,
+        "D_vs_I_ms": 0.048210718656491736
+      },
+      "slow_client": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "temporary_loss": {
+        "I_vs_H_ms": 46.86725347155848,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      }
+    },
+    "status": {
+      "complete": 680
+    }
+  },
+  "validation": {
+    "methods": {
+      "A_direct": {
+        "mean_readiness_to_acceptance_ms": 93.5266980879988,
+        "communication": {
+          "consensus": 194462.38823529411,
+          "prevote": 0,
+          "witness": 0,
+          "direct": 10520.976470588235,
+          "relay": 0,
+          "ack": 4607.129411764706,
+          "retransmission_candidate": 21148.564705882352
+        },
+        "relay_attempts": 0,
+        "accepted_relayed": 0,
+        "relay_bytes_per_accepted": null,
+        "cancelled_checkpoints": 1
+      },
+      "B_timeout": {
+        "mean_readiness_to_acceptance_ms": 95.87061409721072,
+        "communication": {
+          "consensus": 199902.14117647058,
+          "prevote": 0,
+          "witness": 2180.8117647058825,
+          "direct": 11059.75294117647,
+          "relay": 0,
+          "ack": 4657.235294117647,
+          "retransmission_candidate": 22329.729411764707
+        },
+        "relay_attempts": 0,
+        "accepted_relayed": 0,
+        "relay_bytes_per_accepted": null,
+        "cancelled_checkpoints": 0
+      },
+      "C_witness_relay": {
+        "mean_readiness_to_acceptance_ms": 66.29732687428988,
+        "communication": {
+          "consensus": 203110.75294117647,
+          "prevote": 0,
+          "witness": 1868.035294117647,
+          "direct": 8449.529411764706,
+          "relay": 1604.6823529411765,
+          "ack": 4692.576470588236,
+          "retransmission_candidate": 23645.117647058825
+        },
+        "relay_attempts": 69,
+        "accepted_relayed": 41,
+        "relay_bytes_per_accepted": 3326.7804878048782,
+        "cancelled_checkpoints": 1
+      },
+      "D_relay_timeout": {
+        "mean_readiness_to_acceptance_ms": 65.307259301295,
+        "communication": {
+          "consensus": 205339.18823529413,
+          "prevote": 0,
+          "witness": 4198.129411764706,
+          "direct": 8631.188235294117,
+          "relay": 1652.5647058823529,
+          "ack": 4645.752941176471,
+          "retransmission_candidate": 24667.34117647059
+        },
+        "relay_attempts": 71,
+        "accepted_relayed": 44,
+        "relay_bytes_per_accepted": 3192.4545454545455,
+        "cancelled_checkpoints": 0
+      },
+      "E_generic_relay": {
+        "mean_readiness_to_acceptance_ms": 67.7920682701966,
+        "communication": {
+          "consensus": 201046.41176470587,
+          "prevote": 0,
+          "witness": 1868.035294117647,
+          "direct": 8470.164705882353,
+          "relay": 1617.3176470588235,
+          "ack": 4703.905882352941,
+          "retransmission_candidate": 22034.49411764706
+        },
+        "relay_attempts": 69,
+        "accepted_relayed": 41,
+        "relay_bytes_per_accepted": 3352.9756097560976,
+        "cancelled_checkpoints": 1
+      },
+      "H_conventional": {
+        "mean_readiness_to_acceptance_ms": 126.81004299482936,
+        "communication": {
+          "consensus": 187068.58823529413,
+          "prevote": 2395.494117647059,
+          "witness": 0,
+          "direct": 14734.823529411764,
+          "relay": 0,
+          "ack": 4385.635294117647,
+          "retransmission_candidate": 16492.329411764706
+        },
+        "relay_attempts": 0,
+        "accepted_relayed": 0,
+        "relay_bytes_per_accepted": null,
+        "cancelled_checkpoints": 0
+      },
+      "I_conventional_generic": {
+        "mean_readiness_to_acceptance_ms": 100.47247168374601,
+        "communication": {
+          "consensus": 188733.83529411766,
+          "prevote": 2395.505882352941,
+          "witness": 0,
+          "direct": 12013.529411764706,
+          "relay": 2599.6823529411763,
+          "ack": 4293.764705882353,
+          "retransmission_candidate": 17293.176470588234
+        },
+        "relay_attempts": 114,
+        "accepted_relayed": 44,
+        "relay_bytes_per_accepted": 5022.113636363636,
+        "cancelled_checkpoints": 0
+      },
+      "J_conventional_witness": {
+        "mean_readiness_to_acceptance_ms": 91.6153114586073,
+        "communication": {
+          "consensus": 193195.70588235295,
+          "prevote": 2548.529411764706,
+          "witness": 2043.164705882353,
+          "direct": 12133.623529411765,
+          "relay": 1616.2235294117647,
+          "ack": 4283.964705882353,
+          "retransmission_candidate": 17108.305882352943
+        },
+        "relay_attempts": 69,
+        "accepted_relayed": 44,
+        "relay_bytes_per_accepted": 3122.25,
+        "cancelled_checkpoints": 0
+      }
+    },
+    "scenarios": {
+      "asymmetric": {
+        "I_vs_H_ms": 101.19567630014731,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "bidirectional": {
+        "I_vs_H_ms": 301.3655900300627,
+        "J_vs_I_ms": 4.792729269446409,
+        "D_vs_I_ms": 4.792729269446409
+      },
+      "client_to_leader": {
+        "I_vs_H_ms": 301.3655900300627,
+        "J_vs_I_ms": 4.792729269446409,
+        "D_vs_I_ms": 4.792729269446409
+      },
+      "early_restore": {
+        "I_vs_H_ms": 63.39169920436543,
+        "J_vs_I_ms": 4.112801367825386,
+        "D_vs_I_ms": 4.112801367825386
+      },
+      "follower_isolation": {
+        "I_vs_H_ms": 300.1740579614217,
+        "J_vs_I_ms": 1.7552519671829032,
+        "D_vs_I_ms": 1.7552519671829032
+      },
+      "healthy": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "heartbeat_delay": {
+        "I_vs_H_ms": 15.826958810779889,
+        "J_vs_I_ms": 4.249828494469147,
+        "D_vs_I_ms": 4.249828494469147
+      },
+      "late_restore": {
+        "I_vs_H_ms": 542.4450447676236,
+        "J_vs_I_ms": 4.792729269446409,
+        "D_vs_I_ms": 4.792729269446409
+      },
+      "latency": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "leader_crash": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 53.68198831544869
+      },
+      "leader_isolation": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 33.12244675328661
+      },
+      "leader_to_client": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "majority_loss": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 3.410838242442014
+      },
+      "pending_after": {
+        "I_vs_H_ms": 180.8233495401902,
+        "J_vs_I_ms": 3.3873893872366807,
+        "D_vs_I_ms": 3.3873893872366807
+      },
+      "pending_before": {
+        "I_vs_H_ms": 344.40910426302503,
+        "J_vs_I_ms": 1.2060924994929336,
+        "D_vs_I_ms": 1.2060924994929336
+      },
+      "slow_client": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "temporary_loss": {
+        "I_vs_H_ms": 77.4001216543431,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      }
+    },
+    "status": {
+      "complete": 680
+    }
+  },
+  "targeted": {
+    "methods": {
+      "A_direct": {
+        "mean_readiness_to_acceptance_ms": 127.03816073170567,
+        "communication": {
+          "consensus": 197338.04444444444,
+          "prevote": 0,
+          "witness": 0,
+          "direct": 9774.644444444444,
+          "relay": 0,
+          "ack": 5159.822222222222,
+          "retransmission_candidate": 18963.466666666667
+        },
+        "relay_attempts": 0,
+        "accepted_relayed": 0,
+        "relay_bytes_per_accepted": null,
+        "cancelled_checkpoints": 0
+      },
+      "B_timeout": {
+        "mean_readiness_to_acceptance_ms": 126.82863991783279,
+        "communication": {
+          "consensus": 197775.86666666667,
+          "prevote": 0,
+          "witness": 2119.9555555555557,
+          "direct": 10278.444444444445,
+          "relay": 0,
+          "ack": 5106.2444444444445,
+          "retransmission_candidate": 18836.333333333332
+        },
+        "relay_attempts": 0,
+        "accepted_relayed": 0,
+        "relay_bytes_per_accepted": null,
+        "cancelled_checkpoints": 0
+      },
+      "C_witness_relay": {
+        "mean_readiness_to_acceptance_ms": 114.5371155421427,
+        "communication": {
+          "consensus": 200013.46666666667,
+          "prevote": 0,
+          "witness": 947.2444444444444,
+          "direct": 9040.066666666668,
+          "relay": 1125.2888888888888,
+          "ack": 5089.888888888889,
+          "retransmission_candidate": 19590.31111111111
+        },
+        "relay_attempts": 29,
+        "accepted_relayed": 9,
+        "relay_bytes_per_accepted": 5626.444444444444,
+        "cancelled_checkpoints": 0
+      },
+      "D_relay_timeout": {
+        "mean_readiness_to_acceptance_ms": 107.37320887858863,
+        "communication": {
+          "consensus": 202291.57777777777,
+          "prevote": 0,
+          "witness": 3173.6,
+          "direct": 9008.377777777778,
+          "relay": 1191.4,
+          "ack": 4677.111111111111,
+          "retransmission_candidate": 22547.933333333334
+        },
+        "relay_attempts": 30,
+        "accepted_relayed": 12,
+        "relay_bytes_per_accepted": 4467.75,
+        "cancelled_checkpoints": 0
+      },
+      "E_generic_relay": {
+        "mean_readiness_to_acceptance_ms": 121.4302617165044,
+        "communication": {
+          "consensus": 199347.11111111112,
+          "prevote": 0,
+          "witness": 947.2444444444444,
+          "direct": 9764.511111111111,
+          "relay": 884.9333333333333,
+          "ack": 5040.688888888889,
+          "retransmission_candidate": 19427.533333333333
+        },
+        "relay_attempts": 29,
+        "accepted_relayed": 4,
+        "relay_bytes_per_accepted": 9955.5,
+        "cancelled_checkpoints": 0
+      },
+      "H_conventional": {
+        "mean_readiness_to_acceptance_ms": 142.72422090397203,
+        "communication": {
+          "consensus": 195816.93333333332,
+          "prevote": 4527.288888888889,
+          "witness": 0,
+          "direct": 15116.866666666667,
+          "relay": 0,
+          "ack": 6346.288888888889,
+          "retransmission_candidate": 23392.444444444445
+        },
+        "relay_attempts": 0,
+        "accepted_relayed": 0,
+        "relay_bytes_per_accepted": null,
+        "cancelled_checkpoints": 0
+      },
+      "I_conventional_generic": {
+        "mean_readiness_to_acceptance_ms": 106.50502528721923,
+        "communication": {
+          "consensus": 198639.2,
+          "prevote": 4527.311111111111,
+          "witness": 0,
+          "direct": 11199.08888888889,
+          "relay": 1068.2444444444445,
+          "ack": 4445.844444444445,
+          "retransmission_candidate": 26197.51111111111
+        },
+        "relay_attempts": 35,
+        "accepted_relayed": 10,
+        "relay_bytes_per_accepted": 4807.1,
+        "cancelled_checkpoints": 0
+      },
+      "J_conventional_witness": {
+        "mean_readiness_to_acceptance_ms": 99.62203400182393,
+        "communication": {
+          "consensus": 200182.6888888889,
+          "prevote": 4621.4,
+          "witness": 902.0666666666667,
+          "direct": 10621.422222222222,
+          "relay": 1210.1555555555556,
+          "ack": 4475.711111111111,
+          "retransmission_candidate": 26360.28888888889
+        },
+        "relay_attempts": 30,
+        "accepted_relayed": 15,
+        "relay_bytes_per_accepted": 3630.4666666666667,
+        "cancelled_checkpoints": 0
+      }
+    },
+    "scenarios": {
+      "already_delivered_at_fault": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "combined_failure": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 197.0800956656789
+      },
+      "leader_replacement": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 155.98195144688952
+      },
+      "no_outstanding_at_fault": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 2.8100080915580747
+      },
+      "no_witness": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": -481.8158281214239
+      },
+      "one_witness": {
+        "I_vs_H_ms": 313.1997306141873,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": -448.83390806646645
+      },
+      "persistent_partial": {
+        "I_vs_H_ms": 1315.3789292081187,
+        "J_vs_I_ms": -1.7327586321161106,
+        "D_vs_I_ms": -1.7327586321161106
+      },
+      "witness_after_positive": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 0.0,
+        "D_vs_I_ms": 0.0
+      },
+      "witness_failure": {
+        "I_vs_H_ms": 0.0,
+        "J_vs_I_ms": 111.66206287992982,
+        "D_vs_I_ms": 111.66206287992982
+      }
+    },
+    "status": {
+      "complete": 360
+    }
+  },
+  "selected_traces": {
+    "witness_failure": {
+      "I_conventional_generic": {
+        "recovery_ms": 616.4451360814442,
+        "traffic": {
+          "protocol_bytes": 233033,
+          "ml_bytes": 0,
+          "application_bytes": 19363,
+          "total_bytes": 252396
+        },
+        "faults": [
+          {
+            "start_time": 900,
+            "end_time": 1380,
+            "fault_type": "ASYMMETRIC_LOSS",
+            "target_nodes": [
+              "0",
+              "4"
+            ],
+            "params": {
+              "loss_ratio": 1.0
+            }
+          },
+          {
+            "start_time": 900,
+            "end_time": 1250,
+            "fault_type": "NODE_CRASH",
+            "target_nodes": [
+              "1"
+            ],
+            "params": {}
+          }
+        ],
+        "votes": [],
+        "leaders": [],
+        "pre_vote_attempts": 0,
+        "check_quorum_stepdowns": 0,
+        "workload_events": [
+          {
+            "kind": "fit",
+            "peer": "0",
+            "at": 935.0
+          },
+          {
+            "kind": "fit",
+            "peer": "1",
+            "at": 955.0
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 960.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "fit",
+            "peer": "2",
+            "at": 967.0
+          },
+          {
+            "kind": "fit",
+            "peer": "3",
+            "at": 968.0
+          },
+          {
+            "kind": "fit",
+            "peer": "4",
+            "at": 972.0
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "2",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "3",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "4",
+            "leader": "4"
+          },
+          {
+            "kind": "receipt",
+            "at": 1000.0,
+            "peer": "4",
+            "client": "4",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 1009.6657021274079,
+            "peer": "4",
+            "client": "3",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 1015.1356545772379,
+            "peer": "4",
+            "client": "2",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1022.1725642904184,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1034.441928599124,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1036.5463229272657,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "2",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "3",
+            "leader": "4"
+          },
+          {
+            "kind": "receipt",
+            "at": 1048.5533652547101,
+            "peer": "4",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "receipt",
+            "at": 1054.3927466545722,
+            "peer": "4",
+            "client": "2",
+            "status": "duplicate"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1066.8333125857878,
+            "peer": "2",
+            "count": 3
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1071.0065641102399,
+            "peer": "3",
+            "count": 3
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1071.7294310792797,
+            "peer": "0",
+            "count": 3
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1080.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1120.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1160.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1200.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1240.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1270.3014105690638,
+            "peer": "1",
+            "count": 3
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1280.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1280.0,
+            "peer": "1",
+            "leader": "4"
+          },
+          {
+            "kind": "receipt",
+            "at": 1287.545397781998,
+            "peer": "4",
+            "client": "1",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1306.4578401015056,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1320.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1346.2599646346596,
+            "peer": "2",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1350.2009480138365,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1350.9714402211575,
+            "peer": "1",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1352.481651714874,
+            "peer": "0",
+            "count": 1
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1360.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1400.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "receipt",
+            "at": 1416.5288298382075,
+            "peer": "4",
+            "client": "0",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1436.4451360814442,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1436.4451360814442,
+            "peer": "4"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1436.4451360814442,
+            "peer": "4",
+            "round": 1,
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1436.4451360814442,
+            "peer": "4",
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "checkpoint_begin",
+            "at": 1436.4451360814442,
+            "peer": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1440.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "receipt",
+            "at": 1451.7625475968723,
+            "peer": "4",
+            "client": "0",
+            "status": "closed"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1463.6457393576645,
+            "peer": "2",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1463.6457393576645,
+            "peer": "2"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1463.6457393576645,
+            "peer": "2",
+            "round": 1,
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1463.6457393576645,
+            "peer": "2",
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1471.113951589427,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1471.113951589427,
+            "peer": "3"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1471.113951589427,
+            "peer": "3",
+            "round": 1,
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1471.113951589427,
+            "peer": "3",
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1471.1484833418408,
+            "peer": "1",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1471.1484833418408,
+            "peer": "1"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1471.1484833418408,
+            "peer": "1",
+            "round": 1,
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1471.1484833418408,
+            "peer": "1",
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1471.8958129738771,
+            "peer": "0",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1471.8958129738771,
+            "peer": "0"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1471.8958129738771,
+            "peer": "0",
+            "round": 1,
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1471.8958129738771,
+            "peer": "0",
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "checkpoint_complete",
+            "at": 1516.4451360814442,
+            "peer": "4"
+          }
+        ],
+        "relay_events": [
+          {
+            "kind": "committed_update",
+            "at": 1022.1725642904184,
+            "peer": "4",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1022.1725642904184,
+            "peer": "4",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1032.1725642904184,
+            "peer": "4",
+            "via": "4"
+          },
+          {
+            "kind": "committed_update",
+            "at": 1034.441928599124,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1034.441928599124,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "committed_update",
+            "at": 1036.5463229272657,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1036.5463229272657,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1044.6070861818841,
+            "peer": "2",
+            "via": "4"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1048.5533652547101,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1048.9641003449642,
+            "peer": "3",
+            "via": "4"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1054.3927466545722,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1060.281193499173,
+            "peer": "2",
+            "via": "4"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1062.1029248868463,
+            "peer": "3",
+            "via": "4"
+          },
+          {
+            "kind": "relay_attempt",
+            "at": 1080.0,
+            "peer": "0",
+            "witness": "1",
+            "leader": "4",
+            "key": [
+              "training",
+              1,
+              "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+              "0"
+            ],
+            "eligible": 0,
+            "candidates": 3,
+            "mode": "generic_ungated"
+          },
+          {
+            "kind": "committed_update",
+            "at": 1306.4578401015056,
+            "peer": "1",
+            "via": null,
+            "index": 3
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1306.4578401015056,
+            "peer": "1",
+            "via": null,
+            "index": 3
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1317.8829417599925,
+            "peer": "1",
+            "via": "4"
+          },
+          {
+            "kind": "committed_update",
+            "at": 1436.4451360814442,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1436.4451360814442,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1451.1068724650866,
+            "peer": "0",
+            "via": "4"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1451.7625475968723,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1467.0191818782178,
+            "peer": "0",
+            "via": "4"
+          }
+        ],
+        "protocol_events": {
+          "0": [],
+          "1": [],
+          "2": [],
+          "3": [],
+          "4": []
+        },
+        "funnel": []
+      },
+      "J_conventional_witness": {
+        "recovery_ms": 486.45784010150555,
+        "traffic": {
+          "protocol_bytes": 249938,
+          "ml_bytes": 0,
+          "application_bytes": 13941,
+          "total_bytes": 263879
+        },
+        "faults": [
+          {
+            "start_time": 900,
+            "end_time": 1380,
+            "fault_type": "ASYMMETRIC_LOSS",
+            "target_nodes": [
+              "0",
+              "4"
+            ],
+            "params": {
+              "loss_ratio": 1.0
+            }
+          },
+          {
+            "start_time": 900,
+            "end_time": 1250,
+            "fault_type": "NODE_CRASH",
+            "target_nodes": [
+              "1"
+            ],
+            "params": {}
+          }
+        ],
+        "votes": [],
+        "leaders": [],
+        "pre_vote_attempts": 0,
+        "check_quorum_stepdowns": 0,
+        "workload_events": [
+          {
+            "kind": "fit",
+            "peer": "0",
+            "at": 935.0
+          },
+          {
+            "kind": "fit",
+            "peer": "1",
+            "at": 955.0
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 960.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "fit",
+            "peer": "2",
+            "at": 967.0
+          },
+          {
+            "kind": "fit",
+            "peer": "3",
+            "at": 968.0
+          },
+          {
+            "kind": "fit",
+            "peer": "4",
+            "at": 972.0
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "2",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "3",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "4",
+            "leader": "4"
+          },
+          {
+            "kind": "receipt",
+            "at": 1000.0,
+            "peer": "4",
+            "client": "4",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 1009.6657021274079,
+            "peer": "4",
+            "client": "3",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 1015.1356545772379,
+            "peer": "4",
+            "client": "2",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1022.1725642904184,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1034.441928599124,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1036.5463229272657,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "2",
+            "leader": "4"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "3",
+            "leader": "4"
+          },
+          {
+            "kind": "receipt",
+            "at": 1048.5533652547101,
+            "peer": "4",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "receipt",
+            "at": 1054.3927466545722,
+            "peer": "4",
+            "client": "2",
+            "status": "duplicate"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1066.8333125857878,
+            "peer": "2",
+            "count": 3
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1071.0065641102399,
+            "peer": "3",
+            "count": 3
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1071.7294310792797,
+            "peer": "0",
+            "count": 3
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1080.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "receipt",
+            "at": 1097.4303498358697,
+            "peer": "4",
+            "client": "0",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1118.7724974119678,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1120.0,
+            "peer": "0",
+            "leader": "4"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1144.1305080703546,
+            "peer": "2",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1152.9627176185793,
+            "peer": "0",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1153.3174855788334,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1270.3014105690638,
+            "peer": "1",
+            "count": 4
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1280.0,
+            "peer": "1",
+            "leader": "4"
+          },
+          {
+            "kind": "receipt",
+            "at": 1287.545397781998,
+            "peer": "4",
+            "client": "1",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1306.4578401015056,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1306.4578401015056,
+            "peer": "4"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1306.4578401015056,
+            "peer": "4",
+            "round": 1,
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1306.4578401015056,
+            "peer": "4",
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "checkpoint_begin",
+            "at": 1306.4578401015056,
+            "peer": "4"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1346.2599646346596,
+            "peer": "2",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1346.2599646346596,
+            "peer": "2"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1346.2599646346596,
+            "peer": "2",
+            "round": 1,
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1346.2599646346596,
+            "peer": "2",
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1350.2009480138365,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1350.2009480138365,
+            "peer": "3"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1350.2009480138365,
+            "peer": "3",
+            "round": 1,
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1350.2009480138365,
+            "peer": "3",
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1350.9714402211575,
+            "peer": "1",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1350.9714402211575,
+            "peer": "1"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1350.9714402211575,
+            "peer": "1",
+            "round": 1,
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1350.9714402211575,
+            "peer": "1",
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1352.481651714874,
+            "peer": "0",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1352.481651714874,
+            "peer": "0"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1352.481651714874,
+            "peer": "0",
+            "round": 1,
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1352.481651714874,
+            "peer": "0",
+            "digest": "08f407dee584ad1e1fd6ff4aef5c7570e95a2f1bd3eb88f8f19c27f863bdc804"
+          },
+          {
+            "kind": "checkpoint_complete",
+            "at": 1386.4578401015056,
+            "peer": "4"
+          }
+        ],
+        "relay_events": [
+          {
+            "kind": "committed_update",
+            "at": 1022.1725642904184,
+            "peer": "4",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1022.1725642904184,
+            "peer": "4",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1032.1725642904184,
+            "peer": "4",
+            "via": "4"
+          },
+          {
+            "kind": "committed_update",
+            "at": 1034.441928599124,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1034.441928599124,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "committed_update",
+            "at": 1036.5463229272657,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1036.5463229272657,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1044.6070861818841,
+            "peer": "2",
+            "via": "4"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1048.5533652547101,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1048.9641003449642,
+            "peer": "3",
+            "via": "4"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1054.3927466545722,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1060.281193499173,
+            "peer": "2",
+            "via": "4"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1062.1029248868463,
+            "peer": "3",
+            "via": "4"
+          },
+          {
+            "kind": "relay_attempt",
+            "at": 1080.0,
+            "peer": "0",
+            "witness": "3",
+            "leader": "4",
+            "key": [
+              "training",
+              1,
+              "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+              "0"
+            ],
+            "eligible": 2,
+            "candidates": 3,
+            "mode": "witness"
+          },
+          {
+            "kind": "first_hop_delivered",
+            "at": 1089.4366155406601,
+            "peer": "0",
+            "witness": "3"
+          },
+          {
+            "kind": "second_hop_delivered",
+            "at": 1097.4303498358697,
+            "peer": "0",
+            "witness": "3"
+          },
+          {
+            "kind": "committed_update",
+            "at": 1118.7724974119678,
+            "peer": "0",
+            "via": "3",
+            "index": 3
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1118.7724974119678,
+            "peer": "0",
+            "via": "3",
+            "index": 3
+          },
+          {
+            "kind": "ack_forwarded",
+            "at": 1130.4144109394665,
+            "peer": "0",
+            "via": "3"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1147.6608118562267,
+            "peer": "0",
+            "via": "3"
+          },
+          {
+            "kind": "committed_update",
+            "at": 1306.4578401015056,
+            "peer": "1",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1306.4578401015056,
+            "peer": "1",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1317.8829417599925,
+            "peer": "1",
+            "via": "4"
+          }
+        ],
+        "protocol_events": {
+          "0": [],
+          "1": [],
+          "2": [],
+          "3": [],
+          "4": []
+        },
+        "funnel": []
+      }
+    },
+    "no_witness": {
+      "I_conventional_generic": {
+        "recovery_ms": 611.963580757644,
+        "traffic": {
+          "protocol_bytes": 232643,
+          "ml_bytes": 0,
+          "application_bytes": 24067,
+          "total_bytes": 256710
+        },
+        "faults": [
+          {
+            "start_time": 900,
+            "end_time": 1400,
+            "fault_type": "LINK_DROP",
+            "target_nodes": [
+              "0",
+              "3"
+            ],
+            "params": {}
+          },
+          {
+            "start_time": 900,
+            "end_time": 1400,
+            "fault_type": "LINK_DROP",
+            "target_nodes": [
+              "0",
+              "1"
+            ],
+            "params": {}
+          },
+          {
+            "start_time": 900,
+            "end_time": 1400,
+            "fault_type": "LINK_DROP",
+            "target_nodes": [
+              "0",
+              "2"
+            ],
+            "params": {}
+          },
+          {
+            "start_time": 900,
+            "end_time": 1400,
+            "fault_type": "LINK_DROP",
+            "target_nodes": [
+              "0",
+              "4"
+            ],
+            "params": {}
+          }
+        ],
+        "votes": [],
+        "leaders": [],
+        "pre_vote_attempts": 2,
+        "check_quorum_stepdowns": 0,
+        "workload_events": [
+          {
+            "kind": "fit",
+            "peer": "0",
+            "at": 935.0
+          },
+          {
+            "kind": "fit",
+            "peer": "1",
+            "at": 952.0
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 960.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 960.0,
+            "peer": "1",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 965.1275074955211,
+            "peer": "3",
+            "client": "1",
+            "status": "pending"
+          },
+          {
+            "kind": "fit",
+            "peer": "2",
+            "at": 982.0
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 987.1725719361036,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "fit",
+            "peer": "4",
+            "at": 988.0
+          },
+          {
+            "kind": "fit",
+            "peer": "3",
+            "at": 996.0
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "1",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "2",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1000.0,
+            "peer": "3",
+            "client": "3",
+            "status": "pending"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "4",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1008.1769194307834,
+            "peer": "3",
+            "client": "1",
+            "status": "duplicate"
+          },
+          {
+            "kind": "receipt",
+            "at": 1009.4720139622399,
+            "peer": "3",
+            "client": "2",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 1010.3972520419059,
+            "peer": "3",
+            "client": "4",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1011.7466284475199,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1012.8978875089858,
+            "peer": "1",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1013.6672786872078,
+            "peer": "2",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1023.366663297208,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1027.9220185219942,
+            "peer": "3",
+            "count": 2
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "2",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1040.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "receipt",
+            "at": 1043.944217687459,
+            "peer": "3",
+            "client": "2",
+            "status": "duplicate"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1068.4521307473765,
+            "peer": "1",
+            "count": 3
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1070.5349168133387,
+            "peer": "4",
+            "count": 3
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1074.0303191839682,
+            "peer": "2",
+            "count": 3
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1080.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1080.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1080.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1120.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1120.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1120.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1160.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1160.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1160.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1200.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1200.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1200.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1240.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1240.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1240.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1280.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1280.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1280.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1320.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1320.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1320.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1360.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1360.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1360.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1400.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1400.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1400.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "receipt",
+            "at": 1411.5086646496695,
+            "peer": "3",
+            "client": "0",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1424.4754497441847,
+            "peer": "0",
+            "count": 4
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1431.963580757644,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1431.963580757644,
+            "peer": "3"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1431.963580757644,
+            "peer": "3",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1431.963580757644,
+            "peer": "3",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "checkpoint_begin",
+            "at": 1431.963580757644,
+            "peer": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1440.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1453.5252107258345,
+            "peer": "3",
+            "client": "0",
+            "status": "closed"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1467.3317288646178,
+            "peer": "1",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1467.3317288646178,
+            "peer": "1"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1467.3317288646178,
+            "peer": "1",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1467.3317288646178,
+            "peer": "1",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1468.6526523573352,
+            "peer": "0",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1468.6526523573352,
+            "peer": "0"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1468.6526523573352,
+            "peer": "0",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1468.6526523573352,
+            "peer": "0",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1468.6875649739698,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1468.6875649739698,
+            "peer": "4"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1468.6875649739698,
+            "peer": "4",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1468.6875649739698,
+            "peer": "4",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1471.526767947618,
+            "peer": "2",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1471.526767947618,
+            "peer": "2"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1471.526767947618,
+            "peer": "2",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1471.526767947618,
+            "peer": "2",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "checkpoint_complete",
+            "at": 1511.963580757644,
+            "peer": "3"
+          }
+        ],
+        "relay_events": [
+          {
+            "kind": "committed_update",
+            "at": 987.1725719361036,
+            "peer": "1",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_sent",
+            "at": 987.1725719361036,
+            "peer": "1",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1002.1016888495413,
+            "peer": "1",
+            "via": "3"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1008.1769194307834,
+            "peer": "1",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1016.2587564697919,
+            "peer": "1",
+            "via": "3"
+          },
+          {
+            "kind": "committed_update",
+            "at": 1023.366663297208,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1023.366663297208,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "committed_update",
+            "at": 1027.9220185219942,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1027.9220185219942,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "committed_update",
+            "at": 1027.9220185219942,
+            "peer": "4",
+            "via": null,
+            "index": 3
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1027.9220185219942,
+            "peer": "4",
+            "via": null,
+            "index": 3
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1036.590847192301,
+            "peer": "4",
+            "via": "3"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1040.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1042.1025643071987,
+            "peer": "2",
+            "via": "3"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1043.944217687459,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1056.7628200032782,
+            "peer": "2",
+            "via": "3"
+          },
+          {
+            "kind": "relay_attempt",
+            "at": 1080.0,
+            "peer": "0",
+            "witness": "1",
+            "leader": "3",
+            "key": [
+              "training",
+              1,
+              "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+              "0"
+            ],
+            "eligible": 0,
+            "candidates": 3,
+            "mode": "generic_ungated"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1080.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1120.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1160.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1200.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1240.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1280.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1320.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1360.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1400.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1410.0,
+            "peer": "3",
+            "via": "3"
+          },
+          {
+            "kind": "committed_update",
+            "at": 1431.963580757644,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1431.963580757644,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1443.4524768215804,
+            "peer": "0",
+            "via": "3"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1453.5252107258345,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1465.3251475479085,
+            "peer": "0",
+            "via": "3"
+          }
+        ],
+        "protocol_events": {
+          "0": [
+            [
+              1157.7518623729668,
+              "pre_vote_attempt",
+              2
+            ],
+            [
+              1386.9582691620496,
+              "pre_vote_attempt",
+              2
+            ]
+          ],
+          "1": [],
+          "2": [],
+          "3": [],
+          "4": []
+        },
+        "funnel": [
+          {
+            "peer": "0",
+            "target": "3",
+            "suspicion_at": 990.0,
+            "query": false,
+            "replies": 0,
+            "positive": 0,
+            "minimum_passed": false,
+            "agreement_passed": false,
+            "model_initialized": false,
+            "model_ready": false,
+            "model_fresh": null,
+            "prediction": false,
+            "confidence_passed": false,
+            "entropy_passed": false,
+            "planner_approved": false,
+            "requested": false,
+            "installed": false,
+            "reason": "no_advisory_policy",
+            "contact_restored_at": 1424.4754497441847,
+            "intervention_superseded": false,
+            "final_recovery_status": "complete",
+            "workload_completed_at": 1511.963580757644
+          }
+        ]
+      },
+      "J_conventional_witness": {
+        "recovery_ms": 611.963580757644,
+        "traffic": {
+          "protocol_bytes": 233213,
+          "ml_bytes": 0,
+          "application_bytes": 23118,
+          "total_bytes": 256331
+        },
+        "faults": [
+          {
+            "start_time": 900,
+            "end_time": 1400,
+            "fault_type": "LINK_DROP",
+            "target_nodes": [
+              "0",
+              "3"
+            ],
+            "params": {}
+          },
+          {
+            "start_time": 900,
+            "end_time": 1400,
+            "fault_type": "LINK_DROP",
+            "target_nodes": [
+              "0",
+              "1"
+            ],
+            "params": {}
+          },
+          {
+            "start_time": 900,
+            "end_time": 1400,
+            "fault_type": "LINK_DROP",
+            "target_nodes": [
+              "0",
+              "2"
+            ],
+            "params": {}
+          },
+          {
+            "start_time": 900,
+            "end_time": 1400,
+            "fault_type": "LINK_DROP",
+            "target_nodes": [
+              "0",
+              "4"
+            ],
+            "params": {}
+          }
+        ],
+        "votes": [],
+        "leaders": [],
+        "pre_vote_attempts": 2,
+        "check_quorum_stepdowns": 0,
+        "workload_events": [
+          {
+            "kind": "fit",
+            "peer": "0",
+            "at": 935.0
+          },
+          {
+            "kind": "fit",
+            "peer": "1",
+            "at": 952.0
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 960.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 960.0,
+            "peer": "1",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 965.1275074955211,
+            "peer": "3",
+            "client": "1",
+            "status": "pending"
+          },
+          {
+            "kind": "fit",
+            "peer": "2",
+            "at": 982.0
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 987.1725719361036,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "fit",
+            "peer": "4",
+            "at": 988.0
+          },
+          {
+            "kind": "fit",
+            "peer": "3",
+            "at": 996.0
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "1",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "2",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1000.0,
+            "peer": "3",
+            "client": "3",
+            "status": "pending"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1000.0,
+            "peer": "4",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1008.1769194307834,
+            "peer": "3",
+            "client": "1",
+            "status": "duplicate"
+          },
+          {
+            "kind": "receipt",
+            "at": 1009.4720139622399,
+            "peer": "3",
+            "client": "2",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 1010.3972520419059,
+            "peer": "3",
+            "client": "4",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1011.7466284475199,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1012.8978875089858,
+            "peer": "1",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1013.6672786872078,
+            "peer": "2",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1023.366663297208,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1027.9220185219942,
+            "peer": "3",
+            "count": 2
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "2",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1040.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1040.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "receipt",
+            "at": 1043.944217687459,
+            "peer": "3",
+            "client": "2",
+            "status": "duplicate"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1068.4521307473765,
+            "peer": "1",
+            "count": 3
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1070.5349168133387,
+            "peer": "4",
+            "count": 3
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1074.0303191839682,
+            "peer": "2",
+            "count": 3
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1080.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1080.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1080.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1120.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1120.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1120.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1160.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1160.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1160.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1200.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1200.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1200.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1240.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1240.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1240.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1280.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1280.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1280.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1320.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1320.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1320.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1360.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1360.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1360.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1400.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1400.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1400.0,
+            "peer": "3",
+            "client": "3",
+            "status": "duplicate"
+          },
+          {
+            "kind": "receipt",
+            "at": 1411.5086646496695,
+            "peer": "3",
+            "client": "0",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1424.4754497441847,
+            "peer": "0",
+            "count": 4
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1431.963580757644,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1431.963580757644,
+            "peer": "3"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1431.963580757644,
+            "peer": "3",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1431.963580757644,
+            "peer": "3",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "checkpoint_begin",
+            "at": 1431.963580757644,
+            "peer": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 1440.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 1453.5252107258345,
+            "peer": "3",
+            "client": "0",
+            "status": "closed"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1467.3317288646178,
+            "peer": "1",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1467.3317288646178,
+            "peer": "1"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1467.3317288646178,
+            "peer": "1",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1467.3317288646178,
+            "peer": "1",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1468.6526523573352,
+            "peer": "0",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1468.6526523573352,
+            "peer": "0"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1468.6526523573352,
+            "peer": "0",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1468.6526523573352,
+            "peer": "0",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1468.6875649739698,
+            "peer": "4",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1468.6875649739698,
+            "peer": "4"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1468.6875649739698,
+            "peer": "4",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1468.6875649739698,
+            "peer": "4",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 1471.526767947618,
+            "peer": "2",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 1471.526767947618,
+            "peer": "2"
+          },
+          {
+            "kind": "fedavg",
+            "at": 1471.526767947618,
+            "peer": "2",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 1471.526767947618,
+            "peer": "2",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "checkpoint_complete",
+            "at": 1511.963580757644,
+            "peer": "3"
+          }
+        ],
+        "relay_events": [
+          {
+            "kind": "committed_update",
+            "at": 987.1725719361036,
+            "peer": "1",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_sent",
+            "at": 987.1725719361036,
+            "peer": "1",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1002.1016888495413,
+            "peer": "1",
+            "via": "3"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1008.1769194307834,
+            "peer": "1",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1016.2587564697919,
+            "peer": "1",
+            "via": "3"
+          },
+          {
+            "kind": "committed_update",
+            "at": 1023.366663297208,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1023.366663297208,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "committed_update",
+            "at": 1027.9220185219942,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1027.9220185219942,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "committed_update",
+            "at": 1027.9220185219942,
+            "peer": "4",
+            "via": null,
+            "index": 3
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1027.9220185219942,
+            "peer": "4",
+            "via": null,
+            "index": 3
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1036.590847192301,
+            "peer": "4",
+            "via": "3"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1040.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1042.1025643071987,
+            "peer": "2",
+            "via": "3"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1043.944217687459,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1056.7628200032782,
+            "peer": "2",
+            "via": "3"
+          },
+          {
+            "kind": "missing_fresh_witness",
+            "at": 1080.0,
+            "peer": "0"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1080.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1120.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1160.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1200.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1240.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1280.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1320.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1360.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1400.0,
+            "peer": "3",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1410.0,
+            "peer": "3",
+            "via": "3"
+          },
+          {
+            "kind": "committed_update",
+            "at": 1431.963580757644,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1431.963580757644,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1443.4524768215804,
+            "peer": "0",
+            "via": "3"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 1453.5252107258345,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 1465.3251475479085,
+            "peer": "0",
+            "via": "3"
+          }
+        ],
+        "protocol_events": {
+          "0": [
+            [
+              1157.7518623729668,
+              "pre_vote_attempt",
+              2
+            ],
+            [
+              1386.9582691620496,
+              "pre_vote_attempt",
+              2
+            ]
+          ],
+          "1": [],
+          "2": [],
+          "3": [],
+          "4": []
+        },
+        "funnel": [
+          {
+            "peer": "0",
+            "target": "3",
+            "suspicion_at": 990.0,
+            "query": false,
+            "replies": 0,
+            "positive": 0,
+            "minimum_passed": false,
+            "agreement_passed": false,
+            "model_initialized": false,
+            "model_ready": false,
+            "model_fresh": null,
+            "prediction": false,
+            "confidence_passed": false,
+            "entropy_passed": false,
+            "planner_approved": false,
+            "requested": false,
+            "installed": false,
+            "reason": "no_advisory_policy",
+            "contact_restored_at": 1424.4754497441847,
+            "intervention_superseded": false,
+            "final_recovery_status": "complete",
+            "workload_completed_at": 1511.963580757644
+          }
+        ]
+      }
+    },
+    "already_delivered": {
+      "I_conventional_generic": {
+        "recovery_ms": 0.0,
+        "traffic": {
+          "protocol_bytes": 228239,
+          "ml_bytes": 0,
+          "application_bytes": 8173,
+          "total_bytes": 236412
+        },
+        "faults": [
+          {
+            "start_time": 900,
+            "end_time": 1400,
+            "fault_type": "LINK_DROP",
+            "target_nodes": [
+              "0",
+              "3"
+            ],
+            "params": {}
+          }
+        ],
+        "votes": [],
+        "leaders": [],
+        "pre_vote_attempts": 2,
+        "check_quorum_stepdowns": 0,
+        "workload_events": [
+          {
+            "kind": "fit",
+            "peer": "0",
+            "at": 700.0
+          },
+          {
+            "kind": "fit",
+            "peer": "1",
+            "at": 700.0
+          },
+          {
+            "kind": "fit",
+            "peer": "2",
+            "at": 700.0
+          },
+          {
+            "kind": "fit",
+            "peer": "3",
+            "at": 700.0
+          },
+          {
+            "kind": "fit",
+            "peer": "4",
+            "at": 700.0
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 720.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 720.0,
+            "peer": "1",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 720.0,
+            "peer": "2",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 720.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 720.0,
+            "peer": "3",
+            "client": "3",
+            "status": "pending"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 720.0,
+            "peer": "4",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 728.1070671918299,
+            "peer": "3",
+            "client": "1",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 729.5039117417331,
+            "peer": "3",
+            "client": "2",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 731.4612164178363,
+            "peer": "3",
+            "client": "4",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 732.3524780911615,
+            "peer": "3",
+            "client": "0",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 740.2307497925076,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 749.7825797279335,
+            "peer": "3",
+            "count": 3
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 752.6559819641815,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 752.6559819641815,
+            "peer": "3"
+          },
+          {
+            "kind": "fedavg",
+            "at": 752.6559819641815,
+            "peer": "3",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 752.6559819641815,
+            "peer": "3",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "checkpoint_begin",
+            "at": 752.6559819641815,
+            "peer": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 760.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 760.0,
+            "peer": "2",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 771.8158614850292,
+            "peer": "3",
+            "client": "2",
+            "status": "closed"
+          },
+          {
+            "kind": "receipt",
+            "at": 772.9195595967927,
+            "peer": "3",
+            "client": "0",
+            "status": "closed"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 789.6709220345055,
+            "peer": "1",
+            "count": 5
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 789.6709220345055,
+            "peer": "1"
+          },
+          {
+            "kind": "fedavg",
+            "at": 789.6709220345055,
+            "peer": "1",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 789.6709220345055,
+            "peer": "1",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 789.8929122007786,
+            "peer": "0",
+            "count": 5
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 789.8929122007786,
+            "peer": "0"
+          },
+          {
+            "kind": "fedavg",
+            "at": 789.8929122007786,
+            "peer": "0",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 789.8929122007786,
+            "peer": "0",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 792.8805751132674,
+            "peer": "4",
+            "count": 5
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 792.8805751132674,
+            "peer": "4"
+          },
+          {
+            "kind": "fedavg",
+            "at": 792.8805751132674,
+            "peer": "4",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 792.8805751132674,
+            "peer": "4",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 795.0640104495686,
+            "peer": "2",
+            "count": 5
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 795.0640104495686,
+            "peer": "2"
+          },
+          {
+            "kind": "fedavg",
+            "at": 795.0640104495686,
+            "peer": "2",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 795.0640104495686,
+            "peer": "2",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "checkpoint_complete",
+            "at": 832.6559819641815,
+            "peer": "3"
+          }
+        ],
+        "relay_events": [
+          {
+            "kind": "committed_update",
+            "at": 740.2307497925076,
+            "peer": "3",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_sent",
+            "at": 740.2307497925076,
+            "peer": "3",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "committed_update",
+            "at": 749.7825797279335,
+            "peer": "1",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 749.7825797279335,
+            "peer": "1",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "committed_update",
+            "at": 749.7825797279335,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_sent",
+            "at": 749.7825797279335,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "committed_update",
+            "at": 749.7825797279335,
+            "peer": "4",
+            "via": null,
+            "index": 3
+          },
+          {
+            "kind": "ack_sent",
+            "at": 749.7825797279335,
+            "peer": "4",
+            "via": null,
+            "index": 3
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 750.2307497925076,
+            "peer": "3",
+            "via": "3"
+          },
+          {
+            "kind": "committed_update",
+            "at": 752.6559819641815,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_sent",
+            "at": 752.6559819641815,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 758.6569559744124,
+            "peer": "4",
+            "via": "3"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 759.8613341270484,
+            "peer": "1",
+            "via": "3"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 763.3147667596195,
+            "peer": "0",
+            "via": "3"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 766.1078184025766,
+            "peer": "2",
+            "via": "3"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 771.8158614850292,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_sent",
+            "at": 772.9195595967927,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 782.4870431357995,
+            "peer": "2",
+            "via": "3"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 784.571676499326,
+            "peer": "0",
+            "via": "3"
+          }
+        ],
+        "protocol_events": {
+          "0": [
+            [
+              1059.9416377547325,
+              "pre_vote_attempt",
+              2
+            ],
+            [
+              1227.9626602770447,
+              "pre_vote_attempt",
+              2
+            ]
+          ],
+          "1": [
+            [
+              1069.5641743286271,
+              "pre_vote_reply",
+              "0",
+              false
+            ],
+            [
+              1233.585560685796,
+              "pre_vote_reply",
+              "0",
+              false
+            ]
+          ],
+          "2": [
+            [
+              1069.5812354053883,
+              "pre_vote_reply",
+              "0",
+              false
+            ],
+            [
+              1237.8141016855643,
+              "pre_vote_reply",
+              "0",
+              false
+            ]
+          ],
+          "3": [],
+          "4": [
+            [
+              1073.7077127776715,
+              "pre_vote_reply",
+              "0",
+              false
+            ],
+            [
+              1243.3355282070304,
+              "pre_vote_reply",
+              "0",
+              false
+            ]
+          ]
+        },
+        "funnel": [
+          {
+            "peer": "0",
+            "target": "3",
+            "suspicion_at": 990.0,
+            "query": false,
+            "replies": 0,
+            "positive": 0,
+            "minimum_passed": false,
+            "agreement_passed": false,
+            "model_initialized": false,
+            "model_ready": false,
+            "model_fresh": null,
+            "prediction": false,
+            "confidence_passed": false,
+            "entropy_passed": false,
+            "planner_approved": false,
+            "requested": false,
+            "installed": false,
+            "reason": "no_advisory_policy",
+            "contact_restored_at": 1429.9829825674478,
+            "intervention_superseded": false,
+            "final_recovery_status": "complete",
+            "workload_completed_at": 832.6559819641815
+          }
+        ]
+      },
+      "J_conventional_witness": {
+        "recovery_ms": 0.0,
+        "traffic": {
+          "protocol_bytes": 228239,
+          "ml_bytes": 0,
+          "application_bytes": 8173,
+          "total_bytes": 236412
+        },
+        "faults": [
+          {
+            "start_time": 900,
+            "end_time": 1400,
+            "fault_type": "LINK_DROP",
+            "target_nodes": [
+              "0",
+              "3"
+            ],
+            "params": {}
+          }
+        ],
+        "votes": [],
+        "leaders": [],
+        "pre_vote_attempts": 2,
+        "check_quorum_stepdowns": 0,
+        "workload_events": [
+          {
+            "kind": "fit",
+            "peer": "0",
+            "at": 700.0
+          },
+          {
+            "kind": "fit",
+            "peer": "1",
+            "at": 700.0
+          },
+          {
+            "kind": "fit",
+            "peer": "2",
+            "at": 700.0
+          },
+          {
+            "kind": "fit",
+            "peer": "3",
+            "at": 700.0
+          },
+          {
+            "kind": "fit",
+            "peer": "4",
+            "at": 700.0
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 720.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 720.0,
+            "peer": "1",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 720.0,
+            "peer": "2",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 720.0,
+            "peer": "3",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 720.0,
+            "peer": "3",
+            "client": "3",
+            "status": "pending"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 720.0,
+            "peer": "4",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 728.1070671918299,
+            "peer": "3",
+            "client": "1",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 729.5039117417331,
+            "peer": "3",
+            "client": "2",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 731.4612164178363,
+            "peer": "3",
+            "client": "4",
+            "status": "pending"
+          },
+          {
+            "kind": "receipt",
+            "at": 732.3524780911615,
+            "peer": "3",
+            "client": "0",
+            "status": "pending"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 740.2307497925076,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 749.7825797279335,
+            "peer": "3",
+            "count": 3
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 752.6559819641815,
+            "peer": "3",
+            "count": 1
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 752.6559819641815,
+            "peer": "3"
+          },
+          {
+            "kind": "fedavg",
+            "at": 752.6559819641815,
+            "peer": "3",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 752.6559819641815,
+            "peer": "3",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "checkpoint_begin",
+            "at": 752.6559819641815,
+            "peer": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 760.0,
+            "peer": "0",
+            "leader": "3"
+          },
+          {
+            "kind": "submit_attempt",
+            "at": 760.0,
+            "peer": "2",
+            "leader": "3"
+          },
+          {
+            "kind": "receipt",
+            "at": 771.8158614850292,
+            "peer": "3",
+            "client": "2",
+            "status": "closed"
+          },
+          {
+            "kind": "receipt",
+            "at": 772.9195595967927,
+            "peer": "3",
+            "client": "0",
+            "status": "closed"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 789.6709220345055,
+            "peer": "1",
+            "count": 5
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 789.6709220345055,
+            "peer": "1"
+          },
+          {
+            "kind": "fedavg",
+            "at": 789.6709220345055,
+            "peer": "1",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 789.6709220345055,
+            "peer": "1",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 789.8929122007786,
+            "peer": "0",
+            "count": 5
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 789.8929122007786,
+            "peer": "0"
+          },
+          {
+            "kind": "fedavg",
+            "at": 789.8929122007786,
+            "peer": "0",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 789.8929122007786,
+            "peer": "0",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 792.8805751132674,
+            "peer": "4",
+            "count": 5
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 792.8805751132674,
+            "peer": "4"
+          },
+          {
+            "kind": "fedavg",
+            "at": 792.8805751132674,
+            "peer": "4",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 792.8805751132674,
+            "peer": "4",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "contribution_commit",
+            "at": 795.0640104495686,
+            "peer": "2",
+            "count": 5
+          },
+          {
+            "kind": "aggregation_start",
+            "at": 795.0640104495686,
+            "peer": "2"
+          },
+          {
+            "kind": "fedavg",
+            "at": 795.0640104495686,
+            "peer": "2",
+            "round": 1,
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "aggregation_complete",
+            "at": 795.0640104495686,
+            "peer": "2",
+            "digest": "6bfdbb2407a02a71fa004c43dc49f755d5009786d007eaf4470acf2252f88c63"
+          },
+          {
+            "kind": "checkpoint_complete",
+            "at": 832.6559819641815,
+            "peer": "3"
+          }
+        ],
+        "relay_events": [
+          {
+            "kind": "committed_update",
+            "at": 740.2307497925076,
+            "peer": "3",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "ack_sent",
+            "at": 740.2307497925076,
+            "peer": "3",
+            "via": null,
+            "index": 0
+          },
+          {
+            "kind": "committed_update",
+            "at": 749.7825797279335,
+            "peer": "1",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "ack_sent",
+            "at": 749.7825797279335,
+            "peer": "1",
+            "via": null,
+            "index": 1
+          },
+          {
+            "kind": "committed_update",
+            "at": 749.7825797279335,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_sent",
+            "at": 749.7825797279335,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "committed_update",
+            "at": 749.7825797279335,
+            "peer": "4",
+            "via": null,
+            "index": 3
+          },
+          {
+            "kind": "ack_sent",
+            "at": 749.7825797279335,
+            "peer": "4",
+            "via": null,
+            "index": 3
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 750.2307497925076,
+            "peer": "3",
+            "via": "3"
+          },
+          {
+            "kind": "committed_update",
+            "at": 752.6559819641815,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_sent",
+            "at": 752.6559819641815,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 758.6569559744124,
+            "peer": "4",
+            "via": "3"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 759.8613341270484,
+            "peer": "1",
+            "via": "3"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 763.3147667596195,
+            "peer": "0",
+            "via": "3"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 766.1078184025766,
+            "peer": "2",
+            "via": "3"
+          },
+          {
+            "kind": "ack_sent",
+            "at": 771.8158614850292,
+            "peer": "2",
+            "via": null,
+            "index": 2
+          },
+          {
+            "kind": "ack_sent",
+            "at": 772.9195595967927,
+            "peer": "0",
+            "via": null,
+            "index": 4
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 782.4870431357995,
+            "peer": "2",
+            "via": "3"
+          },
+          {
+            "kind": "ack_delivered",
+            "at": 784.571676499326,
+            "peer": "0",
+            "via": "3"
+          }
+        ],
+        "protocol_events": {
+          "0": [
+            [
+              1059.9416377547325,
+              "pre_vote_attempt",
+              2
+            ],
+            [
+              1227.9626602770447,
+              "pre_vote_attempt",
+              2
+            ]
+          ],
+          "1": [
+            [
+              1069.5641743286271,
+              "pre_vote_reply",
+              "0",
+              false
+            ],
+            [
+              1233.585560685796,
+              "pre_vote_reply",
+              "0",
+              false
+            ]
+          ],
+          "2": [
+            [
+              1069.5812354053883,
+              "pre_vote_reply",
+              "0",
+              false
+            ],
+            [
+              1237.8141016855643,
+              "pre_vote_reply",
+              "0",
+              false
+            ]
+          ],
+          "3": [],
+          "4": [
+            [
+              1073.7077127776715,
+              "pre_vote_reply",
+              "0",
+              false
+            ],
+            [
+              1243.3355282070304,
+              "pre_vote_reply",
+              "0",
+              false
+            ]
+          ]
+        },
+        "funnel": [
+          {
+            "peer": "0",
+            "target": "3",
+            "suspicion_at": 990.0,
+            "query": false,
+            "replies": 0,
+            "positive": 0,
+            "minimum_passed": false,
+            "agreement_passed": false,
+            "model_initialized": false,
+            "model_ready": false,
+            "model_fresh": null,
+            "prediction": false,
+            "confidence_passed": false,
+            "entropy_passed": false,
+            "planner_approved": false,
+            "requested": false,
+            "installed": false,
+            "reason": "no_advisory_policy",
+            "contact_restored_at": 1429.9829825674478,
+            "intervention_superseded": false,
+            "final_recovery_status": "complete",
+            "workload_completed_at": 832.6559819641815
+          }
+        ]
+      }
+    }
+  }
+}

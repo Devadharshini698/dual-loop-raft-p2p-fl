@@ -1,0 +1,9 @@
+# Revision 11.5: simplification decision
+
+**Engineering reference: Arm I unchanged** (PreVote, CheckQuorum and generic bounded alternate-peer forwarding). Arm J remains an experimental witness-selection control. No K or L arm was created.
+
+The proposed contribution-aware forwarding candidate is already implemented: a prepared outstanding contribution, elapsed direct-attempt interval, known current leader, bounded attempts, stable contribution identity, and ACK-sensitive stop behavior are checked by the existing relay. A new decision rule would add code without a demonstrated missing causal condition. The proposed passive evidence-reuse candidate lacks a reliable locally available path-quality signal in the demonstrated harmful case. An unacknowledged contribution may already be accepted, so using presumed non-delivery would be incorrect. We declined both new mechanisms.
+
+The reference is selected for application progress with fewer messages and less witness-specific machinery than J in representative cases. In validation, J improved mean checkpoint duration by only 1.71 ms relative to I and used 7,346 more bytes per trial; the gain is below the predeclared 40 ms practical margin. Generic I still has a targeted witness-failure tail weakness: J was up to 129.99 ms faster there. If a deployment specifically prioritizes this topology and accepts probe cost, J is a defensible conditional choice. Neither arm is universally optimal.
+
+Both arms keep Raft voting, terms, quorum commit, log matching and duplicate-safe model application unchanged. The relay remains an application-level delivery path, not a substitute for a valid leader. No extra state, messages, configuration parameters, dependencies or new policy branches were added in 11.5. This decision concerns simulator recovery behavior and does not assert native Flower relay availability.

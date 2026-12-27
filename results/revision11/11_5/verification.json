@@ -1,0 +1,94 @@
+{
+  "pilot": {
+    "rows": 16,
+    "unique": 16,
+    "expected": 16,
+    "blocks": 2,
+    "paired": true,
+    "statuses": [
+      "complete"
+    ],
+    "prefix_conflicts": 0,
+    "model_mismatches": 0,
+    "duplicate_applications": 0,
+    "reserved_seed_used": false,
+    "checksums": {
+      "comparisons.json": true,
+      "manifest.json": true,
+      "raw_trials.jsonl": true,
+      "summary.json": true
+    }
+  },
+  "development": {
+    "rows": 680,
+    "unique": 680,
+    "expected": 680,
+    "blocks": 85,
+    "paired": true,
+    "statuses": [
+      "complete"
+    ],
+    "prefix_conflicts": 0,
+    "model_mismatches": 0,
+    "duplicate_applications": 0,
+    "reserved_seed_used": false,
+    "checksums": {
+      "comparisons.json": true,
+      "manifest.json": true,
+      "raw_trials.jsonl": true,
+      "summary.json": true
+    }
+  },
+  "validation": {
+    "rows": 680,
+    "unique": 680,
+    "expected": 680,
+    "blocks": 85,
+    "paired": true,
+    "statuses": [
+      "complete"
+    ],
+    "prefix_conflicts": 0,
+    "model_mismatches": 0,
+    "duplicate_applications": 0,
+    "reserved_seed_used": false,
+    "checksums": {
+      "comparisons.json": true,
+      "manifest.json": true,
+      "raw_trials.jsonl": true,
+      "summary.json": true
+    }
+  },
+  "targeted": {
+    "rows": 360,
+    "unique": 360,
+    "expected": 360,
+    "blocks": 45,
+    "paired": true,
+    "statuses": [
+      "complete"
+    ],
+    "prefix_conflicts": 0,
+    "model_mismatches": 0,
+    "duplicate_applications": 0,
+    "reserved_seed_used": false,
+    "checksums": {
+      "comparisons.json": true,
+      "manifest.json": true,
+      "raw_trials.jsonl": true,
+      "summary.json": true
+    }
+  },
+  "historical_checksums": {
+    "11_3_case_traces.json": true,
+    "11_3_classifications.json": true,
+    "11_4_case_traces.json": true,
+    "11_4_classifications.json": true,
+    "manifest.json": true
+  },
+  "source_snapshot": {
+    "files": 123,
+    "mismatches": []
+  },
+  "diagnostics_checksum": true
+}

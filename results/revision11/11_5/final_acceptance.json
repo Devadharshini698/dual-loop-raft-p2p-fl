@@ -1,0 +1,33 @@
+{
+  "source_snapshot_files": 123,
+  "source_snapshot_match": true,
+  "new_script_sha256": {
+    "run_revision11_5.py": "3bef31d1f0850b594988930a19e163df8b7e115be6210762709156a2862ee9ae",
+    "analyze_revision11_5.py": "2ea6e77dde7a7895d39303eebbae4395a1694e3f57d093cb68f63d83303734d2",
+    "analyze_revision11_5_history.py": "68c2520a7499cbcec7d13e9cad6a44b3756d4d1a2c1d270f6eff4e4b53ec3274",
+    "verify_revision11_5.py": "6b6d4bb0fae5d451b7bcb84d4a8edeff319f7b7622de7f90417a0759807be97e"
+  },
+  "experiment_checksums": {
+    "pilot": true,
+    "development": true,
+    "validation": true,
+    "targeted": true,
+    "historical": true
+  },
+  "diagnostics_checksum": true,
+  "completeness_analysis_sha256": "0203c8c170f3fb1a25edec763b7fa9bdc39c2f292d21708eadd06c621707d475",
+  "full_suite_log_sha256": "48bbd3cdb7844d4cb0cff8b8192d29737f28f8706f3e25d836e61f7e1e17cc12",
+  "full_suite_log_encoding": "UTF-16 LE BOM",
+  "full_suite_summary": "331 passed in 51.22s",
+  "exit_code_user_attestation": 0,
+  "log_embeds_exit_code": false,
+  "src_modules": 62,
+  "max_src_loc": [
+    249,
+    "src\\recovery_replay.py"
+  ],
+  "function_size_violations": [],
+  "managed_full_suite": "environment_setup_error_no_summary",
+  "focused_tests": "38 passed in 16.39s exit 0",
+  "not_rerun_benchmark": true
+}

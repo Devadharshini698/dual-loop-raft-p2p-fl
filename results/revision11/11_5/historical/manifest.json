@@ -1,0 +1,14 @@
+{
+  "sources": {
+    "11_3": {
+      "path": "results\\revision11\\11_3\\matched_verified\\raw_trials.jsonl",
+      "sha256": "61386d1361fad23fc9eb2ff9c1f8970bba37f4a58c230d35f97b1217fe4da7f7"
+    },
+    "11_4": {
+      "path": "results\\revision11\\11_4\\matched_verified\\raw_trials.jsonl",
+      "sha256": "94500cafce57e6f1f8c3344347a2d38427019cade4a91377182e8087eff34b5f"
+    }
+  },
+  "tolerance_ms": 40.0,
+  "rule": "classify only blocks with observed candidate action; do not pool cohorts"
+}

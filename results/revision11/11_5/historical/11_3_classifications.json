@@ -1,0 +1,3307 @@
+{
+  "B_timeout vs A_direct": {
+    "counts": {
+      "not_activated": 84,
+      "harmful": 5,
+      "neutral": 5,
+      "beneficial": 8
+    },
+    "extra_traffic_neutral": 5,
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "delta_ms": -76.12302884365226,
+        "extra_bytes": 6857,
+        "actions": 1,
+        "classification": "harmful"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 5959,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 9675,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 9562,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 16725,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 16373,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 7303,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 17813,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "bidirectional",
+        "delta_ms": 398.12870422542096,
+        "extra_bytes": 22436,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56001,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 5927,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 9857,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 9624,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 15043,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 15043,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 7266,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 12017,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "bidirectional",
+        "delta_ms": -200.26809327096203,
+        "extra_bytes": -7085,
+        "actions": 1,
+        "classification": "harmful"
+      },
+      {
+        "seed": 56002,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 6190,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 11141,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 11030,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 16199,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 16265,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 13173,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_to_client",
+        "delta_ms": 417.1020826509109,
+        "extra_bytes": 15710,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "bidirectional",
+        "delta_ms": -199.00777604124096,
+        "extra_bytes": -1865,
+        "actions": 1,
+        "classification": "harmful"
+      },
+      {
+        "seed": 56003,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 3998,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "heartbeat_delay",
+        "delta_ms": 291.2526660303847,
+        "extra_bytes": 5098,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 9470,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 16717,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 16144,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 13059,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_to_client",
+        "delta_ms": 419.3045012604432,
+        "extra_bytes": 18017,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "bidirectional",
+        "delta_ms": -200.58887317392578,
+        "extra_bytes": 10581,
+        "actions": 1,
+        "classification": "harmful"
+      },
+      {
+        "seed": 56004,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 4144,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "heartbeat_delay",
+        "delta_ms": 208.8700761181958,
+        "extra_bytes": 917,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 1500,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 9330,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 9330,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 8949,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_to_client",
+        "delta_ms": 255.14454705224512,
+        "extra_bytes": 9747,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "bidirectional",
+        "delta_ms": -249.50820434916272,
+        "extra_bytes": 16465,
+        "actions": 1,
+        "classification": "harmful"
+      },
+      {
+        "seed": 56005,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 4059,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 1662,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 1662,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "heartbeat_delay",
+        "delta_ms": 165.09766399812952,
+        "extra_bytes": -4248,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 1663,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 1494,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 14594,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 14637,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 8797,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_to_client",
+        "delta_ms": 224.28807143870404,
+        "extra_bytes": 10426,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      }
+    ]
+  },
+  "C_witness_relay vs A_direct": {
+    "counts": {
+      "beneficial": 41,
+      "neutral": 36,
+      "not_activated": 25
+    },
+    "extra_traffic_neutral": 36,
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "delta_ms": 148.32466260617412,
+        "extra_bytes": 9910,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "delta_ms": 310.78926796822475,
+        "extra_bytes": 4583,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "delta_ms": 305.808744184739,
+        "extra_bytes": 9783,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56000,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 3734,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "early_restore",
+        "delta_ms": 64.78111893865844,
+        "extra_bytes": 10939,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "delta_ms": 15.926278030747198,
+        "extra_bytes": 7378,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "late_restore",
+        "delta_ms": 546.1922774774484,
+        "extra_bytes": 8639,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 10470,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 14203,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 14347,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 4565,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 4803,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_after",
+        "delta_ms": 184.4411841499466,
+        "extra_bytes": 9927,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_before",
+        "delta_ms": 348.06104124830244,
+        "extra_bytes": 11279,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 6121,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_failure",
+        "delta_ms": 83.84631428145372,
+        "extra_bytes": 11880,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56001,
+        "case": "asymmetric",
+        "delta_ms": 72.002435801817,
+        "extra_bytes": 14341,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56001,
+        "case": "bidirectional",
+        "delta_ms": 831.0870217679794,
+        "extra_bytes": 16285,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56001,
+        "case": "client_to_leader",
+        "delta_ms": 312.00797785540544,
+        "extra_bytes": 10857,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56001,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 3591,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "early_restore",
+        "delta_ms": 74.48154890052297,
+        "extra_bytes": 12081,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56001,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "heartbeat_delay",
+        "delta_ms": 19.22298083660371,
+        "extra_bytes": 7007,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "late_restore",
+        "delta_ms": 554.9417007918821,
+        "extra_bytes": 9736,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56001,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 11791,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 14832,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 14756,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 4510,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 3596,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_after",
+        "delta_ms": 189.23825616582235,
+        "extra_bytes": 11155,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_before",
+        "delta_ms": 350.3444834314257,
+        "extra_bytes": 10989,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 6090,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_failure",
+        "delta_ms": 123.24296790193989,
+        "extra_bytes": 12352,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56002,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 1925,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "client_to_leader",
+        "delta_ms": 303.550082350974,
+        "extra_bytes": 9645,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56002,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 5912,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "early_restore",
+        "delta_ms": 61.69000729917752,
+        "extra_bytes": 12692,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56002,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "heartbeat_delay",
+        "delta_ms": 13.987476601650997,
+        "extra_bytes": 10773,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "late_restore",
+        "delta_ms": 544.5444640446415,
+        "extra_bytes": 7842,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56002,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 11772,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 14750,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 14872,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 8518,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 1992,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_after",
+        "delta_ms": 187.524652116457,
+        "extra_bytes": 9811,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_before",
+        "delta_ms": 340.5430242827629,
+        "extra_bytes": 7309,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 6117,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_failure",
+        "delta_ms": 120.9600761453953,
+        "extra_bytes": 11281,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 1416,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "client_to_leader",
+        "delta_ms": 319.77551992946405,
+        "extra_bytes": 12199,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 3749,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "early_restore",
+        "delta_ms": 76.70494769825314,
+        "extra_bytes": 13356,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 1436,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "late_restore",
+        "delta_ms": 554.9274438580594,
+        "extra_bytes": 11061,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 10450,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 14277,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 14277,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 8554,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 1416,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_after",
+        "delta_ms": 202.6979198921665,
+        "extra_bytes": 12462,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_before",
+        "delta_ms": 352.41159888878815,
+        "extra_bytes": 12339,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 6004,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_failure",
+        "delta_ms": 128.16538497616602,
+        "extra_bytes": 13725,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 3564,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 1621,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "client_to_leader",
+        "delta_ms": 306.6068733402974,
+        "extra_bytes": 3943,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 3332,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "early_restore",
+        "delta_ms": 67.50236611830633,
+        "extra_bytes": 5492,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 1621,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "late_restore",
+        "delta_ms": 545.6398455843753,
+        "extra_bytes": 544,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 3133,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 10536,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 12176,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 3615,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 1621,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_after",
+        "delta_ms": 190.271443886018,
+        "extra_bytes": 4760,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_before",
+        "delta_ms": 343.9087644175215,
+        "extra_bytes": 6327,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 2483,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_failure",
+        "delta_ms": 85.90187399523552,
+        "extra_bytes": 8406,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "asymmetric",
+        "delta_ms": 295.9840675682635,
+        "extra_bytes": -2641,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 1623,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "client_to_leader",
+        "delta_ms": 294.7937093587916,
+        "extra_bytes": 2352,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 3341,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "early_restore",
+        "delta_ms": 57.420401407940744,
+        "extra_bytes": 6397,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 1623,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "late_restore",
+        "delta_ms": 540.9946046922546,
+        "extra_bytes": 3300,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 4644,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 10056,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 13894,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 3672,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 1623,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_after",
+        "delta_ms": 175.4190631917361,
+        "extra_bytes": 3013,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_before",
+        "delta_ms": 326.23226088414344,
+        "extra_bytes": 2158,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 2801,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_failure",
+        "delta_ms": 72.17815734416831,
+        "extra_bytes": 6146,
+        "actions": 1,
+        "classification": "beneficial"
+      }
+    ]
+  },
+  "C_witness_relay vs E_generic_relay": {
+    "counts": {
+      "neutral": 71,
+      "not_activated": 25,
+      "beneficial": 6
+    },
+    "extra_traffic_neutral": 27,
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 979,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": -1358,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_after",
+        "delta_ms": -1.4071279513943864,
+        "extra_bytes": -2,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_failure",
+        "delta_ms": 83.84631428145372,
+        "extra_bytes": 4533,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56001,
+        "case": "asymmetric",
+        "delta_ms": -2.479113098705966,
+        "extra_bytes": -5,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "bidirectional",
+        "delta_ms": -2.479113098705966,
+        "extra_bytes": -5,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "client_to_leader",
+        "delta_ms": -2.479113098705966,
+        "extra_bytes": -4,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 975,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "heartbeat_delay",
+        "delta_ms": -2.479113098705966,
+        "extra_bytes": -9,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "late_restore",
+        "delta_ms": -2.479113098705966,
+        "extra_bytes": -4,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 1354,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": -1,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_before",
+        "delta_ms": -1.9853661809909227,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_failure",
+        "delta_ms": 123.24296790193989,
+        "extra_bytes": 5042,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56002,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "client_to_leader",
+        "delta_ms": -6.465680075956016,
+        "extra_bytes": 1,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 974,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "early_restore",
+        "delta_ms": -6.465680075956016,
+        "extra_bytes": 1,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "heartbeat_delay",
+        "delta_ms": -6.465680075956016,
+        "extra_bytes": -478,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "late_restore",
+        "delta_ms": -6.465680075956016,
+        "extra_bytes": 1,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 1355,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 1,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_after",
+        "delta_ms": 3.433095943961689,
+        "extra_bytes": -2,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_before",
+        "delta_ms": -7.898823225438946,
+        "extra_bytes": -2459,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_failure",
+        "delta_ms": 120.9600761453953,
+        "extra_bytes": 3860,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "client_to_leader",
+        "delta_ms": 5.458220537635498,
+        "extra_bytes": 2,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 975,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "early_restore",
+        "delta_ms": 5.458220537635498,
+        "extra_bytes": 2,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "late_restore",
+        "delta_ms": 5.458220537635498,
+        "extra_bytes": 2,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 1976,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 1976,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_after",
+        "delta_ms": 8.798263281943264,
+        "extra_bytes": -4,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_before",
+        "delta_ms": -5.755783622426634,
+        "extra_bytes": 3,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_failure",
+        "delta_ms": 128.16538497616602,
+        "extra_bytes": 6356,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 976,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 1976,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 1976,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_after",
+        "delta_ms": 1.7607635196591218,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_failure",
+        "delta_ms": 85.90187399523552,
+        "extra_bytes": 6087,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "asymmetric",
+        "delta_ms": -7.8191159380683075,
+        "extra_bytes": -3110,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "client_to_leader",
+        "delta_ms": -9.009474147540232,
+        "extra_bytes": 1874,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 978,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "early_restore",
+        "delta_ms": -9.009474147540232,
+        "extra_bytes": 1874,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "late_restore",
+        "delta_ms": -9.009474147540232,
+        "extra_bytes": 1875,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 1356,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 1,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_after",
+        "delta_ms": -5.958573897759834,
+        "extra_bytes": 1873,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_before",
+        "delta_ms": -14.391227904355219,
+        "extra_bytes": 1253,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_failure",
+        "delta_ms": 72.17815734416831,
+        "extra_bytes": 3739,
+        "actions": 1,
+        "classification": "beneficial"
+      }
+    ]
+  },
+  "D_relay_timeout vs C_witness_relay": {
+    "counts": {
+      "not_activated": 84,
+      "neutral": 7,
+      "beneficial": 11
+    },
+    "extra_traffic_neutral": 7,
+    "observations": [
+      {
+        "seed": 56000,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 13527,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 5988,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 1961,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 2211,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 9415,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 8924,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 7171,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 17539,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56000,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "bidirectional",
+        "delta_ms": 0.0,
+        "extra_bytes": 11748,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 5952,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 2014,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 2195,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 7148,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 7286,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 6972,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "leader_to_client",
+        "delta_ms": 0.0,
+        "extra_bytes": 11577,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56001,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "bidirectional",
+        "delta_ms": 384.2709841155679,
+        "extra_bytes": 971,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56002,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 1659,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 3890,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 1659,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 1544,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "heartbeat_delay",
+        "delta_ms": 0.0,
+        "extra_bytes": 3908,
+        "actions": 1,
+        "classification": "neutral"
+      },
+      {
+        "seed": 56002,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 1659,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 4105,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 9136,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 9094,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 8895,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "leader_to_client",
+        "delta_ms": 417.1020826509109,
+        "extra_bytes": 18268,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 1659,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 1659,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 1636,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56002,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 1613,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "bidirectional",
+        "delta_ms": 355.1349807999925,
+        "extra_bytes": -2316,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 3904,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "heartbeat_delay",
+        "delta_ms": 309.11496028290253,
+        "extra_bytes": 7607,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 2459,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 9909,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 9336,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 8844,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "leader_to_client",
+        "delta_ms": 419.3045012604432,
+        "extra_bytes": 21144,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56003,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "bidirectional",
+        "delta_ms": 225.49541823834693,
+        "extra_bytes": 19374,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 4139,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "heartbeat_delay",
+        "delta_ms": 227.00443275867656,
+        "extra_bytes": -293,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 1598,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 6756,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 6872,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 8946,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "leader_to_client",
+        "delta_ms": 255.14454705224512,
+        "extra_bytes": 12659,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56004,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "asymmetric",
+        "delta_ms": 0.0,
+        "extra_bytes": 1582,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "bidirectional",
+        "delta_ms": 178.20305689115298,
+        "extra_bytes": 18850,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "client_to_leader",
+        "delta_ms": 0.0,
+        "extra_bytes": 1582,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "combined_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 4055,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "early_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 1582,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "healthy",
+        "delta_ms": 0.0,
+        "extra_bytes": 1662,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "heartbeat_delay",
+        "delta_ms": 178.20305689115298,
+        "extra_bytes": -4304,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "late_restore",
+        "delta_ms": 0.0,
+        "extra_bytes": 1582,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "latency",
+        "delta_ms": 0.0,
+        "extra_bytes": 1604,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_crash",
+        "delta_ms": 0.0,
+        "extra_bytes": 9801,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_isolation",
+        "delta_ms": 0.0,
+        "extra_bytes": 7377,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_replacement",
+        "delta_ms": 0.0,
+        "extra_bytes": 8757,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "leader_to_client",
+        "delta_ms": 224.28807143870404,
+        "extra_bytes": 13357,
+        "actions": 1,
+        "classification": "beneficial"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_after",
+        "delta_ms": 0.0,
+        "extra_bytes": 1662,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "pending_before",
+        "delta_ms": 0.0,
+        "extra_bytes": 1545,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_after_positive",
+        "delta_ms": 0.0,
+        "extra_bytes": 0,
+        "actions": 0,
+        "classification": "not_activated"
+      },
+      {
+        "seed": 56005,
+        "case": "witness_failure",
+        "delta_ms": 0.0,
+        "extra_bytes": 2539,
+        "actions": 0,
+        "classification": "not_activated"
+      }
+    ]
+  }
+}

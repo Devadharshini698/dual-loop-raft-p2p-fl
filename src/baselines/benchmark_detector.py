@@ -9,6 +9,7 @@ from ..core.types import MessageType, Role
 from ..fl.planner_gate import SafeRaftPlanner
 from ..ml.features import TelemetryExtractor
 from ..ml.self_labeler import ProtocolSelfLabeler
+from ..ml.self_labeler_v2 import ProtocolSelfLabelerV2
 
 
 class Monitor:
@@ -20,7 +21,10 @@ class Monitor:
         self.phi = PhiAccrualDetector()
         self.health = SWIMLifeguardDetector()
         self.features = TelemetryExtractor(heartbeat_interval_ms=HEARTBEAT)
-        self.labeler = ProtocolSelfLabeler(require_confirmation=True, min_witnesses=2)
+        kind = ProtocolSelfLabeler if method.label_policy == "legacy" else ProtocolSelfLabelerV2
+        if method.label_policy not in ("legacy", "delayed-evidence-v2"):
+            raise ValueError("unknown label policy")
+        self.labeler = kind(require_confirmation=True, min_witnesses=2)
         self.planner = SafeRaftPlanner(HEARTBEAT, 0, 0, max_timeout=375.)
         self.rtt = deque(maxlen=20)
         self.last = self.boot = self.target = None

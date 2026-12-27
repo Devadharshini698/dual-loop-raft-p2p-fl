@@ -26,10 +26,12 @@ def independent_state(faults, timestamp):
     return FailureLabel.HEALTHY_SLOW
 
 
-def gap_records(seed, case, *, guarded=False, plan=None, end_ms=16000, label_options=None):
+def gap_records(seed, case, *, guarded=False, plan=None, end_ms=16000,
+                label_options=None, label_policy="legacy"):
     audit = {}
     frames, labels, pending, states = stream(seed, case, guarded=guarded, plan=plan,
-                                               end_ms=end_ms, audit=audit, label_options=label_options)
+                                               end_ms=end_ms, audit=audit, label_options=label_options,
+                                               label_policy=label_policy)
     net = audit["network"]
     index = {frame["time"]: i for i, frame in enumerate(frames)}
     for i, frame in enumerate(frames):
@@ -38,6 +40,7 @@ def gap_records(seed, case, *, guarded=False, plan=None, end_ms=16000, label_opt
     for label in [*labels, *audit["pending"]]:
         i = index[label.started_ms]
         frame = frames[i]
+        restored = next((later for later in frames[i+1:] if later["received"]), None)
         if not np.array_equal(frame["vector"], label.features):
             raise ValueError("snapshot differs from the observation at suspicion")
         resolved = getattr(label, "resolved_ms", None)
@@ -51,6 +54,8 @@ def gap_records(seed, case, *, guarded=False, plan=None, end_ms=16000, label_opt
                    replies=frame["replies"], alive=frame["alive"], boot=frame["direct_boot"],
                    received=frame["received"],
                    last_contact_ms=frame["seen"], witness_reports=frame["witness_reports"],
+                   next_direct_ms=restored["time"] if restored else None,
+                   next_direct_boot=restored["direct_boot"] if restored else None,
                    resolution_boot=frames[index[resolved]]["direct_boot"] if resolved in index else None,
                    resolution_received=frames[index[resolved]]["received"] if resolved in index else None)
 

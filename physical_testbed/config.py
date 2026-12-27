@@ -51,6 +51,7 @@ class LabConfig:
     isolate_run: bool = False
     validation_manifest: bool = False
     recovery_policy: str = "ml"
+    label_policy: str = "legacy"
 
     def node(self, node_id: str) -> NodeSpec:
         matches = [node for node in self.nodes if node.node_id == node_id]
@@ -66,7 +67,8 @@ class LabConfig:
         if any(type(flag) is not bool for flag in flags):
             raise ValueError("invalid learning switches")
         if (type(self.isolate_run) is not bool or type(self.validation_manifest) is not bool
-                or self.recovery_policy not in ("standard", "witness", "ml")):
+                or self.recovery_policy not in ("standard", "witness", "ml")
+                or self.label_policy not in ("legacy", "delayed-evidence-v2")):
             raise ValueError("invalid validation settings")
         if self.validation_manifest and (not self.isolate_run or self.snapshot_threshold):
             raise ValueError("validation manifests require run-scoped storage without compaction")

@@ -6,6 +6,7 @@ from src.ml.online import LearningOptions, OnlineLearner
 from src.ml.calibration import temperature_scale
 from src.ml.features import TelemetryExtractor
 from src.ml.self_labeler import FailureLabel, ProtocolSelfLabeler
+from src.ml.self_labeler_v2 import ProtocolSelfLabelerV2
 
 from .encoder_exchange import EncoderExchange
 from .learning_state import head, local_store, restore, save
@@ -18,9 +19,13 @@ class PhysicalLearningLoop:
         self.node, self.clock, self.logger = node, clock, logger
         self.heartbeat_ms = float(heartbeat_ms)
         self.features = TelemetryExtractor(heartbeat_interval_ms=heartbeat_ms)
-        self.labeler = ProtocolSelfLabeler(horizon_ms, require_confirmation=True,
-                                           coverage_weighting=getattr(config, "witness_weighting", True),
-                                           min_witnesses=getattr(config, "min_witnesses", 1))
+        policy_version = getattr(config, "label_policy", "legacy")
+        if policy_version not in ("legacy", "delayed-evidence-v2"):
+            raise ValueError("unknown label policy")
+        labeler = ProtocolSelfLabeler if policy_version == "legacy" else ProtocolSelfLabelerV2
+        self.labeler = labeler(horizon_ms, require_confirmation=True,
+                               coverage_weighting=getattr(config, "witness_weighting", True),
+                               min_witnesses=getattr(config, "min_witnesses", 1))
         model = SplitFailureClassifier(seed=model_seed)
         if model_seed != 42:
             model.set_encoder_weights(SplitFailureClassifier().get_encoder_weights())

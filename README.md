@@ -22,6 +22,20 @@ python -m pip install -r requirements.txt
 
 ## Current research status
 
+**Revision 11.2 development comparison:** the optional delayed-evidence labeler
+improved agreement among resolved labels but halved label coverage and supplied
+fewer correct labels per candidate. On independent classification seeds, a
+lightweight logistic comparator outperformed the V2 neural models. In 840
+matched simulator recovery trials, witness-only advice installed more useful
+timeouts and had fewer unnecessary handovers than either V2 ML treatment;
+the V2 local treatment installed none. These are negative development results,
+not a claim of native or physical performance. See the [label root cause](docs/REVISION_11_2_LABEL_ROOT_CAUSE.md),
+[feature audit](docs/REVISION_11_2_FEATURE_CONSISTENCY.md), [classifier comparison](docs/REVISION_11_2_CLASSIFIER_COMPARISON.md),
+[operational evaluation](docs/REVISION_11_2_OPERATIONAL_EVALUATION.md) and [reproduction record](docs/REVISION_11_2_REPRODUCTION.md).
+The full suite remains blocked by this Windows sandbox's pytest temporary-folder
+permissions; focused revised regressions pass. The earlier clean 270-test
+result below is historical and is not a verification of this new revision.
+
 **Revision 11.1 development audit:** the original witness-versus-ML comparison
 used different witness eligibility rules, and its `online_updates` field was a
 cumulative counter containing pretrained samples. The new [matched-baseline

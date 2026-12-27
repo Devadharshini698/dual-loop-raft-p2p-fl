@@ -25,6 +25,7 @@ class Method:
     agreement: bool = True
     bounded_advice: bool = True
     min_witnesses: int = 2
+    label_policy: str = "legacy"
 
 
 METHODS = (
@@ -39,6 +40,8 @@ METHODS = (
     Method("witness_2_agreement", "witness"),
     Method("matched_local", "ml", "local"),
     Method("matched_dual", "ml", "dual_robust"),
+    Method("matched_local_v2", "ml", "local", label_policy="delayed-evidence-v2"),
+    Method("matched_dual_v2", "ml", "dual_robust", label_policy="delayed-evidence-v2"),
     Method("buffer_only", "standard", buffer=True),
     Method("workload_only", "guard", workload=True),
     Method("workload_buffer", "guard", buffer=True, workload=True),

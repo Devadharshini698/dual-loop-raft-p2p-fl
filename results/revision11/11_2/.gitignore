@@ -1,0 +1,3 @@
+pytest-dedicated-*/
+pytest_full*.log
+pytest_final_attempt*.log

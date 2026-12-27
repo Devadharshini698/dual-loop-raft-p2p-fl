@@ -31,6 +31,7 @@ ARMS = (
     Arm("dual_replay", LearningOptions(replay_per_class=8), "robust"),
     Arm("dual_combined", LearningOptions(True, 8), "robust"),
     Arm("oracle_training_reference", oracle=True),
+    Arm("oracle_dual_reference", aggregation="robust", oracle=True),
 )
 TRAIN = range(5000, 5025)
 VALIDATION = range(6000, 6005)
@@ -44,10 +45,12 @@ TRAIN_CASES = (
 )
 
 
-def collect(seed, cases, *, confirmation=True, coverage=True, minimum=1):
+def collect(seed, cases, *, confirmation=True, coverage=True, minimum=1,
+            label_policy="legacy"):
     return [r for case in cases for r in gap_records(
         seed, case, guarded=confirmation,
-        label_options=dict(coverage_weighting=coverage, min_witnesses=minimum))]
+        label_options=dict(coverage_weighting=coverage, min_witnesses=minimum),
+        label_policy=label_policy)]
 
 
 def training_data():

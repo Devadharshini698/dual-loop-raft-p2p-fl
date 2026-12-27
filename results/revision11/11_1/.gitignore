@@ -1,3 +1,4 @@
 acl-*/
 pytest-*/
 native-status-regression*/
+mode700-probe/

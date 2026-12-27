@@ -5,6 +5,7 @@ from .core.clock_network import VirtualClock, SimNetwork
 from .core.types import FaultEvent, FaultType, Message, MessageType
 from .ml.features import TelemetryExtractor
 from .ml.self_labeler import FailureLabel, ProtocolSelfLabeler
+from .ml.self_labeler_v2 import ProtocolSelfLabelerV2
 
 SCENARIOS = ("latency", "jitter", "burst", "asymmetric", "partition", "crash",
              "restart", "correlated", "churn", "topology", "isolation", "leader_partition")
@@ -41,7 +42,7 @@ def schedule(net, scenario, start, end):
 
 
 def stream(seed, scenario, *, guarded=False, plan=None, end_ms=16000, audit=None,
-           label_options=None):
+           label_options=None, label_policy="legacy"):
     """Return visible frames, resolved evidence, pending count and a separate scoring ledger."""
     clock = VirtualClock()
     net = SimNetwork(clock, seed)
@@ -51,8 +52,11 @@ def stream(seed, scenario, *, guarded=False, plan=None, end_ms=16000, audit=None
     setup(net, scenario, plan)
     start = 4000
     extractor = TelemetryExtractor()
-    labeler = ProtocolSelfLabeler(3000 if guarded else 2000, require_confirmation=guarded,
-                                  **(label_options or {}))
+    if label_policy not in ("legacy", "delayed-evidence-v2"):
+        raise ValueError("unknown label policy")
+    kind = ProtocolSelfLabeler if label_policy == "legacy" else ProtocolSelfLabelerV2
+    labeler = kind(3000 if guarded else 2000, require_confirmation=guarded,
+                   **(label_options or {}))
     samples, truth = [], []
     last_direct = None
     for now in range(0, end_ms, 100):

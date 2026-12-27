@@ -1,0 +1,17 @@
+{
+  "status": "post-run metadata clarification; no experimental configuration changed",
+  "classifier_initialization_seed": 42,
+  "default_learning_rate": 0.05,
+  "guarded_label_horizon_ms": 3000,
+  "encoder_contributors_per_aggregation": 5,
+  "operational_treatments": [
+    "standard",
+    "witness_2_agreement",
+    "matched_local",
+    "matched_dual",
+    "matched_local_v2",
+    "matched_dual_v2"
+  ],
+  "readiness_or_action_thresholds_changed_after_outcomes": false,
+  "source": "run_revision11_2.py, src/ml/fast_loop.py, src/fault_stream.py"
+}

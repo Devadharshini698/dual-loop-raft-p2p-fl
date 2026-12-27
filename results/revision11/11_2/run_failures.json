@@ -1,0 +1,50 @@
+{
+  "status": "development_run_completed_after_two_runner_failures; full_suite_environment_blocked",
+  "attempts": [
+    {
+      "directory": "development-52000-55019-v1",
+      "stage": "after training, validation and test label collection",
+      "error": "KeyError: 'legacy' from a duplicate validation dictionary lookup",
+      "action": "Corrected the lookup; preserved the incomplete v1 artifacts"
+    },
+    {
+      "directory": "development-52000-55019-v2",
+      "stage": "after all 840 trial rows were written",
+      "error": "TypeError: numpy.int64 is not JSON serializable in summary-only probability counts",
+      "action": "Preserved the partial summary, converted counts to Python int and regenerated the summary from the original immutable trial ledger without rerunning or omitting trials"
+    },
+    {
+      "directory": "development-52000-55019-v2",
+      "stage": "post-run eligibility audit",
+      "error": "The first probability summary included all predictions, including evidence-ineligible ones",
+      "action": "Archived the superseded summary and regenerated the eligible-only summary from the same trial ledger"
+    },
+    {
+      "directory": "pytest-dedicated-04 (local ignored scratch)",
+      "stage": "full regression suite",
+      "error": "Windows sandbox denies directory enumeration for pytest's mode-0700 basetemp; pytest also fails session cleanup",
+      "action": "Used a unique workspace-owned test directory and process-local TEMP/TMP/TMPDIR; restriction persisted. No security policy was modified. Verbose run observed 232 passed, 56 setup errors and one loaded microbenchmark failure; the microbenchmark passed independently"
+    },
+    {
+      "directory": "pytest_final_attempt.log (local ignored scratch)",
+      "stage": "final python -m pytest -q after revisions",
+      "error": "236 passed, 56 setup errors; all errors report PermissionError [WinError 5] on pytest's temporary folder; no assertion failures in this run",
+      "action": "Preserved the log and continued focused verification; no security policy or assertions changed"
+    },
+    {
+      "directory": "pytest_final_attempt_02.log (local ignored scratch)",
+      "stage": "latest full suite after final focused regression",
+      "error": "237 passed, 56 setup errors; all errors are temporary-directory access denial; no assertion failures",
+      "action": "Preserved the local full log, maintained the failed full-suite gate and documented the authorized-terminal rerun requirement"
+    },
+    {
+      "directory": "development-52000-55019-v2/artifact_manifest.pre_normalization.json",
+      "stage": "evidence packaging",
+      "error": "Windows CRLF raw-ledger endings differed from staged Git bytes under text normalization",
+      "action": "Normalized only the new JSONL line endings to LF, preserved the older manifest as superseded, regenerated final SHA-256 manifest and verified every staged artifact hash without changing event values"
+    }
+  ],
+  "excluded_scientific_trials": 0,
+  "successful_trial_rows": 840,
+  "source_trial_ledger": "development-52000-55019-v2/trials.jsonl"
+}

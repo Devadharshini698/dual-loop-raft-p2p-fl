@@ -1,0 +1,12 @@
+{
+  "purpose": "Predeclared disjoint development populations; not final confirmatory seeds",
+  "training_seeds": [52000, 52049],
+  "validation_seeds": [53000, 53014],
+  "heldout_classification_seeds": [54000, 54029],
+  "operational_recovery_seeds": [55000, 55019],
+  "classification_scenarios": ["latency", "jitter", "burst", "asymmetric", "partition", "crash", "restart", "correlated", "churn", "topology", "isolation", "leader_partition"],
+  "operational_scenarios": ["healthy", "delay", "asymmetric", "partial", "crash", "isolation", "overlap"],
+  "partition_unit": "entire seed block, never individual observations",
+  "legacy_evidence": "preserved in results/revision11/11_1 and prior frozen locations",
+  "outcome_selection": "No population or threshold may be changed after viewing outcomes"
+}

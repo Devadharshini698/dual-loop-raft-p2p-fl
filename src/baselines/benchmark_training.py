@@ -111,8 +111,15 @@ class Exchange:
             if (self.method.personalize and head_hash(model) != head) or entry["checksum"] != self.aggregator.checksum(
                     model.get_encoder_weights()):
                 raise AssertionError("invalid encoder installation")
+        deltas = {peer: float(np.sqrt(sum(np.square(self.reports[peer].encoder_weights[k]
+                                                     - decoded[k]).sum() for k in decoded)))
+                  for peer in self.reports}
         return dict(index=index, contributors=sorted(self.reports), checksum=entry["checksum"],
                     payload_bytes=len(base64.b64decode(entry["data"])),
+                    encoder_delta_l2=deltas,
+                    aggregation_weights={peer: self.aggregator.aggregation_weight(report)
+                                         for peer, report in self.reports.items()},
+                    samples={peer: report.sample_count for peer, report in self.reports.items()},
                     error=max(float(np.max(np.abs(decoded[k]-weights[k]))) for k in weights))
 
 

@@ -1,0 +1,119 @@
+{
+  "across_process_equal": true,
+  "max_total_byte_difference": 0,
+  "observations": [
+    {
+      "detail": {
+        "application_bytes": 34510,
+        "ml_bytes": 0,
+        "protocol_bytes": 214832,
+        "repeated_entry_candidate_bytes": 14064,
+        "total_bytes": 250750,
+        "witness_bytes": 1408
+      },
+      "messages": {
+        "HEARTBEAT": 292,
+        "HEARTBEAT_ACK": 300,
+        "MODEL_SYNC": 61,
+        "VOTE_REQ": 4,
+        "VOTE_RESP": 4,
+        "WITNESS_REQ": 3,
+        "WITNESS_RESP": 3
+      },
+      "recovery_ms": 443.14887515528744,
+      "schedule_id": "4ab894ef7a3c34ffbcb4809ebe8266962c572c1bc739d83a09ad1f5e31c6f222",
+      "status": "complete",
+      "traffic": {
+        "application_bytes": 34510,
+        "ml_bytes": 0,
+        "protocol_bytes": 216240,
+        "total_bytes": 250750
+      }
+    },
+    {
+      "detail": {
+        "application_bytes": 34510,
+        "ml_bytes": 0,
+        "protocol_bytes": 214832,
+        "repeated_entry_candidate_bytes": 14064,
+        "total_bytes": 250750,
+        "witness_bytes": 1408
+      },
+      "messages": {
+        "HEARTBEAT": 292,
+        "HEARTBEAT_ACK": 300,
+        "MODEL_SYNC": 61,
+        "VOTE_REQ": 4,
+        "VOTE_RESP": 4,
+        "WITNESS_REQ": 3,
+        "WITNESS_RESP": 3
+      },
+      "recovery_ms": 443.14887515528744,
+      "schedule_id": "4ab894ef7a3c34ffbcb4809ebe8266962c572c1bc739d83a09ad1f5e31c6f222",
+      "status": "complete",
+      "traffic": {
+        "application_bytes": 34510,
+        "ml_bytes": 0,
+        "protocol_bytes": 216240,
+        "total_bytes": 250750
+      }
+    },
+    {
+      "detail": {
+        "application_bytes": 34510,
+        "ml_bytes": 0,
+        "protocol_bytes": 214832,
+        "repeated_entry_candidate_bytes": 14064,
+        "total_bytes": 250750,
+        "witness_bytes": 1408
+      },
+      "messages": {
+        "HEARTBEAT": 292,
+        "HEARTBEAT_ACK": 300,
+        "MODEL_SYNC": 61,
+        "VOTE_REQ": 4,
+        "VOTE_RESP": 4,
+        "WITNESS_REQ": 3,
+        "WITNESS_RESP": 3
+      },
+      "recovery_ms": 443.14887515528744,
+      "schedule_id": "4ab894ef7a3c34ffbcb4809ebe8266962c572c1bc739d83a09ad1f5e31c6f222",
+      "status": "complete",
+      "traffic": {
+        "application_bytes": 34510,
+        "ml_bytes": 0,
+        "protocol_bytes": 216240,
+        "total_bytes": 250750
+      }
+    },
+    {
+      "detail": {
+        "application_bytes": 34510,
+        "ml_bytes": 0,
+        "protocol_bytes": 214832,
+        "repeated_entry_candidate_bytes": 14064,
+        "total_bytes": 250750,
+        "witness_bytes": 1408
+      },
+      "messages": {
+        "HEARTBEAT": 292,
+        "HEARTBEAT_ACK": 300,
+        "MODEL_SYNC": 61,
+        "VOTE_REQ": 4,
+        "VOTE_RESP": 4,
+        "WITNESS_REQ": 3,
+        "WITNESS_RESP": 3
+      },
+      "recovery_ms": 443.14887515528744,
+      "schedule_id": "4ab894ef7a3c34ffbcb4809ebe8266962c572c1bc739d83a09ad1f5e31c6f222",
+      "status": "complete",
+      "traffic": {
+        "application_bytes": 34510,
+        "ml_bytes": 0,
+        "protocol_bytes": 216240,
+        "total_bytes": 250750
+      }
+    }
+  ],
+  "within_process_equal": true
+}

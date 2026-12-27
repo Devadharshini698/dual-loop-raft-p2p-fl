@@ -5,6 +5,7 @@ from hashlib import sha256
 from ..core.types import Role, FaultType
 from .benchmark_config import START, HORIZON, PEERS, schedule
 from .benchmark_detector import Monitor
+from .benchmark_report import leader_quorum_available, timeline, training_accounting
 from .benchmark_training import copies
 from .benchmark_wire import cluster, encode
 from .benchmark_workload import Work
@@ -18,6 +19,8 @@ class Trial:
         self.slow = []
         self.work = Work(seed, case, self.nodes, method)
         local = copies(learners) if learners else [None]*len(peers)
+        self.inherited = [learner.engine.trained_labels for learner in local if learner is not None]
+        self.inherited_replay = [learner.replays for learner in local if learner is not None]
         if method.detector == "ml" and not learners:
             raise ValueError("missing trained models")
         self.monitors = {}
@@ -99,29 +102,34 @@ class Trial:
         votes = [dict(candidate=peer, term=term, at=at)
                  for (peer, term), at in net.election_times.items() if at >= START]
         leaders = [dict(term=t, peer=p, at=at) for t,(p,at) in net.leaders.items() if at >= START]
-        crashed = any(f.fault_type == FaultType.NODE_CRASH and self.leader in f.target_nodes
-                      for f in self.events)
         end = max([f.end_time for f in self.events]+[s[2] for s in self.slow],
                   default=START+HORIZON)
         unnecessary = sum(item["peer"] != self.leader and item["at"] < end
-                          for item in leaders) if not crashed else 0
+                          and leader_quorum_available(self, item["at"]) for item in leaders)
         decisions = [dict(row, truth=self.truth(row)) for m in self.monitors.values()
                      for row in m.events if row["at"] >= START]
+        funnel = [dict(row) for m in self.monitors.values() for row in m.funnel]
         latency = None if self.work.completion is None else max(0., self.work.completion-START)
         status = "complete" if work["exact_model"] else "incomplete" if self.work.finished is None else "mismatch"
         prefixes = [n.log[:n.commit_index+1] for n in self.nodes.values()]
         consistent = all(a[:min(len(a),len(b))] == b[:min(len(a),len(b))] for a in prefixes for b in prefixes)
         if not consistent or work["duplicate_applications"]:
             status = "safety_error"
+        for entry in funnel:
+            entry["final_recovery_status"] = status
+            entry["workload_completed_at"] = self.work.completion
         return dict(seed=self.seed, case=self.case, method=self.method.name, status=status,
                     target=self.leader, observer=self.observer, faults=events, slowdown=self.slow,
                     schedule_id=sha256(encode([events, self.slow, work["releases"]])).hexdigest(),
                     recovery_ms=latency, handovers=unnecessary, elections=len(votes),
                     votes=votes, leaders=leaders, decisions=decisions, prefix_consistent=consistent,
+                    funnel=funnel, training_accounting=training_accounting(self),
+                    **timeline(self, funnel, votes),
                     commit_indices=[n.commit_index for n in self.nodes.values()],
                     messages=dict(net.messages), bytes_by_kind=dict(net.category_bytes),
                     accounting=net.accounting(),
                     traffic=net.traffic(), interruption_traffic=net.traffic(START),
+                    traffic_detail=net.traffic_detail(),
                     online_updates=[m.learner.engine.trained_labels for m in self.monitors.values()
                                     if m.learner is not None],
                     workload=work)

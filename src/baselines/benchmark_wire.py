@@ -39,6 +39,7 @@ class Network(CountedNetwork):
         self.messages = Counter()
         self.sent = []
         self.category_bytes = Counter()
+        self._seen_payloads = set()
         self.leaders = {}
         self.committed = {}
 
@@ -49,13 +50,31 @@ class Network(CountedNetwork):
             self.messages[message.msg_type.name] += 1
             category = message.payload.get("study_kind", message.msg_type.name)
             self.category_bytes[category] += protocol + ml + client
-            self.sent.append((self.clock.now_ms, protocol, ml, client))
+            witness = message.msg_type in (MessageType.WITNESS_REQ, MessageType.WITNESS_RESP)
+            body = message.payload
+            entries = body.get("entries", ())
+            retry_key = (message.sender_id, message.receiver_id, message.term,
+                         message.msg_type.name, encode(entries)) if entries else None
+            retry = retry_key in self._seen_payloads if retry_key is not None else False
+            if retry_key is not None:
+                self._seen_payloads.add(retry_key)
+            self.sent.append((self.clock.now_ms, protocol, ml, client, witness, retry))
         return result
 
     def traffic(self, start=0):
         sums = [sum(row[i] for row in self.sent if row[0] >= start) for i in (1, 2, 3)]
         return dict(protocol_bytes=sums[0], ml_bytes=sums[1], application_bytes=sums[2],
                     total_bytes=sum(sums))
+
+    def traffic_detail(self, start=0):
+        rows = [row for row in self.sent if row[0] >= start]
+        witness = sum(row[1] for row in rows if row[4])
+        protocol = sum(row[1] for row in rows if not row[4])
+        ml = sum(row[2] for row in rows)
+        application = sum(row[3] for row in rows)
+        return dict(protocol_bytes=protocol, witness_bytes=witness, ml_bytes=ml,
+                    application_bytes=application, total_bytes=protocol+witness+ml+application,
+                    repeated_entry_candidate_bytes=sum(sum(row[1:4]) for row in rows if row[5]))
 
     def verify(self, node):
         if node.role is Role.LEADER:

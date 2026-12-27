@@ -1,0 +1,547 @@
+{
+  "agreement": 0.555921052631579,
+  "confidence": {
+    "max": 1.0,
+    "median": 0.7120000000000001,
+    "min": 0.7120000000000001,
+    "p95": 1.0
+  },
+  "confusion": {
+    "classes": [
+      {
+        "f1": 0.47876447876447875,
+        "precision": 0.3147208121827411,
+        "recall": 1.0,
+        "support": 62
+      },
+      {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 20
+      },
+      {
+        "f1": 0.5631067961165048,
+        "precision": 1.0,
+        "recall": 0.3918918918918919,
+        "support": 222
+      }
+    ],
+    "macro_f1": 0.6806237582936611,
+    "matrix": [
+      [
+        62,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0,
+        0
+      ],
+      [
+        135,
+        0,
+        87,
+        0
+      ]
+    ]
+  },
+  "incorrect_by_scenario": {
+    "jitter": 131,
+    "latency": 4
+  },
+  "incorrect_examples": [
+    {
+      "active_faults": [
+        {
+          "end": 4500,
+          "kind": "LINK_DELAY",
+          "start": 4000,
+          "targets": [
+            "leader",
+            "observer"
+          ]
+        }
+      ],
+      "alive": 3,
+      "boot": 0,
+      "features": [
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.05,
+        0.05,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "label": 0,
+      "last_contact_ms": 4380.915407368577,
+      "pulse": 4400,
+      "received": false,
+      "replies": 3,
+      "resolution_boot": 0,
+      "resolution_received": false,
+      "resolved_ms": 4490.0,
+      "scenario": "jitter",
+      "seed": 8101,
+      "started_ms": 4490.0,
+      "status": "resolved",
+      "truth": 2,
+      "weight": 0.7120000000000001,
+      "witness_reports": [
+        [
+          "a",
+          [
+            4410.0,
+            0,
+            4400
+          ]
+        ],
+        [
+          "b",
+          [
+            4410.0,
+            0,
+            4400
+          ]
+        ],
+        [
+          "c",
+          [
+            4410.0,
+            0,
+            4400
+          ]
+        ]
+      ]
+    },
+    {
+      "active_faults": [],
+      "alive": 3,
+      "boot": 0,
+      "features": [
+        0.5277777777777778,
+        0.22906142364542556,
+        0.0,
+        0.0,
+        0.1,
+        0.05,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "label": 0,
+      "last_contact_ms": 4677.903189060651,
+      "pulse": 4700,
+      "received": false,
+      "replies": 3,
+      "resolution_boot": 0,
+      "resolution_received": false,
+      "resolved_ms": 4790.0,
+      "scenario": "jitter",
+      "seed": 8101,
+      "started_ms": 4790.0,
+      "status": "resolved",
+      "truth": 2,
+      "weight": 0.7120000000000001,
+      "witness_reports": [
+        [
+          "a",
+          [
+            4710.0,
+            0,
+            4700
+          ]
+        ],
+        [
+          "b",
+          [
+            4710.0,
+            0,
+            4700
+          ]
+        ],
+        [
+          "c",
+          [
+            4710.0,
+            0,
+            4700
+          ]
+        ]
+      ]
+    },
+    {
+      "active_faults": [],
+      "alive": 3,
+      "boot": 0,
+      "features": [
+        0.5588235294117647,
+        0.32218973970892123,
+        0.0,
+        0.0,
+        0.15,
+        0.05,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "label": 0,
+      "last_contact_ms": 5041.004192331326,
+      "pulse": 5100,
+      "received": false,
+      "replies": 3,
+      "resolution_boot": 0,
+      "resolution_received": false,
+      "resolved_ms": 5190.0,
+      "scenario": "jitter",
+      "seed": 8101,
+      "started_ms": 5190.0,
+      "status": "resolved",
+      "truth": 2,
+      "weight": 0.7120000000000001,
+      "witness_reports": [
+        [
+          "a",
+          [
+            5110.0,
+            0,
+            5100
+          ]
+        ],
+        [
+          "b",
+          [
+            5110.0,
+            0,
+            5100
+          ]
+        ],
+        [
+          "c",
+          [
+            5110.0,
+            0,
+            5100
+          ]
+        ]
+      ]
+    },
+    {
+      "active_faults": [],
+      "alive": 3,
+      "boot": 0,
+      "features": [
+        0.6785714285714286,
+        0.8112726208286106,
+        0.0,
+        0.0,
+        0.3,
+        0.05,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "label": 0,
+      "last_contact_ms": 5451.8664080836925,
+      "pulse": 5500,
+      "received": false,
+      "replies": 3,
+      "resolution_boot": 0,
+      "resolution_received": false,
+      "resolved_ms": 5590.0,
+      "scenario": "jitter",
+      "seed": 8101,
+      "started_ms": 5590.0,
+      "status": "resolved",
+      "truth": 2,
+      "weight": 0.7120000000000001,
+      "witness_reports": [
+        [
+          "a",
+          [
+            5510.0,
+            0,
+            5500
+          ]
+        ],
+        [
+          "b",
+          [
+            5510.0,
+            0,
+            5500
+          ]
+        ],
+        [
+          "c",
+          [
+            5510.0,
+            0,
+            5500
+          ]
+        ]
+      ]
+    },
+    {
+      "active_faults": [],
+      "alive": 3,
+      "boot": 0,
+      "features": [
+        0.7307692307692308,
+        0.8426500884694863,
+        0.0,
+        0.0,
+        0.35,
+        0.05,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "label": 0,
+      "last_contact_ms": 5873.483238455585,
+      "pulse": 5900,
+      "received": false,
+      "replies": 3,
+      "resolution_boot": 0,
+      "resolution_received": false,
+      "resolved_ms": 5990.0,
+      "scenario": "jitter",
+      "seed": 8101,
+      "started_ms": 5990.0,
+      "status": "resolved",
+      "truth": 2,
+      "weight": 0.7120000000000001,
+      "witness_reports": [
+        [
+          "a",
+          [
+            5910.0,
+            0,
+            5900
+          ]
+        ],
+        [
+          "b",
+          [
+            5910.0,
+            0,
+            5900
+          ]
+        ],
+        [
+          "c",
+          [
+            5910.0,
+            0,
+            5900
+          ]
+        ]
+      ]
+    },
+    {
+      "active_faults": [],
+      "alive": 3,
+      "boot": 0,
+      "features": [
+        0.8636363636363636,
+        0.9620913858416693,
+        0.0,
+        0.0,
+        0.45,
+        0.05,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "label": 0,
+      "last_contact_ms": 6200.0,
+      "pulse": 6300,
+      "received": false,
+      "replies": 3,
+      "resolution_boot": 0,
+      "resolution_received": false,
+      "resolved_ms": 6390.0,
+      "scenario": "jitter",
+      "seed": 8101,
+      "started_ms": 6390.0,
+      "status": "resolved",
+      "truth": 2,
+      "weight": 0.7120000000000001,
+      "witness_reports": [
+        [
+          "a",
+          [
+            6310.0,
+            0,
+            6300
+          ]
+        ],
+        [
+          "b",
+          [
+            6310.0,
+            0,
+            6300
+          ]
+        ],
+        [
+          "c",
+          [
+            6310.0,
+            0,
+            6300
+          ]
+        ]
+      ]
+    },
+    {
+      "active_faults": [],
+      "alive": 3,
+      "boot": 0,
+      "features": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.55,
+        0.05,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "label": 0,
+      "last_contact_ms": 6774.5791493069,
+      "pulse": 6800,
+      "received": false,
+      "replies": 3,
+      "resolution_boot": 0,
+      "resolution_received": false,
+      "resolved_ms": 6890.0,
+      "scenario": "jitter",
+      "seed": 8101,
+      "started_ms": 6890.0,
+      "status": "resolved",
+      "truth": 2,
+      "weight": 0.7120000000000001,
+      "witness_reports": [
+        [
+          "a",
+          [
+            6810.0,
+            0,
+            6800
+          ]
+        ],
+        [
+          "b",
+          [
+            6810.0,
+            0,
+            6800
+          ]
+        ],
+        [
+          "c",
+          [
+            6810.0,
+            0,
+            6800
+          ]
+        ]
+      ]
+    },
+    {
+      "active_faults": [
+        {
+          "end": 7500,
+          "kind": "LINK_DELAY",
+          "start": 7000,
+          "targets": [
+            "leader",
+            "observer"
+          ]
+        }
+      ],
+      "alive": 3,
+      "boot": 0,
+      "features": [
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.55,
+        0.05,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "label": 0,
+      "last_contact_ms": 7079.682504366003,
+      "pulse": 7100,
+      "received": false,
+      "replies": 3,
+      "resolution_boot": 0,
+      "resolution_received": false,
+      "resolved_ms": 7190.0,
+      "scenario": "jitter",
+      "seed": 8101,
+      "started_ms": 7190.0,
+      "status": "resolved",
+      "truth": 2,
+      "weight": 0.7120000000000001,
+      "witness_reports": [
+        [
+          "a",
+          [
+            7110.0,
+            0,
+            7100
+          ]
+        ],
+        [
+          "b",
+          [
+            7110.0,
+            0,
+            7100
+          ]
+        ],
+        [
+          "c",
+          [
+            7110.0,
+            0,
+            7100
+          ]
+        ]
+      ]
+    }
+  ],
+  "label_distribution": {
+    "0": 197,
+    "1": 20,
+    "2": 87
+  },
+  "resolved": 304,
+  "total": 304,
+  "truth_distribution": {
+    "0": 62,
+    "1": 20,
+    "2": 222
+  },
+  "unresolved": 0
+}

@@ -141,6 +141,10 @@ def fit(method, data, validation):
             installs.append(info)
     traffic = exchange.network.traffic() if exchange else dict(protocol_bytes=0, ml_bytes=0,
                                                                application_bytes=0, total_bytes=0)
+    for learner in learners:
+        learner.aggregation_attempts = len(installs)
+        learner.encoder_commits = len(installs)
+        learner.encoder_installs = len(installs)
     return learners, dict(installs=installs, histories=histories, traffic=traffic,
                           counts=[l.engine.class_counts.tolist() for l in learners],
                           replay_updates=[l.replays for l in learners],
@@ -161,5 +165,7 @@ def copies(learners):
         copy = OnlineLearner(new, learner.options)
         copy.history = deepcopy(learner.history)
         copy.replays = learner.replays
+        for field in ("aggregation_attempts", "encoder_commits", "encoder_installs"):
+            setattr(copy, field, getattr(learner, field, 0))
         result.append(copy)
     return result

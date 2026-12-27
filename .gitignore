@@ -12,3 +12,4 @@ results/physical_smoke.json
 results/observatory.*.log
 
 .pytest-*/
+.pytest_revision11_baseline/

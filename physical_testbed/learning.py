@@ -47,6 +47,8 @@ class PhysicalLearningLoop:
         self.exchange = EncoderExchange(self)
         if self.store:
             self.run_safe(self._restore)
+        self.restored_samples = self.fast_engine.trained_labels
+        self.restored_replays = self.learner.replays
 
     def _restore(self):
         restore(self)
@@ -96,7 +98,15 @@ class PhysicalLearningLoop:
                     temperature=self.temperature, replay_updates=self.learner.replays,
                     drift_detected=engine.drift_detected, drift_score=round(engine.drift_score, 6),
                     pending_suspicions=len(self.labeler.pending_suspicions),
-                    resolved_labels=len(self.labeler.resolved), training_labels=engine.trained_labels)
+                    resolved_labels=len(self.labeler.resolved), training_labels=engine.trained_labels,
+                    inherited_pretrained_samples=0, restored_cumulative_samples=self.restored_samples,
+                    new_online_labels=engine.trained_labels-self.restored_samples,
+                    online_gradient_updates=engine.trained_labels-self.restored_samples,
+                    replay_gradient_updates=self.learner.replays-self.restored_replays,
+                    encoder_aggregation_attempts=self.exchange.aggregation_attempts,
+                    committed_encoder_versions=self.exchange.committed_versions,
+                    installed_encoder_versions=self.exchange.installed_versions,
+                    final_cumulative_samples=engine.trained_labels)
 
     def _tick(self, due):
         if self._active:
@@ -165,17 +175,7 @@ class PhysicalLearningLoop:
         entropy = model.predictive_entropy(probs)
         age = None if self.last_update is None else self.clock.now_ms - self.last_update
         fresh = age is not None and 0 <= age <= 30 * self.labeler.horizon_ms
-        reason = None
-        if not confirmed:
-            reason = "ambiguous_silence"
-        elif probs[1] >= self.thresholds[1]:
-            reason = "contradictory_evidence"
-        elif self.last_update is None or self.clock.now_ms - self.last_update > 30 * self.labeler.horizon_ms:
-            reason = "stale_model"
-        elif node.role is not Role.FOLLOWER or node.leader_id != peer:
-            reason = "leadership_changed"
-        elif not all(self.features.availability(peer)[:2]):
-            reason = "insufficient_history"
+        reason = self._prediction_reason(peer, confirmed, probs)
         decision = self.planner.plan(probs, engine.is_ready, entropy, node.current_term,
                                      witness_alive=confirmed, abstain_reason=reason,
                                      thresholds=self.thresholds)
@@ -203,6 +203,20 @@ class PhysicalLearningLoop:
                    recovery_policy=self.policy,
                    head=digest(head(model)), checksum=self.exchange.aggregator.checksum(
                        model.get_encoder_weights()))
+
+    def _prediction_reason(self, peer, confirmed, probs):
+        node = self.node
+        if not confirmed:
+            return "ambiguous_silence"
+        if probs[1] >= self.thresholds[1]:
+            return "contradictory_evidence"
+        if self.last_update is None or self.clock.now_ms - self.last_update > 30 * self.labeler.horizon_ms:
+            return "stale_model"
+        if node.role is not Role.FOLLOWER or node.leader_id != peer:
+            return "leadership_changed"
+        if not all(self.features.availability(peer)[:2]):
+            return "insufficient_history"
+        return None
 
     def _predict_witness(self, peer, vector, confirmed):
         node = self.node

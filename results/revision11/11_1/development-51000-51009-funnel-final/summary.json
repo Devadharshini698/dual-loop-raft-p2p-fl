@@ -1,0 +1,6589 @@
+{
+  "by_scenario": {
+    "matched_dual": {
+      "asymmetric": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.09375,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.3076923076923077,
+                "precision": 1.0,
+                "recall": 0.18181818181818182,
+                "support": 11
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              }
+            ],
+            "macro_f1": 0.10256410256410257,
+            "matrix": [
+              [
+                2,
+                0,
+                9,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "high_entropy": 11
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 11,
+          "ready": 11,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 11,
+            "classes": [
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 11,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 11
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 11
+          }
+        },
+        "elections": 33,
+        "elections_after_completion": 6,
+        "elections_before_completion": 27,
+        "funnel": {
+          "denominators": {
+            "predicted": 11,
+            "queried": 12,
+            "suspicions": 12
+          },
+          "rejection_reasons": {
+            "expired_decision": 1,
+            "high_entropy": 11
+          },
+          "stages": {
+            "agreement_passed": 11,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 11,
+            "model_initialized": 12,
+            "model_ready": 11,
+            "planner_approved": 0,
+            "prediction": 11,
+            "query": 12,
+            "requested": 0
+          },
+          "suspicions": 12
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 3051,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 11,
+          "online_gradient_updates": 11,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 537.8977108124926,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 557.3562787344356,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 193423,
+          "ml_bytes": 0,
+          "protocol_bytes": 2164502,
+          "total_bytes": 2357925
+        },
+        "traffic_detail": {
+          "application_bytes": 193423,
+          "ml_bytes": 0,
+          "protocol_bytes": 2147097,
+          "repeated_entry_candidate_bytes": 46042,
+          "total_bytes": 2357925,
+          "witness_bytes": 17405
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 5,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 223,
+          "repeated_fits": 0,
+          "retries": 228,
+          "uncommitted_updates": 0
+        }
+      },
+      "crash": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.03125,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 40
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              }
+            ],
+            "macro_f1": 0.3333333333333333,
+            "matrix": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                40,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 40,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 40,
+            "classes": [
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 40,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 40
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 40
+          }
+        },
+        "elections": 13,
+        "elections_after_completion": 0,
+        "elections_before_completion": 13,
+        "funnel": {
+          "denominators": {
+            "predicted": 40,
+            "queried": 41,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "ambiguous_silence": 40,
+            "expired_decision": 1
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 40,
+            "crash_threshold_passed": 40,
+            "entropy_passed": 40,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 41,
+            "model_ready": 40,
+            "planner_approved": 0,
+            "prediction": 40,
+            "query": 41,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 3040,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 487.7457793603148,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 535.7750397555747,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 320032,
+          "ml_bytes": 0,
+          "protocol_bytes": 2130154,
+          "total_bytes": 2450186
+        },
+        "traffic_detail": {
+          "application_bytes": 320032,
+          "ml_bytes": 0,
+          "protocol_bytes": 2068248,
+          "repeated_entry_candidate_bytes": 60304,
+          "total_bytes": 2450186,
+          "witness_bytes": 61906
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 271,
+          "repeated_fits": 0,
+          "retries": 391,
+          "uncommitted_updates": 0
+        }
+      },
+      "delay": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.203125,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 0.9473684210526315,
+                "precision": 1.0,
+                "recall": 0.9,
+                "support": 10
+              }
+            ],
+            "macro_f1": 0.3157894736842105,
+            "matrix": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                9,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "high_entropy": 10
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 10,
+          "ready": 10,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 10,
+            "classes": [
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 10,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 10
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 10
+          }
+        },
+        "elections": 18,
+        "elections_after_completion": 1,
+        "elections_before_completion": 17,
+        "funnel": {
+          "denominators": {
+            "predicted": 10,
+            "queried": 11,
+            "suspicions": 11
+          },
+          "rejection_reasons": {
+            "expired_decision": 1,
+            "high_entropy": 10
+          },
+          "stages": {
+            "agreement_passed": 10,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 10,
+            "model_initialized": 11,
+            "model_ready": 10,
+            "planner_approved": 0,
+            "prediction": 10,
+            "query": 11,
+            "requested": 0
+          },
+          "suspicions": 11
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 3050,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 10,
+          "online_gradient_updates": 10,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 451.7984478537145,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 450.2984478537145,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 206378,
+          "ml_bytes": 0,
+          "protocol_bytes": 2284776,
+          "total_bytes": 2491154
+        },
+        "traffic_detail": {
+          "application_bytes": 206378,
+          "ml_bytes": 0,
+          "protocol_bytes": 2268976,
+          "repeated_entry_candidate_bytes": 118040,
+          "total_bytes": 2491154,
+          "witness_bytes": 15800
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 256,
+          "repeated_fits": 0,
+          "retries": 280,
+          "uncommitted_updates": 0
+        }
+      },
+      "healthy": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.125,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 0,
+        "elections_after_completion": 0,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 2,
+            "suspicions": 2
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 2,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 2,
+            "requested": 0
+          },
+          "suspicions": 2
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 3040,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 251.37414102072944,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 304.743875147282,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1962503,
+          "total_bytes": 2128093
+        },
+        "traffic_detail": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1959667,
+          "repeated_entry_candidate_bytes": 0,
+          "total_bytes": 2128093,
+          "witness_bytes": 2836
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 204,
+          "repeated_fits": 0,
+          "retries": 205,
+          "uncommitted_updates": 0
+        }
+      },
+      "isolation": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.265625,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 40
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              }
+            ],
+            "macro_f1": 0.0,
+            "matrix": [
+              [
+                0,
+                40,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 40,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 40,
+            "classes": [
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 40,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 40
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 40
+          }
+        },
+        "elections": 15,
+        "elections_after_completion": 0,
+        "elections_before_completion": 15,
+        "funnel": {
+          "denominators": {
+            "predicted": 40,
+            "queried": 41,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "ambiguous_silence": 40,
+            "expired_decision": 1
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 40,
+            "crash_threshold_passed": 40,
+            "entropy_passed": 40,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 41,
+            "model_ready": 40,
+            "planner_approved": 0,
+            "prediction": 40,
+            "query": 41,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 3040,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 546.1765815521147,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.59884328664,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 316863,
+          "ml_bytes": 0,
+          "protocol_bytes": 2684827,
+          "total_bytes": 3001690
+        },
+        "traffic_detail": {
+          "application_bytes": 316863,
+          "ml_bytes": 0,
+          "protocol_bytes": 2622921,
+          "repeated_entry_candidate_bytes": 468608,
+          "total_bytes": 3001690,
+          "witness_bytes": 61906
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 288,
+          "repeated_fits": 0,
+          "retries": 475,
+          "uncommitted_updates": 0
+        }
+      },
+      "overlap": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.21875,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 40
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              }
+            ],
+            "macro_f1": 0.3333333333333333,
+            "matrix": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                40,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 40,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 40,
+            "classes": [
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 40,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 40
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 40
+          }
+        },
+        "elections": 19,
+        "elections_after_completion": 0,
+        "elections_before_completion": 19,
+        "funnel": {
+          "denominators": {
+            "predicted": 40,
+            "queried": 40,
+            "suspicions": 40
+          },
+          "rejection_reasons": {
+            "ambiguous_silence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 40,
+            "crash_threshold_passed": 40,
+            "entropy_passed": 40,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 40,
+            "model_ready": 40,
+            "planner_approved": 0,
+            "prediction": 40,
+            "query": 40,
+            "requested": 0
+          },
+          "suspicions": 40
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 3040,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 550.6208875302528,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.4290764470454,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 319571,
+          "ml_bytes": 0,
+          "protocol_bytes": 2243124,
+          "total_bytes": 2562695
+        },
+        "traffic_detail": {
+          "application_bytes": 319571,
+          "ml_bytes": 0,
+          "protocol_bytes": 2183189,
+          "repeated_entry_candidate_bytes": 125392,
+          "total_bytes": 2562695,
+          "witness_bytes": 59935
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 304,
+          "repeated_fits": 0,
+          "retries": 401,
+          "uncommitted_updates": 0
+        }
+      },
+      "partial": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.15625,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.18181818181818182,
+                "precision": 1.0,
+                "recall": 0.1,
+                "support": 10
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              }
+            ],
+            "macro_f1": 0.06060606060606061,
+            "matrix": [
+              [
+                1,
+                0,
+                9,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "high_entropy": 10
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 10,
+          "ready": 10,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 10,
+            "classes": [
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 10,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 10
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 10
+          }
+        },
+        "elections": 30,
+        "elections_after_completion": 0,
+        "elections_before_completion": 30,
+        "funnel": {
+          "denominators": {
+            "predicted": 10,
+            "queried": 10,
+            "suspicions": 10
+          },
+          "rejection_reasons": {
+            "high_entropy": 10
+          },
+          "stages": {
+            "agreement_passed": 10,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 10,
+            "model_initialized": 10,
+            "model_ready": 10,
+            "planner_approved": 0,
+            "prediction": 10,
+            "query": 10,
+            "requested": 0
+          },
+          "suspicions": 10
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 3050,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 10,
+          "online_gradient_updates": 10,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 634.1305250517653,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 654.6305250517653,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 225668,
+          "ml_bytes": 0,
+          "protocol_bytes": 2268976,
+          "total_bytes": 2494644
+        },
+        "traffic_detail": {
+          "application_bytes": 225668,
+          "ml_bytes": 0,
+          "protocol_bytes": 2254890,
+          "repeated_entry_candidate_bytes": 186840,
+          "total_bytes": 2494644,
+          "witness_bytes": 14086
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 313,
+          "repeated_fits": 0,
+          "retries": 353,
+          "uncommitted_updates": 0
+        }
+      }
+    },
+    "matched_local": {
+      "asymmetric": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.046875,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.16666666666666666,
+                "precision": 1.0,
+                "recall": 0.09090909090909091,
+                "support": 11
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              }
+            ],
+            "macro_f1": 0.05555555555555555,
+            "matrix": [
+              [
+                1,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "below_action_threshold": 10,
+            "high_entropy": 1
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 11,
+          "ready": 11,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 11,
+            "classes": [
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 11,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 11
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 11
+          }
+        },
+        "elections": 33,
+        "elections_after_completion": 6,
+        "elections_before_completion": 27,
+        "funnel": {
+          "denominators": {
+            "predicted": 11,
+            "queried": 12,
+            "suspicions": 12
+          },
+          "rejection_reasons": {
+            "below_action_threshold": 10,
+            "expired_decision": 1,
+            "high_entropy": 1
+          },
+          "stages": {
+            "agreement_passed": 11,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 10,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 11,
+            "model_initialized": 12,
+            "model_ready": 11,
+            "planner_approved": 0,
+            "prediction": 11,
+            "query": 12,
+            "requested": 0
+          },
+          "suspicions": 12
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 3051,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 11,
+          "online_gradient_updates": 11,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 537.8977108124926,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 557.3562787344356,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 193423,
+          "ml_bytes": 0,
+          "protocol_bytes": 2164502,
+          "total_bytes": 2357925
+        },
+        "traffic_detail": {
+          "application_bytes": 193423,
+          "ml_bytes": 0,
+          "protocol_bytes": 2147097,
+          "repeated_entry_candidate_bytes": 46042,
+          "total_bytes": 2357925,
+          "witness_bytes": 17405
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 5,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 223,
+          "repeated_fits": 0,
+          "retries": 228,
+          "uncommitted_updates": 0
+        }
+      },
+      "crash": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.203125,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 40
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              }
+            ],
+            "macro_f1": 0.3333333333333333,
+            "matrix": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                40,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 40,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 40,
+            "classes": [
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 40,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 40
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 40
+          }
+        },
+        "elections": 13,
+        "elections_after_completion": 0,
+        "elections_before_completion": 13,
+        "funnel": {
+          "denominators": {
+            "predicted": 40,
+            "queried": 41,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "ambiguous_silence": 40,
+            "expired_decision": 1
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 40,
+            "crash_threshold_passed": 40,
+            "entropy_passed": 40,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 41,
+            "model_ready": 40,
+            "planner_approved": 0,
+            "prediction": 40,
+            "query": 41,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 3040,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 487.7457793603148,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 535.7750397555747,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 320032,
+          "ml_bytes": 0,
+          "protocol_bytes": 2130154,
+          "total_bytes": 2450186
+        },
+        "traffic_detail": {
+          "application_bytes": 320032,
+          "ml_bytes": 0,
+          "protocol_bytes": 2068248,
+          "repeated_entry_candidate_bytes": 60304,
+          "total_bytes": 2450186,
+          "witness_bytes": 61906
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 271,
+          "repeated_fits": 0,
+          "retries": 391,
+          "uncommitted_updates": 0
+        }
+      },
+      "delay": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.265625,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 10
+              }
+            ],
+            "macro_f1": 0.3333333333333333,
+            "matrix": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                10,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "below_action_threshold": 9,
+            "high_entropy": 1
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 10,
+          "ready": 10,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 10,
+            "classes": [
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 10,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 10
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 10
+          }
+        },
+        "elections": 18,
+        "elections_after_completion": 1,
+        "elections_before_completion": 17,
+        "funnel": {
+          "denominators": {
+            "predicted": 10,
+            "queried": 11,
+            "suspicions": 11
+          },
+          "rejection_reasons": {
+            "below_action_threshold": 9,
+            "expired_decision": 1,
+            "high_entropy": 1
+          },
+          "stages": {
+            "agreement_passed": 10,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 9,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 10,
+            "model_initialized": 11,
+            "model_ready": 10,
+            "planner_approved": 0,
+            "prediction": 10,
+            "query": 11,
+            "requested": 0
+          },
+          "suspicions": 11
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 3050,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 10,
+          "online_gradient_updates": 10,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 451.7984478537145,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 450.2984478537145,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 206378,
+          "ml_bytes": 0,
+          "protocol_bytes": 2284776,
+          "total_bytes": 2491154
+        },
+        "traffic_detail": {
+          "application_bytes": 206378,
+          "ml_bytes": 0,
+          "protocol_bytes": 2268976,
+          "repeated_entry_candidate_bytes": 118040,
+          "total_bytes": 2491154,
+          "witness_bytes": 15800
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 256,
+          "repeated_fits": 0,
+          "retries": 280,
+          "uncommitted_updates": 0
+        }
+      },
+      "healthy": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.15625,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 0,
+        "elections_after_completion": 0,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 2,
+            "suspicions": 2
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 2,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 2,
+            "requested": 0
+          },
+          "suspicions": 2
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 3040,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 251.37414102072944,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 304.743875147282,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1962503,
+          "total_bytes": 2128093
+        },
+        "traffic_detail": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1959667,
+          "repeated_entry_candidate_bytes": 0,
+          "total_bytes": 2128093,
+          "witness_bytes": 2836
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 204,
+          "repeated_fits": 0,
+          "retries": 205,
+          "uncommitted_updates": 0
+        }
+      },
+      "isolation": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.25,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 40
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              }
+            ],
+            "macro_f1": 0.0,
+            "matrix": [
+              [
+                0,
+                40,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 40,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 40,
+            "classes": [
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 40,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 40
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 40
+          }
+        },
+        "elections": 15,
+        "elections_after_completion": 0,
+        "elections_before_completion": 15,
+        "funnel": {
+          "denominators": {
+            "predicted": 40,
+            "queried": 41,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "ambiguous_silence": 40,
+            "expired_decision": 1
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 40,
+            "crash_threshold_passed": 40,
+            "entropy_passed": 40,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 41,
+            "model_ready": 40,
+            "planner_approved": 0,
+            "prediction": 40,
+            "query": 41,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 3040,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 546.1765815521147,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.59884328664,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 316863,
+          "ml_bytes": 0,
+          "protocol_bytes": 2684827,
+          "total_bytes": 3001690
+        },
+        "traffic_detail": {
+          "application_bytes": 316863,
+          "ml_bytes": 0,
+          "protocol_bytes": 2622921,
+          "repeated_entry_candidate_bytes": 468608,
+          "total_bytes": 3001690,
+          "witness_bytes": 61906
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 288,
+          "repeated_fits": 0,
+          "retries": 475,
+          "uncommitted_updates": 0
+        }
+      },
+      "overlap": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.109375,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "support": 40
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              }
+            ],
+            "macro_f1": 0.3333333333333333,
+            "matrix": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                40,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 40,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 40,
+            "classes": [
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 40,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 40
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 40
+          }
+        },
+        "elections": 19,
+        "elections_after_completion": 0,
+        "elections_before_completion": 19,
+        "funnel": {
+          "denominators": {
+            "predicted": 40,
+            "queried": 40,
+            "suspicions": 40
+          },
+          "rejection_reasons": {
+            "ambiguous_silence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 40,
+            "crash_threshold_passed": 40,
+            "entropy_passed": 40,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 40,
+            "model_ready": 40,
+            "planner_approved": 0,
+            "prediction": 40,
+            "query": 40,
+            "requested": 0
+          },
+          "suspicions": 40
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 3040,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 550.6208875302528,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.4290764470454,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 319571,
+          "ml_bytes": 0,
+          "protocol_bytes": 2243124,
+          "total_bytes": 2562695
+        },
+        "traffic_detail": {
+          "application_bytes": 319571,
+          "ml_bytes": 0,
+          "protocol_bytes": 2183189,
+          "repeated_entry_candidate_bytes": 125392,
+          "total_bytes": 2562695,
+          "witness_bytes": 59935
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 304,
+          "repeated_fits": 0,
+          "retries": 401,
+          "uncommitted_updates": 0
+        }
+      },
+      "partial": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.1875,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": {
+            "classes": [
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 10
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              },
+              {
+                "f1": 0.0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "support": 0
+              }
+            ],
+            "macro_f1": 0.0,
+            "matrix": [
+              [
+                0,
+                0,
+                10,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "fallback": {
+            "below_action_threshold": 9,
+            "high_entropy": 1
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 10,
+          "ready": 10,
+          "selective": {
+            "abstention_rate": 1.0,
+            "abstentions": 10,
+            "classes": [
+              {
+                "abstention_rate": 1.0,
+                "abstentions": 10,
+                "coverage": 0.0,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 10
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              },
+              {
+                "abstention_rate": null,
+                "abstentions": 0,
+                "coverage": null,
+                "errors": 0,
+                "issued": 0,
+                "risk": null,
+                "total": 0
+              }
+            ],
+            "coverage": 0.0,
+            "errors": 0,
+            "issued": 0,
+            "risk": null,
+            "total": 10
+          }
+        },
+        "elections": 30,
+        "elections_after_completion": 0,
+        "elections_before_completion": 30,
+        "funnel": {
+          "denominators": {
+            "predicted": 10,
+            "queried": 10,
+            "suspicions": 10
+          },
+          "rejection_reasons": {
+            "below_action_threshold": 9,
+            "high_entropy": 1
+          },
+          "stages": {
+            "agreement_passed": 10,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 9,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 10,
+            "model_initialized": 10,
+            "model_ready": 10,
+            "planner_approved": 0,
+            "prediction": 10,
+            "query": 10,
+            "requested": 0
+          },
+          "suspicions": 10
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 3050,
+          "inherited_pretrained_samples": 3040,
+          "new_online_labels": 10,
+          "online_gradient_updates": 10,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 634.1305250517653,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 654.6305250517653,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 225668,
+          "ml_bytes": 0,
+          "protocol_bytes": 2268976,
+          "total_bytes": 2494644
+        },
+        "traffic_detail": {
+          "application_bytes": 225668,
+          "ml_bytes": 0,
+          "protocol_bytes": 2254890,
+          "repeated_entry_candidate_bytes": 186840,
+          "total_bytes": 2494644,
+          "witness_bytes": 14086
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 313,
+          "repeated_fits": 0,
+          "retries": 353,
+          "uncommitted_updates": 0
+        }
+      }
+    },
+    "standard": {
+      "asymmetric": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.3125,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 33,
+        "elections_after_completion": 6,
+        "elections_before_completion": 27,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 0,
+            "suspicions": 12
+          },
+          "rejection_reasons": {
+            "no_advisory_policy": 12
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 0,
+            "requested": 0
+          },
+          "suspicions": 12
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 537.8977108124926,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 557.3562787344356,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 189989,
+          "ml_bytes": 0,
+          "protocol_bytes": 2139586,
+          "total_bytes": 2329575
+        },
+        "traffic_detail": {
+          "application_bytes": 189989,
+          "ml_bytes": 0,
+          "protocol_bytes": 2139586,
+          "repeated_entry_candidate_bytes": 46042,
+          "total_bytes": 2329575,
+          "witness_bytes": 0
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 5,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 223,
+          "repeated_fits": 0,
+          "retries": 228,
+          "uncommitted_updates": 0
+        }
+      },
+      "crash": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.078125,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 13,
+        "elections_after_completion": 0,
+        "elections_before_completion": 13,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 0,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "no_advisory_policy": 41
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 0,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 487.7457793603148,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 535.7750397555747,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 307131,
+          "ml_bytes": 0,
+          "protocol_bytes": 2004319,
+          "total_bytes": 2311450
+        },
+        "traffic_detail": {
+          "application_bytes": 307131,
+          "ml_bytes": 0,
+          "protocol_bytes": 2004319,
+          "repeated_entry_candidate_bytes": 60304,
+          "total_bytes": 2311450,
+          "witness_bytes": 0
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 271,
+          "repeated_fits": 0,
+          "retries": 391,
+          "uncommitted_updates": 0
+        }
+      },
+      "delay": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.296875,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 18,
+        "elections_after_completion": 1,
+        "elections_before_completion": 17,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 0,
+            "suspicions": 11
+          },
+          "rejection_reasons": {
+            "no_advisory_policy": 11
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 0,
+            "requested": 0
+          },
+          "suspicions": 11
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 451.7984478537145,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 450.2984478537145,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 202786,
+          "ml_bytes": 0,
+          "protocol_bytes": 2238489,
+          "total_bytes": 2441275
+        },
+        "traffic_detail": {
+          "application_bytes": 202786,
+          "ml_bytes": 0,
+          "protocol_bytes": 2238489,
+          "repeated_entry_candidate_bytes": 118040,
+          "total_bytes": 2441275,
+          "witness_bytes": 0
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 256,
+          "repeated_fits": 0,
+          "retries": 280,
+          "uncommitted_updates": 0
+        }
+      },
+      "healthy": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.171875,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 0,
+        "elections_after_completion": 0,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 0,
+            "suspicions": 2
+          },
+          "rejection_reasons": {
+            "no_advisory_policy": 2
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 0,
+            "requested": 0
+          },
+          "suspicions": 2
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 251.37414102072944,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 304.743875147282,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1948425,
+          "total_bytes": 2114015
+        },
+        "traffic_detail": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1948425,
+          "repeated_entry_candidate_bytes": 0,
+          "total_bytes": 2114015,
+          "witness_bytes": 0
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 204,
+          "repeated_fits": 0,
+          "retries": 205,
+          "uncommitted_updates": 0
+        }
+      },
+      "isolation": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.296875,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 15,
+        "elections_after_completion": 0,
+        "elections_before_completion": 15,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 0,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "no_advisory_policy": 41
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 0,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 546.1765815521147,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.59884328664,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 305104,
+          "ml_bytes": 0,
+          "protocol_bytes": 2566374,
+          "total_bytes": 2871478
+        },
+        "traffic_detail": {
+          "application_bytes": 305104,
+          "ml_bytes": 0,
+          "protocol_bytes": 2566374,
+          "repeated_entry_candidate_bytes": 468608,
+          "total_bytes": 2871478,
+          "witness_bytes": 0
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 288,
+          "repeated_fits": 0,
+          "retries": 475,
+          "uncommitted_updates": 0
+        }
+      },
+      "overlap": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.078125,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 19,
+        "elections_after_completion": 0,
+        "elections_before_completion": 19,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 0,
+            "suspicions": 40
+          },
+          "rejection_reasons": {
+            "no_advisory_policy": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 0,
+            "requested": 0
+          },
+          "suspicions": 40
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 550.6208875302528,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.4290764470454,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 308991,
+          "ml_bytes": 0,
+          "protocol_bytes": 2133126,
+          "total_bytes": 2442117
+        },
+        "traffic_detail": {
+          "application_bytes": 308991,
+          "ml_bytes": 0,
+          "protocol_bytes": 2133126,
+          "repeated_entry_candidate_bytes": 125392,
+          "total_bytes": 2442117,
+          "witness_bytes": 0
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 304,
+          "repeated_fits": 0,
+          "retries": 401,
+          "uncommitted_updates": 0
+        }
+      },
+      "partial": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.25,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 30,
+        "elections_after_completion": 0,
+        "elections_before_completion": 30,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 0,
+            "suspicions": 10
+          },
+          "rejection_reasons": {
+            "no_advisory_policy": 10
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 0,
+            "requested": 0
+          },
+          "suspicions": 10
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 634.1305250517653,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 654.6305250517653,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 222713,
+          "ml_bytes": 0,
+          "protocol_bytes": 2249753,
+          "total_bytes": 2472466
+        },
+        "traffic_detail": {
+          "application_bytes": 222713,
+          "ml_bytes": 0,
+          "protocol_bytes": 2249753,
+          "repeated_entry_candidate_bytes": 186840,
+          "total_bytes": 2472466,
+          "witness_bytes": 0
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 313,
+          "repeated_fits": 0,
+          "retries": 353,
+          "uncommitted_updates": 0
+        }
+      }
+    },
+    "witness_1": {
+      "asymmetric": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.15625,
+        "decisions": {
+          "abstention_rate": 0.0,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": 1.0,
+          "interventions": 12,
+          "observations": 12,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 10,
+        "elections_after_completion": 10,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 14,
+            "suspicions": 14
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 12,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 12,
+            "intervention_superseded": 12,
+            "link_threshold_passed": 0,
+            "minimum_passed": 12,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 14,
+            "requested": 12
+          },
+          "suspicions": 14
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 282.76933587626945,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 284.8831412228751,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 175812,
+          "ml_bytes": 0,
+          "protocol_bytes": 2208682,
+          "total_bytes": 2384494
+        },
+        "traffic_detail": {
+          "application_bytes": 175812,
+          "ml_bytes": 0,
+          "protocol_bytes": 2188016,
+          "repeated_entry_candidate_bytes": 107518,
+          "total_bytes": 2384494,
+          "witness_bytes": 20666
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 200,
+          "repeated_fits": 0,
+          "retries": 201,
+          "uncommitted_updates": 0
+        }
+      },
+      "crash": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.21875,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": null,
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 13,
+        "elections_after_completion": 0,
+        "elections_before_completion": 13,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 41,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "expired_decision": 1,
+            "insufficient_evidence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 41,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 487.7457793603148,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 535.7750397555747,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 320032,
+          "ml_bytes": 0,
+          "protocol_bytes": 2130154,
+          "total_bytes": 2450186
+        },
+        "traffic_detail": {
+          "application_bytes": 320032,
+          "ml_bytes": 0,
+          "protocol_bytes": 2068248,
+          "repeated_entry_candidate_bytes": 60304,
+          "total_bytes": 2450186,
+          "witness_bytes": 61906
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 271,
+          "repeated_fits": 0,
+          "retries": 391,
+          "uncommitted_updates": 0
+        }
+      },
+      "delay": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.234375,
+        "decisions": {
+          "abstention_rate": 0.0,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": 1.0,
+          "interventions": 10,
+          "observations": 10,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 0,
+        "elections_after_completion": 0,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 12,
+            "suspicions": 12
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 10,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 10,
+            "intervention_superseded": 10,
+            "link_threshold_passed": 0,
+            "minimum_passed": 10,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 12,
+            "requested": 10
+          },
+          "suspicions": 12
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 307.1620220925191,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 331.559992296499,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 234098,
+          "ml_bytes": 0,
+          "protocol_bytes": 2197181,
+          "total_bytes": 2431279
+        },
+        "traffic_detail": {
+          "application_bytes": 234098,
+          "ml_bytes": 0,
+          "protocol_bytes": 2179940,
+          "repeated_entry_candidate_bytes": 84460,
+          "total_bytes": 2431279,
+          "witness_bytes": 17241
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 295,
+          "repeated_fits": 0,
+          "retries": 299,
+          "uncommitted_updates": 0
+        }
+      },
+      "healthy": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.3125,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 0,
+        "elections_after_completion": 0,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 2,
+            "suspicions": 2
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 2,
+            "requested": 0
+          },
+          "suspicions": 2
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 251.37414102072944,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 304.743875147282,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1962503,
+          "total_bytes": 2128093
+        },
+        "traffic_detail": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1959667,
+          "repeated_entry_candidate_bytes": 0,
+          "total_bytes": 2128093,
+          "witness_bytes": 2836
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 204,
+          "repeated_fits": 0,
+          "retries": 205,
+          "uncommitted_updates": 0
+        }
+      },
+      "isolation": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.28125,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": null,
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 15,
+        "elections_after_completion": 0,
+        "elections_before_completion": 15,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 41,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "expired_decision": 1,
+            "insufficient_evidence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 41,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 546.1765815521147,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.59884328664,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 316863,
+          "ml_bytes": 0,
+          "protocol_bytes": 2684827,
+          "total_bytes": 3001690
+        },
+        "traffic_detail": {
+          "application_bytes": 316863,
+          "ml_bytes": 0,
+          "protocol_bytes": 2622921,
+          "repeated_entry_candidate_bytes": 468608,
+          "total_bytes": 3001690,
+          "witness_bytes": 61906
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 288,
+          "repeated_fits": 0,
+          "retries": 475,
+          "uncommitted_updates": 0
+        }
+      },
+      "overlap": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.125,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": null,
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 19,
+        "elections_after_completion": 0,
+        "elections_before_completion": 19,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 40,
+            "suspicions": 40
+          },
+          "rejection_reasons": {
+            "insufficient_evidence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 40,
+            "requested": 0
+          },
+          "suspicions": 40
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 550.6208875302528,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.4290764470454,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 319571,
+          "ml_bytes": 0,
+          "protocol_bytes": 2243124,
+          "total_bytes": 2562695
+        },
+        "traffic_detail": {
+          "application_bytes": 319571,
+          "ml_bytes": 0,
+          "protocol_bytes": 2183189,
+          "repeated_entry_candidate_bytes": 125392,
+          "total_bytes": 2562695,
+          "witness_bytes": 59935
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 304,
+          "repeated_fits": 0,
+          "retries": 401,
+          "uncommitted_updates": 0
+        }
+      },
+      "partial": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.109375,
+        "decisions": {
+          "abstention_rate": 0.0,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": 1.0,
+          "interventions": 10,
+          "observations": 10,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 24,
+        "elections_after_completion": 0,
+        "elections_before_completion": 24,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 10,
+            "suspicions": 10
+          },
+          "rejection_reasons": {},
+          "stages": {
+            "agreement_passed": 10,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 10,
+            "intervention_superseded": 10,
+            "link_threshold_passed": 0,
+            "minimum_passed": 10,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 10,
+            "requested": 10
+          },
+          "suspicions": 10
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 733.5522664595743,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 781.5314038822863,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 361499,
+          "ml_bytes": 0,
+          "protocol_bytes": 2214041,
+          "total_bytes": 2575540
+        },
+        "traffic_detail": {
+          "application_bytes": 361499,
+          "ml_bytes": 0,
+          "protocol_bytes": 2199955,
+          "repeated_entry_candidate_bytes": 188467,
+          "total_bytes": 2575540,
+          "witness_bytes": 14086
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 454,
+          "repeated_fits": 0,
+          "retries": 522,
+          "uncommitted_updates": 0
+        }
+      }
+    },
+    "witness_2": {
+      "asymmetric": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.125,
+        "decisions": {
+          "abstention_rate": 0.0,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": 1.0,
+          "interventions": 12,
+          "observations": 12,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 10,
+        "elections_after_completion": 10,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 14,
+            "suspicions": 14
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 12,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 12,
+            "intervention_superseded": 12,
+            "link_threshold_passed": 0,
+            "minimum_passed": 12,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 14,
+            "requested": 12
+          },
+          "suspicions": 14
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 282.76933587626945,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 284.8831412228751,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 175812,
+          "ml_bytes": 0,
+          "protocol_bytes": 2208682,
+          "total_bytes": 2384494
+        },
+        "traffic_detail": {
+          "application_bytes": 175812,
+          "ml_bytes": 0,
+          "protocol_bytes": 2188016,
+          "repeated_entry_candidate_bytes": 107518,
+          "total_bytes": 2384494,
+          "witness_bytes": 20666
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 200,
+          "repeated_fits": 0,
+          "retries": 201,
+          "uncommitted_updates": 0
+        }
+      },
+      "crash": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.171875,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": null,
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 13,
+        "elections_after_completion": 0,
+        "elections_before_completion": 13,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 41,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "expired_decision": 1,
+            "insufficient_evidence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 41,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 487.7457793603148,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 535.7750397555747,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 320032,
+          "ml_bytes": 0,
+          "protocol_bytes": 2130154,
+          "total_bytes": 2450186
+        },
+        "traffic_detail": {
+          "application_bytes": 320032,
+          "ml_bytes": 0,
+          "protocol_bytes": 2068248,
+          "repeated_entry_candidate_bytes": 60304,
+          "total_bytes": 2450186,
+          "witness_bytes": 61906
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 271,
+          "repeated_fits": 0,
+          "retries": 391,
+          "uncommitted_updates": 0
+        }
+      },
+      "delay": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.296875,
+        "decisions": {
+          "abstention_rate": 0.0,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": 1.0,
+          "interventions": 10,
+          "observations": 10,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 0,
+        "elections_after_completion": 0,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 12,
+            "suspicions": 12
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 10,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 10,
+            "intervention_superseded": 10,
+            "link_threshold_passed": 0,
+            "minimum_passed": 10,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 12,
+            "requested": 10
+          },
+          "suspicions": 12
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 307.1620220925191,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 331.559992296499,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 234098,
+          "ml_bytes": 0,
+          "protocol_bytes": 2197181,
+          "total_bytes": 2431279
+        },
+        "traffic_detail": {
+          "application_bytes": 234098,
+          "ml_bytes": 0,
+          "protocol_bytes": 2179940,
+          "repeated_entry_candidate_bytes": 84460,
+          "total_bytes": 2431279,
+          "witness_bytes": 17241
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 295,
+          "repeated_fits": 0,
+          "retries": 299,
+          "uncommitted_updates": 0
+        }
+      },
+      "healthy": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.234375,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 0,
+        "elections_after_completion": 0,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 2,
+            "suspicions": 2
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 2,
+            "requested": 0
+          },
+          "suspicions": 2
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 251.37414102072944,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 304.743875147282,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1962503,
+          "total_bytes": 2128093
+        },
+        "traffic_detail": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1959667,
+          "repeated_entry_candidate_bytes": 0,
+          "total_bytes": 2128093,
+          "witness_bytes": 2836
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 204,
+          "repeated_fits": 0,
+          "retries": 205,
+          "uncommitted_updates": 0
+        }
+      },
+      "isolation": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.28125,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": null,
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 15,
+        "elections_after_completion": 0,
+        "elections_before_completion": 15,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 41,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "expired_decision": 1,
+            "insufficient_evidence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 41,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 546.1765815521147,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.59884328664,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 316863,
+          "ml_bytes": 0,
+          "protocol_bytes": 2684827,
+          "total_bytes": 3001690
+        },
+        "traffic_detail": {
+          "application_bytes": 316863,
+          "ml_bytes": 0,
+          "protocol_bytes": 2622921,
+          "repeated_entry_candidate_bytes": 468608,
+          "total_bytes": 3001690,
+          "witness_bytes": 61906
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 288,
+          "repeated_fits": 0,
+          "retries": 475,
+          "uncommitted_updates": 0
+        }
+      },
+      "overlap": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.171875,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": null,
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 19,
+        "elections_after_completion": 0,
+        "elections_before_completion": 19,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 40,
+            "suspicions": 40
+          },
+          "rejection_reasons": {
+            "insufficient_evidence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 40,
+            "requested": 0
+          },
+          "suspicions": 40
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 550.6208875302528,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.4290764470454,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 319571,
+          "ml_bytes": 0,
+          "protocol_bytes": 2243124,
+          "total_bytes": 2562695
+        },
+        "traffic_detail": {
+          "application_bytes": 319571,
+          "ml_bytes": 0,
+          "protocol_bytes": 2183189,
+          "repeated_entry_candidate_bytes": 125392,
+          "total_bytes": 2562695,
+          "witness_bytes": 59935
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 304,
+          "repeated_fits": 0,
+          "retries": 401,
+          "uncommitted_updates": 0
+        }
+      },
+      "partial": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.15625,
+        "decisions": {
+          "abstention_rate": 0.0,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": 1.0,
+          "interventions": 10,
+          "observations": 10,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 24,
+        "elections_after_completion": 0,
+        "elections_before_completion": 24,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 10,
+            "suspicions": 10
+          },
+          "rejection_reasons": {},
+          "stages": {
+            "agreement_passed": 10,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 10,
+            "intervention_superseded": 10,
+            "link_threshold_passed": 0,
+            "minimum_passed": 10,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 10,
+            "requested": 10
+          },
+          "suspicions": 10
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 733.5522664595743,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 781.5314038822863,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 361499,
+          "ml_bytes": 0,
+          "protocol_bytes": 2214041,
+          "total_bytes": 2575540
+        },
+        "traffic_detail": {
+          "application_bytes": 361499,
+          "ml_bytes": 0,
+          "protocol_bytes": 2199955,
+          "repeated_entry_candidate_bytes": 188467,
+          "total_bytes": 2575540,
+          "witness_bytes": 14086
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 454,
+          "repeated_fits": 0,
+          "retries": 522,
+          "uncommitted_updates": 0
+        }
+      }
+    },
+    "witness_2_agreement": {
+      "asymmetric": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.234375,
+        "decisions": {
+          "abstention_rate": 0.0,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": 1.0,
+          "interventions": 12,
+          "observations": 12,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 10,
+        "elections_after_completion": 10,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 14,
+            "suspicions": 14
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 12,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 12,
+            "intervention_superseded": 12,
+            "link_threshold_passed": 0,
+            "minimum_passed": 12,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 14,
+            "requested": 12
+          },
+          "suspicions": 14
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 282.76933587626945,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 284.8831412228751,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 175812,
+          "ml_bytes": 0,
+          "protocol_bytes": 2208682,
+          "total_bytes": 2384494
+        },
+        "traffic_detail": {
+          "application_bytes": 175812,
+          "ml_bytes": 0,
+          "protocol_bytes": 2188016,
+          "repeated_entry_candidate_bytes": 107518,
+          "total_bytes": 2384494,
+          "witness_bytes": 20666
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 200,
+          "repeated_fits": 0,
+          "retries": 201,
+          "uncommitted_updates": 0
+        }
+      },
+      "crash": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.125,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": null,
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 13,
+        "elections_after_completion": 0,
+        "elections_before_completion": 13,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 41,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "expired_decision": 1,
+            "insufficient_evidence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 41,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 487.7457793603148,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 535.7750397555747,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 320032,
+          "ml_bytes": 0,
+          "protocol_bytes": 2130154,
+          "total_bytes": 2450186
+        },
+        "traffic_detail": {
+          "application_bytes": 320032,
+          "ml_bytes": 0,
+          "protocol_bytes": 2068248,
+          "repeated_entry_candidate_bytes": 60304,
+          "total_bytes": 2450186,
+          "witness_bytes": 61906
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 271,
+          "repeated_fits": 0,
+          "retries": 391,
+          "uncommitted_updates": 0
+        }
+      },
+      "delay": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.203125,
+        "decisions": {
+          "abstention_rate": 0.0,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": 1.0,
+          "interventions": 10,
+          "observations": 10,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 0,
+        "elections_after_completion": 0,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 12,
+            "suspicions": 12
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 10,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 10,
+            "intervention_superseded": 10,
+            "link_threshold_passed": 0,
+            "minimum_passed": 10,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 12,
+            "requested": 10
+          },
+          "suspicions": 12
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 307.1620220925191,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 331.559992296499,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 234098,
+          "ml_bytes": 0,
+          "protocol_bytes": 2197181,
+          "total_bytes": 2431279
+        },
+        "traffic_detail": {
+          "application_bytes": 234098,
+          "ml_bytes": 0,
+          "protocol_bytes": 2179940,
+          "repeated_entry_candidate_bytes": 84460,
+          "total_bytes": 2431279,
+          "witness_bytes": 17241
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 295,
+          "repeated_fits": 0,
+          "retries": 299,
+          "uncommitted_updates": 0
+        }
+      },
+      "healthy": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.25,
+        "decisions": {
+          "abstention_rate": null,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": null,
+          "interventions": 0,
+          "observations": 0,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 0,
+        "elections_after_completion": 0,
+        "elections_before_completion": 0,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 2,
+            "suspicions": 2
+          },
+          "rejection_reasons": {
+            "expired_decision": 2
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 2,
+            "requested": 0
+          },
+          "suspicions": 2
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 251.37414102072944,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 304.743875147282,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1962503,
+          "total_bytes": 2128093
+        },
+        "traffic_detail": {
+          "application_bytes": 165590,
+          "ml_bytes": 0,
+          "protocol_bytes": 1959667,
+          "repeated_entry_candidate_bytes": 0,
+          "total_bytes": 2128093,
+          "witness_bytes": 2836
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 204,
+          "repeated_fits": 0,
+          "retries": 205,
+          "uncommitted_updates": 0
+        }
+      },
+      "isolation": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.25,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": null,
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 15,
+        "elections_after_completion": 0,
+        "elections_before_completion": 15,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 41,
+            "suspicions": 41
+          },
+          "rejection_reasons": {
+            "expired_decision": 1,
+            "insufficient_evidence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 41,
+            "requested": 0
+          },
+          "suspicions": 41
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 546.1765815521147,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.59884328664,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 316863,
+          "ml_bytes": 0,
+          "protocol_bytes": 2684827,
+          "total_bytes": 3001690
+        },
+        "traffic_detail": {
+          "application_bytes": 316863,
+          "ml_bytes": 0,
+          "protocol_bytes": 2622921,
+          "repeated_entry_candidate_bytes": 468608,
+          "total_bytes": 3001690,
+          "witness_bytes": 61906
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 288,
+          "repeated_fits": 0,
+          "retries": 475,
+          "uncommitted_updates": 0
+        }
+      },
+      "overlap": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.0625,
+        "decisions": {
+          "abstention_rate": 1.0,
+          "classification": null,
+          "fallback": {
+            "ambiguous_silence": 40
+          },
+          "intervention_rate": 0.0,
+          "interventions": 0,
+          "observations": 40,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 19,
+        "elections_after_completion": 0,
+        "elections_before_completion": 19,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 40,
+            "suspicions": 40
+          },
+          "rejection_reasons": {
+            "insufficient_evidence": 40
+          },
+          "stages": {
+            "agreement_passed": 0,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 0,
+            "intervention_superseded": 0,
+            "link_threshold_passed": 0,
+            "minimum_passed": 0,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 40,
+            "requested": 0
+          },
+          "suspicions": 40
+        },
+        "handovers": 1,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 550.6208875302528,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 570.4290764470454,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 319571,
+          "ml_bytes": 0,
+          "protocol_bytes": 2243124,
+          "total_bytes": 2562695
+        },
+        "traffic_detail": {
+          "application_bytes": 319571,
+          "ml_bytes": 0,
+          "protocol_bytes": 2183189,
+          "repeated_entry_candidate_bytes": 125392,
+          "total_bytes": 2562695,
+          "witness_bytes": 59935
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 304,
+          "repeated_fits": 0,
+          "retries": 401,
+          "uncommitted_updates": 0
+        }
+      },
+      "partial": {
+        "accuracy": 0.9986666666666666,
+        "completed": 10,
+        "completed_before_eligibility": 0,
+        "completed_before_intervention": 0,
+        "cpu_s": 1.140625,
+        "decisions": {
+          "abstention_rate": 0.0,
+          "classification": null,
+          "fallback": {},
+          "intervention_rate": 1.0,
+          "interventions": 10,
+          "observations": 10,
+          "ready": 0,
+          "selective": null
+        },
+        "elections": 24,
+        "elections_after_completion": 0,
+        "elections_before_completion": 24,
+        "funnel": {
+          "denominators": {
+            "predicted": 0,
+            "queried": 10,
+            "suspicions": 10
+          },
+          "rejection_reasons": {},
+          "stages": {
+            "agreement_passed": 10,
+            "confidence_passed": 0,
+            "crash_threshold_passed": 0,
+            "entropy_passed": 0,
+            "installed": 10,
+            "intervention_superseded": 10,
+            "link_threshold_passed": 0,
+            "minimum_passed": 10,
+            "model_initialized": 0,
+            "model_ready": 0,
+            "planner_approved": 0,
+            "prediction": 0,
+            "query": 10,
+            "requested": 10
+          },
+          "suspicions": 10
+        },
+        "handovers": 0,
+        "online_training": {
+          "final_cumulative_samples": 0,
+          "inherited_pretrained_samples": 0,
+          "new_online_labels": 0,
+          "online_gradient_updates": 0,
+          "replay_gradient_updates": 0
+        },
+        "peak_bytes": null,
+        "prefix_checks": 10,
+        "recovery": {
+          "median_ms": 733.5522664595743,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "round_time": {
+          "median_ms": 781.5314038822863,
+          "n": 10,
+          "p95_ms": null,
+          "p99_ms": null
+        },
+        "status": {
+          "complete": 10
+        },
+        "traffic": {
+          "application_bytes": 361499,
+          "ml_bytes": 0,
+          "protocol_bytes": 2214041,
+          "total_bytes": 2575540
+        },
+        "traffic_detail": {
+          "application_bytes": 361499,
+          "ml_bytes": 0,
+          "protocol_bytes": 2199955,
+          "repeated_entry_candidate_bytes": 188467,
+          "total_bytes": 2575540,
+          "witness_bytes": 14086
+        },
+        "trials": 10,
+        "work": {
+          "cancelled_checkpoints": 0,
+          "duplicate_applications": 0,
+          "fits": 50,
+          "held_updates": 0,
+          "rejected_retries": 454,
+          "repeated_fits": 0,
+          "retries": 522,
+          "uncommitted_updates": 0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "standard_to_witness_1": [
+      {
+        "bytes": 42052,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -61.459729213773926,
+          "continuity": -67.32635867805963,
+          "latency": -67.32635867805963
+        },
+        "handovers": 0,
+        "latency_ms": -67.32635867805963,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51000
+      },
+      {
+        "bytes": 66292,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -116.49460013259679,
+          "continuity": -125.74292602545393,
+          "latency": -125.74292602545393
+        },
+        "handovers": 0,
+        "latency_ms": -125.74292602545393,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51001
+      },
+      {
+        "bytes": 64040,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -89.21476561428825,
+          "continuity": -98.14891740000255,
+          "latency": -98.14891740000255
+        },
+        "handovers": 0,
+        "latency_ms": -98.14891740000255,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51002
+      },
+      {
+        "bytes": 47455,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 35.13640078293741,
+          "continuity": 7.087433149008835,
+          "latency": 42.801718863294546
+        },
+        "handovers": -1,
+        "latency_ms": 42.801718863294546,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51003
+      },
+      {
+        "bytes": 62412,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -6.057334450338885,
+          "continuity": -14.764365700338885,
+          "latency": -14.764365700338885
+        },
+        "handovers": 0,
+        "latency_ms": -14.764365700338885,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51004
+      },
+      {
+        "bytes": 31763,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -21.292116618485093,
+          "continuity": -25.723338716699377,
+          "latency": -25.723338716699377
+        },
+        "handovers": 0,
+        "latency_ms": -25.723338716699377,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51005
+      },
+      {
+        "bytes": 46309,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -58.02862468349398,
+          "continuity": -85.9177150852797,
+          "latency": -50.20342937099398
+        },
+        "handovers": -1,
+        "latency_ms": -50.20342937099398,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51006
+      },
+      {
+        "bytes": 66194,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 19.6004287508861,
+          "continuity": 10.365774733028957,
+          "latency": 10.365774733028957
+        },
+        "handovers": 0,
+        "latency_ms": 10.365774733028957,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51007
+      },
+      {
+        "bytes": 93308,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -50.202479419743796,
+          "continuity": -84.64834995545809,
+          "latency": -48.93406424117237
+        },
+        "handovers": -1,
+        "latency_ms": -48.93406424117237,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51008
+      },
+      {
+        "bytes": 31776,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -13.289569421413749,
+          "continuity": -17.722605135699464,
+          "latency": -17.722605135699464
+        },
+        "handovers": 0,
+        "latency_ms": -17.722605135699464,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51009
+      }
+    ],
+    "witness_1_to_witness_2": [
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51000
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51001
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51002
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51003
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51004
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51005
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51006
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51007
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51008
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51009
+      }
+    ],
+    "witness_2_agreement_to_matched_dual": [
+      {
+        "bytes": 17622,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 69.78478501734536,
+          "continuity": 67.32635867805963,
+          "latency": 67.32635867805963
+        },
+        "handovers": 0,
+        "latency_ms": 67.32635867805963,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51000
+      },
+      {
+        "bytes": -22414,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 122.61597290045393,
+          "continuity": 125.74292602545393,
+          "latency": 125.74292602545393
+        },
+        "handovers": 0,
+        "latency_ms": 125.74292602545393,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51001
+      },
+      {
+        "bytes": -22513,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 95.00815289107398,
+          "continuity": 98.14891740000255,
+          "latency": 98.14891740000255
+        },
+        "handovers": 0,
+        "latency_ms": 98.14891740000255,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51002
+      },
+      {
+        "bytes": 9532,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -27.186205470437407,
+          "continuity": -7.087433149008835,
+          "latency": -42.801718863294546
+        },
+        "handovers": 1,
+        "latency_ms": -42.801718863294546,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51003
+      },
+      {
+        "bytes": -15754,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 12.566542039624599,
+          "continuity": 14.764365700338885,
+          "latency": 14.764365700338885
+        },
+        "handovers": 0,
+        "latency_ms": 14.764365700338885,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51004
+      },
+      {
+        "bytes": 21917,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 28.780955904199377,
+          "continuity": 25.723338716699377,
+          "latency": 25.723338716699377
+        },
+        "handovers": 0,
+        "latency_ms": 25.723338716699377,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51005
+      },
+      {
+        "bytes": 16071,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 66.7311916477797,
+          "continuity": 85.9177150852797,
+          "latency": 50.20342937099398
+        },
+        "handovers": 1,
+        "latency_ms": 50.20342937099398,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51006
+      },
+      {
+        "bytes": -5303,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -11.105590581243243,
+          "continuity": -10.365774733028957,
+          "latency": -10.365774733028957
+        },
+        "handovers": 0,
+        "latency_ms": -10.365774733028957,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51007
+      },
+      {
+        "bytes": -43721,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 57.120308660815226,
+          "continuity": 84.64834995545809,
+          "latency": 48.93406424117237
+        },
+        "handovers": 1,
+        "latency_ms": 48.93406424117237,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51008
+      },
+      {
+        "bytes": -3027,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 17.30031160891375,
+          "continuity": 17.722605135699464,
+          "latency": 17.722605135699464
+        },
+        "handovers": 0,
+        "latency_ms": 17.722605135699464,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51009
+      }
+    ],
+    "witness_2_agreement_to_matched_local": [
+      {
+        "bytes": 17622,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 69.78478501734536,
+          "continuity": 67.32635867805963,
+          "latency": 67.32635867805963
+        },
+        "handovers": 0,
+        "latency_ms": 67.32635867805963,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51000
+      },
+      {
+        "bytes": -22414,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 122.61597290045393,
+          "continuity": 125.74292602545393,
+          "latency": 125.74292602545393
+        },
+        "handovers": 0,
+        "latency_ms": 125.74292602545393,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51001
+      },
+      {
+        "bytes": -22513,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 95.00815289107398,
+          "continuity": 98.14891740000255,
+          "latency": 98.14891740000255
+        },
+        "handovers": 0,
+        "latency_ms": 98.14891740000255,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51002
+      },
+      {
+        "bytes": 9532,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -27.186205470437407,
+          "continuity": -7.087433149008835,
+          "latency": -42.801718863294546
+        },
+        "handovers": 1,
+        "latency_ms": -42.801718863294546,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51003
+      },
+      {
+        "bytes": -15754,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 12.566542039624599,
+          "continuity": 14.764365700338885,
+          "latency": 14.764365700338885
+        },
+        "handovers": 0,
+        "latency_ms": 14.764365700338885,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51004
+      },
+      {
+        "bytes": 21917,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 28.780955904199377,
+          "continuity": 25.723338716699377,
+          "latency": 25.723338716699377
+        },
+        "handovers": 0,
+        "latency_ms": 25.723338716699377,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51005
+      },
+      {
+        "bytes": 16071,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 66.7311916477797,
+          "continuity": 85.9177150852797,
+          "latency": 50.20342937099398
+        },
+        "handovers": 1,
+        "latency_ms": 50.20342937099398,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51006
+      },
+      {
+        "bytes": -5303,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": -11.105590581243243,
+          "continuity": -10.365774733028957,
+          "latency": -10.365774733028957
+        },
+        "handovers": 0,
+        "latency_ms": -10.365774733028957,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51007
+      },
+      {
+        "bytes": -43721,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 57.120308660815226,
+          "continuity": 84.64834995545809,
+          "latency": 48.93406424117237
+        },
+        "handovers": 1,
+        "latency_ms": 48.93406424117237,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51008
+      },
+      {
+        "bytes": -3027,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 17.30031160891375,
+          "continuity": 17.722605135699464,
+          "latency": 17.722605135699464
+        },
+        "handovers": 0,
+        "latency_ms": 17.722605135699464,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51009
+      }
+    ],
+    "witness_2_to_witness_2_agreement": [
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51000
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51001
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51002
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51003
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51004
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51005
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51006
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51007
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51008
+      },
+      {
+        "bytes": 0,
+        "complete_pairs": 7,
+        "costs": {
+          "bandwidth": 0.0,
+          "continuity": 0.0,
+          "latency": 0.0
+        },
+        "handovers": 0,
+        "latency_ms": 0.0,
+        "observed": 7,
+        "scheduled": 7,
+        "seed": 51009
+      }
+    ]
+  },
+  "cost_settings": {
+    "bandwidth": [
+      100,
+      1,
+      100,
+      250
+    ],
+    "continuity": [
+      250,
+      0,
+      100,
+      250
+    ],
+    "latency": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "methods": {
+    "matched_dual": {
+      "accuracy": 0.998666666666667,
+      "completed": 70,
+      "completed_before_eligibility": 0,
+      "completed_before_intervention": 0,
+      "cpu_s": 8.09375,
+      "decisions": {
+        "abstention_rate": 1.0,
+        "classification": {
+          "classes": [
+            {
+              "f1": 0.09230769230769231,
+              "precision": 0.75,
+              "recall": 0.04918032786885246,
+              "support": 61
+            },
+            {
+              "f1": 0.8,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "support": 80
+            },
+            {
+              "f1": 0.4864864864864865,
+              "precision": 0.3333333333333333,
+              "recall": 0.9,
+              "support": 10
+            }
+          ],
+          "macro_f1": 0.4595980595980596,
+          "matrix": [
+            [
+              3,
+              40,
+              18,
+              0
+            ],
+            [
+              0,
+              80,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              9,
+              0
+            ]
+          ]
+        },
+        "fallback": {
+          "ambiguous_silence": 120,
+          "high_entropy": 31
+        },
+        "intervention_rate": 0.0,
+        "interventions": 0,
+        "observations": 151,
+        "ready": 151,
+        "selective": {
+          "abstention_rate": 1.0,
+          "abstentions": 151,
+          "classes": [
+            {
+              "abstention_rate": 1.0,
+              "abstentions": 61,
+              "coverage": 0.0,
+              "errors": 0,
+              "issued": 0,
+              "risk": null,
+              "total": 61
+            },
+            {
+              "abstention_rate": 1.0,
+              "abstentions": 80,
+              "coverage": 0.0,
+              "errors": 0,
+              "issued": 0,
+              "risk": null,
+              "total": 80
+            },
+            {
+              "abstention_rate": 1.0,
+              "abstentions": 10,
+              "coverage": 0.0,
+              "errors": 0,
+              "issued": 0,
+              "risk": null,
+              "total": 10
+            }
+          ],
+          "coverage": 0.0,
+          "errors": 0,
+          "issued": 0,
+          "risk": null,
+          "total": 151
+        }
+      },
+      "elections": 128,
+      "elections_after_completion": 7,
+      "elections_before_completion": 121,
+      "funnel": {
+        "denominators": {
+          "predicted": 151,
+          "queried": 157,
+          "suspicions": 157
+        },
+        "rejection_reasons": {
+          "ambiguous_silence": 120,
+          "expired_decision": 6,
+          "high_entropy": 31
+        },
+        "stages": {
+          "agreement_passed": 31,
+          "confidence_passed": 120,
+          "crash_threshold_passed": 120,
+          "entropy_passed": 120,
+          "installed": 0,
+          "intervention_superseded": 0,
+          "link_threshold_passed": 0,
+          "minimum_passed": 31,
+          "model_initialized": 157,
+          "model_ready": 151,
+          "planner_approved": 0,
+          "prediction": 151,
+          "query": 157,
+          "requested": 0
+        },
+        "suspicions": 157
+      },
+      "handovers": 4,
+      "online_training": {
+        "final_cumulative_samples": 21311,
+        "inherited_pretrained_samples": 21280,
+        "new_online_labels": 31,
+        "online_gradient_updates": 31,
+        "replay_gradient_updates": 0
+      },
+      "peak_bytes": null,
+      "prefix_checks": 70,
+      "recovery": {
+        "median_ms": 525.8531926707625,
+        "n": 70,
+        "p95_ms": 801.9839042122145,
+        "p99_ms": null
+      },
+      "round_time": {
+        "median_ms": 537.257409574237,
+        "n": 70,
+        "p95_ms": 851.4206875967375,
+        "p99_ms": null
+      },
+      "status": {
+        "complete": 70
+      },
+      "traffic": {
+        "application_bytes": 1747525,
+        "ml_bytes": 0,
+        "protocol_bytes": 15738862,
+        "total_bytes": 17486387
+      },
+      "traffic_detail": {
+        "application_bytes": 1747525,
+        "ml_bytes": 0,
+        "protocol_bytes": 15504988,
+        "repeated_entry_candidate_bytes": 1005226,
+        "total_bytes": 17486387,
+        "witness_bytes": 233874
+      },
+      "trials": 70,
+      "work": {
+        "cancelled_checkpoints": 5,
+        "duplicate_applications": 0,
+        "fits": 350,
+        "held_updates": 0,
+        "rejected_retries": 1859,
+        "repeated_fits": 0,
+        "retries": 2333,
+        "uncommitted_updates": 0
+      }
+    },
+    "matched_local": {
+      "accuracy": 0.998666666666667,
+      "completed": 70,
+      "completed_before_eligibility": 0,
+      "completed_before_intervention": 0,
+      "cpu_s": 8.21875,
+      "decisions": {
+        "abstention_rate": 1.0,
+        "classification": {
+          "classes": [
+            {
+              "f1": 0.03225806451612903,
+              "precision": 1.0,
+              "recall": 0.01639344262295082,
+              "support": 61
+            },
+            {
+              "f1": 0.8,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "support": 80
+            },
+            {
+              "f1": 0.5,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "support": 10
+            }
+          ],
+          "macro_f1": 0.44408602150537635,
+          "matrix": [
+            [
+              1,
+              40,
+              20,
+              0
+            ],
+            [
+              0,
+              80,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              10,
+              0
+            ]
+          ]
+        },
+        "fallback": {
+          "ambiguous_silence": 120,
+          "below_action_threshold": 28,
+          "high_entropy": 3
+        },
+        "intervention_rate": 0.0,
+        "interventions": 0,
+        "observations": 151,
+        "ready": 151,
+        "selective": {
+          "abstention_rate": 1.0,
+          "abstentions": 151,
+          "classes": [
+            {
+              "abstention_rate": 1.0,
+              "abstentions": 61,
+              "coverage": 0.0,
+              "errors": 0,
+              "issued": 0,
+              "risk": null,
+              "total": 61
+            },
+            {
+              "abstention_rate": 1.0,
+              "abstentions": 80,
+              "coverage": 0.0,
+              "errors": 0,
+              "issued": 0,
+              "risk": null,
+              "total": 80
+            },
+            {
+              "abstention_rate": 1.0,
+              "abstentions": 10,
+              "coverage": 0.0,
+              "errors": 0,
+              "issued": 0,
+              "risk": null,
+              "total": 10
+            }
+          ],
+          "coverage": 0.0,
+          "errors": 0,
+          "issued": 0,
+          "risk": null,
+          "total": 151
+        }
+      },
+      "elections": 128,
+      "elections_after_completion": 7,
+      "elections_before_completion": 121,
+      "funnel": {
+        "denominators": {
+          "predicted": 151,
+          "queried": 157,
+          "suspicions": 157
+        },
+        "rejection_reasons": {
+          "ambiguous_silence": 120,
+          "below_action_threshold": 28,
+          "expired_decision": 6,
+          "high_entropy": 3
+        },
+        "stages": {
+          "agreement_passed": 31,
+          "confidence_passed": 120,
+          "crash_threshold_passed": 120,
+          "entropy_passed": 148,
+          "installed": 0,
+          "intervention_superseded": 0,
+          "link_threshold_passed": 0,
+          "minimum_passed": 31,
+          "model_initialized": 157,
+          "model_ready": 151,
+          "planner_approved": 0,
+          "prediction": 151,
+          "query": 157,
+          "requested": 0
+        },
+        "suspicions": 157
+      },
+      "handovers": 4,
+      "online_training": {
+        "final_cumulative_samples": 21311,
+        "inherited_pretrained_samples": 21280,
+        "new_online_labels": 31,
+        "online_gradient_updates": 31,
+        "replay_gradient_updates": 0
+      },
+      "peak_bytes": null,
+      "prefix_checks": 70,
+      "recovery": {
+        "median_ms": 525.8531926707625,
+        "n": 70,
+        "p95_ms": 801.9839042122145,
+        "p99_ms": null
+      },
+      "round_time": {
+        "median_ms": 537.257409574237,
+        "n": 70,
+        "p95_ms": 851.4206875967375,
+        "p99_ms": null
+      },
+      "status": {
+        "complete": 70
+      },
+      "traffic": {
+        "application_bytes": 1747525,
+        "ml_bytes": 0,
+        "protocol_bytes": 15738862,
+        "total_bytes": 17486387
+      },
+      "traffic_detail": {
+        "application_bytes": 1747525,
+        "ml_bytes": 0,
+        "protocol_bytes": 15504988,
+        "repeated_entry_candidate_bytes": 1005226,
+        "total_bytes": 17486387,
+        "witness_bytes": 233874
+      },
+      "trials": 70,
+      "work": {
+        "cancelled_checkpoints": 5,
+        "duplicate_applications": 0,
+        "fits": 350,
+        "held_updates": 0,
+        "rejected_retries": 1859,
+        "repeated_fits": 0,
+        "retries": 2333,
+        "uncommitted_updates": 0
+      }
+    },
+    "standard": {
+      "accuracy": 0.998666666666667,
+      "completed": 70,
+      "completed_before_eligibility": 0,
+      "completed_before_intervention": 0,
+      "cpu_s": 8.484375,
+      "decisions": {
+        "abstention_rate": null,
+        "classification": null,
+        "fallback": {},
+        "intervention_rate": null,
+        "interventions": 0,
+        "observations": 0,
+        "ready": 0,
+        "selective": null
+      },
+      "elections": 128,
+      "elections_after_completion": 7,
+      "elections_before_completion": 121,
+      "funnel": {
+        "denominators": {
+          "predicted": 0,
+          "queried": 0,
+          "suspicions": 157
+        },
+        "rejection_reasons": {
+          "no_advisory_policy": 157
+        },
+        "stages": {
+          "agreement_passed": 0,
+          "confidence_passed": 0,
+          "crash_threshold_passed": 0,
+          "entropy_passed": 0,
+          "installed": 0,
+          "intervention_superseded": 0,
+          "link_threshold_passed": 0,
+          "minimum_passed": 0,
+          "model_initialized": 0,
+          "model_ready": 0,
+          "planner_approved": 0,
+          "prediction": 0,
+          "query": 0,
+          "requested": 0
+        },
+        "suspicions": 157
+      },
+      "handovers": 4,
+      "online_training": {
+        "final_cumulative_samples": 0,
+        "inherited_pretrained_samples": 0,
+        "new_online_labels": 0,
+        "online_gradient_updates": 0,
+        "replay_gradient_updates": 0
+      },
+      "peak_bytes": null,
+      "prefix_checks": 70,
+      "recovery": {
+        "median_ms": 525.8531926707625,
+        "n": 70,
+        "p95_ms": 801.9839042122145,
+        "p99_ms": null
+      },
+      "round_time": {
+        "median_ms": 537.257409574237,
+        "n": 70,
+        "p95_ms": 851.4206875967375,
+        "p99_ms": null
+      },
+      "status": {
+        "complete": 70
+      },
+      "traffic": {
+        "application_bytes": 1702304,
+        "ml_bytes": 0,
+        "protocol_bytes": 15280072,
+        "total_bytes": 16982376
+      },
+      "traffic_detail": {
+        "application_bytes": 1702304,
+        "ml_bytes": 0,
+        "protocol_bytes": 15280072,
+        "repeated_entry_candidate_bytes": 1005226,
+        "total_bytes": 16982376,
+        "witness_bytes": 0
+      },
+      "trials": 70,
+      "work": {
+        "cancelled_checkpoints": 5,
+        "duplicate_applications": 0,
+        "fits": 350,
+        "held_updates": 0,
+        "rejected_retries": 1859,
+        "repeated_fits": 0,
+        "retries": 2333,
+        "uncommitted_updates": 0
+      }
+    },
+    "witness_1": {
+      "accuracy": 0.998666666666667,
+      "completed": 70,
+      "completed_before_eligibility": 0,
+      "completed_before_intervention": 0,
+      "cpu_s": 8.4375,
+      "decisions": {
+        "abstention_rate": 0.7894736842105263,
+        "classification": null,
+        "fallback": {
+          "ambiguous_silence": 120
+        },
+        "intervention_rate": 0.21052631578947367,
+        "interventions": 32,
+        "observations": 152,
+        "ready": 0,
+        "selective": null
+      },
+      "elections": 81,
+      "elections_after_completion": 10,
+      "elections_before_completion": 71,
+      "funnel": {
+        "denominators": {
+          "predicted": 0,
+          "queried": 160,
+          "suspicions": 160
+        },
+        "rejection_reasons": {
+          "expired_decision": 8,
+          "insufficient_evidence": 120
+        },
+        "stages": {
+          "agreement_passed": 32,
+          "confidence_passed": 0,
+          "crash_threshold_passed": 0,
+          "entropy_passed": 0,
+          "installed": 32,
+          "intervention_superseded": 32,
+          "link_threshold_passed": 0,
+          "minimum_passed": 32,
+          "model_initialized": 0,
+          "model_ready": 0,
+          "planner_approved": 0,
+          "prediction": 0,
+          "query": 160,
+          "requested": 32
+        },
+        "suspicions": 160
+      },
+      "handovers": 1,
+      "online_training": {
+        "final_cumulative_samples": 0,
+        "inherited_pretrained_samples": 0,
+        "new_online_labels": 0,
+        "online_gradient_updates": 0,
+        "replay_gradient_updates": 0
+      },
+      "peak_bytes": null,
+      "prefix_checks": 70,
+      "recovery": {
+        "median_ms": 427.93230491991176,
+        "n": 70,
+        "p95_ms": 803.6064727897128,
+        "p99_ms": null
+      },
+      "round_time": {
+        "median_ms": 444.87225098637714,
+        "n": 70,
+        "p95_ms": 796.2076701075327,
+        "p99_ms": null
+      },
+      "status": {
+        "complete": 70
+      },
+      "traffic": {
+        "application_bytes": 1893465,
+        "ml_bytes": 0,
+        "protocol_bytes": 15640512,
+        "total_bytes": 17533977
+      },
+      "traffic_detail": {
+        "application_bytes": 1893465,
+        "ml_bytes": 0,
+        "protocol_bytes": 15401936,
+        "repeated_entry_candidate_bytes": 1034749,
+        "total_bytes": 17533977,
+        "witness_bytes": 238576
+      },
+      "trials": 70,
+      "work": {
+        "cancelled_checkpoints": 0,
+        "duplicate_applications": 0,
+        "fits": 350,
+        "held_updates": 0,
+        "rejected_retries": 2016,
+        "repeated_fits": 0,
+        "retries": 2494,
+        "uncommitted_updates": 0
+      }
+    },
+    "witness_2": {
+      "accuracy": 0.998666666666667,
+      "completed": 70,
+      "completed_before_eligibility": 0,
+      "completed_before_intervention": 0,
+      "cpu_s": 8.4375,
+      "decisions": {
+        "abstention_rate": 0.7894736842105263,
+        "classification": null,
+        "fallback": {
+          "ambiguous_silence": 120
+        },
+        "intervention_rate": 0.21052631578947367,
+        "interventions": 32,
+        "observations": 152,
+        "ready": 0,
+        "selective": null
+      },
+      "elections": 81,
+      "elections_after_completion": 10,
+      "elections_before_completion": 71,
+      "funnel": {
+        "denominators": {
+          "predicted": 0,
+          "queried": 160,
+          "suspicions": 160
+        },
+        "rejection_reasons": {
+          "expired_decision": 8,
+          "insufficient_evidence": 120
+        },
+        "stages": {
+          "agreement_passed": 32,
+          "confidence_passed": 0,
+          "crash_threshold_passed": 0,
+          "entropy_passed": 0,
+          "installed": 32,
+          "intervention_superseded": 32,
+          "link_threshold_passed": 0,
+          "minimum_passed": 32,
+          "model_initialized": 0,
+          "model_ready": 0,
+          "planner_approved": 0,
+          "prediction": 0,
+          "query": 160,
+          "requested": 32
+        },
+        "suspicions": 160
+      },
+      "handovers": 1,
+      "online_training": {
+        "final_cumulative_samples": 0,
+        "inherited_pretrained_samples": 0,
+        "new_online_labels": 0,
+        "online_gradient_updates": 0,
+        "replay_gradient_updates": 0
+      },
+      "peak_bytes": null,
+      "prefix_checks": 70,
+      "recovery": {
+        "median_ms": 427.93230491991176,
+        "n": 70,
+        "p95_ms": 803.6064727897128,
+        "p99_ms": null
+      },
+      "round_time": {
+        "median_ms": 444.87225098637714,
+        "n": 70,
+        "p95_ms": 796.2076701075327,
+        "p99_ms": null
+      },
+      "status": {
+        "complete": 70
+      },
+      "traffic": {
+        "application_bytes": 1893465,
+        "ml_bytes": 0,
+        "protocol_bytes": 15640512,
+        "total_bytes": 17533977
+      },
+      "traffic_detail": {
+        "application_bytes": 1893465,
+        "ml_bytes": 0,
+        "protocol_bytes": 15401936,
+        "repeated_entry_candidate_bytes": 1034749,
+        "total_bytes": 17533977,
+        "witness_bytes": 238576
+      },
+      "trials": 70,
+      "work": {
+        "cancelled_checkpoints": 0,
+        "duplicate_applications": 0,
+        "fits": 350,
+        "held_updates": 0,
+        "rejected_retries": 2016,
+        "repeated_fits": 0,
+        "retries": 2494,
+        "uncommitted_updates": 0
+      }
+    },
+    "witness_2_agreement": {
+      "accuracy": 0.998666666666667,
+      "completed": 70,
+      "completed_before_eligibility": 0,
+      "completed_before_intervention": 0,
+      "cpu_s": 8.265625,
+      "decisions": {
+        "abstention_rate": 0.7894736842105263,
+        "classification": null,
+        "fallback": {
+          "ambiguous_silence": 120
+        },
+        "intervention_rate": 0.21052631578947367,
+        "interventions": 32,
+        "observations": 152,
+        "ready": 0,
+        "selective": null
+      },
+      "elections": 81,
+      "elections_after_completion": 10,
+      "elections_before_completion": 71,
+      "funnel": {
+        "denominators": {
+          "predicted": 0,
+          "queried": 160,
+          "suspicions": 160
+        },
+        "rejection_reasons": {
+          "expired_decision": 8,
+          "insufficient_evidence": 120
+        },
+        "stages": {
+          "agreement_passed": 32,
+          "confidence_passed": 0,
+          "crash_threshold_passed": 0,
+          "entropy_passed": 0,
+          "installed": 32,
+          "intervention_superseded": 32,
+          "link_threshold_passed": 0,
+          "minimum_passed": 32,
+          "model_initialized": 0,
+          "model_ready": 0,
+          "planner_approved": 0,
+          "prediction": 0,
+          "query": 160,
+          "requested": 32
+        },
+        "suspicions": 160
+      },
+      "handovers": 1,
+      "online_training": {
+        "final_cumulative_samples": 0,
+        "inherited_pretrained_samples": 0,
+        "new_online_labels": 0,
+        "online_gradient_updates": 0,
+        "replay_gradient_updates": 0
+      },
+      "peak_bytes": null,
+      "prefix_checks": 70,
+      "recovery": {
+        "median_ms": 427.93230491991176,
+        "n": 70,
+        "p95_ms": 803.6064727897128,
+        "p99_ms": null
+      },
+      "round_time": {
+        "median_ms": 444.87225098637714,
+        "n": 70,
+        "p95_ms": 796.2076701075327,
+        "p99_ms": null
+      },
+      "status": {
+        "complete": 70
+      },
+      "traffic": {
+        "application_bytes": 1893465,
+        "ml_bytes": 0,
+        "protocol_bytes": 15640512,
+        "total_bytes": 17533977
+      },
+      "traffic_detail": {
+        "application_bytes": 1893465,
+        "ml_bytes": 0,
+        "protocol_bytes": 15401936,
+        "repeated_entry_candidate_bytes": 1034749,
+        "total_bytes": 17533977,
+        "witness_bytes": 238576
+      },
+      "trials": 70,
+      "work": {
+        "cancelled_checkpoints": 0,
+        "duplicate_applications": 0,
+        "fits": 350,
+        "held_updates": 0,
+        "rejected_retries": 2016,
+        "repeated_fits": 0,
+        "retries": 2494,
+        "uncommitted_updates": 0
+      }
+    }
+  }
+}

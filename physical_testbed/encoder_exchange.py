@@ -16,6 +16,9 @@ class EncoderExchange:
         self.last_sent = None
         self.retry_at = 0
         self.checked_commit = -1
+        self.aggregation_attempts = 0
+        self.committed_versions = 0
+        self.installed_versions = 0
         self.shared_checksum = self.aggregator.checksum(loop.fast_engine.classifier.get_encoder_weights())
 
     def reconcile(self):
@@ -32,6 +35,7 @@ class EncoderExchange:
                 continue
             if value["base"] != loop.version and index > node.log.base:
                 raise ValueError("encoder version chain mismatch")
+            self.committed_versions += 1
             self.install(index, value, weights)
         self.checked_commit = node.commit_index
 
@@ -50,6 +54,7 @@ class EncoderExchange:
         self.shared_checksum = self.aggregator.checksum(model.get_encoder_weights())
         loop.last_update = loop.clock.now_ms
         save(loop)
+        self.installed_versions += 1
         loop.event("encoder_installed", index=index, committed=node.commit_index,
                    checksum=self.shared_checksum, head_before=before,
                    head_after=digest(head(model)))
@@ -123,6 +128,7 @@ class EncoderExchange:
                     if k == node.node_id or self.reports[k][0]["boot"] == node.peer_boot_ids.get(k)]
         if len(eligible) < node.majority:
             return
+        self.aggregation_attempts += 1
         weights = self.aggregator.aggregate([item[1] for item in eligible])
         if not all(np.isfinite(a).all() for a in weights.values()):
             raise ValueError("nonfinite aggregate")

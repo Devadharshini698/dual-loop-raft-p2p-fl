@@ -144,9 +144,14 @@ def test_report_and_checkpoint_obey_committed_version(tmp_path):
     assert loop.version == entry["version_id"]
     assert loop.last_update == 400 and loop.last_update != previous_update
     assert loop.status()["model_fresh"] and loop.status()["model_age_ms"] == 0
+    assert loop.status()["new_online_labels"] == 1
+    assert loop.status()["online_gradient_updates"] == 1
+    assert loop.status()["installed_encoder_versions"] == 1
     _, restored, _, _ = local_peer(tmp_path)
     assert restored.version == loop.version
     assert restored.fast_engine.trained_labels == 1
+    assert restored.status()["restored_cumulative_samples"] == 1
+    assert restored.status()["new_online_labels"] == 0
     assert np.array_equal(restored.fast_engine.classifier.Wh, loop.fast_engine.classifier.Wh)
     assert not restored.fast_engine.is_ready
     assert restored.last_update is None

@@ -1,0 +1,33 @@
+{
+  "cluster_size": 5,
+  "commit": "c51acc52586400c67baeb38b0537b00578ad5373",
+  "data_source": "seeded simulator protocol events and held-out fault ledger",
+  "dirty_worktree": true,
+  "experiment_type": "development_matched_simulation",
+  "fault_onset_ms": 900,
+  "generated_at": "2026-12-27T05:20:51.924012+00:00",
+  "measurement_method": "virtual event timestamps and serialized transmitted messages",
+  "methods": [
+    "standard",
+    "witness_1",
+    "witness_2",
+    "witness_2_agreement",
+    "matched_local",
+    "matched_dual"
+  ],
+  "numpy": "2.5.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "scenarios": [
+    "healthy",
+    "delay",
+    "asymmetric",
+    "partial",
+    "crash",
+    "isolation",
+    "overlap"
+  ],
+  "seeds": [
+    51000
+  ]
+}

@@ -59,6 +59,8 @@ class Work:
         if peer in self.sent:
             self.retried += 1
         self.sent[peer] = self.clock.now_ms
+        self.events.append(dict(kind="submit_attempt", at=self.clock.now_ms,
+                                peer=peer, leader=leader))
         command = self.updates[peer]
         if leader == peer:
             self.receive(node, command, node.current_term)
@@ -71,19 +73,28 @@ class Work:
             return
         session = self.sessions[node.node_id]
         status = session.submit(command)
+        self.events.append(dict(kind="receipt", at=self.clock.now_ms, peer=node.node_id,
+                                client=command["client"], status=status))
         self.rejected += int(status in ("closed", "duplicate"))
         self.observe(node)
 
     def observe(self, node):
         session = self.sessions[node.node_id]
         before = session.book.round_id
+        accepted = session.book.applied_count
         session.sync()
+        if session.book.applied_count > accepted:
+            self.events.append(dict(kind="contribution_commit", at=self.clock.now_ms,
+                                    peer=node.node_id, count=session.book.applied_count-accepted))
         if before < session.book.round_id:
+            self.events.append(dict(kind="aggregation_start", at=self.clock.now_ms, peer=node.node_id))
             key = node.node_id, session.book.round_id
             self.duplicates += int(key in self.applied)
             self.applied.add(key)
             self.events.append(dict(kind="fedavg", at=self.clock.now_ms, peer=node.node_id,
                                     round=session.book.round_id-1, digest=session.book.version))
+            self.events.append(dict(kind="aggregation_complete", at=self.clock.now_ms,
+                                    peer=node.node_id, digest=session.book.version))
         if (node.role != Role.LEADER or session.book.round_id != 2 or self.finished is not None
                 or node.node_id in self.checkpoints):
             return
@@ -119,6 +130,10 @@ class Work:
         book = self.finished
         committed = max(s.book.applied_count for s in self.sessions.values())
         return dict(stage_at_fault=self.stage, completion_at_ms=self.completion,
+                    first_fit_ms=min((e["at"] for e in self.events if e["kind"] == "fit"), default=None),
+                    first_submit_ms=min((e["at"] for e in self.events if e["kind"] == "submit_attempt"), default=None),
+                    first_receipt_ms=min((e["at"] for e in self.events if e["kind"] == "receipt"), default=None),
+                    first_commit_ms=min((e["at"] for e in self.events if e["kind"] == "contribution_commit"), default=None),
                     round_ms=self.completion-min(self.releases.values()) if book else None,
                     digest=book.version if book else None, reference_digest=reference.receipts.version,
                     exact_model=book.version == reference.receipts.version if book else None,

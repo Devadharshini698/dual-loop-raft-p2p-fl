@@ -1,0 +1,35 @@
+[
+  {
+    "artifact_directory": "smoke-51000",
+    "stage": "matched_local delay trial JSON serialization after 10 rows were written",
+    "status": "failed",
+    "error": "TypeError: Object of type bool is not JSON serializable",
+    "cause": "NumPy scalar boolean in newly added funnel export",
+    "correction": "Convert threshold/entropy tests to built-in bool before serialization",
+    "subsequent_result": "The 10 partial rows remain in the failed directory; smoke-51000-corrected completed 42/42 trials"
+  },
+  {
+    "artifact_directory": "development-51000-51009",
+    "stage": "post-run attribution audit",
+    "status": "superseded, preserved",
+    "error": "Full leader isolation was counted as an unnecessary handover",
+    "correction": "Score original-leader quorum availability at handover time",
+    "subsequent_result": "development-51000-51009-funnel-final is the corrected development ledger"
+  },
+  {
+    "artifact_directory": "development-51000-51009-corrected-attribution",
+    "stage": "decision-funnel audit",
+    "status": "superseded, preserved",
+    "error": "Class confidence was counted using the maximum class probability rather than the action-class threshold",
+    "correction": "Record link and crash thresholds separately, and distinguish installed timers from requests",
+    "subsequent_result": "development-51000-51009-funnel-final is the corrected development ledger"
+  },
+  {
+    "artifact_directory": "development-51000-51009-final",
+    "stage": "intermediate completed matrix",
+    "status": "superseded, preserved",
+    "error": "Missing final action-class funnel fields and completed-before-intervention classification",
+    "correction": "Add action-specific funnel and nonnegative completion intervals",
+    "subsequent_result": "development-51000-51009-funnel-final is the corrected development ledger"
+  }
+]

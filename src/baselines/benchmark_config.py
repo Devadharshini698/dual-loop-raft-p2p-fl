@@ -24,6 +24,7 @@ class Method:
     freshness: bool = True
     agreement: bool = True
     bounded_advice: bool = True
+    min_witnesses: int = 2
 
 
 METHODS = (
@@ -31,8 +32,13 @@ METHODS = (
     Method("adaptive_rtt", "rtt"),
     Method("phi", "phi"),
     Method("lifeguard", "health"),
-    Method("witness", "witness"),
+    Method("witness", "witness", agreement=False, min_witnesses=1),
     Method("evidence_guard", "guard"),
+    Method("witness_1", "witness", agreement=False, min_witnesses=1),
+    Method("witness_2", "witness", agreement=False),
+    Method("witness_2_agreement", "witness"),
+    Method("matched_local", "ml", "local"),
+    Method("matched_dual", "ml", "dual_robust"),
     Method("buffer_only", "standard", buffer=True),
     Method("workload_only", "guard", workload=True),
     Method("workload_buffer", "guard", buffer=True, workload=True),
@@ -56,6 +62,13 @@ PEERS = tuple(str(i) for i in range(5))
 TRAIN_SEEDS = tuple(range(8100, 8125))
 VALIDATION_SEEDS = tuple(range(8300, 8305))
 PILOT_SEEDS = tuple(range(9200, 9205))
+
+
+def witness_eligibility(method, fresh, replies, peer_count):
+    minimum = min(method.min_witnesses, peer_count - 1)
+    enough = len(fresh) >= minimum
+    agreed = bool(replies) and len(fresh) == len(replies)
+    return enough, agreed, enough and (agreed or not method.agreement)
 
 
 def profile(seed, source, target):

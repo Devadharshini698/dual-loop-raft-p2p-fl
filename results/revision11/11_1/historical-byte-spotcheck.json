@@ -1,0 +1,11 @@
+{
+  "source": "results/experiments/baseline_benchmark/9d5f2943628044e99720cc5f77f14fd6/trials.jsonl",
+  "method": "Rerun Trial(seed, case, method) and compare traffic.total_bytes with the frozen row",
+  "scope": "Four sampled historical rows; not a full 600-row replay",
+  "observations": [
+    {"seed": 18000, "case": "healthy", "method": "standard", "archived_bytes": 216278, "replayed_bytes": 216278},
+    {"seed": 18000, "case": "delay", "method": "witness", "archived_bytes": 250728, "replayed_bytes": 250728},
+    {"seed": 18001, "case": "asymmetric", "method": "witness", "archived_bytes": 241113, "replayed_bytes": 241113},
+    {"seed": 18002, "case": "crash", "method": "standard", "archived_bytes": 245067, "replayed_bytes": 245067}
+  ]
+}

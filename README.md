@@ -22,6 +22,16 @@ python -m pip install -r requirements.txt
 
 ## Current research status
 
+**Revision 11.1 development audit:** the original witness-versus-ML comparison
+used different witness eligibility rules, and its `online_updates` field was a
+cumulative counter containing pretrained samples. The new [matched-baseline
+report](docs/REVISION_11_1_MATCHED_BASELINES.md) and [integrity audit](docs/REVISION_11_1_RESEARCH_INTEGRITY_AUDIT.md)
+retain the historical evidence while testing six explicitly matched treatments.
+The 420 new simulator trials show no installed ML advice in this diagnostic
+cohort; they do not establish ML recovery superiority. The full regression
+suite remains blocked in this sandbox by a pytest temporary-directory ACL
+error; see the [reproduction report](docs/REVISION_11_1_REPRODUCTION.md).
+
 The [evidence-aligned manuscript draft](manuscript/main.pdf) and its
 [editable source](manuscript/main.md) summarize the final research findings.
 The [claim ledger](docs/FINAL_MANUSCRIPT_CLAIM_LEDGER.md),

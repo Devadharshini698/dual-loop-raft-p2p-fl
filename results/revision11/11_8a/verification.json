@@ -1,0 +1,14 @@
+{
+  "source": "Owner PowerShell transcript",
+  "summary": "373 passed in 69.92s (0:01:09)",
+  "exit": 0,
+  "warnings_reported": 0,
+  "command": "python -m pytest -q -p no:cacheprovider --basetemp=\"$testDir\" --tb=short",
+  "managed": "exit 1, WinError 5 during pytest cleanup, no summary",
+  "focused": "26 passed in 13.36s",
+  "failed_native": [
+    "f9e44b38 extraction denied",
+    "0fdf68f8 SuperNode readiness timeout",
+    "704ba8ed extraction denied"
+  ]
+}

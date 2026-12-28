@@ -1,0 +1,3 @@
+# Revision 11.8A acknowledgement semantics
+
+A pending token confirms volatile collection only. A failed connection or lost reply can trigger one relay. The ServerApp stages selected records, computes FedAvg, obtains Raft authorization, and persists the completed checkpoint and journal. During subsequent evaluation the client queries its journal identity and digest supplied through the evaluation configuration. Unknown or rejected results cannot establish durability. This reconciliation depends on evaluation participation and an available ServerApp. Independent client retention of the submitted digest remains outstanding.

@@ -41,6 +41,7 @@ def distinct_voter_signature(results, minimum):
 
 class RaftGatedFedAvg(FedAvg):
     def __init__(self, *args, min_agreeing_peers=3, checkpoint=None, manifest_commit=None, **kwargs):
+        self.collector = None
         self.checkpoint = checkpoint
         self.manifest_commit = manifest_commit
         self.receipt_context = None
@@ -63,7 +64,11 @@ class RaftGatedFedAvg(FedAvg):
             self.receipt_context = dict(receipt_session=self.checkpoint.experiment,
                                         receipt_round=self.round_offset+server_round,
                                         receipt_base=digest_arrays(parameters_to_ndarrays(parameters)))
+            if self.collector:
+                self.collector.begin(self.receipt_context)
             for _,instruction in instructions:
+                if self.collector:
+                    instruction.config = {**instruction.config, **self.collector.config}
                 instruction.config = {**instruction.config,**self.receipt_context}
         return instructions
 
@@ -92,6 +97,8 @@ class RaftGatedFedAvg(FedAvg):
                 staged = self.manifest_commit.load(context)
                 if staged is not None:
                     return self._complete_manifest(context, staged, duplicates)
+            if self.collector:
+                results = self.collector.collect(results)
             results,receipts,duplicates = deduplicate(results,context,self.checkpoint._validate)
             if results is None:
                 return None, {"raft_gate": "invalid_contribution", "accepted_updates": 0}
@@ -133,6 +140,9 @@ class RaftGatedFedAvg(FedAvg):
         accepted_term,leader=records[0]['signature'][:2]
         self.checkpoint.save(context['receipt_round'],accepted_term,leader,arrays,
                              base=context['receipt_base'],receipts=records)
+        if self.collector:
+            from .native_delivery import verify_completed
+            verify_completed(self.checkpoint, context, records)
         self.completed_round=context['receipt_round']
         self.accepted_term,self.accepted_leader=accepted_term,leader
         return ndarrays_to_parameters(arrays),dict(
@@ -180,7 +190,14 @@ def server_fn(context: Context) -> ServerAppComponents:
     rounds = int(run["num-rounds"])
     def evaluation_config(round_id):
         final = round_id == rounds and run.get("final-test", True)
-        return {"split": "test" if final else "validation"}
+        config = {"split": "test" if final else "validation"}
+        if strategy.collector and strategy.completed_round == strategy.round_offset + round_id:
+            import json
+            rows = checkpoint.load_receipts(strategy.completed_round)
+            config.update(authority=strategy.collector.config['authority'],
+                          receipt_round=strategy.completed_round, session=checkpoint.experiment,
+                          receipts=json.dumps({r['client']:[r['contribution_id'], r['digest']] for r in rows}))
+        return config
 
     strategy = RaftGatedFedAvg(
         checkpoint=checkpoint, manifest_commit=committer,
@@ -193,6 +210,17 @@ def server_fn(context: Context) -> ServerAppComponents:
         on_fit_config_fn=lambda _: {"learning_rate": float(run["learning-rate"]),
                                     "local_epochs": int(run["local-epochs"])},
     )
+    mode = run.get("delivery-mode", "N0")
+    if mode not in ("N0", "N1", "N2"):
+        raise ValueError("unknown native delivery mode")
+    if mode != "N0":
+        from .native_delivery import Collector
+        if committer is None:
+            raise ValueError("native delivery requires manifest authorization")
+        strategy.collector = Collector(int(run["delivery-port"]),
+                                       int(run["relay-port"]) if mode == "N2" else 0,
+                                       run["blocked-client"], int(run["refusal-port"]), checkpoint)
+        strategy.collector.fault = run.get("delivery-fault", "")
     return ServerAppComponents(strategy=strategy,
                                config=ServerConfig(num_rounds=rounds))
 

@@ -77,9 +77,20 @@ class PhysicalFlowerClient(NumPyClient):
         if "receipt_round" in config:
             metrics.update(receipt_round=config["receipt_round"], receipt_session=config["receipt_session"],
                            receipt_base=digest_arrays(parameters), contributor_id=self.node_id)
+        if "authority" in config:
+            from .native_delivery import deliver
+            return deliver(self.get_parameters(), len(self.y_train), metrics, config)
         return self.get_parameters(), len(self.y_train), metrics
 
     def evaluate(self, parameters, config):
+        if 'receipts' in config:
+            from .contribution_transport import exchange
+            identity, digest = json.loads(config['receipts'])[self.node_id]
+            reply = exchange(config['authority'], dict(route='receipt', client=self.node_id,
+                             session=config['session'], round=config['receipt_round'], id=identity, digest=digest))
+            if reply != dict(state='committed', id=identity, digest=digest):
+                raise ValueError('unconfirmed receipt')
+            print('CLIENT_COMMITTED', self.node_id, identity, digest, flush=True)
         split = config.get("split", "validation")
         if split not in self.holdouts:
             raise ValueError("evaluation requires a holdout")

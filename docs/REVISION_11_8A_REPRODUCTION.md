@@ -1,0 +1,6 @@
+# Revision 11.8A reproduction
+
+Use the project Python 3.12 virtual environment with Flower 1.40.0 and grpcio 1.84.0. In ordinary PowerShell at the publication repository root set TEMP, TMP and TMPDIR to the existing flower_native_temp directory two levels above. Run python run_revision11_8a.py CASE sequentially for N1, N2, N1-blocked, N2-blocked, N2-lost, N2-race and N2-unavailable. Use python verify_revision11_8a_checkpoint.py work/loopback-c24e6388 to inspect the retained external database. The external audit script requires the original seven directories and refuses an existing output file. Preserve the original evidence. New run directories contain the controller command, application hashes and relay output. Raw process logs and databases remain in work. Temporary extraction access depends on the execution environment.
+
+
+From the checkout, run python verify_revision11_8a_trials.py with the original work directories and run folders retained. The verifier refuses to overwrite verified_identity.json. Use a disposable copy for a new audit. Raw machine paths remain local. The portable trial summaries retain commands with relative paths, process IDs, source hashes and event records. The earlier failed managed attempts and prototype directories remain on the originating machine.

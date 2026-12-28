@@ -1,0 +1,2512 @@
+[
+  {
+    "mode": "N0",
+    "external_run": "work/loopback-51c31441",
+    "checkpoint": {
+      "rounds": [
+        {
+          "round": 1,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.046161308746486385,
+          "exclusion_l2": 0.07916158846016673
+        },
+        {
+          "round": 2,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.031071575657866557,
+          "exclusion_l2": 0.05285000440780429
+        }
+      ],
+      "checkpoint_sha256": "3fbf15a0575b58e44d2cff4eb712eccc0e53121bddac37641e7c4ebc50008152",
+      "absolute_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "committed": {
+      "node1": [
+        [
+          21,
+          44,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          22,
+          44,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node2": [
+        [
+          21,
+          44,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          22,
+          44,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node3": [
+        [
+          21,
+          44,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          22,
+          44,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node4": [
+        [
+          21,
+          44,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          22,
+          44,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node5": [
+        [
+          21,
+          44,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          22,
+          44,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ]
+    },
+    "insufficient": false,
+    "out_of_order": false,
+    "file_hashes": {
+      "work/loopback-51c31441/healthy.log": "4596d8a80bc0d17b3e565296743ee74b4b51b03cfa73af9fe031618f863d3c55",
+      "work/loopback-51c31441/healthy.db": "a9b5b6e9a93b8592730c86013a63723a93dc33fc9105cf9aa1989df89fcfdbb3",
+      "work/loopback-51c31441/state/node1.json": "0b8e640e595b4b975674459e137b638f80c8d95fa297015ada634492aec26407",
+      "work/loopback-51c31441/state/node2.json": "81c37d3543b641b9600c587f243fd40593c9c8839ea0a11c76173c7a1e2e39c9",
+      "work/loopback-51c31441/state/node3.json": "a61273cf4a721f2f484c6e3379d1b28fd6affa75d26784217175d6195d527a31",
+      "work/loopback-51c31441/state/node4.json": "86bb11a75fc493e3f22a50c15f168d68732ef8f063d08a5c9e886137ac0256bc",
+      "work/loopback-51c31441/state/node5.json": "0b8e640e595b4b975674459e137b638f80c8d95fa297015ada634492aec26407"
+    }
+  },
+  {
+    "mode": "N1",
+    "external_run": "work/loopback-a53e42d4",
+    "checkpoint": {
+      "rounds": [
+        {
+          "round": 1,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.046161308746486385,
+          "exclusion_l2": 0.07916158846016673
+        },
+        {
+          "round": 2,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.031071575657866557,
+          "exclusion_l2": 0.05285000440780429
+        }
+      ],
+      "checkpoint_sha256": "3fbf15a0575b58e44d2cff4eb712eccc0e53121bddac37641e7c4ebc50008152",
+      "absolute_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "committed": {
+      "node1": [
+        [
+          23,
+          52,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          24,
+          52,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node2": [
+        [
+          23,
+          52,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          24,
+          52,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node3": [
+        [
+          23,
+          52,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          24,
+          52,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node4": [
+        [
+          23,
+          52,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          24,
+          52,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node5": [
+        [
+          23,
+          52,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          24,
+          52,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ]
+    },
+    "insufficient": false,
+    "out_of_order": false,
+    "file_hashes": {
+      "work/loopback-a53e42d4/healthy.log": "c38b1d81923493691e6eb2a0c9cf34614549c8c7f9341ac8460aed54fb13c106",
+      "work/loopback-a53e42d4/healthy.db": "5bb2604eb24e09340596adbbe4f6683d2c15af71c2ef7c4c8c01fa6949b596ed",
+      "work/loopback-a53e42d4/state/node1.json": "b1d6aa091768f4048b586cae577d05b31854331e7919a31b9dcdf6660b0e0457",
+      "work/loopback-a53e42d4/state/node2.json": "ee28eb3b049099acdcf44a745a6038a64ee94d30eeb11c892908ad3fbcf254eb",
+      "work/loopback-a53e42d4/state/node3.json": "ee28eb3b049099acdcf44a745a6038a64ee94d30eeb11c892908ad3fbcf254eb",
+      "work/loopback-a53e42d4/state/node4.json": "c3288a663e1d93e0e8cb120b852c29af24a09489598d35f075f69c32699ff83a",
+      "work/loopback-a53e42d4/state/node5.json": "ee28eb3b049099acdcf44a745a6038a64ee94d30eeb11c892908ad3fbcf254eb"
+    }
+  },
+  {
+    "mode": "N2",
+    "external_run": "work/loopback-762d8d27",
+    "checkpoint": {
+      "rounds": [
+        {
+          "round": 1,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.046161308746486385,
+          "exclusion_l2": 0.07916158846016673
+        },
+        {
+          "round": 2,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.031071575657866557,
+          "exclusion_l2": 0.05285000440780429
+        }
+      ],
+      "checkpoint_sha256": "3fbf15a0575b58e44d2cff4eb712eccc0e53121bddac37641e7c4ebc50008152",
+      "absolute_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "committed": {
+      "node1": [
+        [
+          22,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          23,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node2": [
+        [
+          22,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          23,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node3": [
+        [
+          22,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          23,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node4": [
+        [
+          22,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          23,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node5": [
+        [
+          22,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          23,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ]
+    },
+    "insufficient": false,
+    "out_of_order": false,
+    "file_hashes": {
+      "work/loopback-762d8d27/healthy.log": "426178599f5eba4cb2e60ca11a792cbd8d1c6c42c83d1de6eb6100a456ee4dc5",
+      "work/loopback-762d8d27/healthy.db": "2359f4842f653f7cdf9a73ff4b7297956b2b02deac68204563917d5cbba5c454",
+      "work/loopback-762d8d27/state/node1.json": "ac3b028a5ac3c70a61a7f4be3950d717abc94f5b063cbf93771e2663248f6ccf",
+      "work/loopback-762d8d27/state/node2.json": "9475305b259eca8b1e2d3a9960340c2ac5179e00367dd7e0d2697fcf1e784ad7",
+      "work/loopback-762d8d27/state/node3.json": "ac3b028a5ac3c70a61a7f4be3950d717abc94f5b063cbf93771e2663248f6ccf",
+      "work/loopback-762d8d27/state/node4.json": "4e46031ffd7680d652213b1fb17bdcb1a1926fe50aaa1f64ba2f7c056ba109d6",
+      "work/loopback-762d8d27/state/node5.json": "8bccf2aa45160ea77ab2400f424d5e3be3316e0cbc79813a8d6f03d53864be65"
+    }
+  },
+  {
+    "mode": "N1-blocked-1",
+    "external_run": "work/loopback-17ce0489",
+    "checkpoint": {
+      "completed": 0
+    },
+    "committed": {
+      "node1": [],
+      "node2": [],
+      "node3": [],
+      "node4": [],
+      "node5": []
+    },
+    "insufficient": true,
+    "out_of_order": true,
+    "file_hashes": {
+      "work/loopback-17ce0489/healthy.log": "c0bea1bc5bb225b56f269ab6f835fdba3ebd80784bc380a787b585e06aad5e59",
+      "work/loopback-17ce0489/healthy.db": "e92bb5ed32f211e68383bd79133f459bb2e3744a1bb81e96b148245203dd61a5",
+      "work/loopback-17ce0489/state/node1.json": "9b72c0a2b03d6ca25ec647e96943c245876555259b7744409ee07f9d4618cec4",
+      "work/loopback-17ce0489/state/node2.json": "3787c851036d41ff762c3a3a224f14dea4293c5546fd31a35c34def7f2b7539c",
+      "work/loopback-17ce0489/state/node3.json": "3787c851036d41ff762c3a3a224f14dea4293c5546fd31a35c34def7f2b7539c",
+      "work/loopback-17ce0489/state/node4.json": "1326160592db9ebe93cf68c7f5f2c3c254dea2ea766c0b33c786a3a7be96b8eb",
+      "work/loopback-17ce0489/state/node5.json": "2029e962917aac14da32632fb6b0909514c97b2c59ae9d4e922df28e99767a3c"
+    }
+  },
+  {
+    "mode": "N1-blocked-2",
+    "external_run": "work/loopback-d7c575aa",
+    "checkpoint": {
+      "completed": 0
+    },
+    "committed": {
+      "node1": [],
+      "node2": [],
+      "node3": [],
+      "node4": [],
+      "node5": []
+    },
+    "insufficient": true,
+    "out_of_order": true,
+    "file_hashes": {
+      "work/loopback-d7c575aa/healthy.log": "456f6943a9e573fd282902ea81f4d0c390a7716d9782218ea55f02dc4e94ac51",
+      "work/loopback-d7c575aa/healthy.db": "e92bb5ed32f211e68383bd79133f459bb2e3744a1bb81e96b148245203dd61a5",
+      "work/loopback-d7c575aa/state/node1.json": "5f8af8e1b9200b396117d481d1245a432cdb7810b01789991ec83256e8aae9c2",
+      "work/loopback-d7c575aa/state/node2.json": "9e9586a7c36a552ae9b5bf0fbdba8b4d3f88632dd8d6eb154ad35137549f20fe",
+      "work/loopback-d7c575aa/state/node3.json": "f5874e56ea25b2f3bd6a62d02d7e96ecddb6e6ec2aa7ea4cc11afc8487f2cb0c",
+      "work/loopback-d7c575aa/state/node4.json": "bc2c169b4d9aac06a1cc53a8a99561b3ac83b9c140e30a0aaef690547bf5b9e1",
+      "work/loopback-d7c575aa/state/node5.json": "5e98637cd3439f9b60ef1d0b9ee4592e8db156aeaceaa313b3706ac3e345b21c"
+    }
+  },
+  {
+    "mode": "N2-blocked-1",
+    "external_run": "work/loopback-312dd8e4",
+    "checkpoint": {
+      "rounds": [
+        {
+          "round": 1,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.046161308746486385,
+          "exclusion_l2": 0.07916158846016673
+        },
+        {
+          "round": 2,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.031071575657866557,
+          "exclusion_l2": 0.05285000440780429
+        }
+      ],
+      "checkpoint_sha256": "3fbf15a0575b58e44d2cff4eb712eccc0e53121bddac37641e7c4ebc50008152",
+      "absolute_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "committed": {
+      "node1": [
+        [
+          26,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          27,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node2": [
+        [
+          26,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          27,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node3": [
+        [
+          26,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          27,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node4": [
+        [
+          26,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          27,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node5": [
+        [
+          26,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          27,
+          45,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ]
+    },
+    "insufficient": false,
+    "out_of_order": false,
+    "file_hashes": {
+      "work/loopback-312dd8e4/healthy.log": "cf5e6ce46ad79cde02d45af3c5d47f7363b5d573f9b5e37cc25d7e52eb5a4d56",
+      "work/loopback-312dd8e4/healthy.db": "2359f4842f653f7cdf9a73ff4b7297956b2b02deac68204563917d5cbba5c454",
+      "work/loopback-312dd8e4/state/node1.json": "ed9e8ecd8bf16d67ec914fe0e21d8de7fa13aa06dd26b0525482b8d423f05d4e",
+      "work/loopback-312dd8e4/state/node2.json": "c3d4652218d2fba197854ac26b4e29607453f96553f0dedbe737828e3b0b4430",
+      "work/loopback-312dd8e4/state/node3.json": "d127ee4663077ba69122e90de96450fe14f3d575cd4e40b04538ef2699cf29da",
+      "work/loopback-312dd8e4/state/node4.json": "c27cc7b788b7b03203e77173669b09d9438059622f02089b492b633cf511100f",
+      "work/loopback-312dd8e4/state/node5.json": "9ce436b7659b27b6575a07ebfc56ddc5b88f378917e1f931bc1d3494607b7135"
+    }
+  },
+  {
+    "mode": "N2-blocked-2",
+    "external_run": "work/loopback-c24e6388",
+    "checkpoint": {
+      "rounds": [
+        {
+          "round": 1,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.046161308746486385,
+          "exclusion_l2": 0.07916158846016673
+        },
+        {
+          "round": 2,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.031071575657866557,
+          "exclusion_l2": 0.05285000440780429
+        }
+      ],
+      "checkpoint_sha256": "3fbf15a0575b58e44d2cff4eb712eccc0e53121bddac37641e7c4ebc50008152",
+      "absolute_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "committed": {
+      "node1": [
+        [
+          27,
+          48,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          28,
+          48,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node2": [
+        [
+          27,
+          48,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          28,
+          48,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node3": [
+        [
+          27,
+          48,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          28,
+          48,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node4": [
+        [
+          27,
+          48,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          28,
+          48,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ],
+      "node5": [
+        [
+          27,
+          48,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "fc0778e681f1272eb81d25e6ac79eebc2ca7a4a1ec370bde6735ba7ed63adcde",
+                "digest": "277047c03d6ee6c479c9e18090f99cef4e85e896bbd5904728be7bec797a70a2",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "301176913f971b11906b10594e9b463edd48da13e956d636f6f04f368d1e86ce",
+                "digest": "184dafe3296fb9fb498cfb3fe706686c7da426fdc02ba851253ed6550cf92d35",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9ea6b4bfc62b9c8b3ef052576c6d8b599262a47e997827798c1afe24a2eb8d2b",
+                "digest": "e666144985a7b9567435314bc9ca555bb8a6978226fd6ea25d4014c40e02ee6f",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "5ba5adbdf4137962dcfe60503ad750dee62e440574b88d6d85a1202e4e4969be",
+                "digest": "9713d2188a0db6ddc9a629112ef2a09c06c825eb9d41011835b2f74a9d7a0a3c",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "b186f62a505a5c59cfe56c85de71f59d3a28454db0c7d948771316fa518314a3",
+                "digest": "31db9d6da076a57038bd5b23a2d297a61f9efae1689a77b337d0f22ea5859323",
+                "samples": 90
+              }
+            ],
+            "round": 1,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ],
+        [
+          28,
+          48,
+          {
+            "aggregation": "fedavg-v1",
+            "base": "b6bdfb2029bd1d3e6ba50bd4ec51c965026d6661f14518f4b941ff82acb64ff3",
+            "contributions": [
+              {
+                "client": "node1",
+                "contribution_id": "3e0defe2bf79d68817b4511cee5960cfb9d313957cb4410e03120c5f5146fb46",
+                "digest": "fe281ebfed67a91454b264f895a5690eb64633ce1e3dc34e68c967beaed04f16",
+                "samples": 90
+              },
+              {
+                "client": "node2",
+                "contribution_id": "a787ee32a90ea3dd5856f2115bc7fb73a1a53164662d05102a667e860f21c56d",
+                "digest": "5337430893d9ec0019141d8f4150b7414fd346eca8d8903c1ae61bf307804e94",
+                "samples": 90
+              },
+              {
+                "client": "node3",
+                "contribution_id": "9c9753230aa66cf9e21e1199f97cc022e1b133594afe9bfeb83df0cb9f6f38bc",
+                "digest": "5d04ffe4fbfdb1c675ec58330e18042baf421f03ce7a5479c291a07227d73587",
+                "samples": 90
+              },
+              {
+                "client": "node4",
+                "contribution_id": "6e20f19ddcb1d775e5a3ef881c714eb6fcdb587007eba702f9992fcca003181d",
+                "digest": "9239a65537275088635d22903fa906f083a3728e8a09354abc4b0e1729cc8c01",
+                "samples": 90
+              },
+              {
+                "client": "node5",
+                "contribution_id": "44bb6b58585fc4910d146412c05f493791fb9b693dc98b109d5212946b968563",
+                "digest": "f79419b868b0f2797ff4e2cbe0e4898bb5a42e7aa109127291e25220913592e0",
+                "samples": 90
+              }
+            ],
+            "round": 2,
+            "session": "healthy",
+            "type": "flower_round"
+          }
+        ]
+      ]
+    },
+    "insufficient": false,
+    "out_of_order": false,
+    "file_hashes": {
+      "work/loopback-c24e6388/healthy.log": "beee6f2e6f69a27b6cde03b8445b9901ff8f4a5ecec28bc00aa660ffc7960c4e",
+      "work/loopback-c24e6388/healthy.db": "4c97b3d67027bb28f3a9ce32a65df40d6aa287af9e923e8fe0209a45102207c8",
+      "work/loopback-c24e6388/state/node1.json": "1d2f715de8aa6cec5b50da1ddd67a92d591b6331fca21035fa55d41965e83544",
+      "work/loopback-c24e6388/state/node2.json": "0899ae742fc967ed823ab94b0e8e19c135373aa4331a2f11cd432f8300b497c9",
+      "work/loopback-c24e6388/state/node3.json": "56424653215e86b1d26511cf59906ed38006de37a0d21d521e30f683c71f9da4",
+      "work/loopback-c24e6388/state/node4.json": "89254e8c0392bb7536a33d04a506ed75c0226a82eb9b40a8a92328a76b41d9e0",
+      "work/loopback-c24e6388/state/node5.json": "1d2f715de8aa6cec5b50da1ddd67a92d591b6331fca21035fa55d41965e83544"
+    }
+  }
+]

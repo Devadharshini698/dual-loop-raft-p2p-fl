@@ -11,7 +11,11 @@ def flower_run_config(rounds, session, checkpoint, application_seed):
 
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--kill-before-aggregation', action='store_true')
+parser.add_argument('--delivery-fault', choices=('', 'race', 'lost'), default='')
+parser.add_argument('--delivery-mode', choices=('N0','N1','N2'), default='N0')
+parser.add_argument('--blocked-client', choices=('', 'node1'), default='')
+parser.add_argument('--refusal-port', type=int, default=23933)
+parser.add_argument('--kill-before-aggregation' , action='store_true')
 parser.add_argument('--raft-manifests', action='store_true')
 parser.add_argument('--kill-during-checkpoint', action='store_true')
 parser.add_argument('--raft-faults', action='store_true')
@@ -363,6 +367,9 @@ try:
     def submit(name, rounds=2, log_name=None, app_path="flowerapp", checkpoint_name=None):
         checkpoint=(run/f'{checkpoint_name or name}.db').as_posix()
         cfg=flower_run_config(rounds, name, checkpoint, args.application_seed)
+        if args.delivery_mode != 'N0':
+            cfg += (f" delivery-mode='{args.delivery_mode}' blocked-client='{args.blocked_client}'"
+                    f" delivery-fault='{args.delivery_fault}' refusal-port={args.refusal_port}")
         if log_name == 'resume-first':
             cfg += " final-test=false"
         if args.raft_manifests:

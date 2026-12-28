@@ -1,0 +1,52 @@
+[
+  {
+    "phase": "pilot",
+    "expected_sessions": 4,
+    "actual_sessions": 4,
+    "complete_sessions": 4,
+    "unique_contributions": 40,
+    "repeated_log_records": 0,
+    "conflicting_payloads": 0,
+    "mismatches": []
+  },
+  {
+    "phase": "pilot_instrumented",
+    "expected_sessions": 4,
+    "actual_sessions": 4,
+    "complete_sessions": 4,
+    "unique_contributions": 40,
+    "repeated_log_records": 0,
+    "conflicting_payloads": 0,
+    "mismatches": []
+  },
+  {
+    "phase": "representative",
+    "expected_sessions": 432,
+    "actual_sessions": 432,
+    "complete_sessions": 432,
+    "unique_contributions": 10800,
+    "repeated_log_records": 20,
+    "conflicting_payloads": 0,
+    "mismatches": []
+  },
+  {
+    "phase": "stability",
+    "expected_sessions": 18,
+    "actual_sessions": 18,
+    "complete_sessions": 18,
+    "unique_contributions": 900,
+    "repeated_log_records": 0,
+    "conflicting_payloads": 0,
+    "mismatches": []
+  },
+  {
+    "phase": "targeted",
+    "expected_sessions": 12,
+    "actual_sessions": 12,
+    "complete_sessions": 12,
+    "unique_contributions": 300,
+    "repeated_log_records": 0,
+    "conflicting_payloads": 0,
+    "mismatches": []
+  }
+]

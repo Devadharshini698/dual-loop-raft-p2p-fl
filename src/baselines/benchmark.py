@@ -12,12 +12,13 @@ from .benchmark_workload import Work
 
 
 class Trial:
-    def __init__(self, seed, case, method, learners=(), *, peers=PEERS, scenario_plan=None):
+    def __init__(self, seed, case, method, learners=(), *, peers=PEERS, scenario_plan=None,
+                 work_factory=Work):
         self.seed, self.case, self.method = seed, case, method
         self.network, self.nodes = cluster(seed, peers=peers)
         self.clock = self.network.clock
         self.slow = []
-        self.work = Work(seed, case, self.nodes, method)
+        self.work = work_factory(seed, case, self.nodes, method)
         local = copies(learners) if learners else [None]*len(peers)
         self.inherited = [learner.engine.trained_labels for learner in local if learner is not None]
         self.inherited_replay = [learner.replays for learner in local if learner is not None]

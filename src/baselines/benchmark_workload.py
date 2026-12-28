@@ -111,10 +111,11 @@ class Work:
                                     round=session.book.round_id-1, digest=session.book.version))
             self.events.append(dict(kind="aggregation_complete", at=self.clock.now_ms,
                                     peer=node.node_id, digest=session.book.version))
-        if (node.role != Role.LEADER or session.book.round_id != 2 or self.finished is not None
+        if (node.role != Role.LEADER or session.book.round_id != getattr(self, "checkpoint_round", 2)
+                or self.finished is not None
                 or node.node_id in self.checkpoints):
             return
-        token = (node.current_term, node.boot_id, self.clock.now_ms)
+        token = (node.current_term, node.boot_id, self.clock.now_ms, session.book.round_id)
         self.checkpoints[node.node_id] = token
         self.events.append(dict(kind="checkpoint_begin", at=self.clock.now_ms, peer=node.node_id))
         self.clock.call_later(80, lambda: self.persist(node, token))

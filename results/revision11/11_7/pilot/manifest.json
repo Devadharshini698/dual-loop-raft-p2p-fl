@@ -1,0 +1,100 @@
+{
+  "experiment": "revision11_7_multiround_simulator",
+  "phase": "pilot",
+  "created_at": "2026-12-28T05:27:59.365393+00:00",
+  "source_parent": "ed53773b023d85972e4a56c59ccf4e6a74f8887c",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seeds": [
+    62000
+  ],
+  "cases": [
+    "healthy",
+    "client_to_leader"
+  ],
+  "rounds": 2,
+  "arms": [
+    {
+      "name": "H_conventional",
+      "detector": "standard",
+      "learner": "",
+      "buffer": false,
+      "workload": false,
+      "codec": "lossless",
+      "threshold": 0.6,
+      "share": true,
+      "adapt": true,
+      "drift": true,
+      "witness": true,
+      "temperature": 1.0,
+      "personalize": true,
+      "robust": true,
+      "freshness": true,
+      "agreement": true,
+      "bounded_advice": true,
+      "min_witnesses": 2,
+      "label_policy": "legacy",
+      "relay_mode": "none",
+      "delivery_ack": true,
+      "pre_vote": true,
+      "check_quorum": true
+    },
+    {
+      "name": "I_conventional_generic",
+      "detector": "standard",
+      "learner": "",
+      "buffer": false,
+      "workload": false,
+      "codec": "lossless",
+      "threshold": 0.6,
+      "share": true,
+      "adapt": true,
+      "drift": true,
+      "witness": true,
+      "temperature": 1.0,
+      "personalize": true,
+      "robust": true,
+      "freshness": true,
+      "agreement": true,
+      "bounded_advice": true,
+      "min_witnesses": 2,
+      "label_policy": "legacy",
+      "relay_mode": "generic_ungated",
+      "delivery_ack": true,
+      "pre_vote": true,
+      "check_quorum": true
+    }
+  ],
+  "reserved_seeds": [
+    "58000-58049",
+    "61000-61049"
+  ],
+  "primary_pair": [
+    "I_conventional_generic",
+    "H_conventional"
+  ],
+  "secondary_pairs": [
+    [
+      "E_generic_relay",
+      "A_direct"
+    ],
+    [
+      "J_conventional_witness",
+      "I_conventional_generic"
+    ],
+    [
+      "I_conventional_generic",
+      "E_generic_relay"
+    ],
+    [
+      "D_relay_timeout",
+      "I_conventional_generic"
+    ]
+  ],
+  "practical_margin_ms": 40,
+  "worst_degradation_assumption_ms": 100,
+  "acceptance": "all rounds committed, unique application, exact model and Raft prefix",
+  "schedule": "round-start-relative fixed offsets; absolute times may differ between arms",
+  "traffic": "modeled serialized bytes through each arm's completion or horizon",
+  "data_source": "single retained simulated Raft cluster and deterministic FedAvg workload"
+}

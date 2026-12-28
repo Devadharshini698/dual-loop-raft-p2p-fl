@@ -1,0 +1,316 @@
+{
+  "source_sha256": "9c63c29d6155b38ef150bc8905d113617590c51023992cc48e371633d48c40ce",
+  "caution": "rounds within a session are not independent samples",
+  "comparisons": {
+    "I_conventional_generic vs H_conventional": {
+      "consecutive_leaders": {
+        "observations": [
+          {
+            "seed": 65000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 65001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "healthy": {
+        "observations": [
+          {
+            "seed": 65000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 65001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "repeated_partial": {
+        "observations": [
+          {
+            "seed": 65000,
+            "status": "complete",
+            "session_benefit_ms": 718.7979465615517,
+            "round_benefit_ms": [
+              0.0,
+              236.1349162169397,
+              239.4090206696253,
+              236.9484574697699,
+              1.088560858022447,
+              4.088184167212148,
+              7.216812267476598,
+              -5.21872372068583,
+              -6.812107399642628,
+              5.942826032834091
+            ]
+          },
+          {
+            "seed": 65001,
+            "status": "complete",
+            "session_benefit_ms": 685.3817092153076,
+            "round_benefit_ms": [
+              0.0,
+              185.57038909754237,
+              305.82633405972797,
+              216.75389070269262,
+              -30.827639321897095,
+              -0.8032422097267045,
+              0.08991475960101525,
+              1.4337998759401671,
+              7.942580854168682,
+              -0.6043186027418415
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 702.0898278884297,
+        "mean_round_benefit_ms": [
+          0.0,
+          210.85265265724104,
+          272.61767736467664,
+          226.85117408623125,
+          -14.869539231937324,
+          1.6424709787427219,
+          3.6533635135388067,
+          -1.8924619223728314,
+          0.5652367272630272,
+          2.669253715046125
+        ]
+      }
+    },
+    "J_conventional_witness vs I_conventional_generic": {
+      "consecutive_leaders": {
+        "observations": [
+          {
+            "seed": 65000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 65001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "healthy": {
+        "observations": [
+          {
+            "seed": 65000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 65001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "repeated_partial": {
+        "observations": [
+          {
+            "seed": 65000,
+            "status": "complete",
+            "session_benefit_ms": 40.2120560757312,
+            "round_benefit_ms": [
+              0.0,
+              -7.935148201310312,
+              -39.24270190260722,
+              88.01384875152416,
+              5.895336474702617,
+              -6.05426931313059,
+              -3.5195665931901203,
+              6.135923825481768,
+              3.270048265485002,
+              -6.3514152312241094
+            ]
+          },
+          {
+            "seed": 65001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              -1.0398148885644787,
+              1.0398148885644787,
+              -6.482681976884123,
+              6.482681976884123,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 20.1060280378656,
+        "mean_round_benefit_ms": [
+          0.0,
+          -4.4874815449373955,
+          -19.101443507021372,
+          40.76558338732002,
+          6.18900922579337,
+          -3.027134656565295,
+          -1.7597832965950602,
+          3.067961912740884,
+          1.635024132742501,
+          -3.1757076156120547
+        ]
+      }
+    }
+  }
+}

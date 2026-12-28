@@ -1,0 +1,11 @@
+# Revision 11.7: H26–H30 verdicts
+
+| Hypothesis | Verdict | Evidence and scope |
+|---|---|---|
+| **H26 — Multi-round forwarding benefit** | **Supported in the predefined simulator mixture** | I/H improved mean five-round session time by 114.54 ms, six-seed interval [97.36, 131.72], with 24 practically improved, 48 neutral and zero practically degraded cases. The effect came from client-to-leader partial connectivity, not healthy or leader-crash cases. |
+| **H27 — Repeated failure resilience** | **Inconclusive as a general claim** | Repeated partial-loss sessions completed and I helped; consecutive leader crashes and quorum loss also completed, but I offered no measured acceleration in those cases. Two-seed ten-round and targeted studies are too small for general resilience claims. |
+| **H28 — Cross-round integrity** | **Supported under tested conditions** | All 432 representative, 18 stability and 12 targeted sessions completed exact model trajectories with consistent committed prefixes and no duplicate FedAvg applications. Stale/duplicate/conflicting path regressions passed. Twenty identical repeated log entries were not repeated model applications. Bounded seeded testing is not a formal proof. |
+| **H29 — Cumulative operational efficiency** | **Supported within this modeled cost boundary** | I/H saved 114.54 ms mean for +884 net serialized bytes/session; application bytes rose by 2,707 while shorter sessions reduced protocol bytes by 1,823. Ten-round subset saved 234.03 ms for +2,306 bytes/session. Native socket, congestion, CPU and disk costs are unmeasured. |
+| **H30 — Witness mechanism necessity** | **Contradicted in the representative mixture** | J/I gained 0.57 ms mean [−5.59, 5.12] for +10,505 modeled bytes/session; one case regressed by 161.78 ms. The targeted 11.5 witness failure shows a possible niche benefit but not representative necessity. |
+
+**Engineering selection:** keep generic bounded forwarding (Arm I) as the simulator reference for the intended partial client-to-leader delivery problem. Do not promote witness-specific selection or timeout extension based on these results. This is a simulated application-delivery recommendation; native Flower forwarding does not yet exist. The present evidence neither rehabilitates a new recovery AI mechanism nor warrants changing Raft consensus rules.

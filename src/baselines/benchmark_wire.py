@@ -41,6 +41,8 @@ class Network(CountedNetwork):
         self.sent = []
         self.category_bytes = Counter()
         self._seen_payloads = set()
+        self._direct_keys = set()
+        self.direct_retry_bytes = 0
         self.leaders = {}
         self.committed = {}
 
@@ -51,6 +53,13 @@ class Network(CountedNetwork):
             self.messages[message.msg_type.name] += 1
             category = message.payload.get("study_kind", message.msg_type.name)
             self.category_bytes[category] += protocol + ml + client
+            if category == "client":
+                command = message.payload["command"]
+                key = (message.sender_id, command["job"], command["round"],
+                       command["base"], command["client"])
+                if key in self._direct_keys:
+                    self.direct_retry_bytes += client
+                self._direct_keys.add(key)
             witness = message.msg_type in (MessageType.WITNESS_REQ, MessageType.WITNESS_RESP)
             body = message.payload
             entries = body.get("entries", ())

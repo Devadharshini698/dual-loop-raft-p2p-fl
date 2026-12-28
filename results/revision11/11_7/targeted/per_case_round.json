@@ -1,0 +1,154 @@
+{
+  "source_sha256": "2ea7edaf39c7ef6eeec103a4babf63bb0df7f7466e96185637b2844af41fb8ad",
+  "caution": "rounds within a session are not independent samples",
+  "comparisons": {
+    "I_conventional_generic vs H_conventional": {
+      "repeated_same": {
+        "observations": [
+          {
+            "seed": 66000,
+            "status": "complete",
+            "session_benefit_ms": 561.1337534096565,
+            "round_benefit_ms": [
+              0.0,
+              230.24749028033443,
+              162.25497749470787,
+              159.61921681226204,
+              9.012068822351921
+            ]
+          },
+          {
+            "seed": 66001,
+            "status": "complete",
+            "session_benefit_ms": 754.5997544307734,
+            "round_benefit_ms": [
+              0.0,
+              224.04221150968624,
+              205.55413904339002,
+              322.5229082062392,
+              2.480495671457902
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 657.8667539202149,
+        "mean_round_benefit_ms": [
+          0.0,
+          227.14485089501034,
+          183.90455826904895,
+          241.07106250925062,
+          5.7462822469049115
+        ]
+      },
+      "rotating_client": {
+        "observations": [
+          {
+            "seed": 66000,
+            "status": "complete",
+            "session_benefit_ms": 722.1604602693906,
+            "round_benefit_ms": [
+              0.0,
+              221.4078347294003,
+              212.74156138495937,
+              285.0894120766043,
+              2.921652078426632
+            ]
+          },
+          {
+            "seed": 66001,
+            "status": "complete",
+            "session_benefit_ms": 600.6249008575205,
+            "round_benefit_ms": [
+              0.0,
+              194.20651769239862,
+              184.2608807505685,
+              210.26351601496708,
+              11.893986399586538
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 661.3926805634555,
+        "mean_round_benefit_ms": [
+          0.0,
+          207.80717621089946,
+          198.50122106776394,
+          247.67646404578568,
+          7.407819239006585
+        ]
+      }
+    },
+    "J_conventional_witness vs I_conventional_generic": {
+      "repeated_same": {
+        "observations": [
+          {
+            "seed": 66000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              -0.9172148332220331,
+              -1.0787366847998783,
+              4.5557083001490355,
+              -2.5597567821268967
+            ]
+          },
+          {
+            "seed": 66001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          -0.45860741661101656,
+          -0.5393683423999391,
+          2.2778541500745177,
+          -1.2798783910634484
+        ]
+      },
+      "rotating_client": {
+        "observations": [
+          {
+            "seed": 66000,
+            "status": "complete",
+            "session_benefit_ms": -81.70035761815598,
+            "round_benefit_ms": [
+              0.0,
+              3.753558737626463,
+              -6.950649947630154,
+              -87.67982441877439,
+              9.176558010622102
+            ]
+          },
+          {
+            "seed": 66001,
+            "status": "complete",
+            "session_benefit_ms": 79.16106024564351,
+            "round_benefit_ms": [
+              0.0,
+              4.287117000613762,
+              3.4695962491191494,
+              119.95350268297625,
+              -48.549155687066104
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": -1.2696486862562324,
+        "mean_round_benefit_ms": [
+          0.0,
+          4.020337869120112,
+          -1.7405268492555024,
+          16.13683913210093,
+          -19.686298838222
+        ]
+      }
+    }
+  }
+}

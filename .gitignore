@@ -13,3 +13,4 @@ results/observatory.*.log
 
 .pytest-*/
 .pytest_revision11_baseline/
+results/revision11/**/pytest_temp_*/

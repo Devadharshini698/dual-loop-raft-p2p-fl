@@ -1,0 +1,4 @@
+{"seed": 62000, "case": "healthy", "method": "H_conventional", "events": []}
+{"seed": 62000, "case": "healthy", "method": "I_conventional_generic", "events": []}
+{"seed": 62000, "case": "client_to_leader", "method": "H_conventional", "events": [{"start_time": 1274.0211593970405, "end_time": 1629.0211593970405, "fault_type": "ASYMMETRIC_LOSS", "target_nodes": ["0", "2"], "params": {"loss_ratio": 1.0}}]}
+{"seed": 62000, "case": "client_to_leader", "method": "I_conventional_generic", "events": [{"start_time": 1274.0211593970405, "end_time": 1629.0211593970405, "fault_type": "ASYMMETRIC_LOSS", "target_nodes": ["0", "2"], "params": {"loss_ratio": 1.0}}]}

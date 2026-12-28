@@ -1,0 +1,2026 @@
+{
+  "source_sha256": "0d8009bf7a92d953a241799fa6b47feed5ba3fb2659002b77b15df372fdda98e",
+  "caution": "rounds within a session are not independent samples",
+  "comparisons": {
+    "I_conventional_generic vs H_conventional": {
+      "alternating": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 353.3994820181465,
+            "round_benefit_ms": [
+              0.0,
+              187.65435801349668,
+              -27.89423047378523,
+              186.44373558310735,
+              7.195618895327698
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 400.51489520737914,
+            "round_benefit_ms": [
+              0.0,
+              220.11189983802137,
+              20.318615185138242,
+              190.80368407288938,
+              -30.719303888669856
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 397.9661556472788,
+            "round_benefit_ms": [
+              0.0,
+              222.3136894576669,
+              -18.237143318396193,
+              189.0672275372258,
+              4.822381970782317
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 85.45721687760351,
+            "round_benefit_ms": [
+              0.0,
+              177.5430058113975,
+              24.483052470475286,
+              -92.4871657447502,
+              -24.081675659519078
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 121.66113117955729,
+            "round_benefit_ms": [
+              0.0,
+              188.1613392595541,
+              9.331880084022941,
+              -88.81209428949933,
+              12.980006125479576
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 476.77100750394084,
+            "round_benefit_ms": [
+              0.0,
+              225.2150729742807,
+              1.4144575467159939,
+              242.07605393698327,
+              8.06542304596087
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 305.9616480723177,
+        "mean_round_benefit_ms": [
+          0.0,
+          203.4998942257362,
+          1.5694385823618404,
+          104.51524018265938,
+          -3.6229249184397454
+        ]
+      },
+      "bidirectional": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 159.1032918814126,
+            "round_benefit_ms": [
+              0.0,
+              187.65435801349668,
+              -27.89423047378523,
+              -0.7459576564924646,
+              0.08912199819360467
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 241.31048625712356,
+            "round_benefit_ms": [
+              0.0,
+              220.11189983802137,
+              20.318615185138242,
+              -0.9715915145004601,
+              1.8515627484644028
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 240.45651729471956,
+            "round_benefit_ms": [
+              0.0,
+              222.3136894576669,
+              -18.237143318396193,
+              25.41587866689315,
+              10.964092488555707
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 214.99397876017883,
+            "round_benefit_ms": [
+              0.0,
+              177.5430058113975,
+              24.483052470475286,
+              -2.711066219528675,
+              15.678986697834716
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 201.72998140740128,
+            "round_benefit_ms": [
+              0.0,
+              188.1613392595541,
+              9.331880084022941,
+              -2.2952854843588284,
+              6.532047548183073
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 274.91613085025165,
+            "round_benefit_ms": [
+              0.0,
+              225.2150729742807,
+              1.4144575467159939,
+              14.018874620906672,
+              34.26772570834828
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 222.08506440851457,
+        "mean_round_benefit_ms": [
+          0.0,
+          203.4998942257362,
+          1.5694385823618404,
+          5.451808735486566,
+          11.563922864929964
+        ]
+      },
+      "client_to_leader": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 159.1032918814126,
+            "round_benefit_ms": [
+              0.0,
+              187.65435801349668,
+              -27.89423047378523,
+              -0.7459576564924646,
+              0.08912199819360467
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 241.31048625712356,
+            "round_benefit_ms": [
+              0.0,
+              220.11189983802137,
+              20.318615185138242,
+              -0.9715915145004601,
+              1.8515627484644028
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 240.45651729471956,
+            "round_benefit_ms": [
+              0.0,
+              222.3136894576669,
+              -18.237143318396193,
+              25.41587866689315,
+              10.964092488555707
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 214.99397876017883,
+            "round_benefit_ms": [
+              0.0,
+              177.5430058113975,
+              24.483052470475286,
+              -2.711066219528675,
+              15.678986697834716
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 201.72998140740128,
+            "round_benefit_ms": [
+              0.0,
+              188.1613392595541,
+              9.331880084022941,
+              -2.2952854843588284,
+              6.532047548183073
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 274.91613085025165,
+            "round_benefit_ms": [
+              0.0,
+              225.2150729742807,
+              1.4144575467159939,
+              14.018874620906672,
+              34.26772570834828
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 222.08506440851457,
+        "mean_round_benefit_ms": [
+          0.0,
+          203.4998942257362,
+          1.5694385823618404,
+          5.451808735486566,
+          11.563922864929964
+        ]
+      },
+      "consecutive_leaders": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "healthy": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "latency": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "leader_crash": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "leader_to_client": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mild_loss": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "quorum_loss": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "repeated_partial": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 673.8488931955612,
+            "round_benefit_ms": [
+              0.0,
+              187.65435801349668,
+              296.96696261947295,
+              180.2945292105644,
+              8.933043352027198
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 558.5518046790417,
+            "round_benefit_ms": [
+              0.0,
+              220.11189983802137,
+              212.10173819041393,
+              158.1354434946602,
+              -31.797276844053613
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 636.4938619259451,
+            "round_benefit_ms": [
+              0.0,
+              222.3136894576669,
+              206.25594248133075,
+              193.47855229668448,
+              14.445677690262983
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 679.3631616764073,
+            "round_benefit_ms": [
+              0.0,
+              177.5430058113975,
+              204.91844907212135,
+              295.6536311786226,
+              1.248075614265872
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 439.4237446505913,
+            "round_benefit_ms": [
+              0.0,
+              188.1613392595541,
+              327.34086823772805,
+              -83.52054195163828,
+              7.442079104947425
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 758.4228512908703,
+            "round_benefit_ms": [
+              0.0,
+              225.2150729742807,
+              202.0364454440014,
+              325.76269811896873,
+              5.408634753619481
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 624.3507195697362,
+        "mean_round_benefit_ms": [
+          0.0,
+          203.4998942257362,
+          241.6034010075114,
+          178.3007187246437,
+          0.9467056118448909
+        ]
+      },
+      "stagger": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "J_conventional_witness vs I_conventional_generic": {
+      "alternating": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              -1.6271270806503253,
+              1.6271270806503253,
+              1.6844867611562222,
+              -1.6844867611562222
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 40.25630230472598,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              7.550116974016419,
+              32.70618533070956
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              10.259867488676036,
+              -10.259867488676036,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 36.86228089085989,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              9.012512307400357,
+              27.849768583459536
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 12.853097199264312,
+        "mean_round_benefit_ms": [
+          0.0,
+          1.438790068004285,
+          -1.438790068004285,
+          3.0411860070954995,
+          9.811911192168813
+        ]
+      },
+      "bidirectional": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              -1.6271270806503253,
+              1.6271270806503253,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              10.259867488676036,
+              -10.259867488676036,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          1.438790068004285,
+          -1.438790068004285,
+          0.0,
+          0.0
+        ]
+      },
+      "client_to_leader": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              -1.6271270806503253,
+              1.6271270806503253,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              10.259867488676036,
+              -10.259867488676036,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          1.438790068004285,
+          -1.438790068004285,
+          0.0,
+          0.0
+        ]
+      },
+      "consecutive_leaders": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "healthy": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "latency": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "leader_crash": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "leader_to_client": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mild_loss": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "quorum_loss": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": -161.77940985173427,
+            "round_benefit_ms": [
+              0.0,
+              -162.07511736006154,
+              3.2856777859565227,
+              -8.986249349318314,
+              5.9962790716890595
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": -26.963234975289044,
+        "mean_round_benefit_ms": [
+          0.0,
+          -27.012519560010258,
+          0.5476129643260871,
+          -1.4977082248863856,
+          0.9993798452815099
+        ]
+      },
+      "repeated_partial": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              -1.6271270806503253,
+              1.6271270806503253,
+              1.6844867611562222,
+              -1.6844867611562222
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 42.960672072711986,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              5.611660670667334,
+              34.72342734272843,
+              2.6255840593162247
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 82.61318164978456,
+            "round_benefit_ms": [
+              0.0,
+              10.259867488676036,
+              81.13459822450886,
+              -4.945902274876289,
+              -3.835381788524046
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 20.928975620416093,
+        "mean_round_benefit_ms": [
+          0.0,
+          1.438790068004285,
+          14.728897662637754,
+          5.24366863816806,
+          -0.48238074839400724
+        ]
+      },
+      "stagger": {
+        "observations": [
+          {
+            "seed": 63000,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63001,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63002,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63003,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63004,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 63005,
+            "status": "complete",
+            "session_benefit_ms": 0.0,
+            "round_benefit_ms": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "mean_session_benefit_ms": 0.0,
+        "mean_round_benefit_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "provenance": "User-supplied ordinary Windows PowerShell console output; no separate machine-generated log supplied",
+  "branch": "revision11/prompt-11-7",
+  "source_parent": "ed53773b023d85972e4a56c59ccf4e6a74f8887c",
+  "interpreter": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\.venv\\Scripts\\python.exe",
+  "command": "Set-Location 'C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\github-publication'; $py='C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\.venv\\Scripts\\python.exe'; $testDir=Join-Path $env:TEMP ('revision11_7_pytest_'+[guid]::NewGuid().ToString('N')); & $py -m pytest -q -p no:cacheprovider --basetemp=\"$testDir\" --tb=short; Write-Host \"Pytest exit code: $LASTEXITCODE\"",
+  "summary": "347 passed in 58.51s",
+  "exit_code": 0,
+  "passed": 347,
+  "failures_reported": 0,
+  "errors_reported": 0,
+  "skips_reported": 0,
+  "warnings_reported": 0,
+  "baseline_summary": "331 passed in 54.70s",
+  "baseline_exit_code": 0,
+  "note": "The full suite ran before verification documentation and manifest-only updates; research implementation and tests were not modified afterward. The earlier managed-terminal setup failure remains recorded in verification_managed.json."
+}

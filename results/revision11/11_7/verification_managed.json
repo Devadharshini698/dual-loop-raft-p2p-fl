@@ -1,0 +1,12 @@
+{
+  "interpreter": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\.venv\\Scripts\\python.exe",
+  "command": "& $py -m pytest -q -p no:cacheprovider --basetemp=\"$testDir\" --tb=short; Write-Host \"PYTEST_EXIT=$LASTEXITCODE\"",
+  "environment": "managed terminal Windows",
+  "exit_code": 1,
+  "summary": null,
+  "classification": "environment setup and pytest session-finish error; no final summary",
+  "first_error": "pytest tmp_path setup errors",
+  "terminal_error": "PermissionError: [WinError 5] Access is denied during cleanup_dead_symlinks(basetemp)",
+  "progress_not_counted_as_pass": true,
+  "resolved_basetemp": "C:\\Users\\devad\\Documents\\Codex\\2026-10-19\\files-mentioned-by-the-user-working\\work\\github-publication\\results\\revision11\\11_7\\pytest_temp_f49010b121024ac8b1c543205879b6dd"
+}

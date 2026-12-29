@@ -1,6 +1,7 @@
 """Stable digests and deterministic selection for native Flower contributions."""
 import base64
 import hashlib
+import re
 import struct
 
 import numpy as np
@@ -15,11 +16,32 @@ def digest_arrays(arrays):
     return h.hexdigest()
 
 
+def contribution_identity(context, client):
+    """Use the historical tuple order. Extra metadata belongs in fit metrics."""
+    if not isinstance(context, dict) or set(context) != {"receipt_session", "receipt_round", "receipt_base"}:
+        raise ValueError("invalid contribution context keys")
+    session = context["receipt_session"]
+    logical = context["receipt_round"]
+    base = context["receipt_base"]
+    if not isinstance(session, str) or not session.strip():
+        raise ValueError("invalid receipt session")
+    if type(logical) is not int or logical < 1:
+        raise ValueError("invalid logical round")
+    if not isinstance(base, str) or not re.fullmatch("[0-9a-f]{64}", base):
+        raise ValueError("invalid base digest")
+    if not isinstance(client, str) or not client.strip() or len(client) > 128:
+        raise ValueError("invalid client identity")
+    canonical = repr((session, logical, base, client)).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
 def contribution_record(result, context):
     client = result.metrics.get('contributor_id')
-    if not isinstance(client,str) or not client or len(client)>128:
+    try:
+        identity = contribution_identity(context, client)
+    except ValueError:
         return None
-    if any(result.metrics.get(k)!=v for k,v in context.items()):
+    if any(type(result.metrics.get(k)) is not type(v) or result.metrics[k] != v for k, v in context.items()):
         return None
     count = result.num_examples
     if type(count) is not int or not 0<count<2**63:
@@ -31,7 +53,6 @@ def contribution_record(result, context):
     h = hashlib.sha256(struct.pack('<Q',count))
     h.update(digest_arrays(arrays).encode('ascii'))
     contribution = h.hexdigest()
-    identity = hashlib.sha256(repr((*context.values(),client)).encode()).hexdigest()
     return dict(client=client, contribution_id=identity, digest=contribution, samples=count,
                 tensors=[base64.b64encode(t).decode('ascii') for t in result.parameters.tensors])
 

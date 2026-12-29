@@ -24,7 +24,7 @@
 The [published snapshot](https://github.com/Devadharshini698/dual-loop-raft-p2p-fl/tree/c145dc28340fb423028d78210137e98c27458565) contains a derived evidence export. The [frozen guide](../results/revision11/11_8b/final/FINAL_REPRODUCIBILITY.md) records the earlier working HEAD at audit time. Its original-archive sections refer to private worktrees and are unnecessary for checking the public export.
 
 1. Run `python -B tools/verify_publication.py` from this checkout. It reads the published data only. It checks the expected file list and totals without reconstructing model arrays.
-2. For the original deeper checks, use the qualified Windows environment with Python 3.12.10 and NumPy 2.5.4. From the repository root run `python -B results/revision11/11_8b/final/verify.py` with assertions enabled.
+2. For historical identities and numerical checks, use the [guarded verification sequence](ENGINEERING_MAINTENANCE.md#read-only-verification) with assertions enabled on a clean, exclusively controlled checkout. Stop if the publication check fails. The frozen numerical script alone can prefer unlisted loose JSON over its published compressed counterpart.
 3. The original verifier checks the raw bytes of regenerated NumPy ZIP archives in addition to numerical model contents. Windows and Linux may encode different ZIP creator metadata. If a comparison fails, report the failing check separately. Preserve the original bytes and do not rewrite the hashes.
 
 ## Simulation and early studies

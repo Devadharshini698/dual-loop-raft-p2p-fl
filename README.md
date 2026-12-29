@@ -84,6 +84,10 @@ The native study uses Python, Flower, NumPy, UDP Raft and local SQLite. The rese
 
 The standalone Flower example defaults to a minimum of three clients with persistence disabled. See the [formal configuration](docs/README.md#implementation-map) before comparing results.
 
+## Post-study software maintenance
+
+The maintained Flower adapter validates contribution identities and checks independent pending receipts. The generic three-client minimum remains available. An explicit five-client settings check is described in the [engineering notes](docs/ENGINEERING_MAINTENANCE.md). The published results predate these changes.
+
 ## Verify the published files without running an experiment
 
 From this checkout, use Python 3.11 or newer. The following read-only check uses the standard library. It checks the pinned manifest, all 47 file hashes and the published run totals.
@@ -92,7 +96,7 @@ From this checkout, use Python 3.11 or newer. The following read-only check uses
 python -B tools/verify_publication.py
 ```
 
-For full record and numerical reconstruction, use the [original verification guide](results/revision11/11_8b/final/FINAL_REPRODUCIBILITY.md) and its qualified Windows environment. The [source guide](docs/README.md) explains platform-dependent archive bytes and which parts of that guide require private originals.
+For identity and numerical checks, follow the [guarded read-only procedure](docs/ENGINEERING_MAINTENANCE.md#read-only-verification) on a clean checkout. For historical provenance, see the [original verification guide](results/revision11/11_8b/final/FINAL_REPRODUCIBILITY.md) and its qualified Windows environment. The [source guide](docs/README.md) explains platform-dependent archive bytes and which parts of that guide require private originals.
 
 ## Research history and scope
 

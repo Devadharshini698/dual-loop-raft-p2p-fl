@@ -81,20 +81,76 @@ def replay(config, node, parameters):
     return parameters_to_ndarrays(Parameters(tensors=tensors,tensor_type="numpy.ndarray"))
 
 
+def _round_number(path):
+    if not path.stem.isascii() or not path.stem.isdecimal() or path.stem.startswith("0"):
+        raise ValueError(f"invalid journal filename: {path.name}")
+    return int(path.stem)
+
+
+def _pending_request(path, config, node):
+    from .contribution_transport import unique_keys
+    row = json.loads(path.read_bytes(), object_pairs_hook=unique_keys)
+    if not isinstance(row, dict) or row.get("client") != node or row.get("receipt_session") != config["session"]:
+        raise ValueError(f"wrong client journal: {path.name}")
+    logical = row.get("receipt_round")
+    if type(logical) is not int or logical != _round_number(path) or row.get("state") not in ("pending", "committed"):
+        raise ValueError(f"invalid journal round or state: {path.name}")
+    if row["state"] == "committed" or logical > config["receipt_round"]:
+        return None
+
+    # Never use a damaged local identity or payload to ask for confirmation.
+    ctx = {k: row[k] for k in ("receipt_session", "receipt_round", "receipt_base")}
+    tensors = [base64.b64decode(t, validate=True) for t in row["tensors"]]
+    result = SimpleNamespace(metrics=dict(ctx, contributor_id=node), num_examples=row["samples"],
+                             parameters=Parameters(tensors=tensors, tensor_type="numpy.ndarray"))
+    original = contribution_record(result, ctx)
+    if original is None or any(original[k] != row[k] for k in ("contribution_id", "digest")):
+        raise ValueError(f"invalid retained contribution: {path.name}")
+    request = dict(route="receipt", client=node, session=config["session"], round=logical,
+                   id=row["contribution_id"], digest=row["digest"])
+    return row, request
+
+
+def _receipt_issue(reply, request):
+    if reply == dict(state="committed", id=request["id"], digest=request["digest"]):
+        return None
+    if isinstance(reply, dict):
+        for key in ("id", "digest"):
+            if key in reply and reply[key] != request[key]:
+                return f"integrity: mismatched {key}"
+        if reply.get("state") in ("unknown", "rejected", "pending"):
+            return f"unconfirmed: {reply['state']}"
+    return "integrity: malformed receipt"
+
+
 def reconcile(config, node):
+    """Visit each eligible round once. Local corruption and storage failures are fatal."""
     from .contribution_transport import exchange
-    directory=location(config,node,config["receipt_round"]).parent
-    for path in directory.glob("*.json"):
-        row=json.loads(path.read_text())
-        if row["client"]!=node or row["receipt_session"]!=config["session"]:
-            raise ValueError("wrong client journal")
-        if row["state"]=="committed" or row["receipt_round"]>config["receipt_round"]:
+    directory = location(config, node, config["receipt_round"]).parent
+    files = (p for p in directory.iterdir() if p.suffix == ".json")
+    failures = []
+    attempted = 0
+    for path in sorted(files, key=_round_number):
+        pending = _pending_request(path, config, node)
+        if pending is None:
             continue
-        request=dict(route="receipt",client=node,session=config["session"],round=row["receipt_round"],
-                     id=row["contribution_id"],digest=row["digest"])
-        reply=exchange(config["authority"],request)
-        trigger(config,"C13",request["round"],node)
-        if reply!=dict(state="committed",id=request["id"],digest=request["digest"]):
-            raise ValueError("unconfirmed original contribution")
-        store(path,dict(row,state="committed"))
-        print("RECONCILED",node,request["round"],request["id"],os.getpid(),flush=True)
+        row, request = pending
+        attempted += 1
+        try:
+            reply = exchange(config["authority"], request)
+        except (OSError, EOFError) as error:
+            issue = f"transport: {type(error).__name__}"
+        except ValueError as error:
+            issue = f"integrity: invalid response frame ({error})"
+        else:
+            trigger(config, "C13", request["round"], node)
+            issue = _receipt_issue(reply, request)
+        if issue:
+            failures.append(f"round {request['round']} ({issue})")
+            print("RECEIPT_UNRESOLVED", node, request["round"], issue, flush=True)
+            continue
+        store(path, dict(row, state="committed"))
+        print("RECONCILED", node, request["round"], request["id"], os.getpid(), flush=True)
+    if failures:
+        raise ValueError(f"unconfirmed original contribution for {node}, "
+                         f"{len(failures)}/{attempted} unresolved: " + ", ".join(failures))

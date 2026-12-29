@@ -99,3 +99,41 @@ def test_reviewed_simulator_panels_and_csv_serialization(tmp_path):
     with pytest.raises(HTTPException) as exc:
         _verified_file(path)
     assert exc.value.status_code == 409
+
+
+def test_reviewed_study_selection_ignores_file_times(tmp_path, monkeypatch):
+    import importlib
+    import os
+    module = importlib.import_module("server.app")
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "PROJECT", tmp_path)
+    for folder, selected in module.STUDIES.items():
+        base = tmp_path / "results" / folder
+        for name in (selected, "unrelated"):
+            (base / name).mkdir(parents=True)
+            (base / name / "metadata").write_bytes(b"{}")
+        target = base / selected / "metadata"
+        for stamp, other in [(10, 100), (100, 10)]:
+            os.utime(target, (stamp, stamp))
+            os.utime(base / "unrelated" / "metadata", (other, other))
+            assert module._study(folder, "metadata") == target
+        target.unlink()
+        with pytest.raises(HTTPException) as missing:
+            module._study(folder, "metadata")
+        assert missing.value.status_code == 503
+
+
+def test_archive_never_substitutes_loose_json(tmp_path):
+    from server.records import Archive, EXPORT
+    root = tmp_path / EXPORT
+    (root / "data").mkdir(parents=True)
+    for name in ("SHA256SUMS", "data/prefix.json.gz"):
+        (root / name).write_bytes((PROJECT / EXPORT / name).read_bytes())
+    packed = root / "data/prefix.json.gz"
+    (root / "data/prefix.json").write_bytes(b"{}")
+    reader = Archive(tmp_path)
+    assert reader.read("data/prefix.json.gz") == packed.read_bytes()
+    packed.write_bytes(b"broken")
+    with pytest.raises(HTTPException) as damaged:
+        reader.read("data/prefix.json.gz")
+    assert damaged.value.status_code == 409

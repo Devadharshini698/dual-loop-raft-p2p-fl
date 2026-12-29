@@ -13,21 +13,30 @@ def check(actual, expected, label):
 
 
 def check_files(root):
-    manifest = (root / "SHA256SUMS").read_bytes()
+    """Return the exact bytes checked, so callers never reopen unchecked paths."""
+    manifest_path = root / "SHA256SUMS"
+    if manifest_path.is_symlink():
+        raise ValueError("Unexpected manifest link")
+    manifest = manifest_path.read_bytes()
     check(hashlib.sha256(manifest).hexdigest(), MANIFEST, "Pinned SHA256SUMS")
     entries = manifest.decode("utf-8").splitlines()
     check(len(entries), 47, "Manifest entries")
+    verified = {}
     for line in entries:
         expected, name = line.split("  ", 1)
         path = root / name
         if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
             raise ValueError(f"Unexpected file location: {name}")
-        with path.open("rb") as stream:
-            check(hashlib.file_digest(stream, "sha256").hexdigest(), expected, name)
+        if name in verified or not path.is_file():
+            raise ValueError(f"Duplicate or missing manifest file: {name}")
+        payload = path.read_bytes()
+        check(hashlib.sha256(payload).hexdigest(), expected, name)
+        verified[name] = payload
         # The original verifier prefers a loose JSON file if both formats exist.
-        if name.endswith(".json.gz") and path.with_suffix("").exists():
+        if name.endswith(".json.gz") and (path.with_suffix("").exists() or path.with_suffix("").is_symlink()):
             raise ValueError(f"Extra unlisted JSON beside {name}. Use a clean checkout.")
     print("47/47 published file hashes match the pinned manifest.")
+    return verified
 
 
 def total(rows, field):
@@ -62,7 +71,7 @@ def check_runs(rows):
 
 if __name__ == "__main__":
     try:
-        check_files(ROOT)
-        check_runs(json.loads((ROOT / "FINAL_RESULTS.json").read_bytes())["trials"])
+        verified = check_files(ROOT)
+        check_runs(json.loads(verified["FINAL_RESULTS.json"])["trials"])
     except (OSError, KeyError, TypeError, ValueError) as error:
         raise SystemExit(f"Publication check failed: {error}") from error

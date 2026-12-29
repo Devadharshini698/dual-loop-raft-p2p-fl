@@ -24,3 +24,27 @@ run_formal118b.ps1 -text
 docs/REVISION_11_8B_MR3*.md -text
 docs/REVISION_11_8B_FORMAL_C9_AUDIT.* -text
 tests/integration/test_mr3*.py -text
+
+# Omit earlier drafts, local diagnostics and historical working bundles from source downloads.
+# The complete historical record remains available via git clone.
+/manuscript export-ignore
+/outputs export-ignore
+/results/experiments/native_validation export-ignore
+/results/experiments/native_pilot export-ignore
+/results/final10 export-ignore
+/results/revision11/11_[345]/*.txt export-ignore
+/results/revision11/11_8b/**/source.zip export-ignore
+/results/revision11/11_8b/**/v2_source.zip export-ignore
+/results/revision11/11_8b/mr33/*.zip export-ignore
+/docs/REVISION_11_3_VERIFICATION_GATE.md export-ignore
+/docs/REVISION_11_4_REPRODUCTION.md export-ignore
+/docs/REVISION_11_5_CORRECTNESS_VALIDATION.md export-ignore
+/docs/REVISION_11_5_REPRODUCTION.md export-ignore
+/docs/REVISION_11_6_REPRODUCTION.md export-ignore
+/docs/REVISION_11_7_REPRODUCTION.md export-ignore
+/results/formal9_10/clean-source-smoke.json export-ignore
+/results/revision11/11_3/verification_gate_status.md export-ignore
+/results/revision11/11_4/matched_verified/environment.json export-ignore
+/results/revision11/11_5/managed_pytest_failure.md export-ignore
+/results/revision11/11_7/verification_managed.json export-ignore
+/results/revision11/11_7/verification_ordinary.json export-ignore

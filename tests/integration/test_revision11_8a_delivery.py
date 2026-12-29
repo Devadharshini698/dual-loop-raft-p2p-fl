@@ -111,14 +111,15 @@ def test_invalid_delivery(field):
 def test_duplicate_socket_delivery(fault):
     import subprocess
     import time
-    from dual_loop_flower.receipts import deduplicate
+    from dual_loop_flower.receipts import deduplicate, digest_arrays
     with socket.socket() as sock:
         sock.bind(("127.0.0.1",0))
         port = sock.getsockname()[1]
     server = d.Collector(0,port,"",0)
     authority = server.endpoint.server_address[1]
     server.fault = fault
-    ctx = dict(receipt_session="s",receipt_round=1,receipt_base="base")
+    ctx = dict(receipt_session="s", receipt_round=1,
+               receipt_base=digest_arrays([np.zeros((6,3)), np.zeros(3)]))
     server.begin(ctx)
     code = "from contribution_transport import run_relay; run_relay(%d,%d)" % (port,authority)
     relay = subprocess.Popen([sys.executable,"-c",code],cwd="flowerapp/dual_loop_flower")

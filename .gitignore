@@ -14,3 +14,24 @@ results/observatory.*.log
 .pytest-*/
 .pytest_revision11_baseline/
 results/revision11/**/pytest_temp_*/
+
+# Dashboard dependencies, generated assets and disposable fixtures
+/dashboard/frontend/dist/
+/dashboard/frontend/.precompiled/
+/dashboard/checks/fixture-*/
+/dashboard/checks/pytest-*/
+/dashboard/checks/browser/
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.pem
+*.key
+.DS_Store
+Thumbs.db

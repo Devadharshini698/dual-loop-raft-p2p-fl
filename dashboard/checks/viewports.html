@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard viewport check</title>
+<style>
+*{box-sizing:border-box}body{background:#050914;margin:0;font:14px system-ui;color:#eeefff;overflow:hidden}
+header{height:43px;display:flex;align-items:center;justify-content:center;gap:18px}
+button{cursor:pointer;background:#18314a;color:white;border:0;padding:5px 12px;border-radius:5px}
+iframe{position:absolute;top:43px;transform-origin:top left;border:none}
+</style>
+</head>
+<body>
+<header>
+<button onclick="size(1366,768)">1366 × 768</button>
+<button onclick="size(1920,1080)">1920 × 1080</button>
+<output>Loading</output>
+</header>
+<iframe allowfullscreen src="/" title="Application preview"></iframe>
+<script>
+const frame=document.querySelector('iframe')
+const summary=document.querySelector('output')
+function size(w,h) {
+  const scale=Math.min(innerWidth/w,(innerHeight-43)/h,1)
+  Object.assign(frame.style,{width:w+'px',height:h+'px',left:((innerWidth-w*scale)/2)+'px',transform:'scale('+scale+')'})
+}
+size(1366,768)
+let faults=0, lastKey='-'
+frame.addEventListener('load',()=>{
+  const w=frame.contentWindow
+  for(const name of ['error','unhandledrejection'])w.addEventListener(name,()=>faults++)
+  const report=w.console.error.bind(w.console)
+  w.console.error=(...args)=>{faults++;report(...args)}
+  w.addEventListener('keydown',e=>{lastKey=e.code||e.key})
+})
+function readSize(){
+  const doc=frame.contentDocument
+  const rail=doc.querySelector('.rail')
+  if(!rail) return
+  const screen=doc.documentElement
+  const labels=Array.from(doc.querySelectorAll('.bar b'))
+  const touches=labels.filter((x,i)=>i>0 && x.getBoundingClientRect().left<labels[i-1].getBoundingClientRect().right).length
+  const msg=[frame.contentWindow.innerWidth+' × '+frame.contentWindow.innerHeight,'Page overflow X '+(screen.scrollWidth-screen.clientWidth)+' px','Sidebar overflow Y '+(rail.scrollHeight-rail.clientHeight)+' px', 'Chart label overlaps '+touches,'Errors since load '+faults,'Key '+lastKey]
+  const text=msg.join('   •   ')
+  if(summary.textContent!==text)summary.textContent=text
+}
+setInterval(readSize,350)
+</script>
+</body>
+</html>

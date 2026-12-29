@@ -1,0 +1,10 @@
+.matched .study-scroll { overflow-x: auto; margin: 14px 0; }
+.matched table { width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.matched th, .matched td { padding: 11px; text-align: right; border-bottom: 1px solid #31404e; }
+.matched td { white-space: nowrap; }
+.matched th { font-weight: 500; color: #a3b6c6; background: #162130; }
+.matched tr > :first-child { text-align: left; color: #77eac0; }
+.matched label { display: inline-block; margin: 12px 20px 0 0; font-size: 13px; }
+.matched select { background: #142033; padding: 7px 10px; border-radius: 6px; margin-left: 6px; }
+.matched > p { font-size: 13px; line-height: 1.6; color: #bac9d5; margin: 12px 0; }
+.matched h3 { margin: 20px 0 12px; font-weight: 600; }

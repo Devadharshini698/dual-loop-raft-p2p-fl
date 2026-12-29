@@ -23,6 +23,8 @@ feature-count = 6
 seed = 42
 learning-rate = 0.2
 local-epochs = 2
+# Generic example. Zero inherits the leadership-report minimum, not the voter quorum.
+five-client-study = false
 min-agreeing-peers = 3
 min-training-clients = 0
 checkpoint-path = ""

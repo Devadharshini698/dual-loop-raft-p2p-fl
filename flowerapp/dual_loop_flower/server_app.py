@@ -216,10 +216,45 @@ def configure_delivery(strategy, run, committer, checkpoint):
                                              study_seed=int(run["seed"]))
 
 
+def training_requirements(run):
+    """Resolve generic minima or validate the opt-in study contract before opening SQLite."""
+    from pathlib import Path
+
+    study = run.get("five-client-study", False)
+    if type(study) is not bool:
+        raise ValueError("five-client-study must be a boolean")
+    if not study:
+        reports = int(run["min-agreeing-peers"])
+        return reports, int(run.get("min-training-clients", 0)) or reports
+    for key, expected in (("min-agreeing-peers", 3), ("min-training-clients", 5),
+                          ("num-partitions", 5), ("feature-count", 6), ("samples-per-peer", 90)):
+        if type(run.get(key)) is not int or run[key] != expected:
+            raise ValueError(f"five-client-study requires {key}={expected}")
+    if not isinstance(run.get("experiment-id"), str) or not run["experiment-id"].strip():
+        raise ValueError("five-client-study requires an experiment-id")
+    paths = []
+    for key in ("checkpoint-path", "manifest-inbox", "raft-state-directory"):
+        value = run.get(key)
+        if not isinstance(value, str) or not Path(value).is_absolute():
+            raise ValueError(f"five-client-study requires an absolute {key}")
+        paths.append(Path(value).resolve())
+    checkpoint, inbox, states = paths
+    if len(set(paths)) != 3 or checkpoint in states.parents or checkpoint in inbox.parents:
+        raise ValueError("study storage paths conflict")
+    if not states.is_dir() or (inbox.exists() and not inbox.is_dir()):
+        raise ValueError("invalid Raft state directory or manifest inbox")
+    if checkpoint.exists() and not checkpoint.is_file():
+        raise ValueError("checkpoint-path must name a database file")
+    for path in (inbox, checkpoint):
+        parent = next((p for p in path.parents if p.exists()), None)
+        if parent is None or not parent.is_dir():
+            raise ValueError("study storage parent must be a directory")
+    return 3, 5
+
+
 def server_fn(context: Context) -> ServerAppComponents:
     run = context.run_config
-    minimum = int(run["min-agreeing-peers"])
-    clients = int(run.get("min-training-clients", 0)) or minimum
+    minimum, clients = training_requirements(run)
     path = str(run.get('checkpoint-path', ''))
     checkpoint = (RoundCheckpoint(path, str(run['experiment-id']), int(run['feature-count']))
                   if path else None)

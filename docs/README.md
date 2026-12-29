@@ -39,7 +39,7 @@ The [published snapshot](https://github.com/Devadharshini698/dual-loop-raft-p2p-
 
 ## Historical materials
 
-The [original README](https://github.com/Devadharshini698/dual-loop-raft-p2p-fl/blob/c145dc28340fb423028d78210137e98c27458565/README.md) preserves legacy setup and demonstration commands. The [original Observatory launcher](../run_observatory.py) defaults to port 8501. The separately developed dashboard on port 8512 is outside this snapshot.
+The [original README](https://github.com/Devadharshini698/dual-loop-raft-p2p-fl/blob/c145dc28340fb423028d78210137e98c27458565/README.md) preserves legacy setup and demonstration commands. The [original Observatory launcher](../run_observatory.py) defaults to port 8501. Use the [current research dashboard](../dashboard/README.md) on port 8512 for the recorded evidence and guided presentation. The two launchers have separate UI builds.
 
 The [early manuscript](../manuscript/main.md) covers an earlier research phase. The [interim experiment plan](REVISION_11_8B_REMAINING_EXPERIMENTS.md) predates closure. Historical instructions, test counts and draft claims apply to their own versions. The final native audit supersedes interim counts. No further runs are needed to inspect the public records.
 

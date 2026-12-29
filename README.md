@@ -4,6 +4,30 @@ When a client sends a training update and gets no reply, did the update enter th
 
 [Experimental audit](results/revision11/11_8b/final/FINAL_EXPERIMENTAL_AUDIT.md) · [70 run records](results/revision11/11_8b/final/FINAL_RESULTS.csv) · [Figures](results/revision11/11_8b/final/FINAL_FIGURES.pdf) · [Limitations](results/revision11/11_8b/final/FINAL_LIMITATIONS.md) · [Source and evidence guide](docs/README.md)
 
+## Explore the research
+
+![Research overview with the three native cohorts and their denominators](docs/images/01-research-overview.png)
+
+A new leader can coordinate the next round while a client still has no way to tell whether its last contribution counted. Retrying blindly risks counting an update twice. Discarding it can lose work. This project traces the **same contribution** across delivery, authorization, model publication and client acknowledgement. The central question is what a participant can establish after an interruption.
+
+### Install and launch the dashboard
+
+Use Python 3.12 and Node.js 24 with npm. From a fresh checkout in Windows PowerShell:
+
+```powershell
+git clone https://github.com/Devadharshini698/dual-loop-raft-p2p-fl.git
+Set-Location dual-loop-raft-p2p-fl
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r dashboard/requirements.txt
+npm.cmd ci --prefix dashboard/frontend
+npm.cmd run build --prefix dashboard/frontend
+.\dashboard\START_RESEARCH_DASHBOARD.bat
+```
+
+Open [localhost on port 8512](http://127.0.0.1:8512/) and select **Presentation Mode** for a ten-step tour. The interactive simulation illustrates protocol behavior. The evidence explorer reads the recorded native trials. Launching the dashboard starts no native training workers.
+
+[Linux and macOS setup, Windows build alternative and checks](dashboard/README.md) · [Four-minute walkthrough](dashboard/DEMONSTRATION.md)
+
 ## Two recorded outcomes
 
 | Native run | What the network reported | What the application saved |
@@ -12,6 +36,8 @@ When a client sends a training update and gets no reply, did the update enter th
 | MR4-N2, round 10 | All five payloads arrived. | Only two reports agreed on the leader in the newest term. The application required three and stopped before authorization. Round 9 remained current. |
 
 MR3 was reassessed using the original records. MR4 was an unexpected safe stop. The leadership reports were client observations, distinct from Raft election votes. See the [original and reviewed outcomes](results/revision11/11_8b/final/FINAL_RESULTS.json).
+
+![MR3 and MR4 delivery and authorization comparison](docs/images/12-MR3-versus-MR4.png)
 
 ## Native results
 
@@ -29,12 +55,34 @@ Five Flower clients and five Raft voters ran as separate processes on one Window
 
 These observations cover the recorded cases. They establish neither universal exactly-once execution nor automatic failover after loss of a machine or disk.
 
-## How recovery works
+<details>
+<summary>Inspect model integrity and the comparison denominator</summary>
+
+![Model integrity and checkpoint comparisons](docs/images/14-model-integrity.png)
+
+</details>
+
+## System architecture
+
+![Control, payload, Raft and checkpoint paths](docs/images/02-architecture-protocols.png)
+
+The native study uses Python, Flower, NumPy, UDP Raft and local SQLite. The research dashboard uses FastAPI, WebSockets, React, Vite, Cytoscape and Recharts.
+
+### How recovery works in the formal adapter trials
 
 1. A client journals its contribution before sending. Its identity binds the session, round, base model and client. A separate digest covers the tensors and sample count.
 2. In adapter modes, framed TCP carries the update. Flower carries the corresponding control metadata. A relay forwards the same payload. The collector checks the identity and removes compatible duplicates.
-3. The application requires five eligible updates and at least three agreeing distinct reports in the highest observed term. The server stages the tensors locally. Raft voters communicate over UDP and commit the ordered membership manifest by majority.
+3. At least three distinct, unambiguous voter reports must agree on the leader in the newest observed term. All five eligible updates must match that view. The server stages the tensors locally. Raft voters communicate over UDP and commit the ordered membership manifest by majority.
 4. The server checks commitment and saves the model and completion record in one SQLite transaction. A later eligible client callback can reconcile a matching receipt. A missing final callback can leave the client uncertain.
+
+<details>
+<summary>Follow a contribution through one relay attempt</summary>
+
+![Illustrative relay recovery walkthrough](docs/images/08-relay-recovery.png)
+
+</details>
+
+The standalone Flower example defaults to a minimum of three clients with persistence disabled. See the [formal configuration](docs/README.md#implementation-map) before comparing results.
 
 ## Verify the published files without running an experiment
 
@@ -53,5 +101,18 @@ The [frozen evidence snapshot](https://github.com/Devadharshini698/dual-loop-raf
 The [simulator and classifier studies](docs/README.md#simulation-and-early-studies) are separate. The formal native study used standard Raft without learned intervention. The shared classifier did not reduce unnecessary handovers relative to standard Raft in the retained operational comparison.
 
 The repository's original Observatory and early manuscript are historical materials. See the [version guide](docs/README.md#historical-materials) before using them.
+
+## Repository guide
+
+| Path | Purpose |
+|---|---|
+| [dashboard](dashboard/) | Current research dashboard, launchers and focused checks |
+| [flowerapp](flowerapp/) and [physical_testbed](physical_testbed/) | Flower application and native peer runtime |
+| [src](src/) and [tests](tests/) | Simulation, learning components and regression coverage |
+| [Final evidence](results/revision11/11_8b/final/) and [tools](tools/) | Retained records and read-only publication check |
+| [docs](docs/README.md) | Research milestones, verification boundaries and historical materials |
+| [frontend](frontend/) and [server](server/) | Original Observatory on port 8501 |
+
+## License
 
 [MIT license](LICENSE)

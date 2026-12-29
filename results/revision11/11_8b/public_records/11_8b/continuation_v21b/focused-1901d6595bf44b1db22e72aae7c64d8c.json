@@ -1,0 +1,18 @@
+{
+  "command": [
+    "<workspace>\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=<workspace>\\flower_native_temp\\focused-1901d6595bf44b1db22e72aae7c64d8c",
+    "--tb=short",
+    "tests/integration/test_v21b.py",
+    "-c",
+    "pytest_118b.ini"
+  ],
+  "exit": 0,
+  "at": "2026-12-28T19:41:52.734888",
+  "last": "21 passed in 1.43s"
+}

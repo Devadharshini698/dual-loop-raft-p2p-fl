@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-28T14:15:19.376659+00:00",
+  "original_files": 906,
+  "archive": "127182f3474fd357d8c64cc70fa9854ca8d7e1f37a12439d2cd71a6b27a4ff86",
+  "manifest": "b7b7541fc0b3088ec7427a8b50c97c166862489b3a9aea9b030a54c66ba1c4e8",
+  "unchanged": true,
+  "prior_freezes_verified": true,
+  "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "flwr": "1.40.0",
+      "grpcio": "1.84.0",
+      "numpy": "2.5.4",
+      "pytest": "9.1.1"
+    }
+  },
+  "http": {
+    "httpx": "0.28.1",
+    "httpcore": "1.0.9"
+  },
+  "amendment_sha256": "e81409651fb67b012f0831209ab06420948a449f4d31b1ea571a835deadabdfe"
+}

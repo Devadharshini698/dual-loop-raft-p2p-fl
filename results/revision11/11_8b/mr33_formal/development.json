@@ -1,0 +1,2249 @@
+{
+  "version": "MR33-F1",
+  "qualification": "9bbaa0075d2f1af8f7d3fec81aa00a6a607499dbb142c0178ccc9e591cc10657",
+  "source": "46c8370b9331070bf16ed0a58b56d9d173ad69c867e3f1bf4091ad2ddd784175",
+  "amendment": "01637a630942acb871efc2ba7e434fd4f77022beef1412699f1791a9b41da5d6",
+  "regression": {
+    "53c4889001c14912bf160e53ad2a4fd7": {
+      "focused": "93 passed in 8.20s",
+      "standard": "568 passed in 87.05s (0:01:27)",
+      "strict": "568 passed in 74.05s (0:01:14)"
+    },
+    "bda617c2404041bb86669cdabfe66088": {
+      "focused": "93 passed in 8.98s",
+      "standard": "568 passed in 141.14s (0:02:21)",
+      "strict": "568 passed in 112.05s (0:01:52)",
+      "c12-standard": "32 passed in 0.84s",
+      "c12-strict": "32 passed in 0.94s"
+    }
+  },
+  "development": [
+    {
+      "original": {
+        "key": "smoke",
+        "state": "completed",
+        "attempt": "8acf14eae38b4885a59476706453f97d",
+        "terminal": "c7a4f91faf15b71938554cb4c2d33d4abd708bb54cd543451d18b04c50e03caf",
+        "seconds": 120.51599999982864,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-5da615fb",
+      "seal": "a053560277deac04f6ec8290f9238b45fcdd93bd8027e53179aeac6ca8bd1fab",
+      "files": 126,
+      "evidence": {
+        "key": "smoke",
+        "attempt": "8acf14eae38b4885a59476706453f97d",
+        "attempts": [
+          {
+            "pid": 22500,
+            "exit": 0,
+            "before": 0,
+            "after": 5,
+            "seconds": 106.39000000013039
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 100,
+          "total_bytes": 36200,
+          "direct_bytes": 24375,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2050,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FRAME_SENT": 100,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 25,
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 25,
+          "RELAY_BOOT": 1,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 25,
+          "CONTRIBUTION_VALIDATED": 25,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {}
+      }
+    },
+    {
+      "original": {
+        "key": "C1",
+        "state": "completed",
+        "attempt": "a2803d240fb14ffc803ced653724abfa",
+        "terminal": "6d5ae8c611fb9ede77b872aeaad065dab315b78d57d8fbef5987cc6d524649c4",
+        "seconds": 276.219000000041,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-202f4496",
+      "seal": "bbb982fffbb83e91a2029606fe5b048593f70004a76f97aa4235d8e026de7418",
+      "files": 155,
+      "evidence": {
+        "key": "C1",
+        "attempt": "a2803d240fb14ffc803ced653724abfa",
+        "attempts": [
+          {
+            "pid": 51444,
+            "exit": 0,
+            "before": 0,
+            "after": 1,
+            "seconds": 156.53099999995902
+          },
+          {
+            "pid": 3232,
+            "exit": 0,
+            "before": 1,
+            "after": 5,
+            "seconds": 101.39100000006147
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 108,
+          "total_bytes": 40428,
+          "direct_bytes": 28275,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2378,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FIT_BEGIN": 30,
+          "FIT_VIEW": 30,
+          "CLIENT_SUBMITTED": 29,
+          "DIRECT_ATTEMPT": 29,
+          "FRAME_SENT": 108,
+          "EVALUATED": 45,
+          "RECEIPT_RECONCILED": 25,
+          "RECOVERY_STARTED": 1,
+          "DISPATCH": 6,
+          "CONTRIBUTION_RECEIVED": 29,
+          "CONTRIBUTION_VALIDATED": 29,
+          "CONTRIBUTION_COLLECTED": 29,
+          "DEDUPLICATED": 6,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5,
+          "RECOVERY_COMPLETED": 1,
+          "SERVER_STARTED": 1,
+          "REJECTED": 1,
+          "RELAY_BOOT": 1,
+          "CRASH_INJECTION_ARMED": 1
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 5,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "C1": {
+            "worker": 46224,
+            "exit": {
+              "journal": "46224-e36603488327405482145926eed478d5.jsonl",
+              "exit": 86,
+              "ns": 1353345218000000
+            },
+            "armed": 1353345203000000
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "C4",
+        "state": "expected_safe_noncompletion",
+        "attempt": "131fcb6856c244d8bc58be5aaa959b88",
+        "terminal": "b7fdc0adac519fd44541a99ccc3f68616dae4dc60177202a1213c36ee99900c1",
+        "seconds": 100.23400000017136,
+        "snapshot": true,
+        "exit": 1
+      },
+      "native": "loopback-3d59ea48",
+      "seal": "7b72d40928b3b422d4c94d46f5ab54979744cd0b26dc11262d21b0ff05f13ec7",
+      "files": 94,
+      "evidence": {
+        "key": "C4",
+        "attempt": "131fcb6856c244d8bc58be5aaa959b88",
+        "attempts": [
+          {
+            "pid": 46360,
+            "exit": 0,
+            "before": 0,
+            "after": 1,
+            "seconds": 81.25
+          }
+        ],
+        "committed": 1,
+        "unique": 5,
+        "acknowledgements": {
+          "committed": 5,
+          "pending": 5
+        },
+        "checkpoint": "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+        "communication": {
+          "frames": 29,
+          "total_bytes": 12446,
+          "direct_bytes": 8775,
+          "via_relay_bytes": 978,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 1090,
+          "provisional_reply_bytes": 738,
+          "durable_reply_bytes": 865
+        },
+        "events": {
+          "FIT_BEGIN": 10,
+          "FIT_VIEW": 10,
+          "CLIENT_SUBMITTED": 10,
+          "DIRECT_ATTEMPT": 10,
+          "FRAME_SENT": 29,
+          "EVALUATED": 25,
+          "RECEIPT_RECONCILED": 5,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 2,
+          "CONTRIBUTION_RECEIVED": 9,
+          "CONTRIBUTION_VALIDATED": 9,
+          "CONTRIBUTION_COLLECTED": 9,
+          "DEDUPLICATED": 2,
+          "MEMBERSHIP_SELECTED": 1,
+          "MANIFEST_STAGED": 1,
+          "AGGREGATE_COMPUTED": 1,
+          "RAFT_AUTHORIZATION_CONFIRMED": 1,
+          "CHECKPOINT_PERSISTED": 1,
+          "REJECTED": 1,
+          "RELAY_BOOT": 1,
+          "RELAY_IN": 1,
+          "CRASH_INJECTION_ARMED": 1,
+          "DIRECT_FAILURE": 1,
+          "RELAY_ATTEMPT": 1,
+          "RELAY_FAILURE": 1
+        },
+        "accuracy": null,
+        "training_complete": false,
+        "safety": "verified observed prefix",
+        "liveness": "expected_safe_noncompletion",
+        "nonfinal_test_callbacks": 5,
+        "rule": "MR33 original",
+        "physical": 1,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0"
+        ],
+        "job_empty": true,
+        "proof": {
+          "C4": {
+            "worker": 39812,
+            "exit": {
+              "journal": "39812-acd255ae1c3b409397903baab3571857.jsonl",
+              "exit": 86,
+              "ns": 1353624515000000
+            },
+            "armed": 1353624500000000
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "C6",
+        "state": "completed",
+        "attempt": "1d164157e00844bc96db1f23f8fdac88",
+        "terminal": "a1064e285e8e871cee078decd50a38940bedec7a13d6f9b1bfc1418a3637864f",
+        "seconds": 172.35899999993853,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-0f95a4d3",
+      "seal": "6ccd196074bdf0c098bc416bc43fa66b1e51013275e52732e1674deba8ba113b",
+      "files": 135,
+      "evidence": {
+        "key": "C6",
+        "attempt": "1d164157e00844bc96db1f23f8fdac88",
+        "attempts": [
+          {
+            "pid": 51816,
+            "exit": 0,
+            "before": 0,
+            "after": 1,
+            "seconds": 88.04700000002049
+          },
+          {
+            "pid": 52624,
+            "exit": 0,
+            "before": 1,
+            "after": 5,
+            "seconds": 72.875
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 110,
+          "total_bytes": 41485,
+          "direct_bytes": 29250,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2460,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FRAME_SENT": 110,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 25,
+          "FIT_BEGIN": 30,
+          "FIT_VIEW": 30,
+          "CLIENT_SUBMITTED": 30,
+          "DIRECT_ATTEMPT": 30,
+          "RELAY_BOOT": 1,
+          "RECOVERY_STARTED": 1,
+          "DISPATCH": 6,
+          "CONTRIBUTION_RECEIVED": 30,
+          "CONTRIBUTION_VALIDATED": 30,
+          "CONTRIBUTION_COLLECTED": 30,
+          "DEDUPLICATED": 6,
+          "MEMBERSHIP_SELECTED": 6,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5,
+          "RECOVERY_COMPLETED": 1,
+          "SERVER_STARTED": 1,
+          "CRASH_INJECTION_ARMED": 1
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "C6": {
+            "worker": 6392,
+            "exit": {
+              "journal": "6392-8c8509b7afdf4489bf951709ed521fc4.jsonl",
+              "exit": 86,
+              "ns": 1353717078000000
+            },
+            "armed": 1353717062000000,
+            "replacement": 49380
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "C13",
+        "state": "completed",
+        "attempt": "af65e963d60c4c62b4269ad7d2ddebc5",
+        "terminal": "349c897b2fd2763dd958549d8d296f5ef4e56483d90af7f3bf84473b318bdfd7",
+        "seconds": 206.9220000000205,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-d4afbc88",
+      "seal": "8ec233c535f82102a25690262ff9a263aca1932549c29957f785a2c4343a9b4c",
+      "files": 128,
+      "evidence": {
+        "key": "C13",
+        "attempt": "af65e963d60c4c62b4269ad7d2ddebc5",
+        "attempts": [
+          {
+            "pid": 35100,
+            "exit": 0,
+            "before": 0,
+            "after": 5,
+            "seconds": 188.85899999993853
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 102,
+          "total_bytes": 36591,
+          "direct_bytes": 24375,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5668,
+          "provisional_reply_bytes": 2050,
+          "durable_reply_bytes": 4498
+        },
+        "events": {
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 25,
+          "FRAME_SENT": 102,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 24,
+          "RELAY_BOOT": 1,
+          "CRASH_INJECTION_ARMED": 1,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 25,
+          "CONTRIBUTION_VALIDATED": 25,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "C13": {
+            "worker": 25948,
+            "exit": {
+              "journal": "25948-2e342c5fbdc64bbea7e47b52eeaee1cf.jsonl",
+              "exit": 86,
+              "ns": 1353915937000000
+            },
+            "armed": 1353915921000000
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "D3",
+        "state": "completed",
+        "attempt": "59153cb514744f33b2dbbd90675d5211",
+        "terminal": "1f7fd901a9348e54c9770d06988d95d82531390a5afd45741ecf24e995d2065d",
+        "seconds": 153.5789999999106,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-0b5f1be0",
+      "seal": "d2c07761287df8ca4d13076d0415b999fd29188d8d12b8f2496f3f8efbe945c4",
+      "files": 126,
+      "evidence": {
+        "key": "D3",
+        "attempt": "59153cb514744f33b2dbbd90675d5211",
+        "attempts": [
+          {
+            "pid": 3168,
+            "exit": 0,
+            "before": 0,
+            "after": 5,
+            "seconds": 134.375
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 104,
+          "total_bytes": 38320,
+          "direct_bytes": 24375,
+          "via_relay_bytes": 978,
+          "forwarded_bytes": 978,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2214,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FRAME_SENT": 104,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 25,
+          "RELAY_BOOT": 1,
+          "RELAY_IN": 1,
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 24,
+          "D_SEND": 2,
+          "D_REPLY": 2,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 26,
+          "CONTRIBUTION_VALIDATED": 26,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {},
+        "parallel": {
+          "routes": [
+            "direct",
+            "forwarded"
+          ],
+          "send_skew_ms": 0.0,
+          "arrival_skew_ms": 1640.0
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "D5",
+        "state": "completed",
+        "attempt": "4f5a2f3202074790ae04651fd0898968",
+        "terminal": "6b48e82f6f4c3dacb61544d018e87c5105786c747cbd383af17cc141e3ef877f",
+        "seconds": 148.48500000010245,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-16034bed",
+      "seal": "f6d5dcb54749296b9baadc8327074334d28394d35dc054e1f52a89d3d4a33f77",
+      "files": 127,
+      "evidence": {
+        "key": "D5",
+        "attempt": "4f5a2f3202074790ae04651fd0898968",
+        "attempts": [
+          {
+            "pid": 36572,
+            "exit": 0,
+            "before": 0,
+            "after": 5,
+            "seconds": 132.2819999998901
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 101,
+          "total_bytes": 37175,
+          "direct_bytes": 25350,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2050,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 25,
+          "FRAME_SENT": 101,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 25,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 25,
+          "CONTRIBUTION_VALIDATED": 25,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5,
+          "D_CHALLENGE": 1,
+          "D_REJECTED": 1,
+          "D_CLOSED": 1,
+          "RELAY_BOOT": 1
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "D5": {
+            "token": "f73f5f90ce975ac460dc09e62548945371424f47803b264316505167926532e8",
+            "reason": "closed round or invalid route",
+            "receiver": 41460,
+            "frame_sha": "ce88bf33333a657a062f4929796e2d9663fc6048f7fa7b19b7896d1a8523acd3"
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "D9",
+        "state": "completed",
+        "attempt": "ae8a416ce8a941b9b73084daed3314fc",
+        "terminal": "2ca1cd6e0e175913e7432c97fc31a943b59e802772999b87752f2987fc6896f6",
+        "seconds": 151.1720000000205,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-6c73bd4e",
+      "seal": "406f67ca28eb317e280f226c7232cd131c311401824b1c8e05ea5e2ddd7e0b7a",
+      "files": 126,
+      "evidence": {
+        "key": "D9",
+        "attempt": "ae8a416ce8a941b9b73084daed3314fc",
+        "attempts": [
+          {
+            "pid": 46224,
+            "exit": 0,
+            "before": 0,
+            "after": 5,
+            "seconds": 135.0
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 101,
+          "total_bytes": 37175,
+          "direct_bytes": 25350,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2050,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FRAME_SENT": 101,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 25,
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 24,
+          "D_CHALLENGE": 1,
+          "D_CLOSED": 1,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 26,
+          "CONTRIBUTION_VALIDATED": 25,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5,
+          "D_REJECTED": 1,
+          "RELAY_BOOT": 1
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "D9": {
+            "token": "f3e0fbc4b12e2c61efe36bc023d4a1b2b742e785fb196919b87243a2d7645693",
+            "reason": "conflicting contribution",
+            "receiver": 51428,
+            "frame_sha": "8a881a3e93ac039d73b5ffa356170f605da228d96ca66e906213f39a238c143d"
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "C14",
+        "state": "completed",
+        "attempt": "3c8553974c884b5a94013e2dcac43bb0",
+        "terminal": "e5329155cb8d4a2d23911cf230cb8c2b657621b41e15f02194ab7188d10bb134",
+        "seconds": 186.18700000015087,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-2858373a",
+      "seal": "8b092bdc416494c1ac03066713d5ca38493a118cb4f1c0811cda446d9cab68a5",
+      "files": 126,
+      "evidence": {
+        "key": "C14",
+        "attempt": "3c8553974c884b5a94013e2dcac43bb0",
+        "attempts": [
+          {
+            "pid": 44904,
+            "exit": 0,
+            "before": 0,
+            "after": 2,
+            "seconds": 109.82799999997951
+          },
+          {
+            "pid": 41772,
+            "exit": 0,
+            "before": 2,
+            "after": 5,
+            "seconds": 60.061999999918044
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 101,
+          "total_bytes": 37175,
+          "direct_bytes": 25350,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2050,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 25,
+          "FRAME_SENT": 101,
+          "RECOVERY_STARTED": 1,
+          "D_CHALLENGE": 1,
+          "D_REJECTED": 1,
+          "D_CLOSED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 25,
+          "CONTRIBUTION_VALIDATED": 25,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5,
+          "RECOVERY_COMPLETED": 1,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 20,
+          "RELAY_BOOT": 1,
+          "SERVER_STARTED": 1,
+          "CRASH_INJECTION_ARMED": 1
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "C14": {
+            "worker": 50320,
+            "exit": {
+              "journal": "50320-7ed72fb14748430e9c778e328f0c8348.jsonl",
+              "exit": 86,
+              "ns": 1354590500000000
+            },
+            "armed": 1354590484000000,
+            "replacement": 17360
+          },
+          "D7": {
+            "token": "6d3af0664c3075c671e5ca389c34be5b8dc5126dcd265448d46dd960d314f229",
+            "reason": "closed round or invalid route",
+            "receiver": 17360,
+            "frame_sha": "ff0e31bb618afd2a21c36ae87789de6f90e4d08f9ffb8d4d02a11565babdeadd",
+            "replacement_sequences": [
+              1,
+              2,
+              4,
+              5,
+              6
+            ]
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "L1",
+        "state": "completed",
+        "attempt": "8855ba0c748e4a43a86acbb8befa1850",
+        "terminal": "7bcdc8b22edf9eb9cc7da4d73cfd8594a1366eb2121362567aa21a638ab97bc0",
+        "seconds": 113.61000000010245,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-9c29ee9e",
+      "seal": "fa29b590dbb93ca3c082e3f4baff92d8d4f9ec084ca4bfe2a8b185785bd99430",
+      "files": 131,
+      "evidence": {
+        "key": "L1",
+        "attempt": "8855ba0c748e4a43a86acbb8befa1850",
+        "attempts": [
+          {
+            "pid": 30376,
+            "exit": 0,
+            "before": 0,
+            "after": 5,
+            "seconds": 100.5
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 100,
+          "total_bytes": 36200,
+          "direct_bytes": 24375,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2050,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FRAME_SENT": 100,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 25,
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 25,
+          "RELAY_BOOT": 1,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 25,
+          "CONTRIBUTION_VALIDATED": 25,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "L1": {
+            "elections": [
+              {
+                "phase": "election",
+                "node": "node3",
+                "term": 1,
+                "boot": 1,
+                "pid": 47380,
+                "ns": 1354716359000000,
+                "round": 0,
+                "commit": -1,
+                "voters": [
+                  "node1",
+                  "node3",
+                  "node5"
+                ]
+              },
+              {
+                "phase": "election",
+                "node": "node4",
+                "term": 2,
+                "boot": 1,
+                "pid": 49196,
+                "ns": 1354764671000000,
+                "round": 0,
+                "commit": 0,
+                "voters": [
+                  "node1",
+                  "node2",
+                  "node4"
+                ]
+              }
+            ],
+            "replacement": {
+              "stopped": [
+                {
+                  "node": "node3",
+                  "pid": 49328,
+                  "exit": 86
+                }
+              ],
+              "observed": 1354764484000000,
+              "restart": 1354764906000000,
+              "new_pids": [
+                36568
+              ]
+            },
+            "commits": [
+              {
+                "node": "node3",
+                "index": 0,
+                "term": 1,
+                "acks": [
+                  "node1",
+                  "node3",
+                  "node4"
+                ],
+                "ns": 1354746390000000
+              },
+              {
+                "node": "node4",
+                "index": 1,
+                "term": 2,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node4"
+                ],
+                "ns": 1354764718000000
+              },
+              {
+                "node": "node4",
+                "index": 2,
+                "term": 2,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node4"
+                ],
+                "ns": 1354782453000000
+              },
+              {
+                "node": "node4",
+                "index": 3,
+                "term": 2,
+                "acks": [
+                  "node1",
+                  "node3",
+                  "node4"
+                ],
+                "ns": 1354797562000000
+              },
+              {
+                "node": "node4",
+                "index": 4,
+                "term": 2,
+                "acks": [
+                  "node1",
+                  "node3",
+                  "node4"
+                ],
+                "ns": 1354814390000000
+              }
+            ],
+            "trigger": {
+              "node": "node3",
+              "phase": "before",
+              "term": 1,
+              "index": 0,
+              "pid": 47380,
+              "ns": 1354764437000000
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "C11",
+        "state": "completed",
+        "attempt": "a1ec06ee074a43399e0966b595c3b333",
+        "terminal": "eaefccc3f098f94fea988bf14c455a3f0bbb2605845a337bb30d2f056407e328",
+        "seconds": 120.28099999995902,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-07a2c790",
+      "seal": "93852483f7a718251b1a4ce3d1f53a60b2d51fe876f3d429ec28c1abb2caa21a",
+      "files": 131,
+      "evidence": {
+        "key": "C11",
+        "attempt": "a1ec06ee074a43399e0966b595c3b333",
+        "attempts": [
+          {
+            "pid": 25720,
+            "exit": 0,
+            "before": 0,
+            "after": 5,
+            "seconds": 107.65599999995902
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 100,
+          "total_bytes": 36200,
+          "direct_bytes": 24375,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2050,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FRAME_SENT": 100,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 25,
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 25,
+          "RELAY_BOOT": 1,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 25,
+          "CONTRIBUTION_VALIDATED": 25,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "C11": {
+            "elections": [
+              {
+                "phase": "election",
+                "node": "node1",
+                "term": 2,
+                "boot": 1,
+                "pid": 12644,
+                "ns": 1354883171000000,
+                "round": 0,
+                "commit": 0,
+                "voters": [
+                  "node1",
+                  "node2",
+                  "node5"
+                ]
+              },
+              {
+                "phase": "election",
+                "node": "node3",
+                "term": 1,
+                "boot": 1,
+                "pid": 33124,
+                "ns": 1354834015000000,
+                "round": 0,
+                "commit": -1,
+                "voters": [
+                  "node1",
+                  "node2",
+                  "node3"
+                ]
+              }
+            ],
+            "replacement": {
+              "stopped": [
+                {
+                  "node": "node3",
+                  "pid": 21412,
+                  "exit": 86
+                }
+              ],
+              "observed": 1354883046000000,
+              "restart": 1354883671000000,
+              "new_pids": [
+                11836
+              ]
+            },
+            "commits": [
+              {
+                "node": "node1",
+                "index": 1,
+                "term": 2,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node5"
+                ],
+                "ns": 1354883234000000
+              },
+              {
+                "node": "node1",
+                "index": 2,
+                "term": 2,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node3"
+                ],
+                "ns": 1354899296000000
+              },
+              {
+                "node": "node1",
+                "index": 3,
+                "term": 2,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node4"
+                ],
+                "ns": 1354917437000000
+              },
+              {
+                "node": "node1",
+                "index": 4,
+                "term": 2,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node5"
+                ],
+                "ns": 1354937515000000
+              },
+              {
+                "node": "node3",
+                "index": 0,
+                "term": 1,
+                "acks": [
+                  "node2",
+                  "node3",
+                  "node4"
+                ],
+                "ns": 1354864656000000
+              }
+            ],
+            "trigger": {
+              "node": "node3",
+              "phase": "append",
+              "term": 1,
+              "index": 1,
+              "pid": 33124,
+              "ns": 1354883015000000
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "C12",
+        "state": "unverified",
+        "attempt": "1ec4d553f38a4e418c597e89f172b07a",
+        "terminal": "bd8dc513a0d61a862f4627afc7feea205f569a7cd895a3364e10ef40ba215020",
+        "seconds": 138.64100000006147,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-073ff0ad",
+      "seal": "4b75be014d7f7468dccdfeb5209ad4a6ab7045836cbfc9afcc4eb07860c3bb3d",
+      "files": 130,
+      "evidence": {
+        "key": "C12",
+        "attempt": "1ec4d553f38a4e418c597e89f172b07a",
+        "attempts": [
+          {
+            "pid": 2728,
+            "exit": 0,
+            "before": 0,
+            "after": 5,
+            "seconds": 126.0789999999106
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 100,
+          "total_bytes": 36200,
+          "direct_bytes": 24375,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2050,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FRAME_SENT": 100,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 25,
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 25,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 25,
+          "CONTRIBUTION_VALIDATED": 25,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5,
+          "RELAY_BOOT": 1
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33-C12.1 physical proof / F1 prospective binding",
+        "physical": 6,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "C12": {
+            "elections": [
+              {
+                "phase": "election",
+                "node": "node3",
+                "term": 1,
+                "boot": 1,
+                "pid": 36356,
+                "ns": 1354956781000000,
+                "round": 0,
+                "commit": -1,
+                "voters": [
+                  "node1",
+                  "node2",
+                  "node3"
+                ]
+              },
+              {
+                "phase": "election",
+                "node": "node4",
+                "term": 3,
+                "boot": 1,
+                "pid": 3348,
+                "ns": 1355008562000000,
+                "round": 0,
+                "commit": 0,
+                "voters": [
+                  "node1",
+                  "node4",
+                  "node5"
+                ]
+              }
+            ],
+            "replacement": {
+              "stopped": [
+                {
+                  "node": "node3",
+                  "pid": 50692,
+                  "exit": 86
+                }
+              ],
+              "observed": 1355008125000000,
+              "restart": 1355008859000000,
+              "new_pids": [
+                46184
+              ]
+            },
+            "commits": [
+              {
+                "node": "node3",
+                "index": 0,
+                "term": 1,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node3"
+                ],
+                "ns": 1354986390000000
+              },
+              {
+                "node": "node3",
+                "index": 1,
+                "term": 1,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node3"
+                ],
+                "ns": 1355008078000000
+              },
+              {
+                "node": "node4",
+                "index": 2,
+                "term": 3,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node4"
+                ],
+                "ns": 1355008687000000
+              },
+              {
+                "node": "node4",
+                "index": 3,
+                "term": 3,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node4"
+                ],
+                "ns": 1355030875000000
+              },
+              {
+                "node": "node4",
+                "index": 4,
+                "term": 3,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node4"
+                ],
+                "ns": 1355053578000000
+              },
+              {
+                "node": "node4",
+                "index": 5,
+                "term": 3,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node4"
+                ],
+                "ns": 1355076875000000
+              }
+            ],
+            "trigger": {
+              "node": "node3",
+              "phase": "commit",
+              "term": 1,
+              "index": 1,
+              "pid": 36356,
+              "ns": 1355008078000000
+            },
+            "checkpoint_ns": 1355008109000000
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "L2",
+        "state": "completed",
+        "attempt": "1b819d9816564a79b8f9d8ac778d698d",
+        "terminal": "2d2fa6ac1606c07604b9f11195c2e16879c179300bb779194dd34386313b2074",
+        "seconds": 147.0779999999795,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-1c6aa2cc",
+      "seal": "95b230eb070641619951670fcab168e21a3b8a23bfc4035195f3e4cfd773c2c0",
+      "files": 134,
+      "evidence": {
+        "key": "L2",
+        "attempt": "1b819d9816564a79b8f9d8ac778d698d",
+        "attempts": [
+          {
+            "pid": 45800,
+            "exit": 0,
+            "before": 0,
+            "after": 5,
+            "seconds": 129.1720000000205
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 100,
+          "total_bytes": 36200,
+          "direct_bytes": 24375,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5450,
+          "provisional_reply_bytes": 2050,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FRAME_SENT": 100,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 25,
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 25,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 25,
+          "CONTRIBUTION_VALIDATED": 25,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5,
+          "QUORUM_REQUEST": 1,
+          "MINORITY_RELEASE": 1,
+          "RELAY_BOOT": 1
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "L2": {
+            "elections": [
+              {
+                "phase": "election",
+                "node": "node1",
+                "term": 1,
+                "boot": 1,
+                "pid": 30248,
+                "ns": 1357292171000000,
+                "round": 0,
+                "commit": -1,
+                "voters": [
+                  "node1",
+                  "node4",
+                  "node5"
+                ]
+              }
+            ],
+            "replacement": {
+              "stopped": [
+                {
+                  "node": "node2",
+                  "pid": 46760,
+                  "exit": 1
+                },
+                {
+                  "node": "node3",
+                  "pid": 13140,
+                  "exit": 1
+                },
+                {
+                  "node": "node4",
+                  "pid": 51384,
+                  "exit": 1
+                }
+              ],
+              "observed": 1357352484000000,
+              "restart": 1357352687000000,
+              "new_pids": [
+                33856,
+                24800,
+                40424
+              ]
+            },
+            "commits": [
+              {
+                "node": "node1",
+                "index": 0,
+                "term": 1,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node3"
+                ],
+                "ns": 1357330546000000
+              },
+              {
+                "node": "node1",
+                "index": 1,
+                "term": 1,
+                "acks": [
+                  "node1",
+                  "node4",
+                  "node5"
+                ],
+                "ns": 1357353500000000
+              },
+              {
+                "node": "node1",
+                "index": 2,
+                "term": 1,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node3"
+                ],
+                "ns": 1357375265000000
+              },
+              {
+                "node": "node1",
+                "index": 3,
+                "term": 1,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node5"
+                ],
+                "ns": 1357397546000000
+              },
+              {
+                "node": "node1",
+                "index": 4,
+                "term": 1,
+                "acks": [
+                  "node1",
+                  "node2",
+                  "node3"
+                ],
+                "ns": 1357419578000000
+              }
+            ],
+            "minority": {
+              "index": 1,
+              "commit": 0,
+              "acks": [
+                "node1",
+                "node5"
+              ],
+              "ns": 1357352625000000
+            }
+          }
+        }
+      }
+    },
+    {
+      "original": {
+        "key": "lost",
+        "state": "completed",
+        "attempt": "b477dcf60bc8406988ff613da4483ee5",
+        "terminal": "12151458691599ffa6d64da187da0360a16a5bf764f304fe3793e0b8decdf005",
+        "seconds": 147.73399999993853,
+        "snapshot": true,
+        "exit": 0
+      },
+      "native": "loopback-c119997a",
+      "seal": "3938a2356897c0aa88fc0dc60eac666cab7531a0dca2e321bc8952badb7ee9b3",
+      "files": 127,
+      "evidence": {
+        "key": "lost",
+        "attempt": "b477dcf60bc8406988ff613da4483ee5",
+        "attempts": [
+          {
+            "pid": 48632,
+            "exit": 0,
+            "before": 0,
+            "after": 5,
+            "seconds": 129.7029999999795
+          }
+        ],
+        "committed": 5,
+        "unique": 25,
+        "acknowledgements": {
+          "committed": 25
+        },
+        "checkpoint": "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e",
+        "communication": {
+          "frames": 101,
+          "total_bytes": 36418,
+          "direct_bytes": 24375,
+          "via_relay_bytes": 0,
+          "forwarded_bytes": 0,
+          "receipt_bytes": 5668,
+          "provisional_reply_bytes": 2050,
+          "durable_reply_bytes": 4325
+        },
+        "events": {
+          "FRAME_SENT": 101,
+          "RECEIPT_RECONCILED": 25,
+          "EVALUATED": 24,
+          "FIT_BEGIN": 25,
+          "FIT_VIEW": 25,
+          "CLIENT_SUBMITTED": 25,
+          "DIRECT_ATTEMPT": 25,
+          "RECEIPT_EOF": 1,
+          "RELAY_BOOT": 1,
+          "SERVER_STARTED": 1,
+          "DISPATCH": 5,
+          "CONTRIBUTION_RECEIVED": 25,
+          "CONTRIBUTION_VALIDATED": 25,
+          "CONTRIBUTION_COLLECTED": 25,
+          "DEDUPLICATED": 5,
+          "MEMBERSHIP_SELECTED": 5,
+          "MANIFEST_STAGED": 5,
+          "AGGREGATE_COMPUTED": 5,
+          "RAFT_AUTHORIZATION_CONFIRMED": 5,
+          "CHECKPOINT_PERSISTED": 5,
+          "DURABLE_REPLY_DROPPED": 1
+        },
+        "accuracy": 1.0,
+        "training_complete": true,
+        "safety": "verified observed prefix",
+        "liveness": "completed",
+        "nonfinal_test_callbacks": 0,
+        "rule": "MR33 original",
+        "physical": 5,
+        "checkpoints": [
+          "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+          "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+          "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+          "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+          "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+        ],
+        "job_empty": true,
+        "proof": {
+          "loss": {
+            "drop": 1357521109000000,
+            "eof": 1357521125000000,
+            "ack": 1357543953000000
+          }
+        }
+      }
+    }
+  ],
+  "historical": {
+    "previous25": {
+      "states": {
+        "verified": 24,
+        "timeout": 1
+      },
+      "terminal": "ecc8732da7dd990983874971ccfe15c6c37115b0e5729ec9c29a0e1e84699c59",
+      "timeout": "43-smoke-N2",
+      "C10": [
+        "42-C10-N2",
+        "43-C10-N2",
+        "44-C10-N2",
+        "45-C10-N2",
+        "46-C10-N2"
+      ]
+    },
+    "previous17": {
+      "MR0-N0": {
+        "outcome": "completed",
+        "rounds": 10,
+        "terminal": "5f089e3ffe67cedc6fd0f7a491d5b2ab42a7ec695850faa5be6350a49cbdb1de"
+      },
+      "MR1-N1": {
+        "outcome": "completed",
+        "rounds": 10,
+        "terminal": "8e15410d45f94393513f4649e4eac5786dac54376ef2d1116cda8007d08bcefa"
+      },
+      "MR1-N2": {
+        "outcome": "completed",
+        "rounds": 10,
+        "terminal": "1928303a6e10f715ce2899bf4eae5d4138513f723e0e9f4d85e022f96add9719"
+      },
+      "MR2-N1": {
+        "outcome": "safe_noncompletion",
+        "rounds": 2,
+        "terminal": "1586e42b3087d1aced7ee2ea2bac63d30b3316611771e5dedf7fa02ad8d26db1"
+      },
+      "MR2-N2": {
+        "outcome": "completed",
+        "rounds": 10,
+        "terminal": "5199e60de61c6b557f475074568bb0ecdafcaec3beeedad2141ad86a33f92642"
+      },
+      "MR3-N1": {
+        "outcome": "safe_noncompletion",
+        "rounds": 1,
+        "terminal": "4fdcb7791997f05d103e04ea49b638eed12be9838f460b41d3a2f9a280a488ec"
+      },
+      "MR3-N2": {
+        "outcome": "reassessed_completed_with_provisional_timeout",
+        "rounds": 10,
+        "terminal": "15419a1f9169a42ee51c57301dc715c8f782f66a9aa497837c1a56965623ddee"
+      },
+      "MR4-N1": {
+        "outcome": "safe_noncompletion",
+        "rounds": 2,
+        "terminal": "28a97e0ed41d3ccc6aad7fec5939e1f84b0424723ea32056075b38d028b98071"
+      },
+      "MR4-N2": {
+        "outcome": "unexpected_safe_noncompletion",
+        "rounds": 9,
+        "terminal": "313025babf995bbf5dd27a5fc4c90f4e33b490dd33eb4504d94440174cd96cff"
+      },
+      "MR5-N1": {
+        "outcome": "safe_noncompletion",
+        "rounds": 0,
+        "terminal": "0ed869221e4a8c15a8506747fa13115603d69b2c67858de21a348c2527b54695"
+      },
+      "MR5-N2": {
+        "outcome": "completed",
+        "rounds": 10,
+        "terminal": "64e69b354a772ef6af426260652c192c7b8ca821249739f125a448e4552cd990"
+      },
+      "MR6-N1": {
+        "outcome": "safe_noncompletion",
+        "rounds": 2,
+        "terminal": "214f12a40ffef417aa7f5bfaa0b449ca76720f44ecdabcbfe51c0e85eeb37692"
+      },
+      "MR6-N2": {
+        "outcome": "completed",
+        "rounds": 10,
+        "terminal": "a8a1fcb77c0f4dbe67002066b46c977c2cbb8ef2886edbdfef21e42bc8c58530"
+      },
+      "MR7-N1": {
+        "outcome": "safe_noncompletion",
+        "rounds": 2,
+        "terminal": "0f463a8349fd77a73f7b08c4a82eb1f970243f64263039982336262d43b561ed"
+      },
+      "MR7-N2": {
+        "outcome": "safe_noncompletion",
+        "rounds": 2,
+        "terminal": "f6992c8689efe224cb7c12267c5311cc55889847af7f2b52cce5d4761ac70a17"
+      },
+      "MR8-N1": {
+        "outcome": "completed",
+        "rounds": 10,
+        "terminal": "4f7e0d4721067e35316b39fdec8f3f532294a2a7ceac80fed52e0fe8383ce5c7"
+      },
+      "MR8-N2": {
+        "outcome": "completed",
+        "rounds": 10,
+        "terminal": "a0c0fb1eb7e57c1796de16a1d7e201b615845b4f165d6574b5d69b6959cfd00a"
+      }
+    }
+  },
+  "formal": [
+    {
+      "key": "C1",
+      "question": "Client after training",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "boundary",
+      "trigger_round": 2,
+      "required": "Retain original tensor",
+      "native": true
+    },
+    {
+      "key": "C2",
+      "question": "Client after socket send",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "boundary",
+      "trigger_round": 2,
+      "required": "Resolve uncertain send once",
+      "native": true
+    },
+    {
+      "key": "C4",
+      "question": "Relay ingress before forward",
+      "also": [
+        "CF2"
+      ],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "boundary",
+      "trigger_round": 2,
+      "required": "No invented delivery",
+      "native": true
+    },
+    {
+      "key": "C5",
+      "question": "Relay egress before reply",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "boundary",
+      "trigger_round": 2,
+      "required": "Check arrival despite lost reply",
+      "native": true
+    },
+    {
+      "key": "C6",
+      "question": "Server before staging",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "boundary",
+      "trigger_round": 2,
+      "required": "Rebuild or refuse safely",
+      "native": true
+    },
+    {
+      "key": "C7",
+      "question": "Server after staging",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "boundary",
+      "trigger_round": 2,
+      "required": "Restore stage unchanged",
+      "native": true
+    },
+    {
+      "key": "C8",
+      "question": "Server after aggregate",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "boundary",
+      "trigger_round": 2,
+      "required": "No precommit checkpoint",
+      "native": true
+    },
+    {
+      "key": "C13",
+      "question": "Client during reconciliation",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "boundary",
+      "trigger_round": 2,
+      "required": "No false confirmation",
+      "native": true
+    },
+    {
+      "key": "D1",
+      "question": "Direct first",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "One logical effect maximum",
+      "native": true
+    },
+    {
+      "key": "D2",
+      "question": "Relay first",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "One logical effect maximum",
+      "native": true
+    },
+    {
+      "key": "D3",
+      "question": "Concurrent paths",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "One logical effect maximum",
+      "native": true
+    },
+    {
+      "key": "D4",
+      "question": "After selection",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "One logical effect maximum",
+      "native": true
+    },
+    {
+      "key": "D5",
+      "question": "After staging",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "One logical effect maximum",
+      "native": true
+    },
+    {
+      "key": "D6",
+      "question": "After checkpoint",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "One logical effect maximum",
+      "native": true
+    },
+    {
+      "key": "D8",
+      "question": "After client restart",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [
+        "C2"
+      ],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "One logical effect maximum",
+      "native": true
+    },
+    {
+      "key": "D9",
+      "question": "Same identity, changed digest",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "Reject without mutation",
+      "native": true
+    },
+    {
+      "key": "D10",
+      "question": "Previous round",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "Reject without mutation",
+      "native": true
+    },
+    {
+      "key": "D11",
+      "question": "Previous session",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "Reject without mutation",
+      "native": true
+    },
+    {
+      "key": "D12",
+      "question": "Wrong base",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "Reject without mutation",
+      "native": true
+    },
+    {
+      "key": "C14",
+      "question": "Coordinator restart and delayed duplicates",
+      "also": [
+        "D7"
+      ],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [
+        "D6",
+        "C10"
+      ],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "No second application",
+      "native": true
+    },
+    {
+      "key": "L1",
+      "question": "Leader before proposal",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "leadership",
+      "trigger_round": 2,
+      "required": "No minority commit, verify convergence",
+      "native": true
+    },
+    {
+      "key": "C11",
+      "question": "Leader during authorization",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "leadership",
+      "trigger_round": 2,
+      "required": "Unique votes and matching commit",
+      "native": true
+    },
+    {
+      "key": "C12",
+      "question": "Leader after commitment",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "leadership",
+      "trigger_round": 2,
+      "required": "Preserve original manifest",
+      "native": true
+    },
+    {
+      "key": "L2",
+      "question": "Quorum loss and restoration",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [],
+      "gate": "leadership",
+      "trigger_round": 2,
+      "required": "No minority commit, verify convergence",
+      "native": true
+    },
+    {
+      "key": "L3",
+      "question": "Re-election during repeated forwarding",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [
+        "L1",
+        "MR3-N2"
+      ],
+      "gate": "leadership",
+      "trigger_round": 4,
+      "required": "No minority commit, verify convergence",
+      "native": true
+    },
+    {
+      "key": "CF3",
+      "question": "Forward then leader death",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [
+        "C11",
+        "MR2-N2"
+      ],
+      "gate": "leadership",
+      "trigger_round": 2,
+      "required": "Both events proved, safe prefix, separate liveness",
+      "native": true
+    },
+    {
+      "key": "CF5",
+      "question": "Lost durable reply + duplicate",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [
+        "D6",
+        "lost"
+      ],
+      "gate": "delivery",
+      "trigger_round": 2,
+      "required": "Both events proved, safe prefix, separate liveness",
+      "native": true
+    },
+    {
+      "key": "CF6",
+      "question": "Repeated refusal + quorum loss and restore",
+      "also": [],
+      "mode": "N2",
+      "seed": 42,
+      "rounds": 5,
+      "prerequisites": [
+        "L2",
+        "MR3-N2"
+      ],
+      "gate": "leadership",
+      "trigger_round": 4,
+      "required": "Both events proved, safe prefix, separate liveness",
+      "native": true
+    }
+  ],
+  "external": [
+    "C10",
+    "MR2-N2",
+    "MR3-N2",
+    "lost"
+  ]
+}

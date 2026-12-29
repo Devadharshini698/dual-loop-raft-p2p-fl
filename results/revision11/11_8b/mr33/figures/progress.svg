@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 756" width="1020" height="756" role="img">
+<title>01   |   Training progress across all 17 configurations</title><desc>Each cell is a logical round. The first uncommitted round ends the observed prefix.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="35" y="45" font-family="Arial,sans-serif" font-size="26" fill="#142b43" font-weight="700" text-anchor="start">01   |   Training progress across all 17 configurations</text>
+<text x="35" y="76" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">Each cell is a logical round. The first uncommitted round ends the observed prefix.</text>
+<text x="183" y="113" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="middle">1</text>
+<text x="241" y="113" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="middle">2</text>
+<text x="299" y="113" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="middle">3</text>
+<text x="357" y="113" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="middle">4</text>
+<text x="415" y="113" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="middle">5</text>
+<text x="473" y="113" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="middle">6</text>
+<text x="531" y="113" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="middle">7</text>
+<text x="589" y="113" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="middle">8</text>
+<text x="647" y="113" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="middle">9</text>
+<text x="705" y="113" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="middle">10</text>
+<text x="36" y="142" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR0-N0</text>
+<rect x="157" y="126" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="126" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="126" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="331" y="126" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="389" y="126" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="447" y="126" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="505" y="126" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="563" y="126" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="621" y="126" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="679" y="126" width="51" height="21" rx="2" fill="#007467"/>
+<text x="757" y="142" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">10</text>
+<text x="36" y="174" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR1-N1</text>
+<rect x="157" y="158" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="158" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="158" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="331" y="158" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="389" y="158" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="447" y="158" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="505" y="158" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="563" y="158" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="621" y="158" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="679" y="158" width="51" height="21" rx="2" fill="#007467"/>
+<text x="757" y="174" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">10</text>
+<text x="36" y="206" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR1-N2</text>
+<rect x="157" y="190" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="190" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="190" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="331" y="190" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="389" y="190" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="447" y="190" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="505" y="190" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="563" y="190" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="621" y="190" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="679" y="190" width="51" height="21" rx="2" fill="#007467"/>
+<text x="757" y="206" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">10</text>
+<text x="36" y="238" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR2-N1</text>
+<rect x="157" y="222" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="222" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="222" width="51" height="21" rx="2" fill="#ab3b24"/>
+<rect x="331" y="222" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="389" y="222" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="447" y="222" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="505" y="222" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="563" y="222" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="621" y="222" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="679" y="222" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<text x="757" y="238" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">2</text>
+<text x="36" y="270" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR2-N2</text>
+<rect x="157" y="254" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="254" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="254" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="331" y="254" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="389" y="254" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="447" y="254" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="505" y="254" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="563" y="254" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="621" y="254" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="679" y="254" width="51" height="21" rx="2" fill="#007467"/>
+<text x="757" y="270" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">10</text>
+<text x="36" y="302" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR3-N1</text>
+<rect x="157" y="286" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="286" width="51" height="21" rx="2" fill="#ab3b24"/>
+<rect x="273" y="286" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="331" y="286" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="389" y="286" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="447" y="286" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="505" y="286" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="563" y="286" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="621" y="286" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="679" y="286" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<text x="757" y="302" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">1</text>
+<text x="36" y="334" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR3-N2</text>
+<rect x="157" y="318" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="318" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="318" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="331" y="318" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="389" y="318" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="447" y="318" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="505" y="318" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="563" y="318" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="621" y="318" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="679" y="318" width="51" height="21" rx="2" fill="#007467"/>
+<text x="757" y="334" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">10   Reviewed¹</text>
+<text x="36" y="366" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR4-N1</text>
+<rect x="157" y="350" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="350" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="350" width="51" height="21" rx="2" fill="#ab3b24"/>
+<rect x="331" y="350" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="389" y="350" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="447" y="350" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="505" y="350" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="563" y="350" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="621" y="350" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="679" y="350" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<text x="757" y="366" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">2</text>
+<text x="36" y="398" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR4-N2</text>
+<rect x="157" y="382" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="382" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="382" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="331" y="382" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="389" y="382" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="447" y="382" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="505" y="382" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="563" y="382" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="621" y="382" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="679" y="382" width="51" height="21" rx="2" fill="#ab3b24"/>
+<text x="757" y="398" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">9   Leader transition</text>
+<text x="36" y="430" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR5-N1</text>
+<rect x="157" y="414" width="51" height="21" rx="2" fill="#ab3b24"/>
+<rect x="215" y="414" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="273" y="414" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="331" y="414" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="389" y="414" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="447" y="414" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="505" y="414" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="563" y="414" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="621" y="414" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="679" y="414" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<text x="757" y="430" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">0</text>
+<text x="36" y="462" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR5-N2</text>
+<rect x="157" y="446" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="446" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="446" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="331" y="446" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="389" y="446" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="447" y="446" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="505" y="446" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="563" y="446" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="621" y="446" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="679" y="446" width="51" height="21" rx="2" fill="#007467"/>
+<text x="757" y="462" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">10</text>
+<text x="36" y="494" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR6-N1</text>
+<rect x="157" y="478" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="478" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="478" width="51" height="21" rx="2" fill="#ab3b24"/>
+<rect x="331" y="478" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="389" y="478" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="447" y="478" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="505" y="478" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="563" y="478" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="621" y="478" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="679" y="478" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<text x="757" y="494" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">2</text>
+<text x="36" y="526" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR6-N2</text>
+<rect x="157" y="510" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="510" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="510" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="331" y="510" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="389" y="510" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="447" y="510" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="505" y="510" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="563" y="510" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="621" y="510" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="679" y="510" width="51" height="21" rx="2" fill="#007467"/>
+<text x="757" y="526" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">10</text>
+<text x="36" y="558" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR7-N1</text>
+<rect x="157" y="542" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="542" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="542" width="51" height="21" rx="2" fill="#ab3b24"/>
+<rect x="331" y="542" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="389" y="542" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="447" y="542" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="505" y="542" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="563" y="542" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="621" y="542" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="679" y="542" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<text x="757" y="558" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">2</text>
+<text x="36" y="590" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR7-N2</text>
+<rect x="157" y="574" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="574" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="574" width="51" height="21" rx="2" fill="#ab3b24"/>
+<rect x="331" y="574" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="389" y="574" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="447" y="574" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="505" y="574" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="563" y="574" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="621" y="574" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<rect x="679" y="574" width="51" height="21" rx="2" fill="#e3e9ee"/>
+<text x="757" y="590" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">2</text>
+<text x="36" y="622" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR8-N1</text>
+<rect x="157" y="606" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="606" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="606" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="331" y="606" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="389" y="606" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="447" y="606" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="505" y="606" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="563" y="606" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="621" y="606" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="679" y="606" width="51" height="21" rx="2" fill="#007467"/>
+<text x="757" y="622" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">10   Resubmitted</text>
+<text x="36" y="654" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">MR8-N2</text>
+<rect x="157" y="638" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="215" y="638" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="273" y="638" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="331" y="638" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="389" y="638" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="447" y="638" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="505" y="638" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="563" y="638" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="621" y="638" width="51" height="21" rx="2" fill="#007467"/>
+<rect x="679" y="638" width="51" height="21" rx="2" fill="#007467"/>
+<text x="757" y="654" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">10</text>
+<text x="36" y="703" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">Teal  Committed      Rust  Stopped      Gray  Unreached      ¹ Initial verifier failed on a provisional reply timeout.</text>
+<text x="36" y="730" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">The restored MR8-N1 round 3 is counted once. All rows use seed 42 on one Windows host.</text>
+</svg>

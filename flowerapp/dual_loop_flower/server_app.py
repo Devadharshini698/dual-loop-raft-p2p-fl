@@ -41,6 +41,7 @@ def distinct_voter_signature(results, minimum):
 
 class RaftGatedFedAvg(FedAvg):
     def __init__(self, *args, min_agreeing_peers=3, checkpoint=None, manifest_commit=None, **kwargs):
+        self.study = {}
         self.collector = None
         self.checkpoint = checkpoint
         self.manifest_commit = manifest_commit
@@ -59,12 +60,19 @@ class RaftGatedFedAvg(FedAvg):
         self.accepted_leader = saved[2] if saved else ""
 
     def configure_fit(self, server_round, parameters, client_manager):
+        logical_round = self.round_offset + server_round
+        if self.study and logical_round != self.completed_round + 1:
+            print("FIT_DEFERRED", server_round, logical_round, self.completed_round, flush=True)
+            return []
         instructions = super().configure_fit(server_round, parameters, client_manager)
         if isinstance(self.checkpoint, RoundCheckpoint):
             self.receipt_context = dict(receipt_session=self.checkpoint.experiment,
-                                        receipt_round=self.round_offset+server_round,
+                                        receipt_round=logical_round,
                                         receipt_base=digest_arrays(parameters_to_ndarrays(parameters)))
             if self.collector:
+                if self.study:
+                    blocked = self.study['schedule'].get(str(self.receipt_context['receipt_round']), [])
+                    self.collector.config.update(blocked=','.join(f'node{i}' for i in blocked))
                 self.collector.begin(self.receipt_context)
             for _,instruction in instructions:
                 if self.collector:
@@ -87,6 +95,7 @@ class RaftGatedFedAvg(FedAvg):
         return accepted, selected, None
 
     def aggregate_fit(self, server_round, results, failures):
+        self._describe_failures(server_round,failures)
         receipts, duplicates = [], 0
         context = self.receipt_context
         if context is not None:
@@ -109,6 +118,7 @@ class RaftGatedFedAvg(FedAvg):
             if not selected or (failures and not self.accept_failures):
                 return None, {"raft_gate": "aggregation_failed", "accepted_updates": 0}
             records = [r for r in receipts if tuple(r['signature'][:2])==accepted]
+            self._study_event('C6',context)
             return self._complete_manifest(context, self.manifest_commit.stage(context,records), duplicates)
         parameters, metrics = super().aggregate_fit(server_round, selected, failures)
         if parameters is None:
@@ -126,20 +136,33 @@ class RaftGatedFedAvg(FedAvg):
         metrics = dict(metrics or {})
         metrics.update({"raft_gate": "accepted", "raft_term": accepted[0],
                         "raft_leader": accepted[1], "accepted_updates": len(selected)})
-        if context is not None:
-            metrics["duplicate_contributions_received"] = duplicates
+        metrics.update({'duplicate_contributions_received': duplicates} if context is not None else {})
         return parameters, metrics
+
+    def _describe_failures(self, rid, failures):
+        for failure in failures:
+            error = failure[1].status if isinstance(failure,tuple) else failure
+            print("FIT_FAILURE", rid, type(error).__name__, str(error)[:500], flush=True)
+
+    def _study_event(self, point, context):
+        if self.study:
+            from .recovery_study import trigger
+            trigger(self.study,point,context['receipt_round'])
 
     def _complete_manifest(self, context, staged, duplicates):
         manifest,records=staged
         if len(records) < self.min_fit_clients:
             return None, {"raft_gate": "insufficient_consistent_clients",
                           "accepted_updates": len(records)}
+        self._study_event('C7',context)
         arrays=self.manifest_commit.aggregate(context,manifest,records)
+        self._study_event('C8',context)
         index,term=self.manifest_commit.authorize(manifest)
+        self._study_event('C9',context)
         accepted_term,leader=records[0]['signature'][:2]
         self.checkpoint.save(context['receipt_round'],accepted_term,leader,arrays,
                              base=context['receipt_base'],receipts=records)
+        self._study_event('C10',context)
         if self.collector:
             from .native_delivery import verify_completed
             verify_completed(self.checkpoint, context, records)
@@ -172,6 +195,27 @@ def aggregate_accuracy(metrics):
     return result
 
 
+def configure_delivery(strategy, run, committer, checkpoint):
+    mode = run.get("delivery-mode", "N0")
+    if mode not in ("N0", "N1", "N2"):
+        raise ValueError("unknown native delivery mode")
+    if mode != "N0":
+        from .native_delivery import Collector
+        if committer is None:
+            raise ValueError("native delivery requires manifest authorization")
+        strategy.collector = Collector(int(run["delivery-port"]),
+                                       int(run["relay-port"]) if mode == "N2" else 0,
+                                       run["blocked-client"], int(run["refusal-port"]), checkpoint)
+        strategy.collector.fault = run.get("delivery-fault", "")
+        if run.get('study-directory'):
+            import json
+            from pathlib import Path
+            directory = Path(run['study-directory'])
+            strategy.study = json.loads((directory/'schedule.json').read_text())
+            strategy.collector.config.update(study_dir=str(directory),study=strategy.study['study'],
+                                             study_seed=int(run["seed"]))
+
+
 def server_fn(context: Context) -> ServerAppComponents:
     run = context.run_config
     minimum = int(run["min-agreeing-peers"])
@@ -193,6 +237,9 @@ def server_fn(context: Context) -> ServerAppComponents:
         config = {"split": "test" if final else "validation"}
         if strategy.collector and strategy.completed_round == strategy.round_offset + round_id:
             import json
+            if strategy.study:
+                config['study_dir'] = strategy.study['study_dir']
+                config['study'] = strategy.study['study']
             rows = checkpoint.load_receipts(strategy.completed_round)
             config.update(authority=strategy.collector.config['authority'],
                           receipt_round=strategy.completed_round, session=checkpoint.experiment,
@@ -210,17 +257,7 @@ def server_fn(context: Context) -> ServerAppComponents:
         on_fit_config_fn=lambda _: {"learning_rate": float(run["learning-rate"]),
                                     "local_epochs": int(run["local-epochs"])},
     )
-    mode = run.get("delivery-mode", "N0")
-    if mode not in ("N0", "N1", "N2"):
-        raise ValueError("unknown native delivery mode")
-    if mode != "N0":
-        from .native_delivery import Collector
-        if committer is None:
-            raise ValueError("native delivery requires manifest authorization")
-        strategy.collector = Collector(int(run["delivery-port"]),
-                                       int(run["relay-port"]) if mode == "N2" else 0,
-                                       run["blocked-client"], int(run["refusal-port"]), checkpoint)
-        strategy.collector.fault = run.get("delivery-fault", "")
+    configure_delivery(strategy, run, committer, checkpoint)
     return ServerAppComponents(strategy=strategy,
                                config=ServerConfig(num_rounds=rounds))
 

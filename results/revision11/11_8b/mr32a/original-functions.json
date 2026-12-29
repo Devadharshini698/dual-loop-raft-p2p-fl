@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-28T19:10:57.523656+00:00",
+  "scope": "direct function checks in disposable work folders, outside pytest",
+  "checks": [
+    {
+      "case": "test_standalone_directional_scenario_has_distinct_recovery_mode",
+      "outcome": "pass"
+    },
+    {
+      "case": "test_outage_reader_retries_sharing_violation",
+      "outcome": "pass"
+    },
+    {
+      "case": "test_unreadable_schedule_fails_closed_and_is_reported",
+      "outcome": "pass"
+    },
+    {
+      "case": "test_atomic_schedules_stay_complete_under_concurrent_reads",
+      "outcome": "pass"
+    },
+    {
+      "case": "test_incomplete_outage_json_is_never_accepted",
+      "outcome": "pass"
+    },
+    {
+      "case": "test_scheduled_outage_without_observed_drop_fails_audit",
+      "outcome": "pass"
+    }
+  ]
+}

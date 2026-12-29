@@ -1,0 +1,162 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "clients": [
+        "node1",
+        "node2",
+        "node3",
+        "node4",
+        "node5"
+      ],
+      "examples": 450,
+      "exclusion_max": 0.04041339721211268,
+      "exclusion_l2": 0.0620864764118047,
+      "session": "healthy",
+      "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+      "aggregate": "2a516474b9363bfab632330906cf39334aaf6216bea016743e6a10b8c31686e9",
+      "positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "manifest_sha256": "901c248e8b35b924c008dacf65dd1951793c5c17a4416df892d43c5f26326a8a",
+      "journal_sha256": "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0"
+    },
+    {
+      "round": 2,
+      "clients": [
+        "node1",
+        "node2",
+        "node3",
+        "node4",
+        "node5"
+      ],
+      "examples": 450,
+      "exclusion_max": 0.027081118711606567,
+      "exclusion_l2": 0.04270322239445981,
+      "session": "healthy",
+      "base": "2a516474b9363bfab632330906cf39334aaf6216bea016743e6a10b8c31686e9",
+      "aggregate": "99e2d84843641b78e255bf31dd35cfd179ce6fdb2ea2236f98539d05744aa453",
+      "positions": [
+        [
+          1,
+          1
+        ]
+      ],
+      "manifest_sha256": "5f5400c4fdcdd85f2caf0754839575ad57bf68fd79df75432147a7f9aa42956c",
+      "journal_sha256": "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791"
+    },
+    {
+      "round": 3,
+      "clients": [
+        "node1",
+        "node2",
+        "node3",
+        "node4",
+        "node5"
+      ],
+      "examples": 450,
+      "exclusion_max": 0.01978011278280728,
+      "exclusion_l2": 0.03193489261833524,
+      "session": "healthy",
+      "base": "99e2d84843641b78e255bf31dd35cfd179ce6fdb2ea2236f98539d05744aa453",
+      "aggregate": "6302f51344f235cac8585e2c4cb7a4065128fc6c6d4f25fabebd95d82a756c6e",
+      "positions": [
+        [
+          2,
+          1
+        ]
+      ],
+      "manifest_sha256": "589cec43799fa619c00705534dc5a5490a2aa63a92532934f73ba140aaa2f9f4",
+      "journal_sha256": "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119"
+    },
+    {
+      "round": 4,
+      "clients": [
+        "node1",
+        "node2",
+        "node3",
+        "node4",
+        "node5"
+      ],
+      "examples": 450,
+      "exclusion_max": 0.015598578226459714,
+      "exclusion_l2": 0.025614681279192298,
+      "session": "healthy",
+      "base": "6302f51344f235cac8585e2c4cb7a4065128fc6c6d4f25fabebd95d82a756c6e",
+      "aggregate": "b5f8b87bc4c1befe87c49303086ea1d42a1118d9e62c03777c4780ab0288339b",
+      "positions": [
+        [
+          3,
+          1
+        ]
+      ],
+      "manifest_sha256": "a79b7058f1c1375b0d82f35ff03b9e5cb9feaae31ccc9de67b62d10d6c3aee2e",
+      "journal_sha256": "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d"
+    }
+  ],
+  "final": {
+    "rounds": [
+      {
+        "round": 1,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.04041339721211268,
+        "exclusion_l2": 0.0620864764118047
+      },
+      {
+        "round": 2,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.027081118711606567,
+        "exclusion_l2": 0.04270322239445981
+      },
+      {
+        "round": 3,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.01978011278280728,
+        "exclusion_l2": 0.03193489261833524
+      },
+      {
+        "round": 4,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.015598578226459714,
+        "exclusion_l2": 0.025614681279192298
+      }
+    ],
+    "checkpoint_sha256": "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+    "absolute_errors": [
+      0.0,
+      0.0
+    ]
+  },
+  "authorized_positions": 4
+}

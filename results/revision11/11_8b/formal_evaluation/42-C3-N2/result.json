@@ -1,0 +1,18 @@
+{
+  "case": "C3",
+  "mode": "N2",
+  "seed": 42,
+  "key": "42-C3-N2",
+  "state": "verified",
+  "attempt": "ff99c151b6014b2ab0432de23707eb37",
+  "start": 1798455011.4835541,
+  "child_exit": 0,
+  "raw": "results/revision11/11_8b/C3-3e795d6659",
+  "run": "loopback-e8dd65dd",
+  "initial_s": 133.0,
+  "resubmission_s": 73.20299999997951,
+  "completed": true,
+  "confirmed": 25,
+  "verification_sha256": "0caad3f0827e54dd46f3c019618ecc003ee8442eb608fabdd20aa5c741ccf35e",
+  "total_s": 216.3404664993286
+}

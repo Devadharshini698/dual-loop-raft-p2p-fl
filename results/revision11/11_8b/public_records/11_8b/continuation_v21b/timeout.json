@@ -1,0 +1,129 @@
+{
+  "record": {
+    "case": "smoke",
+    "mode": "N2",
+    "seed": 43,
+    "key": "43-smoke-N2",
+    "state": "timeout",
+    "attempt": "15f367cc5dd04de1a461b5079a77bb42",
+    "start": 1798463169.2054205,
+    "journal": "results/revision11/11_8b/formal_evaluation/43-smoke-N2/events",
+    "child_exit": 1,
+    "raw": "results/revision11/11_8b/smoke-908aeaffc4",
+    "run": "loopback-b9d27d91",
+    "completed": false,
+    "error": "RuntimeError('RuntimeError(\\'incomplete execution\\') \\'<research-root>/work/ev21/work/loopback-b9d27d91/inbox\\' raft-state-directory=\\'<research-root>/work/ev21/work/loopback-b9d27d91/state\\'\", \\'--stream\\']\\' timed out after 600 seconds\\n')",
+    "divergence": 0,
+    "total_s": 635.4251103401184
+  },
+  "events": {
+    "1/CLIENT_SUBMITTED": 5,
+    "2/CLIENT_SUBMITTED": 4,
+    "1/RECEIPT_RECONCILED": 5,
+    "0/SERVER_STARTED": 1,
+    "1/CONTRIBUTION_RECEIVED": 5,
+    "1/CONTRIBUTION_VALIDATED": 5,
+    "1/CONTRIBUTION_COLLECTED": 5,
+    "1/MEMBERSHIP_SELECTED": 1,
+    "1/MANIFEST_STAGED": 1,
+    "1/AGGREGATE_COMPUTED": 1,
+    "1/RAFT_AUTHORIZATION_CONFIRMED": 1,
+    "1/CHECKPOINT_PERSISTED": 1,
+    "2/CONTRIBUTION_RECEIVED": 4,
+    "2/CONTRIBUTION_VALIDATED": 4
+  },
+  "journals": {
+    "committed": 5,
+    "pending": 4
+  },
+  "workers": [
+    {
+      "node": 1,
+      "controls": 2,
+      "win10038_lines": 0,
+      "train_in": 2,
+      "train_out": 2
+    },
+    {
+      "node": 2,
+      "controls": 2,
+      "win10038_lines": 0,
+      "train_in": 2,
+      "train_out": 2
+    },
+    {
+      "node": 3,
+      "controls": 2,
+      "win10038_lines": 0,
+      "train_in": 2,
+      "train_out": 2
+    },
+    {
+      "node": 4,
+      "controls": 2,
+      "win10038_lines": 0,
+      "train_in": 2,
+      "train_out": 2
+    },
+    {
+      "node": 5,
+      "controls": 1,
+      "win10038_lines": 3,
+      "train_in": 2,
+      "train_out": 1
+    }
+  ],
+  "verification": {
+    "rounds": [
+      {
+        "round": 1,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.04139653067637575,
+        "exclusion_l2": 0.07535788052627665,
+        "session": "healthy",
+        "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+        "aggregate": "0e506e19e5ad636fb8abb31ebcf806015556525bf0cb549f130105eef8863fb9",
+        "positions": [
+          [
+            0,
+            1
+          ]
+        ],
+        "manifest_sha256": "089f1bfede72420c34916973b1139c7190baf8ac3d59d7c3b243ab9922ba1daa",
+        "journal_sha256": "64b89c5fc4b595afaf5ea05646c7e686e856ab04be23ce50a637be7acf4dff89"
+      }
+    ],
+    "final": {
+      "rounds": [
+        {
+          "round": 1,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.04139653067637575,
+          "exclusion_l2": 0.07535788052627665
+        }
+      ],
+      "checkpoint_sha256": "64b89c5fc4b595afaf5ea05646c7e686e856ab04be23ce50a637be7acf4dff89",
+      "absolute_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "authorized_positions": 1
+  },
+  "missing_train": "node5",
+  "cause": "HTTP invalid socket; invalidation mechanism unknown"
+}

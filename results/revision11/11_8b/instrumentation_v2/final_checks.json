@@ -1,0 +1,14 @@
+{
+  "preflight_exit": 1,
+  "reason": "Windows temporary probe access denied in managed session",
+  "formal_trials": 0,
+  "files": {
+    "focused.xml": "0090402eecc428c756adfcf075f35c6fd94589cc275a29c9754a828fba5d1e77",
+    "freeze.json": "b698af18406ac5ce7e0eca32d173c1f5e82c21383bd8f30ae17242c4e879509a",
+    "protocol.json": "a4e1353e93c3158c9ab5442423fb330aca29819e6016aa88b4d165d40d768497",
+    "schema.json": "7d7935765c3d86586c13aa4b958be4a616fa13433192759829899d55ca4f2903",
+    "v2_manifest.json": "26cf5da8049ba1d9c750d1e689dae32863dbe4e974b2510c0347c9390f12e4b6",
+    "v2_source.zip": "4829e2d367dbb3cce1bcfda4495630c02f44ec6199f281f879e3197e7174d89a",
+    "validation.json": "227803a82ee209b44603cb2d0bb9fe30c90216e1d36a63c146e75537f1a548c1"
+  }
+}

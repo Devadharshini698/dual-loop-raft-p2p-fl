@@ -1,0 +1,6 @@
+{
+  "launch_sha256": "0a73f58d58eedb2b16954c1de593786d9b0e4b90715da52e4b4b0145648759b6",
+  "installed_sha256": "adb046299463bb3193363994e1dff715f1d1aa1e7b095d430a7630f81174128f",
+  "installed_matches_current_text": true,
+  "note": "During launcher startup, condensed the conditional duplicate metric assignment to meet the 44-line function limit. The manifest captured the earlier source. The installed Flower package matches the condensed source. Diagnostic run only."
+}

@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-28T22:01:49.169310+00:00",
+  "review": "9bbaa0075d2f1af8f7d3fec81aa00a6a607499dbb142c0178ccc9e591cc10657",
+  "revision": "58f2ba77da11ab329b68e632a518a366d1e71a7307fa1991d87d9f73d6cc18b5",
+  "results": {
+    "standard": {
+      "command": [
+        "<workspace>/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short",
+        "mr33_formal/test_formal.py"
+      ],
+      "exit": 0,
+      "sha256": "684fda86c1301bf54c3e818e1af5ac22cb0c64f752aeb50faf662b6f1859251e",
+      "log": "f873397f35-standard.txt"
+    },
+    "strict": {
+      "command": [
+        "<workspace>/.venv/Scripts/python.exe",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short",
+        "-c",
+        "pytest_118b.ini",
+        "mr33_formal/test_formal.py"
+      ],
+      "exit": 0,
+      "sha256": "a66674badfb27f3bd3eb94f30ed44f9314db386759cba3385b2f102c37286e81",
+      "log": "f873397f35-strict.txt"
+    }
+  }
+}

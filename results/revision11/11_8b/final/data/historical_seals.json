@@ -1,0 +1,44 @@
+{
+  "archive": "127182f3474fd357d8c64cc70fa9854ca8d7e1f37a12439d2cd71a6b27a4ff86",
+  "manifest": "b7b7541fc0b3088ec7427a8b50c97c166862489b3a9aea9b030a54c66ba1c4e8",
+  "plan": "f29094c6facfe4bb74a896ff6b1fdcb99b280806d83a9e40c595a1be3e5b6ec1",
+  "progress": "fb1c4f96fe7abba82111886639eed9aa41d084692f432cca3977744d7ade7fd8",
+  "diffs": [
+    {
+      "key": "42-smoke-N2",
+      "path": "work/loopback-319f4bd7/supernode1.log",
+      "original_length": 8514,
+      "original_sha256": "f0148054dd8005a1356dd3ef1eb04c98cffd02ab3aa39c329e5c87cae67c50ea",
+      "length": 8569,
+      "sha256": "f65eafa5abe01e82f44960c4cfc49378c2712c66f4b6ed2da65e7610bf32e070",
+      "appended_bytes": 55,
+      "exact_suffix": "\u001b[92mINFO \u001b[0m:      SuperExec terminated gracefully.\r\n",
+      "prefix_verified": true,
+      "classification": "late normal SuperExec shutdown after raw hashing"
+    },
+    {
+      "key": "42-C9-N2",
+      "path": "work/loopback-56034c39/supernode2.log",
+      "original_length": 8693,
+      "original_sha256": "c78c0279886adf90e9cd2fdf7410674e8833dbcd51579030afcab8ac6141af2d",
+      "length": 8748,
+      "sha256": "b742f4df2c4d64dcfde66b6be3d1be2b586875ad51697a7fca3b4348ef73843c",
+      "appended_bytes": 55,
+      "exact_suffix": "\u001b[92mINFO \u001b[0m:      SuperExec terminated gracefully.\r\n",
+      "prefix_verified": true,
+      "classification": "late normal SuperExec shutdown after raw hashing"
+    },
+    {
+      "key": "42-C10-N2",
+      "path": "work/loopback-2e03da65/supernode1.log",
+      "original_length": 7143,
+      "original_sha256": "3553c7bd9d39665dc13fa45941aa1a3a4f10fd06b20e3e61c2728ff2049a8c3d",
+      "length": 7198,
+      "sha256": "6b000379344ee0bb2a2aaf9ef8548fb81478e2b3946ebb210132bc08db62080b",
+      "appended_bytes": 55,
+      "exact_suffix": "\u001b[92mINFO \u001b[0m:      SuperExec terminated gracefully.\r\n",
+      "prefix_verified": true,
+      "classification": "late normal SuperExec shutdown after raw hashing"
+    }
+  ]
+}

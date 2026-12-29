@@ -1,0 +1,17 @@
+{
+  "case": "smoke",
+  "mode": "N0",
+  "seed": 42,
+  "key": "42-smoke-N0",
+  "state": "verified",
+  "attempt": "8fb41f5e3d204c3c90c9582bff228096",
+  "start": 1798454792.0510254,
+  "child_exit": 0,
+  "raw": "results/revision11/11_8b/smoke-87505aca94",
+  "run": "loopback-a15e032b",
+  "initial_s": 89.95299999997951,
+  "completed": true,
+  "confirmed": 0,
+  "verification_sha256": "ca4f22b1da9359ee10767616bdef7a3847a0f00b0dc741887742345f7ef224aa",
+  "total_s": 98.07569861412048
+}

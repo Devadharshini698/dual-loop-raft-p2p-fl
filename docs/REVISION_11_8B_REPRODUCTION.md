@@ -1,0 +1,5 @@
+# 11.8B reproduction
+
+Use the existing project virtual environment in ordinary Windows PowerShell with TEMP, TMP and TMPDIR set to the project flower_native_temp directory. Run python run_revision11_8b.py smoke N0 42 first. Verify five rounds in record.json before any formal experiments. Decisions A, B and C use C3, C9 and C10 in N2 with seeds 42 through 46. Run sequentially on free ports. Retain all run directories and the linked work/loopback directories. Always check attempts.json, worker logs and the independent reconstruction. A CLI exit code alone is insufficient.
+
+The managed terminal could not extract Flower packages. Run the study from ordinary Windows PowerShell. The owner ran smoke N0 42 and the independently reopened run c656037b had five committed rounds. Use python audit_revision11_8b.py to create a new portable ledger after each group. The seven focused journal tests passed. A separate managed test invocation covering property and delivery tests returned 55 passed and one fixture setup error (WinError 5).

@@ -1,0 +1,12 @@
+{
+  "source": "46c8370b9331070bf16ed0a58b56d9d173ad69c867e3f1bf4091ad2ddd784175",
+  "revision": "caa148ab1b88f44158ba63fd57aed2d44f83ef1e28399d211ede26673b158ebc",
+  "qualification": "9bbaa0075d2f1af8f7d3fec81aa00a6a607499dbb142c0178ccc9e591cc10657",
+  "F1_summary": "ed187c4d0ab7edac39e77cf50774e4f7f6627f7beba385e0885bdbf4f3f540ac",
+  "planned": 28,
+  "reserved": 28,
+  "shared": {
+    "C14": "D7"
+  },
+  "unstarted": []
+}

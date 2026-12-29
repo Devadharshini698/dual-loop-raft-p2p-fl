@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" width="1040" height="520">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32" y="42" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#112c47">Verification proportions with 95% Wilson intervals</text>
+<text x="32" y="74" font-family="Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#53697b">Shared seeds and one host limit independence. Recovery pools C3, C9 and C10. Groups overlap.</text>
+<path d="M196,108 L196,478" stroke="#dbe3eb" stroke-width="1"/>
+<text x="196" y="502" font-family="Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#53697b">0%</text>
+<path d="M302,108 L302,478" stroke="#dbe3eb" stroke-width="1"/>
+<text x="302" y="502" font-family="Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#53697b">20%</text>
+<path d="M408,108 L408,478" stroke="#dbe3eb" stroke-width="1"/>
+<text x="408" y="502" font-family="Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#53697b">40%</text>
+<path d="M514,108 L514,478" stroke="#dbe3eb" stroke-width="1"/>
+<text x="514" y="502" font-family="Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#53697b">60%</text>
+<path d="M620,108 L620,478" stroke="#dbe3eb" stroke-width="1"/>
+<text x="620" y="502" font-family="Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#53697b">80%</text>
+<path d="M726,108 L726,478" stroke="#dbe3eb" stroke-width="1"/>
+<text x="726" y="502" font-family="Arial,sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#53697b">100%</text>
+<text x="32" y="136" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">All</text>
+<path d="M622.4164621981732,130 L722.2389962439468,130" stroke="#255ea7" stroke-width="4"/>
+<circle cx="704.8" cy="130" r="6" fill="#00766c"/>
+<text x="752" y="136" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#112c47">24/25   96%   [80.5%, 99.3%]</text>
+<text x="32" y="190" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">Recovery</text>
+<path d="M617.9418504510003,184 L726,184" stroke="#255ea7" stroke-width="4"/>
+<circle cx="726.0" cy="184" r="6" fill="#00766c"/>
+<text x="752" y="190" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#112c47">15/15   100%   [79.6%, 100.0%]</text>
+<text x="32" y="244" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">N0</text>
+<path d="M495.7242936649174,238 L726,238" stroke="#255ea7" stroke-width="4"/>
+<circle cx="726.0" cy="238" r="6" fill="#00766c"/>
+<text x="752" y="244" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#112c47">5/5   100%   [56.6%, 100.0%]</text>
+<text x="32" y="298" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">N2</text>
+<path d="M395.0333537741385,292 L706.8012224248121,292" stroke="#255ea7" stroke-width="4"/>
+<circle cx="620.0" cy="292" r="6" fill="#00766c"/>
+<text x="752" y="298" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#112c47">4/5   80%   [37.6%, 96.4%]</text>
+<text x="32" y="352" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">C3</text>
+<path d="M495.7242936649174,346 L726,346" stroke="#255ea7" stroke-width="4"/>
+<circle cx="726.0" cy="346" r="6" fill="#00766c"/>
+<text x="752" y="352" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#112c47">5/5   100%   [56.6%, 100.0%]</text>
+<text x="32" y="406" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">C9</text>
+<path d="M495.7242936649174,400 L726,400" stroke="#255ea7" stroke-width="4"/>
+<circle cx="726.0" cy="400" r="6" fill="#00766c"/>
+<text x="752" y="406" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#112c47">5/5   100%   [56.6%, 100.0%]</text>
+<text x="32" y="460" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">C10</text>
+<path d="M495.7242936649174,454 L726,454" stroke="#255ea7" stroke-width="4"/>
+<circle cx="726.0" cy="454" r="6" fill="#00766c"/>
+<text x="752" y="460" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#112c47">5/5   100%   [56.6%, 100.0%]</text>
+</svg>

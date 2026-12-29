@@ -1,0 +1,26 @@
+{
+  "core_sizes": {
+    "core": 65,
+    "max_lines": 249,
+    "max_fn": 44,
+    "amended_fn": 31
+  },
+  "focused_passed": 53,
+  "focused_seconds": 3.13,
+  "focused_exit": 0,
+  "identical_collection": 430,
+  "regression": "Both full runs pending. Temporary fixture and cleanup blocked with WinError 5 on managed runner.",
+  "original_v2_standard": "424 passed in 62.14s",
+  "original_v2_strict": "424 passed in 61.55s",
+  "v21_development": "not launched",
+  "formal_trials_launched": 0,
+  "checksums": {
+    "failed_c9_audit.json": "63512dc35865c68cfe6098eb02bb492c681cac0acb4405e620f0e3b9432b8bd9",
+    "focused.xml": "7235f7cbe5b0acb711ff2541c7b7ec70e78adc181532772c10385f3372e05b74",
+    "freeze.json": "ee8cdb6d33e445a0cb469878b23bd336377da36c63e3816dc39d3ec2c8eda099",
+    "manifest.json": "b7b7541fc0b3088ec7427a8b50c97c166862489b3a9aea9b030a54c66ba1c4e8",
+    "protocol.json": "32269264e659e921fcaa3d918e1a33505f5c74d18a35d8df9e6bd1e530d4f69b",
+    "schema.json": "fc589f1a554f920240f5b7f454ba490ef805f4c7b5f9460a30bb9459571c16ca",
+    "source.zip": "127182f3474fd357d8c64cc70fa9854ca8d7e1f37a12439d2cd71a6b27a4ff86"
+  }
+}

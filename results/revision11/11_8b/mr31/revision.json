@@ -1,0 +1,32 @@
+{
+  "parent": "d1d85fd3ac24f7ad30b8efa1db065f9be123975b9d91fd62e8daf378d4f62a63",
+  "terminal": "15419a1f9169a42ee51c57301dc715c8f782f66a9aa497837c1a56965623ddee",
+  "plan": [
+    "MR4-N1",
+    "MR4-N2",
+    "MR5-N1",
+    "MR5-N2",
+    "MR6-N1",
+    "MR6-N2",
+    "MR7-N1",
+    "MR7-N2",
+    "MR8-N1",
+    "MR8-N2"
+  ],
+  "files": {
+    "docs/REVISION_11_8B_MR31.md": "e6b062b0971f2410bed26ddfe69aa25100e0c03ae6e1f26c1e6daf729dbc673d",
+    "mr31/assessment.py": "e0e770d9eae2dcc9704053d97276db6cb4f38cd42245c59a23fdcf37f4b7bff5",
+    "mr31/continuation.py": "4e245b8f08500fec7c8e69629465902cb26fb080d2a9c0d1ebf509660632ee13",
+    "mr31/late.py": "eae0e20a2899eb71c632027519998f3d563a32ab6ff0e05b94a6f14f575fd135",
+    "mr31/reconstruct.py": "d03103594b3cd192d78a0f442fa7b11390b9d87462ac30bb676e4830518f5f6b",
+    "mr31/review.py": "71fd4aa3746e4d494345b3d136034ac372893716ff3bd0a6239252613d15af56",
+    "mr31/transport.py": "f4c2d9ac19e081b94161b354126c3f3cace1d7679c1733fed4f701cc51fab566",
+    "mr31/verify.py": "4b997b9df6a901e78692d7c14bf41f068a40ae16e0bd12d431a0bd56ec388d06",
+    "results/revision11/11_8b/mr31/reassessment.json": "fed893ab9bdb3803d71f47ef8a739988d23eba523ff5aba98550090c122f5496",
+    "results/revision11/11_8b/mr31/verifier.diff": "65d30a70a3c26aa6296eaaef1e443fdd37eaf81ed36de411d5f4aaa77667a6ee",
+    "run_mr31.ps1": "572a3c5b8f91d5a83899075d042a6648993864787ddbb0b445f6c0258863743b",
+    "tests/integration/test_mr31.py": "b0b15dc0deed736968cbfed1198394f110355ea70c485c087ce15e92253407bb",
+    "work/mr3/mr/formal/MR3-N2/terminal.json": "15419a1f9169a42ee51c57301dc715c8f782f66a9aa497837c1a56965623ddee",
+    "work/mr3/mr/formal/progress.jsonl": "67c7482aa9906464b765e1236fc340862b6db1c1c2184bd7056823a39de1de4c"
+  }
+}

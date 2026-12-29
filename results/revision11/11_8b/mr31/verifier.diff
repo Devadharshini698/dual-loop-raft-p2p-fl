@@ -1,0 +1,61 @@
+--- mr3a\transport.py
++++ mr31\transport.py
+@@ -3,7 +3,7 @@
+ import base64
+ import json
+ import struct
+-from .plan import digest, need, CLIENTS
++from mr3a.plan import digest, need, CLIENTS
+ 
+ 
+ def encoded(obj):
+@@ -69,6 +69,10 @@
+                  and x['base']==sub['base'] for x in stream),'wrong authority or route')
+         need(stream[0]['seq']<stream[1]['seq']<stream[2]['seq'],'arrival ordering')
+         need(all(stream[2][k]==v for k,v in member.items()),'receiver substitution')
++    if route=='forwarded' and counts['RELAY_FAILURE']:
++        from .late import late
++        late(events,token,member,server,relay)
++        required.update(RELAY_FAILURE=1)
+     need(counts==required,'missing or duplicate delivery evidence')
+     need(all(e['token']==token for e in events if e['event']!='FRAME_SENT') and all(sub[k]==v for k,v in member.items()),'wrong token')
+ 
+@@ -117,6 +121,9 @@
+         need(all(acks[0][k]==v for k,v in member.items()) and acks[0]['base']==sub['base'],'receipt mismatch')
+     expect=frames(route,body,token,member,sub['pid'],server,relay,acks[0]['pid'] if acks else None,rid)
+     stats=account(group,expect)
++    if route=='forwarded' and any(x['event']=='RELAY_FAILURE' for x in group):
++        need(committed and not view['replay'] and view['pid']==sub['pid'],'unconfirmed late delivery')
++        stats.update(provisional_timeout_ns=only(group,'RELAY_FAILURE')['ns'],provisional_received=False)
+     times={k:next((e['ns'] for e in group if e['event']==k),None)
+            for k in ('DIRECT_ATTEMPT','DIRECT_FAILURE','RELAY_ATTEMPT','RELAY_IN','CONTRIBUTION_RECEIVED')}
+     stats.update(times,token=token,relay_worker=relay if route=='forwarded' else None,receipt_ns=acks[0]['ns'] if acks else None,
+--- mr3a\verify.py
++++ mr31\verify.py
+@@ -4,7 +4,7 @@
+ from contextlib import closing
+ from collections import Counter
+ import numpy as np
+-from .plan import ROOT, CLIENTS, load, need, sha, validate_index
++from mr3a.plan import ROOT, CLIENTS, load, need, sha, validate_index
+ from .transport import only, proof,validate_view
+ sys.path.insert(0,str(ROOT))
+ from verify_revision11_8b import audit
+@@ -214,5 +214,5 @@
+     need(c['FRAME_SENT']==sum(i.get('frames',0) for i in items),'unexpected frame')
+     need(c['DIRECT_FAILURE']==sum(i.get('DIRECT_FAILURE') is not None for i in items),'direct evidence')
+     need(c['RELAY_ATTEMPT']==sum(i['route'] in ('forwarded','unavailable') for i in items),'relay count')
+-    need(c['RELAY_FAILURE']==sum(i['route']=='unavailable' for i in items),'relay rejection')
++    need(c['RELAY_FAILURE']==sum(i['route']=='unavailable' or 'provisional_timeout_ns' in i for i in items),'relay rejection')
+     need(c['RELAY_IN']==sum(i['route']=='forwarded' for i in items),'relay evidence')
+--- mr3a\assessment.py
++++ mr31\assessment.py
+@@ -51,6 +51,8 @@
+     for i in items:
+         if i['route']=='forwarded':
+             token=i['token']
++            if 'provisional_timeout_ns' in i:
++                need(text.count(f"RELAY_FAILED {token} TimeoutError(")==1,'timeout console evidence')
+             relay=(raw/'relay.log').read_text(errors='replace')
+             need(f"RELAY_INGRESS {i['relay_worker']} {token} " in relay and
+                  f"RELAY_EGRESS_ACK {i['relay_worker']} {token} " in relay,'relay process evidence missing')

@@ -1,0 +1,24 @@
+{
+  "utc_epoch": 1798451369.6629443,
+  "order": "seed then N0 N2 C3 C9 C10",
+  "rationale": "Fresh per-seed five-round N0 and N2 controls isolate application transport.",
+  "membership": 5,
+  "examples_each": 90,
+  "rounds": 5,
+  "policy": "standard",
+  "tolerance": 0,
+  "trigger_round": 2,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "restart_budget": 1,
+  "deadlines": [
+    600,
+    300
+  ],
+  "exclusion": "Development runs only. Preserve all formal attempts. Stop on any failed check."
+}

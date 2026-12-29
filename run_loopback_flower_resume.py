@@ -11,6 +11,8 @@ def flower_run_config(rounds, session, checkpoint, application_seed):
 
 
 parser = argparse.ArgumentParser()
+parser.add_argument('--study-case', default='')
+parser.add_argument('--study-rounds', type=int, default=5)
 parser.add_argument('--delivery-fault', choices=('', 'race', 'lost'), default='')
 parser.add_argument('--delivery-mode', choices=('N0','N1','N2'), default='N0')
 parser.add_argument('--blocked-client', choices=('', 'node1'), default='')
@@ -370,6 +372,16 @@ try:
         if args.delivery_mode != 'N0':
             cfg += (f" delivery-mode='{args.delivery_mode}' blocked-client='{args.blocked_client}'"
                     f" delivery-fault='{args.delivery_fault}' refusal-port={args.refusal_port}")
+        if args.study_case and args.delivery_mode != 'N0':
+            protocol=json.loads(Path("results/revision11/11_8b/protocol.json").read_text())
+            schedule=protocol['schedules'].get(args.study_case,{})
+            if args.study_case in ('C3','C4','C5'):
+                schedule={'2':[1]}
+            if args.study_case == 'MR8' and log_name=='study1':
+                schedule={}
+            (run/'schedule.json').write_text(json.dumps(dict(study=args.study_case,
+                                                study_dir=run.as_posix(),schedule=schedule)))
+            cfg+=f" study-directory='{run.as_posix()}'"
         if log_name == 'resume-first':
             cfg += " final-test=false"
         if args.raft_manifests:
@@ -381,6 +393,10 @@ try:
         print(name,row,flush=True)
         if not row or row[0]!=2:raise RuntimeError(f'{name} did not checkpoint both rounds')
     started=time.time()
+    if args.study_case:
+        from study118b import execute
+        execute(args, run, submit)
+        sys.exit(0)
     healthy=submit('healthy')
     def healthy_finished():
         check_worker_logs(run)

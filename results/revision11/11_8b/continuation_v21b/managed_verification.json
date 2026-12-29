@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-28T14:16:35.069072+00:00",
+  "amendment": "e81409651fb67b012f0831209ab06420948a449f4d31b1ea571a835deadabdfe",
+  "source_files": 65,
+  "max_lines": 249,
+  "max_function": 44,
+  "wc": "signal pipe Win32 error 5",
+  "logs": {
+    "focused-1901d6595bf44b1db22e72aae7c64d8c.log": "8763b0486527e5d5a4a88294599ba5e0c58be57bac6acba441fe95e975476bdb",
+    "focused-5d15880b67e2439ca072a5f5328d8175.log": "e723e8567bd8eaf852e9f5edb88e588d37c22e5dad9da20005f2db54508b691b",
+    "standard-b900a58bffd94807bc2659d3cc3cd7b4.log": "ef8a9b635e42125a5468cbb29ae397947258473a7e53ea9214ee4246aebf7f2f",
+    "strict-fe17b8aaeb634efdb8c4437bb422de9b.log": "0b6bacabf27226f3f30f5c1b5ac6bc82b8eda0da59dc128a415699b455d3105b"
+  },
+  "full_summaries_available": false,
+  "gate": "BLOCKED",
+  "native_attempts": 0
+}

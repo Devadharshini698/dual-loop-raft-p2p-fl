@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" height="522" font-family="Helvetica,Arial,sans-serif"><title>How many rounds survived each delivery schedule?</title><desc>Each bar spans ten scheduled rounds. Numbers show durable checkpoints, including partial and zero progress.</desc>
+<rect x="0" y="0" width="760" height="522" fill="#FFFFFF"/>
+<rect x="32" y="23" width="19" height="3" fill="#007768"/>
+<text x="59" y="29" fill="#007768" font-size="10" font-weight="700" text-anchor="start">FIG. 2    /    NATIVE FLOWER RECOVERY     11.8B</text>
+<text x="728" y="29" fill="#465D71" font-size="10" font-weight="700" text-anchor="end">M    /    8 PAIRS + N0     ·     SEED 42</text>
+<text x="32" y="64" fill="#132C41" font-size="23" font-weight="700" text-anchor="start">How many rounds survived each delivery schedule?</text>
+<text x="32" y="86" fill="#465D71" font-size="12" font-weight="400" text-anchor="start">Each bar spans ten scheduled rounds. Numbers show durable checkpoints, including partial and zero progress.</text>
+<rect x="32" y="101" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="123" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">SCHEDULE</text>
+<text x="264" y="123" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">N1    DIRECT ONLY</text>
+<text x="491" y="123" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">N2    RELAY ENABLED</text>
+<text x="32" y="149" fill="#465D71" font-size="11" font-weight="700" text-anchor="start">MR1</text>
+<text x="81" y="149" fill="#132C41" font-size="12" font-weight="400" text-anchor="start">Healthy</text>
+<rect x="264" y="141" width="165" height="7" fill="#DFE8EE"/>
+<rect x="264" y="141" width="165.0" height="7" fill="#315D96"/>
+<text x="440" y="149" fill="#315D96" font-size="12" font-weight="700" text-anchor="start">10</text>
+<rect x="491" y="141" width="165" height="7" fill="#DFE8EE"/>
+<rect x="491" y="141" width="165.0" height="7" fill="#007768"/>
+<text x="667" y="149" fill="#007768" font-size="12" font-weight="700" text-anchor="start">10</text>
+<text x="32" y="181" fill="#465D71" font-size="11" font-weight="700" text-anchor="start">MR2</text>
+<text x="81" y="181" fill="#132C41" font-size="12" font-weight="400" text-anchor="start">One refusal</text>
+<rect x="264" y="173" width="165" height="7" fill="#DFE8EE"/>
+<rect x="264" y="173" width="33.0" height="7" fill="#315D96"/>
+<text x="440" y="181" fill="#315D96" font-size="12" font-weight="700" text-anchor="start">2</text>
+<rect x="491" y="173" width="165" height="7" fill="#DFE8EE"/>
+<rect x="491" y="173" width="165.0" height="7" fill="#007768"/>
+<text x="667" y="181" fill="#007768" font-size="12" font-weight="700" text-anchor="start">10</text>
+<text x="32" y="213" fill="#465D71" font-size="11" font-weight="700" text-anchor="start">MR3</text>
+<text x="81" y="213" fill="#132C41" font-size="12" font-weight="400" text-anchor="start">Alternating</text>
+<rect x="264" y="205" width="165" height="7" fill="#DFE8EE"/>
+<rect x="264" y="205" width="16.5" height="7" fill="#315D96"/>
+<text x="440" y="213" fill="#315D96" font-size="12" font-weight="700" text-anchor="start">1</text>
+<rect x="491" y="205" width="165" height="7" fill="#DFE8EE"/>
+<rect x="491" y="205" width="165.0" height="7" fill="#007768"/>
+<text x="667" y="213" fill="#A34715" font-size="12" font-weight="700" text-anchor="start">10*</text>
+<text x="32" y="245" fill="#465D71" font-size="11" font-weight="700" text-anchor="start">MR4</text>
+<text x="81" y="245" fill="#132C41" font-size="12" font-weight="400" text-anchor="start">Consecutive</text>
+<rect x="264" y="237" width="165" height="7" fill="#DFE8EE"/>
+<rect x="264" y="237" width="33.0" height="7" fill="#315D96"/>
+<text x="440" y="245" fill="#315D96" font-size="12" font-weight="700" text-anchor="start">2</text>
+<rect x="491" y="237" width="165" height="7" fill="#DFE8EE"/>
+<rect x="491" y="237" width="148.5" height="7" fill="#007768"/>
+<text x="667" y="245" fill="#A34715" font-size="12" font-weight="700" text-anchor="start">9</text>
+<text x="32" y="277" fill="#465D71" font-size="11" font-weight="700" text-anchor="start">MR5</text>
+<text x="81" y="277" fill="#132C41" font-size="12" font-weight="400" text-anchor="start">Rotating client</text>
+<rect x="264" y="269" width="165" height="7" fill="#DFE8EE"/>
+<text x="440" y="277" fill="#315D96" font-size="12" font-weight="700" text-anchor="start">0</text>
+<rect x="491" y="269" width="165" height="7" fill="#DFE8EE"/>
+<rect x="491" y="269" width="165.0" height="7" fill="#007768"/>
+<text x="667" y="277" fill="#007768" font-size="12" font-weight="700" text-anchor="start">10</text>
+<text x="32" y="309" fill="#465D71" font-size="11" font-weight="700" text-anchor="start">MR6</text>
+<text x="81" y="309" fill="#132C41" font-size="12" font-weight="400" text-anchor="start">Two clients</text>
+<rect x="264" y="301" width="165" height="7" fill="#DFE8EE"/>
+<rect x="264" y="301" width="33.0" height="7" fill="#315D96"/>
+<text x="440" y="309" fill="#315D96" font-size="12" font-weight="700" text-anchor="start">2</text>
+<rect x="491" y="301" width="165" height="7" fill="#DFE8EE"/>
+<rect x="491" y="301" width="165.0" height="7" fill="#007768"/>
+<text x="667" y="309" fill="#007768" font-size="12" font-weight="700" text-anchor="start">10</text>
+<text x="32" y="341" fill="#465D71" font-size="11" font-weight="700" text-anchor="start">MR7</text>
+<text x="81" y="341" fill="#132C41" font-size="12" font-weight="400" text-anchor="start">Both routes down</text>
+<rect x="264" y="333" width="165" height="7" fill="#DFE8EE"/>
+<rect x="264" y="333" width="33.0" height="7" fill="#315D96"/>
+<text x="440" y="341" fill="#315D96" font-size="12" font-weight="700" text-anchor="start">2</text>
+<rect x="491" y="333" width="165" height="7" fill="#DFE8EE"/>
+<rect x="491" y="333" width="33.0" height="7" fill="#007768"/>
+<text x="667" y="341" fill="#007768" font-size="12" font-weight="700" text-anchor="start">2</text>
+<text x="32" y="373" fill="#465D71" font-size="11" font-weight="700" text-anchor="start">MR8</text>
+<text x="81" y="373" fill="#132C41" font-size="12" font-weight="400" text-anchor="start">Restoration</text>
+<rect x="264" y="365" width="165" height="7" fill="#DFE8EE"/>
+<rect x="264" y="365" width="165.0" height="7" fill="#315D96"/>
+<text x="440" y="373" fill="#315D96" font-size="12" font-weight="700" text-anchor="start">10</text>
+<rect x="491" y="365" width="165" height="7" fill="#DFE8EE"/>
+<rect x="491" y="365" width="165.0" height="7" fill="#007768"/>
+<text x="667" y="373" fill="#007768" font-size="12" font-weight="700" text-anchor="start">10</text>
+<rect x="32" y="389" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="414" fill="#132C41" font-size="13" font-weight="700" text-anchor="start">Completed rounds</text>
+<text x="264" y="414" fill="#315D96" font-size="15" font-weight="700" text-anchor="start">29 / 80</text>
+<text x="491" y="414" fill="#007768" font-size="15" font-weight="700" text-anchor="start">71 / 80</text>
+<text x="32" y="438" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">Full schedules</text>
+<text x="264" y="438" fill="#315D96" font-size="12" font-weight="700" text-anchor="start">2 / 8</text>
+<text x="491" y="438" fill="#007768" font-size="12" font-weight="700" text-anchor="start">6 / 8</text>
+<rect x="32" y="455" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="479" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">* MR3-N2 completed on reassessment after a provisional timeout. MR4-N2 stopped at round nine after divergent leader views.</text>
+<text x="32" y="497" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">The separate N0 control reached 10/10. Direct refusals led to 16 durable forwards across 17 observed N2 exposures.</text>
+</svg>

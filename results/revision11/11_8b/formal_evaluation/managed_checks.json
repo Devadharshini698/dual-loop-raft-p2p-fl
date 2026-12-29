@@ -1,0 +1,21 @@
+{
+  "archive_verified": 224,
+  "ports": "pass",
+  "plan": 25,
+  "formal_started": 0,
+  "preflight_exit": 1,
+  "error": "formal118b_plan.py:85 PermissionError Errno 13 writing temporary probe, WinError 5 during cleanup",
+  "tests": "-m pytest -q -p no:cacheprovider tests/integration/test_formal118b_batch.py --tb=short",
+  "focused": "11 passed in 1.66s",
+  "exit": 0,
+  "full_suite": "pending independent session",
+  "modules": 65,
+  "max_lines": 249,
+  "max_function": 44,
+  "development_recheck": [
+    "C3-4329118b71",
+    "C9-71f4eeaa47",
+    "C10-f7b602d64e"
+  ],
+  "wrapper_sha256": "ff7e2e026be4f88743e1c361aca1197082fa773e32010ce2ff8ee93bf8512725"
+}

@@ -1,0 +1,61 @@
+{
+  "checked": "2026-12-28T16:55:59.179489+00:00",
+  "attempted": 25,
+  "verified": 24,
+  "timeout": "43-smoke-N2",
+  "totals": {
+    "all": {
+      "committed": 121,
+      "authorized": 121,
+      "memberships": 605,
+      "acks": 480,
+      "pending": 4,
+      "uncompleted": 4,
+      "duplicate": 0,
+      "checkpoints": 121,
+      "confirmations": 126,
+      "sealed_files": 2108
+    },
+    "verified": {
+      "committed": 120,
+      "authorized": 120,
+      "memberships": 600,
+      "acks": 475,
+      "pending": 0,
+      "uncompleted": 0,
+      "duplicate": 0,
+      "checkpoints": 120,
+      "confirmations": 125,
+      "sealed_files": 2108
+    },
+    "recovery": {
+      "committed": 75,
+      "authorized": 75,
+      "memberships": 375,
+      "acks": 375,
+      "pending": 0,
+      "uncompleted": 0,
+      "duplicate": 0,
+      "checkpoints": 75,
+      "confirmations": 80,
+      "sealed_files": 1580
+    }
+  },
+  "evidence": {
+    "results/revision11/11_8b/closure_v21c/audit.json": "6bd13ac902af92d04d32cc81a088ddf27318785909a238b814debcb7af021c22",
+    "results/revision11/11_8b/closure_v21c/safety.json": "af046be59e1c91d15bf3c5af0e6bef305888a549b23bb290370327aef960138c",
+    "results/revision11/11_8b/continuation_v21b/3ba58015f5214015a1a6d5e72b1d274d-continue.txt": "f3055d02367054a947fabb756f0a1d56a056a879512da52d848ec249ae3f54cc",
+    "results/revision11/11_8b/continuation_v21b/3ba58015f5214015a1a6d5e72b1d274d-focused.txt": "64a4ee1fc69df1c6dec9c98c919d937a9c6218974cbd759781b5236bc8d61632",
+    "results/revision11/11_8b/continuation_v21b/3ba58015f5214015a1a6d5e72b1d274d-loc.txt": "8687b338a63f356dd3d91ce63abfd5c3a150b5674f82d51679bc9d4e2315b9f9",
+    "results/revision11/11_8b/continuation_v21b/3ba58015f5214015a1a6d5e72b1d274d-standard.txt": "1f6f96b7264baee27391ddeb88c7a480522139a7017d034f85fd199aa96b7422",
+    "results/revision11/11_8b/continuation_v21b/3ba58015f5214015a1a6d5e72b1d274d-strict.txt": "90151db59c888bca7ae9e79855dd330908c541623a126d33aece563872ea0cc1"
+  },
+  "continuation_seals": 18,
+  "ordinary_audit": {
+    "passed": 121,
+    "elapsed_s": 5.16,
+    "exit": 0,
+    "source": "Owner-supplied PowerShell summary in 11.8B.3A, no new execution"
+  },
+  "eligibility": "605 - 125 native N0 = 480 N2 durable memberships (475 + 5); four pending submissions excluded"
+}

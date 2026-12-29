@@ -1,0 +1,3 @@
+# 11.8B client persistence
+
+Each study client stores its own tensors, base, session, logical round, count, identity and digest in a separate client directory. Pending state is flushed and atomically renamed before transmission. On replay the client checks the supplied parameters and retained context, then verifies the regenerated identity and payload before sending. A committed reply must match the retained pair during evaluation. Unknown or inconsistent answers leave the record pending. The design assumes one writer per client and trusted local processes. Files live until the experiment directory is archived. The coordinator never reads this directory for aggregation. No host-loss durability is implied.

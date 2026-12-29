@@ -1,0 +1,31 @@
+{
+  "version": "MR33-F2",
+  "qualification": "9bbaa0075d2f1af8f7d3fec81aa00a6a607499dbb142c0178ccc9e591cc10657",
+  "original_release": "58f2ba77da11ab329b68e632a518a366d1e71a7307fa1991d87d9f73d6cc18b5",
+  "last_original": "81a5e8467cc8dec874e8192af4d1ce9297e548c0193973c7b926c75041597e4e",
+  "original_summary": "ed187c4d0ab7edac39e77cf50774e4f7f6627f7beba385e0885bdbf4f3f540ac",
+  "suffix": [
+    "D11",
+    "D12",
+    "C14",
+    "L1",
+    "C11",
+    "C12",
+    "L2",
+    "L3",
+    "CF3",
+    "CF5",
+    "CF6"
+  ],
+  "runtime": "46c8370b9331070bf16ed0a58b56d9d173ad69c867e3f1bf4091ad2ddd784175",
+  "files": {
+    "mr33_f2/__init__.py": "5e66d09382c952de7a59432913f51ece6e1e7c4e6b79638935fedc314efde38b",
+    "mr33_f2/batch.py": "1884d1568e4a42eb60bfb04f8e8acc6730dac25342c316daf7d785f85414a87e",
+    "mr33_f2/history.py": "65e95b488ec3e2745210a9ba52d32d82e84cede571ced70d2731b99707e4cc8b",
+    "mr33_f2/physical.py": "b6abdf0ab22a895dc2fe5adcb97d4b92b4a656ebd7384e9dbdacb48346b27932",
+    "mr33_f2/test_f2.py": "b986aac9e91b9ad9b9666245d75d1952412e081124318216652f7ff663ea5a99",
+    "mr33_f2/verify.py": "07592ae1ca0d5f5ea6ed423dd404bf8b75abc21818b6c6b572ab74fb95534070",
+    "results/revision11/11_8b/mr33_f2/reassessment.json": "afda93bd9349d293c2985dd6af118286472d7761e5feae068c3969eb45314e0a",
+    "run_mr33_f2.ps1": "4f204e38c45c0d4bb5afb7532d8319bb1042f141877230936ca4f5e4963a3d94"
+  }
+}

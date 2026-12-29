@@ -1,0 +1,7 @@
+control,trial_links,n,full,completed_rounds,target,acks,pending
+CF1,R/42-C3-N2 R/43-C3-N2 R/44-C3-N2 R/45-C3-N2 R/46-C3-N2,5,5,25,25,125,0
+CF2,X/C4,1,0,1,5,5,5
+CF3,X/CF3,1,1,5,5,25,0
+CF4,R/42-C9-N2 R/43-C9-N2 R/44-C9-N2 R/45-C9-N2 R/46-C9-N2,5,5,25,25,125,0
+CF5,X/CF5,1,1,5,5,25,0
+CF6,X/CF6,1,1,5,5,25,0

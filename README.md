@@ -2,6 +2,28 @@
 
 This repository is a lightweight deterministic research harness for studying crash-versus-link failure discrimination in Raft-coordinated peer-to-peer federated learning. It combines protocol-derived labels, a local online classifier, drift-aware encoder aggregation, safe timeout planning, and provisional-leader gating.
 
+## Revision 11.8B · Native recovery evidence
+
+The [final audit](results/revision11/11_8b/final/FINAL_EXPERIMENTAL_AUDIT.md) accounts for 70 formal configurations on one Windows host. Five Raft peers coordinated manifests for five Flower clients.
+
+| Cohort | Full training runs | Durable rounds |
+|---|---:|---:|
+| Five-seed recovery | 24/25 | 121/125 |
+| Ten-round delivery | 9/17 | 110/170 |
+| Extended faults | 27/28 | 136/140 |
+
+The healthy seed-43 timeout, MR4-N2's nine-round stop and C4's prescribed safe stop remain in the denominators. The audit preserves original and reassessed outcomes for MR3-N2 and D10. All 332 available non-reference comparisons matched the corresponding healthy checkpoint. Recovery relied on surviving local storage and explicit runner resubmission where needed. This study used standard Raft and does not establish ML superiority or independent-host durability.
+
+[Evidence ZIP](results/revision11/11_8b/Revision_11_8B_Evidence.zip) · [Trial records](results/revision11/11_8b/final/FINAL_RESULTS.csv) · [Figures](results/revision11/11_8b/final/FINAL_FIGURES.pdf) · [Hypotheses](results/revision11/11_8b/final/FINAL_HYPOTHESIS_VERDICTS.md) · [Reproduction guide](results/revision11/11_8b/final/FINAL_REPRODUCIBILITY.md)
+
+Verify the published evidence offline from the repository root with Python 3.12.10 and NumPy 2.5.4.
+
+```bash
+python -B results/revision11/11_8b/final/verify.py
+```
+
+The [redaction index](results/revision11/11_8b/public_records/redactions.csv) maps historical records containing local paths to their public copies. Private machine logs, working databases and temporary execution directories remain outside the repository. The final audit supersedes earlier interim counts.
+
 ## Requirements
 
 - Python 3.11 or newer

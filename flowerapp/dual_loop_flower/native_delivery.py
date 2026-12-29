@@ -20,17 +20,23 @@ def fingerprint(body):
 
 def deliver(arrays, count, metrics, config):
     params = ndarrays_to_parameters(arrays)
+    if config.get('study_dir'):
+        from .recovery_study import remember, trigger
+        remember(config,metrics,params,count)
     body = dict(metrics=metrics, count=count,
                 tensors=[base64.b64encode(t).decode('ascii') for t in params.tensors])
     token = fingerprint(body)
     body['version'] = 1
     token = fingerprint(body)
     port = config['authority']
-    blocked = metrics['node_id'] == config['blocked']
+    blocked = metrics['node_id'] in config['blocked'].split(',')
+    def sent():
+        if config.get('study_dir'):
+            trigger(config,'C2',metrics['receipt_round'],metrics['node_id'])
     route = 'direct'
     try:
         reply = exchange(config['closed_port'] if blocked else port,
-                         dict(route=route, body=body, token=token))
+                         dict(route=route, body=body, token=token), sent)
     except (OSError, EOFError) as exc:
         print('DIRECT_FAILED', token, repr(exc), flush=True)
         route = 'missing'
@@ -44,6 +50,8 @@ def deliver(arrays, count, metrics, config):
             route = 'forwarded'
     if route != 'missing' and reply != dict(pending=token):
         raise ValueError('invalid provisional response')
+    if config.get('study_dir') and route == 'forwarded':
+        trigger(config,'C3',metrics['receipt_round'],metrics['node_id'])
     print('CONTROL', metrics['node_id'], token, route, flush=True)
     return [], 0, dict(token=token, route=route, contributor_id=metrics['node_id'])
 
@@ -88,7 +96,7 @@ class Collector:
                 raise ValueError('context mismatch')
             if metrics['node_id'] != metrics['contributor_id']:
                 raise ValueError('identity mismatch')
-            if route == 'direct' and metrics['node_id'] == self.config['blocked']:
+            if route == 'direct' and metrics['node_id'] in self.config['blocked'].split(','):
                 raise ValueError('direct path disabled')
             if len(self.pending) >= 32 and token not in self.pending:
                 raise ValueError('round capacity')

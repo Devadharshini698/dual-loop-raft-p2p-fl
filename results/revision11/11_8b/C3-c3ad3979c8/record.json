@@ -1,0 +1,160 @@
+{
+  "case": "C3",
+  "mode": "N2",
+  "seed": 42,
+  "start": 1798447387.3454366,
+  "sources": {
+    "flowerapp/dual_loop_flower/checkpoint.py": "53de1186e0687c40a01c95080e5bff4be8ca2a12069a8c2e1d1505340560ee6b",
+    "flowerapp/dual_loop_flower/client_app.py": "bb0fbec49e3d14513453ad7b0eba9079d38fad391d241e70df67b0cac89286f2",
+    "flowerapp/dual_loop_flower/contribution_transport.py": "6936a5be6a018133312ceced7f87e04536477b676e6cf1a4d301db8907202ac1",
+    "flowerapp/dual_loop_flower/manifest_commit.py": "802b5fcc694bd5d167d1e5e331e3af8929e900b59b8b64060743a499715dd927",
+    "flowerapp/dual_loop_flower/native_delivery.py": "778fc523a2c1bc4a479b91f934becb7a54b0416c5f58767b9e47be3622fe24f1",
+    "flowerapp/dual_loop_flower/receipts.py": "f1b9963a2c5af5fdb19cde112704e19c1661552a7d136e93d3089cc95f8ef1f6",
+    "flowerapp/dual_loop_flower/recovery_study.py": "8c4d9787edee5fcb3ee7c0bc4624f5aeffc57079514bbe54cc12b904213b588b",
+    "flowerapp/dual_loop_flower/server_app.py": "adb046299463bb3193363994e1dff715f1d1aa1e7b095d430a7630f81174128f",
+    "flowerapp/dual_loop_flower/__init__.py": "de7aa4af6b8bcf9d69abae13af1c7a9840f464b4c381403e54328efc1ac21849",
+    "study118b.py": "5cbcc1e50fcc27953ccac7e14add4957a463424317f38d642602b596f8f2108c",
+    "run_loopback_flower_resume.py": "3e2eb141de5ea138b93fa511337b817f660fafae24bb6aa6bd02dbeff8089813",
+    "flowerapp/pyproject.toml": "e97256e9579c273c14d3c2948a6dda94cdc166503f83c5efa13a2f8138c74891",
+    "results/revision11/11_8b/protocol.json": "764a2a0c8f5243d572f4b04ae6880593bf729d19c307950a563ce1012a7f0a43"
+  },
+  "args": [
+    "run_loopback_flower_resume.py",
+    "--healthy-only",
+    "--raft-manifests",
+    "--recovery-policy",
+    "standard",
+    "--peer-seed",
+    "42",
+    "--application-seed",
+    "42",
+    "--port",
+    "23860",
+    "--study-case",
+    "C3",
+    "--study-rounds",
+    "5",
+    "--delivery-mode",
+    "N2",
+    "--refusal-port",
+    "59980"
+  ],
+  "relay_pid": 41256,
+  "exit": 1,
+  "relay_exit": 1,
+  "run": "loopback-282dc301",
+  "attempts": [
+    {
+      "pid": 50036,
+      "exit": 0,
+      "before": 0,
+      "after": 1,
+      "seconds": 192.36000000010245
+    },
+    {
+      "pid": 24284,
+      "exit": 0,
+      "before": 1,
+      "after": 2,
+      "seconds": 100.73399999993853
+    }
+  ],
+  "C3": {
+    "pid": 6648,
+    "boot": "cc2b5e316c8f46f0b90cc837d81fbb29",
+    "point": "C3",
+    "round": 2,
+    "client": "node1",
+    "session": "healthy",
+    "ns": 1310604671000000
+  },
+  "verification": {
+    "rounds": [
+      {
+        "round": 1,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.04041339721211268,
+        "exclusion_l2": 0.0620864764118047,
+        "session": "healthy",
+        "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+        "aggregate": "2a516474b9363bfab632330906cf39334aaf6216bea016743e6a10b8c31686e9",
+        "positions": [
+          [
+            0,
+            1
+          ]
+        ],
+        "manifest_sha256": "901c248e8b35b924c008dacf65dd1951793c5c17a4416df892d43c5f26326a8a",
+        "journal_sha256": "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0"
+      },
+      {
+        "round": 2,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.027081118711606567,
+        "exclusion_l2": 0.04270322239445981,
+        "session": "healthy",
+        "base": "2a516474b9363bfab632330906cf39334aaf6216bea016743e6a10b8c31686e9",
+        "aggregate": "99e2d84843641b78e255bf31dd35cfd179ce6fdb2ea2236f98539d05744aa453",
+        "positions": [
+          [
+            1,
+            1
+          ]
+        ],
+        "manifest_sha256": "5f5400c4fdcdd85f2caf0754839575ad57bf68fd79df75432147a7f9aa42956c",
+        "journal_sha256": "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791"
+      }
+    ],
+    "final": {
+      "rounds": [
+        {
+          "round": 1,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.04041339721211268,
+          "exclusion_l2": 0.0620864764118047
+        },
+        {
+          "round": 2,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.027081118711606567,
+          "exclusion_l2": 0.04270322239445981
+        }
+      ],
+      "checkpoint_sha256": "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+      "absolute_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "authorized_positions": 2
+  },
+  "failure": "RuntimeError('incomplete execution')"
+}

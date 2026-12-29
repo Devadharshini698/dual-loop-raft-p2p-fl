@@ -1,0 +1,18 @@
+key,state,original_state,attempt,elapsed_s,direct_bytes,relay_in_bytes,relay_out_bytes,ack_bytes,control_bytes,total_bytes,replay_bytes,frames,original_tensor_bytes,direct_attempts,direct_failures,forwarded,duplicate_deliveries,replayed_fits,completed,included,acknowledgements,first_incomplete,safety,outside_submissions_s,final_accuracy,initial_s,resubmission_s,bytes_per_round,bytes_per_forwarded,renewed_ms,max_error
+MR0-N0,completed,completed,d8337d5cc9144c79b02faeeb84cf9cac,211.35999999986961,,,,,,,,,21200,,,,,,10,50,,,verified retained prefix,11.030999999959022,1.0,200.3289999999106,,,,,0.0
+MR1-N1,completed,completed,f0a2dca5412b4be5879935c5b593a00a,267.6720000000205,48755,0,0,12750,10905,72410,0,200,21200,50,0,0,0,0,10,50,50,,verified retained prefix,16.140999999828637,1.0,251.53100000019185,,7241.0,,,0.0
+MR1-N2,completed,completed,8b9c11bf5ddc439ea668f2a31b35a787,259.844000000041,48755,0,0,12750,10905,72410,0,200,21200,50,0,0,0,0,10,50,50,,verified retained prefix,16.859999999869615,1.0,242.98400000017136,,7241.0,,,0.0
+MR2-N1,safe_noncompletion,safe_noncompletion,d043302633464189bae716bef420990d,210.2819999998901,13650,0,0,2878,2180,18708,0,48,6360,15,1,0,0,0,2,10,10,3,verified retained prefix,48.34400000004098,,161.93799999984913,,9354.0,,,0.0
+MR2-N2,completed,completed,c649048584204c31bc3606437758c80c,263.9529999999795,47780,978,978,12832,10905,73473,0,202,21200,50,1,1,0,0,10,50,50,,verified retained prefix,15.593999999808148,1.0,248.35900000017136,,7347.3,2511,4672.0,0.0
+MR3-N1,safe_noncompletion,safe_noncompletion,49bd9e8dd02641bbbc9356c4dacf0b6a,164.9220000000205,8775,0,0,1603,1090,11468,0,28,4240,10,1,0,0,0,1,5,5,2,verified retained prefix,15.078999999910593,,149.8430000001099,,11468.0,,,0.0
+MR3-N2,completed,failed_verification,0652c9c7e3614a99aa8fcf6d26ed2d4f,333.9680000001099,44855,3912,3912,13078,10905,76662,0,208,21200,50,4,4,0,0,10,50,50,,verified retained prefix,15.921000000089407,1.0,318.0470000000205,,7666.2,2511,3405.5,0.0
+MR4-N1,safe_noncompletion,safe_noncompletion,fc2ab7aeda9c45bd8ec9b4d07294d47e,164.56299999984913,13650,0,0,2878,2180,18708,0,48,6360,15,1,0,0,0,2,10,10,3,verified retained prefix,11.812999999849126,,152.75,,9354.0,,,0.0
+MR4-N2,unexpected_safe_noncompletion,failed_verification,ed5f99bf0d40455896e6ba17ada2fb6e,273.51600000006147,45830,2934,2934,12131,9810,73639,0,196,21200,50,3,3,0,0,9,45,45,10,verified retained prefix,17.485000000102445,,256.030999999959,,8182.111111111111,2511,2562.0,0.0
+MR5-N1,unstarted,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MR5-N2,unstarted,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MR6-N1,unstarted,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MR6-N2,unstarted,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MR7-N1,unstarted,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MR7-N2,unstarted,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MR8-N1,unstarted,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MR8-N2,unstarted,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

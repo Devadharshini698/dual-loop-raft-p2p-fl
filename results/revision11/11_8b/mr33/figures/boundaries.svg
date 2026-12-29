@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 524" width="1020" height="524" role="img">
+<title>05   |   Where delivery and training diverged</title><desc>Observed logical boundaries on the same host. Sequence only, spacing does not represent time.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="35" y="45" font-family="Arial,sans-serif" font-size="26" fill="#142b43" font-weight="700" text-anchor="start">05   |   Where delivery and training diverged</text>
+<text x="35" y="76" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">Observed logical boundaries on the same host. Sequence only, spacing does not represent time.</text>
+<text x="35" y="140" font-family="Arial,sans-serif" font-size="17" fill="#142b43" font-weight="700" text-anchor="start">MR3-N2</text>
+<text x="35" y="162" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">Round 2</text>
+<rect x="154" y="120" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="249" y="152" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="middle">Direct refused</text>
+<text x="355" y="152" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="366" y="120" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="461" y="152" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="middle">Reply timed out</text>
+<text x="567" y="152" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="578" y="120" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="673" y="152" font-family="Arial,sans-serif" font-size="16" fill="#007467" font-weight="700" text-anchor="middle">Included once</text>
+<text x="779" y="152" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="790" y="120" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="885" y="152" font-family="Arial,sans-serif" font-size="16" fill="#007467" font-weight="700" text-anchor="middle">10 / 10 rounds</text>
+<text x="35" y="225" font-family="Arial,sans-serif" font-size="17" fill="#142b43" font-weight="700" text-anchor="start">MR4-N2</text>
+<text x="35" y="247" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">Round 10</text>
+<rect x="154" y="205" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="249" y="237" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="middle">5 direct arrivals</text>
+<text x="355" y="237" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="366" y="205" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="461" y="237" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="middle">Split views 3 + 2</text>
+<text x="567" y="237" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="578" y="205" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="673" y="237" font-family="Arial,sans-serif" font-size="16" fill="#ab3b24" font-weight="700" text-anchor="middle">No authorization</text>
+<text x="779" y="237" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="790" y="205" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="885" y="237" font-family="Arial,sans-serif" font-size="16" fill="#ab3b24" font-weight="700" text-anchor="middle">9 / 10 rounds</text>
+<text x="35" y="310" font-family="Arial,sans-serif" font-size="17" fill="#142b43" font-weight="700" text-anchor="start">MR7-N2</text>
+<text x="35" y="332" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">Round 3</text>
+<rect x="154" y="290" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="249" y="322" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="middle">Direct refused</text>
+<text x="355" y="322" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="366" y="290" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="461" y="322" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="middle">Relay unavailable</text>
+<text x="567" y="322" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="578" y="290" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="673" y="322" font-family="Arial,sans-serif" font-size="16" fill="#ab3b24" font-weight="700" text-anchor="middle">No authorization</text>
+<text x="779" y="322" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="790" y="290" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="885" y="322" font-family="Arial,sans-serif" font-size="16" fill="#ab3b24" font-weight="700" text-anchor="middle">2 / 10 rounds</text>
+<text x="35" y="395" font-family="Arial,sans-serif" font-size="17" fill="#142b43" font-weight="700" text-anchor="start">MR8-N1</text>
+<text x="35" y="417" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">Round 3</text>
+<rect x="154" y="375" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="249" y="407" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="middle">Direct refused</text>
+<text x="355" y="407" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="366" y="375" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="461" y="407" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="middle">Runner resubmits</text>
+<text x="567" y="407" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="578" y="375" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="673" y="407" font-family="Arial,sans-serif" font-size="16" fill="#007467" font-weight="700" text-anchor="middle">5 retained fits</text>
+<text x="779" y="407" font-family="Arial,sans-serif" font-size="18" fill="#142b43" font-weight="700" text-anchor="middle">→</text>
+<rect x="790" y="375" width="191" height="53" rx="2" fill="#eef3f7"/>
+<text x="885" y="407" font-family="Arial,sans-serif" font-size="16" fill="#007467" font-weight="700" text-anchor="middle">10 / 10 rounds</text>
+<text x="35" y="480" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">MR3-N2 had a provisional timeout. Durable receipts and authorized membership support its reassessment.</text>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "created": 1798453083.0618043,
+  "original_wrapper": "ff7e2e026be4f88743e1c361aca1197082fa773e32010ce2ff8ee93bf8512725",
+  "original_manifest": "454e5f61e4219ac461586c77d15a8408037df0521b43d5aa19870b9604f17f14",
+  "previous_sessions": {
+    "session-a86610c235514a889a848a9409bdb262.txt": "354b3737120189cb937a30f1c2fcbe2c16577ac96a280ab52cbab611b90829c7",
+    "session-e231d8a3ed3f48fdb35b0ed405e9632f.txt": "0b428ff795d048dd329832eb358f00a2140c32ae5078f87012d46a7e36699292"
+  },
+  "files": {
+    "pytest_118b.ini": "afa66a5c003491e53c4247c207aad044ab242472b77e3153dec83bf2c33654e4",
+    "pytest.ini": "4daba856cf016f6af9d182fc8b37918723359b53f83058a2012f02ddc03dd4fb",
+    "run_formal118b.ps1": "e7c7b77f99ecc8071bf20ac86e755c3b433bb1904f79c400000656824da4866a"
+  },
+  "versions": {
+    "click": "8.5.0",
+    "typer": "0.20.1",
+    "starlette": "1.3.1",
+    "fastapi": "0.138.2",
+    "httpx": "0.28.1",
+    "flwr": "1.40.0",
+    "pytest": "9.1.1",
+    "grpcio": "1.84.0",
+    "numpy": "2.5.4",
+    "anyio": "4.15.1",
+    "uvicorn": "0.49.0",
+    "pydantic": "2.14.1"
+  },
+  "change": "Test launcher only. Retain errors by default with four exact dependency exceptions. No package changes.",
+  "formal_started": 0
+}

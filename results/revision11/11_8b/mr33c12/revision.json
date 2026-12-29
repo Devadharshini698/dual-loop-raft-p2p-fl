@@ -1,0 +1,19 @@
+{
+  "version": "MR33-C12.1",
+  "source": "46c8370b9331070bf16ed0a58b56d9d173ad69c867e3f1bf4091ad2ddd784175",
+  "terminal": "bd8dc513a0d61a862f4627afc7feea205f569a7cd895a3364e10ef40ba215020",
+  "suffix": [
+    "L2",
+    "lost"
+  ],
+  "test_count": 32,
+  "files": {
+    "c12_review/__init__.py": "4068a224f1ffacef4ccd1c9099c4c6fc402ca12f489ee26854b897e3fa2dce8f",
+    "c12_review/continue_dev.py": "570319ac98f24fa3440c9cc23c2a27af205385c340437e6ac65178a3df579b63",
+    "c12_review/raft.py": "bee3f4a5f65ba16369fc3f0e22213313e69dcdd3f06dd6cc496cd70a1120c4ef",
+    "c12_review/review.py": "610a6f1bbf51f3092c7d75f04bf5a4b35ad3c305767d69fc8e4de1630f661437",
+    "c12_review/test_review.py": "addb50dc27d4514c37482a09e0dea59098925b208589c1972c76e2b8ce2a8a91",
+    "results/revision11/11_8b/mr33c12/reassessment.json": "4321739237b4e15736d963be88b32fb11d0fff49e056f2d4a29edc5333d4813f",
+    "run_c12_development.ps1": "1abf251d3447136d09e681b8ce23c56355aea198715424a4b7f0e07092f41623"
+  }
+}

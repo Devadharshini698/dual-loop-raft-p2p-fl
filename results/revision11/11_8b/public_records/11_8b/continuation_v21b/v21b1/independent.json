@@ -1,0 +1,568 @@
+{
+  "utc": "2026-12-28T14:56:38.002175+00:00",
+  "id": "ba2099d07f574f2c81d28a5faa5e09fb",
+  "session": "8db2faa7e44c4137842e96f5c3ad2406",
+  "child_exit": 0,
+  "original": "failed_verification",
+  "seal_error": "Traceback (most recent call last):\n  File \"<research-root>\\evidence_v21b\\runner.py\", line 108, in trial\n    seal(row,d)\n  File \"<research-root>\\evidence_v21b\\runner.py\", line 70, in seal\n    row['snapshot']=snapshot(d/'snapshot.zip',files,Path('.'))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<research-root>\\evidence_v21b\\archive.py\", line 130, in snapshot\n    files=index(paths,root)\n          ^^^^^^^^^^^^^^^^^\n  File \"<research-root>\\evidence_v21b\\archive.py\", line 53, in index\n    return {p.relative_to(root).as_posix():sha(p) for p in sorted(paths) if p.is_file()}\n            ^^^^^^^^^^^^^^^^^^^\n  File \"<user-home>\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\pathlib.py\", line 682, in relative_to\n    raise ValueError(f\"{str(self)!r} is not in the subpath of {str(other)!r}\")\nValueError: '<research-root>\\\\work\\\\ev21\\\\results\\\\revision11\\\\11_8b\\\\continuation_v21b\\\\diagnostics\\\\attempt-1\\\\dev-43-smoke-N2\\\\events\\\\10124-8112f744f70e4e38a3922e7dbf4ed424.jsonl' is not in the subpath of '.'\n",
+  "verifier": "frozen verification repeated on disposable byte copies; all non-index fields equal",
+  "verified_hashes": 106,
+  "authorized": 5,
+  "trajectory": {
+    "rounds": [
+      {
+        "round": 1,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.04139653067637575,
+        "exclusion_l2": 0.07535788052627665,
+        "session": "healthy",
+        "base": "e680666cbd349a3a96aab426874adaa945dbe031a8ff799696d689193e827be4",
+        "aggregate": "0e506e19e5ad636fb8abb31ebcf806015556525bf0cb549f130105eef8863fb9",
+        "positions": [
+          [
+            0,
+            1
+          ]
+        ],
+        "manifest_sha256": "089f1bfede72420c34916973b1139c7190baf8ac3d59d7c3b243ab9922ba1daa",
+        "journal_sha256": "64b89c5fc4b595afaf5ea05646c7e686e856ab04be23ce50a637be7acf4dff89"
+      },
+      {
+        "round": 2,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.02639625188644862,
+        "exclusion_l2": 0.04938501905625113,
+        "session": "healthy",
+        "base": "0e506e19e5ad636fb8abb31ebcf806015556525bf0cb549f130105eef8863fb9",
+        "aggregate": "95e6bf16a44cc3a491b75c30374d7917a19a88dc5c12767e0949fc925e505619",
+        "positions": [
+          [
+            1,
+            1
+          ]
+        ],
+        "manifest_sha256": "da134516bc7052bf22e6350aa20debcc2da128d0e6c289c15e125ca2559c3ee3",
+        "journal_sha256": "c216d5f856d854a37d8a90f48b9a55bae094a50b9d41f9b270ee13e11c843711"
+      },
+      {
+        "round": 3,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.01918357082551797,
+        "exclusion_l2": 0.03577912662398054,
+        "session": "healthy",
+        "base": "95e6bf16a44cc3a491b75c30374d7917a19a88dc5c12767e0949fc925e505619",
+        "aggregate": "be14540ba65faaba13b7cdb33c7f708d26a0f9c0f96df7f3886d801090eed73d",
+        "positions": [
+          [
+            2,
+            1
+          ]
+        ],
+        "manifest_sha256": "f565fdcccc2f730ae81d6e78716385ee5aec6bb300370561207438b1876d5215",
+        "journal_sha256": "3c73fd27b580f0881408aeea1630f5c8d281311226eaf36e60a00af096f8d4c9"
+      },
+      {
+        "round": 4,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.015310895410705627,
+        "exclusion_l2": 0.028143189052778413,
+        "session": "healthy",
+        "base": "be14540ba65faaba13b7cdb33c7f708d26a0f9c0f96df7f3886d801090eed73d",
+        "aggregate": "c2467bf431b63a9ac633d4c94a8b73ed923c883c23ed79565ab14f93b41ba2da",
+        "positions": [
+          [
+            3,
+            1
+          ]
+        ],
+        "manifest_sha256": "572e6b5bbcd0598b6fcdd427f818fb9de47e7eadf35531afc33e351f1fac28c7",
+        "journal_sha256": "4fa4c7ea9cee58e560250035e9566be7c4f7987d29dcfc2a882717fef2d29f64"
+      },
+      {
+        "round": 5,
+        "clients": [
+          "node1",
+          "node2",
+          "node3",
+          "node4",
+          "node5"
+        ],
+        "examples": 450,
+        "exclusion_max": 0.012886471723252746,
+        "exclusion_l2": 0.023321302926660206,
+        "session": "healthy",
+        "base": "c2467bf431b63a9ac633d4c94a8b73ed923c883c23ed79565ab14f93b41ba2da",
+        "aggregate": "c44444225d05610e6fce288af514ae4b493c89f0605ed2c2a2425816601511d0",
+        "positions": [
+          [
+            4,
+            1
+          ]
+        ],
+        "manifest_sha256": "1b03982538508484531efcd5f81c1f21420135790142e0a4fe03b5a16e3c27a2",
+        "journal_sha256": "54156a938ee4aa0d900989ea3000f922b79d6eef0cb80aa171170dc009d6ea9e"
+      }
+    ],
+    "final": {
+      "rounds": [
+        {
+          "round": 1,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.04139653067637575,
+          "exclusion_l2": 0.07535788052627665
+        },
+        {
+          "round": 2,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.02639625188644862,
+          "exclusion_l2": 0.04938501905625113
+        },
+        {
+          "round": 3,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.01918357082551797,
+          "exclusion_l2": 0.03577912662398054
+        },
+        {
+          "round": 4,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.015310895410705627,
+          "exclusion_l2": 0.028143189052778413
+        },
+        {
+          "round": 5,
+          "clients": [
+            "node1",
+            "node2",
+            "node3",
+            "node4",
+            "node5"
+          ],
+          "examples": 450,
+          "exclusion_max": 0.012886471723252746,
+          "exclusion_l2": 0.023321302926660206
+        }
+      ],
+      "checkpoint_sha256": "54156a938ee4aa0d900989ea3000f922b79d6eef0cb80aa171170dc009d6ea9e",
+      "absolute_errors": [
+        0.0,
+        0.0
+      ]
+    },
+    "authorized_positions": 5
+  },
+  "matched_seed": 43,
+  "contributions": 25,
+  "acknowledgements": 25,
+  "win10038": 0,
+  "flower800": 0,
+  "task": [
+    [
+      "flwr-serverapp",
+      "completed",
+      "2026-12-28 14:51:58.471340+00:00"
+    ]
+  ],
+  "outstanding": 0,
+  "db_check": "ok",
+  "train_counts": [
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      5
+    ]
+  ],
+  "observed_images": {
+    "python.exe": [
+      1148,
+      2060,
+      3456,
+      4344,
+      4364,
+      6104,
+      6436,
+      6848,
+      7664,
+      9176,
+      9936,
+      10124,
+      10524,
+      11288,
+      11792,
+      12656,
+      13180,
+      13436,
+      13452,
+      13744,
+      13816,
+      14444,
+      15216,
+      15380,
+      15456,
+      15708,
+      15860,
+      16372,
+      17816,
+      18112,
+      18232,
+      19672,
+      19944,
+      20008,
+      20516,
+      20964,
+      22348,
+      22672,
+      23392,
+      24748,
+      25504,
+      25644,
+      25684,
+      26016,
+      26304,
+      26588,
+      27284,
+      28288,
+      28356,
+      28360,
+      28520,
+      29240,
+      29256,
+      29444,
+      29488,
+      29556,
+      30564,
+      31004,
+      31284,
+      31296,
+      31552,
+      31660,
+      31920,
+      32076,
+      32864,
+      33484,
+      34184,
+      34528,
+      34708,
+      34744,
+      35732,
+      36144,
+      36700,
+      38972,
+      39108,
+      39180,
+      39212,
+      39912,
+      40228,
+      40300,
+      40512,
+      40608,
+      40724,
+      40880,
+      40944,
+      41256,
+      41992,
+      42352,
+      42440,
+      42660,
+      42836,
+      42892,
+      42960,
+      43052,
+      43208,
+      43240,
+      43256,
+      43692,
+      43900,
+      44120,
+      44964,
+      45088,
+      45128,
+      45700,
+      45948,
+      46116,
+      46124,
+      46196,
+      46448,
+      46668,
+      46820,
+      47008,
+      47280,
+      47468,
+      47816,
+      48032,
+      48276,
+      48568,
+      49480,
+      49800,
+      49812,
+      49848,
+      49940,
+      50444,
+      50556,
+      50564,
+      50648,
+      50712,
+      50760,
+      50848,
+      50888,
+      50940,
+      51056,
+      51428,
+      51552,
+      51572,
+      51656,
+      52188,
+      52260,
+      52388,
+      52544,
+      52564,
+      52756,
+      52932,
+      52996,
+      53132
+    ],
+    "flower-superlink.exe": [
+      34112
+    ],
+    "flower-superexec.exe": [
+      37472,
+      40112,
+      40168,
+      50192,
+      51152,
+      52000
+    ],
+    "flower-supernode.exe": [
+      21516,
+      25792,
+      34492,
+      49364,
+      52504
+    ],
+    "flwr.exe": [
+      13328
+    ],
+    "flwr-serverapp.exe": [
+      21368
+    ],
+    "flwr-clientapp.exe": [
+      1512,
+      1840,
+      2728,
+      7080,
+      7512,
+      11216,
+      12596,
+      13396,
+      16412,
+      17188,
+      18204,
+      18812,
+      20400,
+      23028,
+      23880,
+      24360,
+      24792,
+      25880,
+      27356,
+      27508,
+      27616,
+      28288,
+      28648,
+      29128,
+      30468,
+      31332,
+      31544,
+      32076,
+      33452,
+      36848,
+      37972,
+      38960,
+      38996,
+      41400,
+      43516,
+      43572,
+      44052,
+      44192,
+      47060,
+      47124,
+      47336,
+      47680,
+      47816,
+      47960,
+      48336,
+      48524,
+      48584,
+      50324,
+      51528,
+      52288,
+      52392
+    ]
+  },
+  "pid_count": 208,
+  "last_job": {
+    "at": "2026-12-28T14:52:02.054778+00:00",
+    "owned": [],
+    "exit": 0
+  },
+  "still_queryable": {
+    "4364": {
+      "image": "conhost.exe",
+      "handles": 104,
+      "created_filetime": 134429433967740944
+    }
+  },
+  "services": {
+    "processes": [
+      {
+        "name": "node1",
+        "pid": 48276,
+        "exit_code": 1
+      },
+      {
+        "name": "node2",
+        "pid": 46196,
+        "exit_code": 1
+      },
+      {
+        "name": "node3",
+        "pid": 10524,
+        "exit_code": 1
+      },
+      {
+        "name": "node4",
+        "pid": 50712,
+        "exit_code": 1
+      },
+      {
+        "name": "node5",
+        "pid": 29240,
+        "exit_code": 1
+      },
+      {
+        "name": "superlink",
+        "pid": 34112,
+        "exit_code": 1
+      },
+      {
+        "name": "supernode0",
+        "pid": 34492,
+        "exit_code": 1
+      },
+      {
+        "name": "supernode1",
+        "pid": 52504,
+        "exit_code": 1
+      },
+      {
+        "name": "supernode2",
+        "pid": 21516,
+        "exit_code": 1
+      },
+      {
+        "name": "supernode3",
+        "pid": 25792,
+        "exit_code": 1
+      },
+      {
+        "name": "supernode4",
+        "pid": 49364,
+        "exit_code": 1
+      },
+      {
+        "name": "study0",
+        "pid": 13328,
+        "exit_code": 0
+      }
+    ],
+    "error": null
+  },
+  "ports": {
+    "23860": "available",
+    "23880": "available",
+    "23881": "available",
+    "23882": "available",
+    "23883": "available",
+    "23884": "available",
+    "23931": "available",
+    "23932": "available",
+    "23960": "available",
+    "23961": "available",
+    "23962": "available",
+    "23963": "available",
+    "23964": "available",
+    "50080": "available"
+  },
+  "exit_relay": 1
+}

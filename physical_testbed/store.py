@@ -7,13 +7,56 @@ import json
 import os
 import threading
 import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
 
+@contextmanager
+def schedule_access(path):
+    """Serialize only the open/read/close and publication of a local Windows schedule."""
+    if os.name != "nt":
+        yield
+        return
+    import ctypes
+    from ctypes import wintypes as w
+
+    key = os.path.normcase(os.path.abspath(path)).encode("utf-16-le")
+    name = "Local\\raft-outage-" + hashlib.sha256(key).hexdigest()
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.CreateMutexW.argtypes = [w.LPVOID, w.BOOL, w.LPCWSTR]
+    kernel.CreateMutexW.restype = w.HANDLE
+    kernel.WaitForSingleObject.argtypes = [w.HANDLE, w.DWORD]
+    kernel.WaitForSingleObject.restype = w.DWORD
+    kernel.ReleaseMutex.argtypes = kernel.CloseHandle.argtypes = [w.HANDLE]
+    handle = kernel.CreateMutexW(None, False, name)
+    if not handle:
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        status = kernel.WaitForSingleObject(handle, 1000)
+        if status == 258:  # WAIT_TIMEOUT, never proceed without ownership
+            raise TimeoutError(f"schedule busy: {path}")
+        if status not in (0, 128):  # WAIT_ABANDONED also transfers ownership
+            raise ctypes.WinError(ctypes.get_last_error())
+        try:
+            yield
+        finally:
+            if not kernel.ReleaseMutex(handle):
+                raise ctypes.WinError(ctypes.get_last_error())
+    finally:
+        kernel.CloseHandle(handle)
+
+
 def replace_file(source, target):
+    if os.name == "nt" and os.path.basename(target).lower() == "outage.json":
+        with schedule_access(target):
+            return _replace_file(source, target)
+    return _replace_file(source, target)
+
+
+def _replace_file(source, target):
     """Retry transient sharing violations from concurrent Windows readers."""
     for attempt in range(10):
         try:

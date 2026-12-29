@@ -8,6 +8,7 @@ import time
 from physical_testbed.node import parse_args
 from physical_testbed.config import load_lab_config
 from physical_testbed.runtime import PhysicalNodeRuntime
+from physical_testbed.store import schedule_access
 from src.core.types import MessageType
 
 
@@ -15,7 +16,9 @@ def read_outage(path):
     """Read only a complete atomic schedule, retrying Windows sharing races."""
     for attempt in range(8):
         try:
-            event = json.loads(path.read_text(encoding='utf8'))
+            with schedule_access(path):
+                snapshot = path.read_text(encoding='utf8')
+            event = json.loads(snapshot)
             targets = event['to'] if isinstance(event['to'], list) else [event['to']]
             if (not isinstance(event['from'], str) or not targets
                     or any(not isinstance(target, str) for target in targets)

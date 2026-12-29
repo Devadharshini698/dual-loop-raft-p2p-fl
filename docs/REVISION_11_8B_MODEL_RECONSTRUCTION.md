@@ -1,0 +1,3 @@
+# 11.8B model reconstruction
+
+Run python verify_revision11_8b.py work/loopback-41f0deea. The verifier starts from zero arrays, validates 90 examples from each of five distinct clients and distinct voter identities, matches staged payloads to journal records and committed manifest membership, and checks each weighted aggregate against the journal archive hash. This requires a compatible NumPy serializer. The next base digest and final loaded array comparison provide additional checks. Archive mismatch alone warrants investigation. All four stored rounds passed. Final maximum absolute errors for weights and bias were zero.

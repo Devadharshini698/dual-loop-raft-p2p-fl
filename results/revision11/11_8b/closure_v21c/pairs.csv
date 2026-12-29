@@ -1,0 +1,21 @@
+seed,contrast,trial,reference,difference_s,version,availability
+42,N2-N0,42-smoke-N2,42-smoke-N0,-2.3978843688964844,V2.1,paired
+42,C3-N2,42-C3-N2,42-smoke-N2,141.7458119392395,V2.1,paired
+42,C9-N2,42-C9-N2,42-smoke-N2,92.38899040222168,V2.1,paired
+42,C10-N2,42-C10-N2,42-smoke-N2,71.77351498603821,V2.1,paired
+43,N2-N0,43-smoke-N2,43-smoke-N0,,V2.1,43-smoke-N2 timeout
+43,C3-N2,43-C3-N2,43-smoke-N2,,cross-version,43-smoke-N2 timeout
+43,C9-N2,43-C9-N2,43-smoke-N2,,cross-version,43-smoke-N2 timeout
+43,C10-N2,43-C10-N2,43-smoke-N2,,cross-version,43-smoke-N2 timeout
+44,N2-N0,44-smoke-N2,44-smoke-N0,2.289764404296875,B.1,paired
+44,C3-N2,44-C3-N2,44-smoke-N2,105.93672513961792,B.1,paired
+44,C9-N2,44-C9-N2,44-smoke-N2,58.33836555480957,B.1,paired
+44,C10-N2,44-C10-N2,44-smoke-N2,42.33799147605896,B.1,paired
+45,N2-N0,45-smoke-N2,45-smoke-N0,-0.40392422676086426,B.1,paired
+45,C3-N2,45-C3-N2,45-smoke-N2,106.7271146774292,B.1,paired
+45,C9-N2,45-C9-N2,45-smoke-N2,61.63025140762329,B.1,paired
+45,C10-N2,45-C10-N2,45-smoke-N2,50.867278814315796,B.1,paired
+46,N2-N0,46-smoke-N2,46-smoke-N0,0.4709198474884033,B.1,paired
+46,C3-N2,46-C3-N2,46-smoke-N2,98.00810956954956,B.1,paired
+46,C9-N2,46-C9-N2,46-smoke-N2,62.187718629837036,B.1,paired
+46,C10-N2,46-C10-N2,46-smoke-N2,44.91478252410889,B.1,paired

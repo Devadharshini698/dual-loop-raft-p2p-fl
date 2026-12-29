@@ -1,0 +1,22 @@
+{
+  "id": "11.8B.2B-v1",
+  "effective_utc": "2026-12-28T14:15:19.366652+00:00",
+  "reason": "reviewed 43-smoke-N2 runtime timeout; preserve as timeout, add post-writer finalization",
+  "files": {
+    "docs/REVISION_11_8B_CONTINUATION_AMENDMENT.md": "2afe891b7cdc4265fa71928d786456ff22a4de615751e358bab253351fcd1c94",
+    "evidence_v21b/archive.py": "54ac5911a230072a91bcbb29ed54db9361592ab5c0caa4032175dbbdb9f406aa",
+    "evidence_v21b/ledger.py": "6abbb53a5509d26e116398f6de0711b4432dd79fb65fb157122da628e4b8eecc",
+    "evidence_v21b/runner.py": "ccd6ec6b68977401170497cd0b09031e876a9d2390bd6f31c3e2b8619d58191e",
+    "evidence_v21b/writers.py": "e2570733513328a0d7ac8d42cd42243f0f2a12c7ec6e3c7c7dbeb005447bdb2c",
+    "results/revision11/11_8b/continuation_v21b/original.json": "52dd88e7848a3e1951472516fb20e2d8e3ab8ba54289681a87dd837080f151f9",
+    "results/revision11/11_8b/continuation_v21b/plan.json": "3afd2598ba6d2d117def5f84569840889bd59cca752339039d4d51fbb86227ca",
+    "results/revision11/11_8b/continuation_v21b/reconciliation.json": "3db6d1c876c4e3b2259494f846e8d5d88eba08e97601991dc78e770e6c84323a",
+    "results/revision11/11_8b/continuation_v21b/timeout.json": "9b8b8e275d319b13c7942a1b7b6efdd6536ba1b82cb979517bb511e1ae19d241",
+    "run_v21b.ps1": "152414d16c6d6282950066d7a04ae07d5fc1834502a8722d71208b537d87904e",
+    "tests/integration/test_v21b.py": "58279b4ca7c3176d40bd7acb2869d5f44352db9d4434805f9a86096706c30a3f"
+  },
+  "plan_sha256": "f29094c6facfe4bb74a896ff6b1fdcb99b280806d83a9e40c595a1be3e5b6ec1",
+  "progress_sha256": "fb1c4f96fe7abba82111886639eed9aa41d084692f432cca3977744d7ade7fd8",
+  "max_diagnostics": 3,
+  "remaining": 18
+}

@@ -1,0 +1,2193 @@
+{
+  "MR0-N0": {
+    "state": "completed",
+    "prefix": 10,
+    "verdict": "verified retained prefix",
+    "memberships": 50,
+    "reconciled": null,
+    "authorized": 10,
+    "clients": []
+  },
+  "MR1-N1": {
+    "state": "completed",
+    "prefix": 10,
+    "verdict": "verified retained prefix",
+    "memberships": 50,
+    "reconciled": 50,
+    "authorized": 10,
+    "clients": [
+      {
+        "round": 1,
+        "node": "node1",
+        "state": "committed",
+        "digest": "92da8f40cf1fed503911d8fe975e2cd0bc866e9fab9fcaf1aab35c298b168acb",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node1",
+        "state": "committed",
+        "digest": "81552db5057187dce0949e70123ece5ed5c6bda0952029e4a8b6a94f2585f86e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node1",
+        "state": "committed",
+        "digest": "4fd9ba63419cd06a452d1d01200ab91149962ac8c6d1000c42f48e6cb11ed2ff",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node1",
+        "state": "committed",
+        "digest": "7a3b5d3d82decad604fed9dcd1d3bc9852a186a751d42b7ad8d456a37cfd0633",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node1",
+        "state": "committed",
+        "digest": "7d6b7556fa9f7ededdfa5dbbfffa3107edb6f9e4d2b852585a83d1469a66be3f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node1",
+        "state": "committed",
+        "digest": "16a9d5419c58bf1f8fd9a0be86f35b8ec2be5736b989420ea14c5f1ad975ad3e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node1",
+        "state": "committed",
+        "digest": "a4ff6f32b5122463a3b6ed3c15c5d4028f7adda3fba230a3b04ae998fcbead99",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node1",
+        "state": "committed",
+        "digest": "9519befa3cd8211935cd59fce7d2fc3c54a3b18979bb29daed2a83c4331c0040",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node1",
+        "state": "committed",
+        "digest": "abddf1e013fa53dcd0d99980796b021f4f46bc7d52a09de0065f3f932adab484",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node1",
+        "state": "committed",
+        "digest": "b09662e797284989d6537c71c6f13120b20ac6c8182f104139cf732ad13cb7cd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d438a0c1155165d6bbef2abcb1440086d468bf14e7f2b9de3e27237f1a69dff7",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d95da150748dc191d046ca1289d8dd12133c8be6ba07f130d9dc2f886d3bbe4e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node2",
+        "state": "committed",
+        "digest": "45e233ce6cda29822c08f1ee7b191956631ee465cc1f7160ccd6534ecc852d2b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node2",
+        "state": "committed",
+        "digest": "aa0bf8437a57232afacb462577ab1756afb4025978ebdf70c977a852bf051383",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d9d085c092942b59abad6e29dc8fa4e921fd6c02e603e95a1c114599e3a0b8b9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node2",
+        "state": "committed",
+        "digest": "b324187972fe5390ef1dd6f826dbce71ab57d766a916b32ff44572d80804cb8a",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d516f2678f61067bb7666325b2ffb023fbeef8904d5d72058ab13e0b73cc0f10",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node2",
+        "state": "committed",
+        "digest": "7288f730db11bfa4fa82177ab269cc79cb1dc08599cf90eef58a922df64f63ab",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node2",
+        "state": "committed",
+        "digest": "fb4469df2db88e847c278ab78e651ad5dd9b7c052f59c6be484b77494ec6861f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node2",
+        "state": "committed",
+        "digest": "30a4163e2e72d40d89c79339f1f25b2534c7862cd1b8bebe5096b2cca16a9064",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c0004d9211b5bdecd9e8a465935ed0077963d0ac79b09443b6e51424fd73ecf9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node3",
+        "state": "committed",
+        "digest": "eea74fd024faf65382a0c79ee72b8641decf93687e867941cc24de17426c2e14",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node3",
+        "state": "committed",
+        "digest": "68ffbbf616e4d89b636b52825c67460f381fb024349267646194192fb8d074e8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node3",
+        "state": "committed",
+        "digest": "65d4bb1544bf67e35a353cc23f19d9445e12296f6e86fa8f096799693e287513",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node3",
+        "state": "committed",
+        "digest": "208bd048bacdfc98ec59fa45fb801fc726de8a59a71eef874b5d3d0824bb655b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node3",
+        "state": "committed",
+        "digest": "2d1fc71c7addc2a1c6571f92a5cbe8f922f7dcc557c16bfb250bb53c5d4f1c1b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node3",
+        "state": "committed",
+        "digest": "8dadbb9134d1764a71095f3a0e45a142c0bba0f05aae747cb1778ae76e173d35",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c489a12875e2b27545f33e415db211ee3f5c499b3352378354f7cafe2fafca89",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c7fb8fe4cde93c72cce223083503561f7463c36cc14bd7cd88d4924f9497d6db",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node3",
+        "state": "committed",
+        "digest": "63af36aaec05c145aa9e659509c211589f22a2496ae57b674abaddf75368960a",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node4",
+        "state": "committed",
+        "digest": "daea17f8449a5dd2a2ca0ac2aaee4ed69a53ff3a507d8d683005644afd720528",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node4",
+        "state": "committed",
+        "digest": "5b507ed336129102575eeaf6f1a7bd0f85cc8d2611edaa4d1559013a63d56e11",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node4",
+        "state": "committed",
+        "digest": "955979e97629011feba559b40783ca5e5d098c331666e8dc8c84159a9dcefc26",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node4",
+        "state": "committed",
+        "digest": "4d5931781d342fe58f7b3b6d24200ef4951414f8badc8ca30d7fbd9c4571c829",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node4",
+        "state": "committed",
+        "digest": "ae213dc552369ec404f25a2002d0559e68acdab3ed11bd3bdad9178e8f2eec88",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node4",
+        "state": "committed",
+        "digest": "e88b94b11b665770107d1b4a7378937750990de80ba881cd03f10f79744d7bb8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node4",
+        "state": "committed",
+        "digest": "e2d056c3d1fd83dcc09e44f4bc6c69cc990c0c090c06aeb63a61c967d340d267",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node4",
+        "state": "committed",
+        "digest": "2cc7e1e0ff8f7de8cf8d33c5752defa2b00b8bc74f83c5ee76efa9db457be5c6",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node4",
+        "state": "committed",
+        "digest": "75c9139a241a565a2106c166de5cc7fdd8f1a260366175a09922c3e3951d4c68",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node4",
+        "state": "committed",
+        "digest": "005cce11a55a0b20f71264604438dca83eecd60c61d14c78135bf735d5cf4ee5",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node5",
+        "state": "committed",
+        "digest": "e4f12a4c51a0ac8dbddae3941ef25bef71306165988d8dcec942a34547317af9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node5",
+        "state": "committed",
+        "digest": "881189679f470e9c2846a5ef1c59f448b30b507c555530a1b9e5b3aafbb17e92",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node5",
+        "state": "committed",
+        "digest": "f6f239e40afafd385b48c28e41b9880fcf05bdcf610934895ab9b5aae585a1dd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node5",
+        "state": "committed",
+        "digest": "98a757dce43e39a2bac67c6b8faeb05b9542ae7cbfe36c767bacf8b386f93e57",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node5",
+        "state": "committed",
+        "digest": "d449528d6ae0165bf3ef5d9f5d7a24b15c795fac9c269b9d9f90a68a1444b282",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node5",
+        "state": "committed",
+        "digest": "30286b9ea5be66d7a2c184ef1db8a24c953ff76199da6fb6e6c8164c6eddf12d",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node5",
+        "state": "committed",
+        "digest": "5e85a94a2fbd4d4d74e6c87954b8e462511fd316d6b1080d767ab22f3a86deb4",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node5",
+        "state": "committed",
+        "digest": "6821084df55c8e87d4e8907dd9b4e44cd48251a13c1a49c6d50a8376280a815f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node5",
+        "state": "committed",
+        "digest": "fed1ec0426f6f456c3f3497a3641b1c305ca8a00dc38e180399a87eec6028190",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node5",
+        "state": "committed",
+        "digest": "bd9d65220da3025a4ff6917f8747d2ab40c4e9206e067f66a14af027f040b155",
+        "receipt_matches": 1
+      }
+    ]
+  },
+  "MR1-N2": {
+    "state": "completed",
+    "prefix": 10,
+    "verdict": "verified retained prefix",
+    "memberships": 50,
+    "reconciled": 50,
+    "authorized": 10,
+    "clients": [
+      {
+        "round": 1,
+        "node": "node1",
+        "state": "committed",
+        "digest": "92da8f40cf1fed503911d8fe975e2cd0bc866e9fab9fcaf1aab35c298b168acb",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node1",
+        "state": "committed",
+        "digest": "81552db5057187dce0949e70123ece5ed5c6bda0952029e4a8b6a94f2585f86e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node1",
+        "state": "committed",
+        "digest": "4fd9ba63419cd06a452d1d01200ab91149962ac8c6d1000c42f48e6cb11ed2ff",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node1",
+        "state": "committed",
+        "digest": "7a3b5d3d82decad604fed9dcd1d3bc9852a186a751d42b7ad8d456a37cfd0633",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node1",
+        "state": "committed",
+        "digest": "7d6b7556fa9f7ededdfa5dbbfffa3107edb6f9e4d2b852585a83d1469a66be3f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node1",
+        "state": "committed",
+        "digest": "16a9d5419c58bf1f8fd9a0be86f35b8ec2be5736b989420ea14c5f1ad975ad3e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node1",
+        "state": "committed",
+        "digest": "a4ff6f32b5122463a3b6ed3c15c5d4028f7adda3fba230a3b04ae998fcbead99",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node1",
+        "state": "committed",
+        "digest": "9519befa3cd8211935cd59fce7d2fc3c54a3b18979bb29daed2a83c4331c0040",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node1",
+        "state": "committed",
+        "digest": "abddf1e013fa53dcd0d99980796b021f4f46bc7d52a09de0065f3f932adab484",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node1",
+        "state": "committed",
+        "digest": "b09662e797284989d6537c71c6f13120b20ac6c8182f104139cf732ad13cb7cd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d438a0c1155165d6bbef2abcb1440086d468bf14e7f2b9de3e27237f1a69dff7",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d95da150748dc191d046ca1289d8dd12133c8be6ba07f130d9dc2f886d3bbe4e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node2",
+        "state": "committed",
+        "digest": "45e233ce6cda29822c08f1ee7b191956631ee465cc1f7160ccd6534ecc852d2b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node2",
+        "state": "committed",
+        "digest": "aa0bf8437a57232afacb462577ab1756afb4025978ebdf70c977a852bf051383",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d9d085c092942b59abad6e29dc8fa4e921fd6c02e603e95a1c114599e3a0b8b9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node2",
+        "state": "committed",
+        "digest": "b324187972fe5390ef1dd6f826dbce71ab57d766a916b32ff44572d80804cb8a",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d516f2678f61067bb7666325b2ffb023fbeef8904d5d72058ab13e0b73cc0f10",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node2",
+        "state": "committed",
+        "digest": "7288f730db11bfa4fa82177ab269cc79cb1dc08599cf90eef58a922df64f63ab",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node2",
+        "state": "committed",
+        "digest": "fb4469df2db88e847c278ab78e651ad5dd9b7c052f59c6be484b77494ec6861f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node2",
+        "state": "committed",
+        "digest": "30a4163e2e72d40d89c79339f1f25b2534c7862cd1b8bebe5096b2cca16a9064",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c0004d9211b5bdecd9e8a465935ed0077963d0ac79b09443b6e51424fd73ecf9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node3",
+        "state": "committed",
+        "digest": "eea74fd024faf65382a0c79ee72b8641decf93687e867941cc24de17426c2e14",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node3",
+        "state": "committed",
+        "digest": "68ffbbf616e4d89b636b52825c67460f381fb024349267646194192fb8d074e8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node3",
+        "state": "committed",
+        "digest": "65d4bb1544bf67e35a353cc23f19d9445e12296f6e86fa8f096799693e287513",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node3",
+        "state": "committed",
+        "digest": "208bd048bacdfc98ec59fa45fb801fc726de8a59a71eef874b5d3d0824bb655b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node3",
+        "state": "committed",
+        "digest": "2d1fc71c7addc2a1c6571f92a5cbe8f922f7dcc557c16bfb250bb53c5d4f1c1b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node3",
+        "state": "committed",
+        "digest": "8dadbb9134d1764a71095f3a0e45a142c0bba0f05aae747cb1778ae76e173d35",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c489a12875e2b27545f33e415db211ee3f5c499b3352378354f7cafe2fafca89",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c7fb8fe4cde93c72cce223083503561f7463c36cc14bd7cd88d4924f9497d6db",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node3",
+        "state": "committed",
+        "digest": "63af36aaec05c145aa9e659509c211589f22a2496ae57b674abaddf75368960a",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node4",
+        "state": "committed",
+        "digest": "daea17f8449a5dd2a2ca0ac2aaee4ed69a53ff3a507d8d683005644afd720528",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node4",
+        "state": "committed",
+        "digest": "5b507ed336129102575eeaf6f1a7bd0f85cc8d2611edaa4d1559013a63d56e11",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node4",
+        "state": "committed",
+        "digest": "955979e97629011feba559b40783ca5e5d098c331666e8dc8c84159a9dcefc26",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node4",
+        "state": "committed",
+        "digest": "4d5931781d342fe58f7b3b6d24200ef4951414f8badc8ca30d7fbd9c4571c829",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node4",
+        "state": "committed",
+        "digest": "ae213dc552369ec404f25a2002d0559e68acdab3ed11bd3bdad9178e8f2eec88",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node4",
+        "state": "committed",
+        "digest": "e88b94b11b665770107d1b4a7378937750990de80ba881cd03f10f79744d7bb8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node4",
+        "state": "committed",
+        "digest": "e2d056c3d1fd83dcc09e44f4bc6c69cc990c0c090c06aeb63a61c967d340d267",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node4",
+        "state": "committed",
+        "digest": "2cc7e1e0ff8f7de8cf8d33c5752defa2b00b8bc74f83c5ee76efa9db457be5c6",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node4",
+        "state": "committed",
+        "digest": "75c9139a241a565a2106c166de5cc7fdd8f1a260366175a09922c3e3951d4c68",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node4",
+        "state": "committed",
+        "digest": "005cce11a55a0b20f71264604438dca83eecd60c61d14c78135bf735d5cf4ee5",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node5",
+        "state": "committed",
+        "digest": "e4f12a4c51a0ac8dbddae3941ef25bef71306165988d8dcec942a34547317af9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node5",
+        "state": "committed",
+        "digest": "881189679f470e9c2846a5ef1c59f448b30b507c555530a1b9e5b3aafbb17e92",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node5",
+        "state": "committed",
+        "digest": "f6f239e40afafd385b48c28e41b9880fcf05bdcf610934895ab9b5aae585a1dd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node5",
+        "state": "committed",
+        "digest": "98a757dce43e39a2bac67c6b8faeb05b9542ae7cbfe36c767bacf8b386f93e57",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node5",
+        "state": "committed",
+        "digest": "d449528d6ae0165bf3ef5d9f5d7a24b15c795fac9c269b9d9f90a68a1444b282",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node5",
+        "state": "committed",
+        "digest": "30286b9ea5be66d7a2c184ef1db8a24c953ff76199da6fb6e6c8164c6eddf12d",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node5",
+        "state": "committed",
+        "digest": "5e85a94a2fbd4d4d74e6c87954b8e462511fd316d6b1080d767ab22f3a86deb4",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node5",
+        "state": "committed",
+        "digest": "6821084df55c8e87d4e8907dd9b4e44cd48251a13c1a49c6d50a8376280a815f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node5",
+        "state": "committed",
+        "digest": "fed1ec0426f6f456c3f3497a3641b1c305ca8a00dc38e180399a87eec6028190",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node5",
+        "state": "committed",
+        "digest": "bd9d65220da3025a4ff6917f8747d2ab40c4e9206e067f66a14af027f040b155",
+        "receipt_matches": 1
+      }
+    ]
+  },
+  "MR2-N1": {
+    "state": "safe_noncompletion",
+    "prefix": 2,
+    "verdict": "verified retained prefix",
+    "memberships": 10,
+    "reconciled": 10,
+    "authorized": 2,
+    "clients": [
+      {
+        "round": 1,
+        "node": "node1",
+        "state": "committed",
+        "digest": "92da8f40cf1fed503911d8fe975e2cd0bc866e9fab9fcaf1aab35c298b168acb",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node1",
+        "state": "committed",
+        "digest": "4fd9ba63419cd06a452d1d01200ab91149962ac8c6d1000c42f48e6cb11ed2ff",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node1",
+        "state": "pending",
+        "digest": "7a3b5d3d82decad604fed9dcd1d3bc9852a186a751d42b7ad8d456a37cfd0633",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d438a0c1155165d6bbef2abcb1440086d468bf14e7f2b9de3e27237f1a69dff7",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node2",
+        "state": "committed",
+        "digest": "45e233ce6cda29822c08f1ee7b191956631ee465cc1f7160ccd6534ecc852d2b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node2",
+        "state": "pending",
+        "digest": "aa0bf8437a57232afacb462577ab1756afb4025978ebdf70c977a852bf051383",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c0004d9211b5bdecd9e8a465935ed0077963d0ac79b09443b6e51424fd73ecf9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node3",
+        "state": "committed",
+        "digest": "68ffbbf616e4d89b636b52825c67460f381fb024349267646194192fb8d074e8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node3",
+        "state": "pending",
+        "digest": "65d4bb1544bf67e35a353cc23f19d9445e12296f6e86fa8f096799693e287513",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node4",
+        "state": "committed",
+        "digest": "daea17f8449a5dd2a2ca0ac2aaee4ed69a53ff3a507d8d683005644afd720528",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node4",
+        "state": "committed",
+        "digest": "955979e97629011feba559b40783ca5e5d098c331666e8dc8c84159a9dcefc26",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node4",
+        "state": "pending",
+        "digest": "4d5931781d342fe58f7b3b6d24200ef4951414f8badc8ca30d7fbd9c4571c829",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node5",
+        "state": "committed",
+        "digest": "e4f12a4c51a0ac8dbddae3941ef25bef71306165988d8dcec942a34547317af9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node5",
+        "state": "committed",
+        "digest": "f6f239e40afafd385b48c28e41b9880fcf05bdcf610934895ab9b5aae585a1dd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node5",
+        "state": "pending",
+        "digest": "98a757dce43e39a2bac67c6b8faeb05b9542ae7cbfe36c767bacf8b386f93e57",
+        "receipt_matches": 0
+      }
+    ]
+  },
+  "MR2-N2": {
+    "state": "completed",
+    "prefix": 10,
+    "verdict": "verified retained prefix",
+    "memberships": 50,
+    "reconciled": 50,
+    "authorized": 10,
+    "clients": [
+      {
+        "round": 1,
+        "node": "node1",
+        "state": "committed",
+        "digest": "92da8f40cf1fed503911d8fe975e2cd0bc866e9fab9fcaf1aab35c298b168acb",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node1",
+        "state": "committed",
+        "digest": "81552db5057187dce0949e70123ece5ed5c6bda0952029e4a8b6a94f2585f86e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node1",
+        "state": "committed",
+        "digest": "4fd9ba63419cd06a452d1d01200ab91149962ac8c6d1000c42f48e6cb11ed2ff",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node1",
+        "state": "committed",
+        "digest": "7a3b5d3d82decad604fed9dcd1d3bc9852a186a751d42b7ad8d456a37cfd0633",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node1",
+        "state": "committed",
+        "digest": "7d6b7556fa9f7ededdfa5dbbfffa3107edb6f9e4d2b852585a83d1469a66be3f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node1",
+        "state": "committed",
+        "digest": "16a9d5419c58bf1f8fd9a0be86f35b8ec2be5736b989420ea14c5f1ad975ad3e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node1",
+        "state": "committed",
+        "digest": "a4ff6f32b5122463a3b6ed3c15c5d4028f7adda3fba230a3b04ae998fcbead99",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node1",
+        "state": "committed",
+        "digest": "9519befa3cd8211935cd59fce7d2fc3c54a3b18979bb29daed2a83c4331c0040",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node1",
+        "state": "committed",
+        "digest": "abddf1e013fa53dcd0d99980796b021f4f46bc7d52a09de0065f3f932adab484",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node1",
+        "state": "committed",
+        "digest": "b09662e797284989d6537c71c6f13120b20ac6c8182f104139cf732ad13cb7cd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d438a0c1155165d6bbef2abcb1440086d468bf14e7f2b9de3e27237f1a69dff7",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d95da150748dc191d046ca1289d8dd12133c8be6ba07f130d9dc2f886d3bbe4e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node2",
+        "state": "committed",
+        "digest": "45e233ce6cda29822c08f1ee7b191956631ee465cc1f7160ccd6534ecc852d2b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node2",
+        "state": "committed",
+        "digest": "aa0bf8437a57232afacb462577ab1756afb4025978ebdf70c977a852bf051383",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d9d085c092942b59abad6e29dc8fa4e921fd6c02e603e95a1c114599e3a0b8b9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node2",
+        "state": "committed",
+        "digest": "b324187972fe5390ef1dd6f826dbce71ab57d766a916b32ff44572d80804cb8a",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d516f2678f61067bb7666325b2ffb023fbeef8904d5d72058ab13e0b73cc0f10",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node2",
+        "state": "committed",
+        "digest": "7288f730db11bfa4fa82177ab269cc79cb1dc08599cf90eef58a922df64f63ab",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node2",
+        "state": "committed",
+        "digest": "fb4469df2db88e847c278ab78e651ad5dd9b7c052f59c6be484b77494ec6861f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node2",
+        "state": "committed",
+        "digest": "30a4163e2e72d40d89c79339f1f25b2534c7862cd1b8bebe5096b2cca16a9064",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c0004d9211b5bdecd9e8a465935ed0077963d0ac79b09443b6e51424fd73ecf9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node3",
+        "state": "committed",
+        "digest": "eea74fd024faf65382a0c79ee72b8641decf93687e867941cc24de17426c2e14",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node3",
+        "state": "committed",
+        "digest": "68ffbbf616e4d89b636b52825c67460f381fb024349267646194192fb8d074e8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node3",
+        "state": "committed",
+        "digest": "65d4bb1544bf67e35a353cc23f19d9445e12296f6e86fa8f096799693e287513",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node3",
+        "state": "committed",
+        "digest": "208bd048bacdfc98ec59fa45fb801fc726de8a59a71eef874b5d3d0824bb655b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node3",
+        "state": "committed",
+        "digest": "2d1fc71c7addc2a1c6571f92a5cbe8f922f7dcc557c16bfb250bb53c5d4f1c1b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node3",
+        "state": "committed",
+        "digest": "8dadbb9134d1764a71095f3a0e45a142c0bba0f05aae747cb1778ae76e173d35",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c489a12875e2b27545f33e415db211ee3f5c499b3352378354f7cafe2fafca89",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c7fb8fe4cde93c72cce223083503561f7463c36cc14bd7cd88d4924f9497d6db",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node3",
+        "state": "committed",
+        "digest": "63af36aaec05c145aa9e659509c211589f22a2496ae57b674abaddf75368960a",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node4",
+        "state": "committed",
+        "digest": "daea17f8449a5dd2a2ca0ac2aaee4ed69a53ff3a507d8d683005644afd720528",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node4",
+        "state": "committed",
+        "digest": "5b507ed336129102575eeaf6f1a7bd0f85cc8d2611edaa4d1559013a63d56e11",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node4",
+        "state": "committed",
+        "digest": "955979e97629011feba559b40783ca5e5d098c331666e8dc8c84159a9dcefc26",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node4",
+        "state": "committed",
+        "digest": "4d5931781d342fe58f7b3b6d24200ef4951414f8badc8ca30d7fbd9c4571c829",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node4",
+        "state": "committed",
+        "digest": "ae213dc552369ec404f25a2002d0559e68acdab3ed11bd3bdad9178e8f2eec88",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node4",
+        "state": "committed",
+        "digest": "e88b94b11b665770107d1b4a7378937750990de80ba881cd03f10f79744d7bb8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node4",
+        "state": "committed",
+        "digest": "e2d056c3d1fd83dcc09e44f4bc6c69cc990c0c090c06aeb63a61c967d340d267",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node4",
+        "state": "committed",
+        "digest": "2cc7e1e0ff8f7de8cf8d33c5752defa2b00b8bc74f83c5ee76efa9db457be5c6",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node4",
+        "state": "committed",
+        "digest": "75c9139a241a565a2106c166de5cc7fdd8f1a260366175a09922c3e3951d4c68",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node4",
+        "state": "committed",
+        "digest": "005cce11a55a0b20f71264604438dca83eecd60c61d14c78135bf735d5cf4ee5",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node5",
+        "state": "committed",
+        "digest": "e4f12a4c51a0ac8dbddae3941ef25bef71306165988d8dcec942a34547317af9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node5",
+        "state": "committed",
+        "digest": "881189679f470e9c2846a5ef1c59f448b30b507c555530a1b9e5b3aafbb17e92",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node5",
+        "state": "committed",
+        "digest": "f6f239e40afafd385b48c28e41b9880fcf05bdcf610934895ab9b5aae585a1dd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node5",
+        "state": "committed",
+        "digest": "98a757dce43e39a2bac67c6b8faeb05b9542ae7cbfe36c767bacf8b386f93e57",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node5",
+        "state": "committed",
+        "digest": "d449528d6ae0165bf3ef5d9f5d7a24b15c795fac9c269b9d9f90a68a1444b282",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node5",
+        "state": "committed",
+        "digest": "30286b9ea5be66d7a2c184ef1db8a24c953ff76199da6fb6e6c8164c6eddf12d",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node5",
+        "state": "committed",
+        "digest": "5e85a94a2fbd4d4d74e6c87954b8e462511fd316d6b1080d767ab22f3a86deb4",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node5",
+        "state": "committed",
+        "digest": "6821084df55c8e87d4e8907dd9b4e44cd48251a13c1a49c6d50a8376280a815f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node5",
+        "state": "committed",
+        "digest": "fed1ec0426f6f456c3f3497a3641b1c305ca8a00dc38e180399a87eec6028190",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node5",
+        "state": "committed",
+        "digest": "bd9d65220da3025a4ff6917f8747d2ab40c4e9206e067f66a14af027f040b155",
+        "receipt_matches": 1
+      }
+    ]
+  },
+  "MR3-N1": {
+    "state": "safe_noncompletion",
+    "prefix": 1,
+    "verdict": "verified retained prefix",
+    "memberships": 5,
+    "reconciled": 5,
+    "authorized": 1,
+    "clients": [
+      {
+        "round": 1,
+        "node": "node1",
+        "state": "committed",
+        "digest": "92da8f40cf1fed503911d8fe975e2cd0bc866e9fab9fcaf1aab35c298b168acb",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node1",
+        "state": "pending",
+        "digest": "4fd9ba63419cd06a452d1d01200ab91149962ac8c6d1000c42f48e6cb11ed2ff",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d438a0c1155165d6bbef2abcb1440086d468bf14e7f2b9de3e27237f1a69dff7",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node2",
+        "state": "pending",
+        "digest": "45e233ce6cda29822c08f1ee7b191956631ee465cc1f7160ccd6534ecc852d2b",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c0004d9211b5bdecd9e8a465935ed0077963d0ac79b09443b6e51424fd73ecf9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node3",
+        "state": "pending",
+        "digest": "68ffbbf616e4d89b636b52825c67460f381fb024349267646194192fb8d074e8",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node4",
+        "state": "committed",
+        "digest": "daea17f8449a5dd2a2ca0ac2aaee4ed69a53ff3a507d8d683005644afd720528",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node4",
+        "state": "pending",
+        "digest": "955979e97629011feba559b40783ca5e5d098c331666e8dc8c84159a9dcefc26",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node5",
+        "state": "committed",
+        "digest": "e4f12a4c51a0ac8dbddae3941ef25bef71306165988d8dcec942a34547317af9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node5",
+        "state": "pending",
+        "digest": "f6f239e40afafd385b48c28e41b9880fcf05bdcf610934895ab9b5aae585a1dd",
+        "receipt_matches": 0
+      }
+    ]
+  },
+  "MR3-N2": {
+    "state": "completed",
+    "prefix": 10,
+    "verdict": "verified retained prefix",
+    "memberships": 50,
+    "reconciled": 50,
+    "authorized": 10,
+    "clients": [
+      {
+        "round": 1,
+        "node": "node1",
+        "state": "committed",
+        "digest": "92da8f40cf1fed503911d8fe975e2cd0bc866e9fab9fcaf1aab35c298b168acb",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node1",
+        "state": "committed",
+        "digest": "81552db5057187dce0949e70123ece5ed5c6bda0952029e4a8b6a94f2585f86e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node1",
+        "state": "committed",
+        "digest": "4fd9ba63419cd06a452d1d01200ab91149962ac8c6d1000c42f48e6cb11ed2ff",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node1",
+        "state": "committed",
+        "digest": "7a3b5d3d82decad604fed9dcd1d3bc9852a186a751d42b7ad8d456a37cfd0633",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node1",
+        "state": "committed",
+        "digest": "7d6b7556fa9f7ededdfa5dbbfffa3107edb6f9e4d2b852585a83d1469a66be3f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node1",
+        "state": "committed",
+        "digest": "16a9d5419c58bf1f8fd9a0be86f35b8ec2be5736b989420ea14c5f1ad975ad3e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node1",
+        "state": "committed",
+        "digest": "a4ff6f32b5122463a3b6ed3c15c5d4028f7adda3fba230a3b04ae998fcbead99",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node1",
+        "state": "committed",
+        "digest": "9519befa3cd8211935cd59fce7d2fc3c54a3b18979bb29daed2a83c4331c0040",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node1",
+        "state": "committed",
+        "digest": "abddf1e013fa53dcd0d99980796b021f4f46bc7d52a09de0065f3f932adab484",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node1",
+        "state": "committed",
+        "digest": "b09662e797284989d6537c71c6f13120b20ac6c8182f104139cf732ad13cb7cd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d438a0c1155165d6bbef2abcb1440086d468bf14e7f2b9de3e27237f1a69dff7",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d95da150748dc191d046ca1289d8dd12133c8be6ba07f130d9dc2f886d3bbe4e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node2",
+        "state": "committed",
+        "digest": "45e233ce6cda29822c08f1ee7b191956631ee465cc1f7160ccd6534ecc852d2b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node2",
+        "state": "committed",
+        "digest": "aa0bf8437a57232afacb462577ab1756afb4025978ebdf70c977a852bf051383",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d9d085c092942b59abad6e29dc8fa4e921fd6c02e603e95a1c114599e3a0b8b9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node2",
+        "state": "committed",
+        "digest": "b324187972fe5390ef1dd6f826dbce71ab57d766a916b32ff44572d80804cb8a",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d516f2678f61067bb7666325b2ffb023fbeef8904d5d72058ab13e0b73cc0f10",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node2",
+        "state": "committed",
+        "digest": "7288f730db11bfa4fa82177ab269cc79cb1dc08599cf90eef58a922df64f63ab",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node2",
+        "state": "committed",
+        "digest": "fb4469df2db88e847c278ab78e651ad5dd9b7c052f59c6be484b77494ec6861f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node2",
+        "state": "committed",
+        "digest": "30a4163e2e72d40d89c79339f1f25b2534c7862cd1b8bebe5096b2cca16a9064",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c0004d9211b5bdecd9e8a465935ed0077963d0ac79b09443b6e51424fd73ecf9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node3",
+        "state": "committed",
+        "digest": "eea74fd024faf65382a0c79ee72b8641decf93687e867941cc24de17426c2e14",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node3",
+        "state": "committed",
+        "digest": "68ffbbf616e4d89b636b52825c67460f381fb024349267646194192fb8d074e8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node3",
+        "state": "committed",
+        "digest": "65d4bb1544bf67e35a353cc23f19d9445e12296f6e86fa8f096799693e287513",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node3",
+        "state": "committed",
+        "digest": "208bd048bacdfc98ec59fa45fb801fc726de8a59a71eef874b5d3d0824bb655b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node3",
+        "state": "committed",
+        "digest": "2d1fc71c7addc2a1c6571f92a5cbe8f922f7dcc557c16bfb250bb53c5d4f1c1b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node3",
+        "state": "committed",
+        "digest": "8dadbb9134d1764a71095f3a0e45a142c0bba0f05aae747cb1778ae76e173d35",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c489a12875e2b27545f33e415db211ee3f5c499b3352378354f7cafe2fafca89",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c7fb8fe4cde93c72cce223083503561f7463c36cc14bd7cd88d4924f9497d6db",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node3",
+        "state": "committed",
+        "digest": "63af36aaec05c145aa9e659509c211589f22a2496ae57b674abaddf75368960a",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node4",
+        "state": "committed",
+        "digest": "daea17f8449a5dd2a2ca0ac2aaee4ed69a53ff3a507d8d683005644afd720528",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node4",
+        "state": "committed",
+        "digest": "5b507ed336129102575eeaf6f1a7bd0f85cc8d2611edaa4d1559013a63d56e11",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node4",
+        "state": "committed",
+        "digest": "955979e97629011feba559b40783ca5e5d098c331666e8dc8c84159a9dcefc26",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node4",
+        "state": "committed",
+        "digest": "4d5931781d342fe58f7b3b6d24200ef4951414f8badc8ca30d7fbd9c4571c829",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node4",
+        "state": "committed",
+        "digest": "ae213dc552369ec404f25a2002d0559e68acdab3ed11bd3bdad9178e8f2eec88",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node4",
+        "state": "committed",
+        "digest": "e88b94b11b665770107d1b4a7378937750990de80ba881cd03f10f79744d7bb8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node4",
+        "state": "committed",
+        "digest": "e2d056c3d1fd83dcc09e44f4bc6c69cc990c0c090c06aeb63a61c967d340d267",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node4",
+        "state": "committed",
+        "digest": "2cc7e1e0ff8f7de8cf8d33c5752defa2b00b8bc74f83c5ee76efa9db457be5c6",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node4",
+        "state": "committed",
+        "digest": "75c9139a241a565a2106c166de5cc7fdd8f1a260366175a09922c3e3951d4c68",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node4",
+        "state": "committed",
+        "digest": "005cce11a55a0b20f71264604438dca83eecd60c61d14c78135bf735d5cf4ee5",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node5",
+        "state": "committed",
+        "digest": "e4f12a4c51a0ac8dbddae3941ef25bef71306165988d8dcec942a34547317af9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node5",
+        "state": "committed",
+        "digest": "881189679f470e9c2846a5ef1c59f448b30b507c555530a1b9e5b3aafbb17e92",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node5",
+        "state": "committed",
+        "digest": "f6f239e40afafd385b48c28e41b9880fcf05bdcf610934895ab9b5aae585a1dd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node5",
+        "state": "committed",
+        "digest": "98a757dce43e39a2bac67c6b8faeb05b9542ae7cbfe36c767bacf8b386f93e57",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node5",
+        "state": "committed",
+        "digest": "d449528d6ae0165bf3ef5d9f5d7a24b15c795fac9c269b9d9f90a68a1444b282",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node5",
+        "state": "committed",
+        "digest": "30286b9ea5be66d7a2c184ef1db8a24c953ff76199da6fb6e6c8164c6eddf12d",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node5",
+        "state": "committed",
+        "digest": "5e85a94a2fbd4d4d74e6c87954b8e462511fd316d6b1080d767ab22f3a86deb4",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node5",
+        "state": "committed",
+        "digest": "6821084df55c8e87d4e8907dd9b4e44cd48251a13c1a49c6d50a8376280a815f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node5",
+        "state": "committed",
+        "digest": "fed1ec0426f6f456c3f3497a3641b1c305ca8a00dc38e180399a87eec6028190",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node5",
+        "state": "committed",
+        "digest": "bd9d65220da3025a4ff6917f8747d2ab40c4e9206e067f66a14af027f040b155",
+        "receipt_matches": 1
+      }
+    ]
+  },
+  "MR4-N1": {
+    "state": "safe_noncompletion",
+    "prefix": 2,
+    "verdict": "verified retained prefix",
+    "memberships": 10,
+    "reconciled": 10,
+    "authorized": 2,
+    "clients": [
+      {
+        "round": 1,
+        "node": "node1",
+        "state": "committed",
+        "digest": "92da8f40cf1fed503911d8fe975e2cd0bc866e9fab9fcaf1aab35c298b168acb",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node1",
+        "state": "committed",
+        "digest": "4fd9ba63419cd06a452d1d01200ab91149962ac8c6d1000c42f48e6cb11ed2ff",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node1",
+        "state": "pending",
+        "digest": "7a3b5d3d82decad604fed9dcd1d3bc9852a186a751d42b7ad8d456a37cfd0633",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d438a0c1155165d6bbef2abcb1440086d468bf14e7f2b9de3e27237f1a69dff7",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node2",
+        "state": "committed",
+        "digest": "45e233ce6cda29822c08f1ee7b191956631ee465cc1f7160ccd6534ecc852d2b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node2",
+        "state": "pending",
+        "digest": "aa0bf8437a57232afacb462577ab1756afb4025978ebdf70c977a852bf051383",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c0004d9211b5bdecd9e8a465935ed0077963d0ac79b09443b6e51424fd73ecf9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node3",
+        "state": "committed",
+        "digest": "68ffbbf616e4d89b636b52825c67460f381fb024349267646194192fb8d074e8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node3",
+        "state": "pending",
+        "digest": "65d4bb1544bf67e35a353cc23f19d9445e12296f6e86fa8f096799693e287513",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node4",
+        "state": "committed",
+        "digest": "daea17f8449a5dd2a2ca0ac2aaee4ed69a53ff3a507d8d683005644afd720528",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node4",
+        "state": "committed",
+        "digest": "955979e97629011feba559b40783ca5e5d098c331666e8dc8c84159a9dcefc26",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node4",
+        "state": "pending",
+        "digest": "4d5931781d342fe58f7b3b6d24200ef4951414f8badc8ca30d7fbd9c4571c829",
+        "receipt_matches": 0
+      },
+      {
+        "round": 1,
+        "node": "node5",
+        "state": "committed",
+        "digest": "e4f12a4c51a0ac8dbddae3941ef25bef71306165988d8dcec942a34547317af9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 2,
+        "node": "node5",
+        "state": "committed",
+        "digest": "f6f239e40afafd385b48c28e41b9880fcf05bdcf610934895ab9b5aae585a1dd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node5",
+        "state": "pending",
+        "digest": "98a757dce43e39a2bac67c6b8faeb05b9542ae7cbfe36c767bacf8b386f93e57",
+        "receipt_matches": 0
+      }
+    ]
+  },
+  "MR4-N2": {
+    "state": "unexpected_safe_noncompletion",
+    "prefix": 9,
+    "verdict": "verified retained prefix",
+    "memberships": 45,
+    "reconciled": 45,
+    "authorized": 9,
+    "clients": [
+      {
+        "round": 1,
+        "node": "node1",
+        "state": "committed",
+        "digest": "92da8f40cf1fed503911d8fe975e2cd0bc866e9fab9fcaf1aab35c298b168acb",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node1",
+        "state": "pending",
+        "digest": "81552db5057187dce0949e70123ece5ed5c6bda0952029e4a8b6a94f2585f86e",
+        "receipt_matches": 0
+      },
+      {
+        "round": 2,
+        "node": "node1",
+        "state": "committed",
+        "digest": "4fd9ba63419cd06a452d1d01200ab91149962ac8c6d1000c42f48e6cb11ed2ff",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node1",
+        "state": "committed",
+        "digest": "7a3b5d3d82decad604fed9dcd1d3bc9852a186a751d42b7ad8d456a37cfd0633",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node1",
+        "state": "committed",
+        "digest": "7d6b7556fa9f7ededdfa5dbbfffa3107edb6f9e4d2b852585a83d1469a66be3f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node1",
+        "state": "committed",
+        "digest": "16a9d5419c58bf1f8fd9a0be86f35b8ec2be5736b989420ea14c5f1ad975ad3e",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node1",
+        "state": "committed",
+        "digest": "a4ff6f32b5122463a3b6ed3c15c5d4028f7adda3fba230a3b04ae998fcbead99",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node1",
+        "state": "committed",
+        "digest": "9519befa3cd8211935cd59fce7d2fc3c54a3b18979bb29daed2a83c4331c0040",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node1",
+        "state": "committed",
+        "digest": "abddf1e013fa53dcd0d99980796b021f4f46bc7d52a09de0065f3f932adab484",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node1",
+        "state": "committed",
+        "digest": "b09662e797284989d6537c71c6f13120b20ac6c8182f104139cf732ad13cb7cd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d438a0c1155165d6bbef2abcb1440086d468bf14e7f2b9de3e27237f1a69dff7",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node2",
+        "state": "pending",
+        "digest": "d95da150748dc191d046ca1289d8dd12133c8be6ba07f130d9dc2f886d3bbe4e",
+        "receipt_matches": 0
+      },
+      {
+        "round": 2,
+        "node": "node2",
+        "state": "committed",
+        "digest": "45e233ce6cda29822c08f1ee7b191956631ee465cc1f7160ccd6534ecc852d2b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node2",
+        "state": "committed",
+        "digest": "aa0bf8437a57232afacb462577ab1756afb4025978ebdf70c977a852bf051383",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d9d085c092942b59abad6e29dc8fa4e921fd6c02e603e95a1c114599e3a0b8b9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node2",
+        "state": "committed",
+        "digest": "b324187972fe5390ef1dd6f826dbce71ab57d766a916b32ff44572d80804cb8a",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node2",
+        "state": "committed",
+        "digest": "d516f2678f61067bb7666325b2ffb023fbeef8904d5d72058ab13e0b73cc0f10",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node2",
+        "state": "committed",
+        "digest": "7288f730db11bfa4fa82177ab269cc79cb1dc08599cf90eef58a922df64f63ab",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node2",
+        "state": "committed",
+        "digest": "fb4469df2db88e847c278ab78e651ad5dd9b7c052f59c6be484b77494ec6861f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node2",
+        "state": "committed",
+        "digest": "30a4163e2e72d40d89c79339f1f25b2534c7862cd1b8bebe5096b2cca16a9064",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c0004d9211b5bdecd9e8a465935ed0077963d0ac79b09443b6e51424fd73ecf9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node3",
+        "state": "pending",
+        "digest": "eea74fd024faf65382a0c79ee72b8641decf93687e867941cc24de17426c2e14",
+        "receipt_matches": 0
+      },
+      {
+        "round": 2,
+        "node": "node3",
+        "state": "committed",
+        "digest": "68ffbbf616e4d89b636b52825c67460f381fb024349267646194192fb8d074e8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node3",
+        "state": "committed",
+        "digest": "65d4bb1544bf67e35a353cc23f19d9445e12296f6e86fa8f096799693e287513",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node3",
+        "state": "committed",
+        "digest": "208bd048bacdfc98ec59fa45fb801fc726de8a59a71eef874b5d3d0824bb655b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node3",
+        "state": "committed",
+        "digest": "2d1fc71c7addc2a1c6571f92a5cbe8f922f7dcc557c16bfb250bb53c5d4f1c1b",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node3",
+        "state": "committed",
+        "digest": "8dadbb9134d1764a71095f3a0e45a142c0bba0f05aae747cb1778ae76e173d35",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c489a12875e2b27545f33e415db211ee3f5c499b3352378354f7cafe2fafca89",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node3",
+        "state": "committed",
+        "digest": "c7fb8fe4cde93c72cce223083503561f7463c36cc14bd7cd88d4924f9497d6db",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node3",
+        "state": "committed",
+        "digest": "63af36aaec05c145aa9e659509c211589f22a2496ae57b674abaddf75368960a",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node4",
+        "state": "committed",
+        "digest": "daea17f8449a5dd2a2ca0ac2aaee4ed69a53ff3a507d8d683005644afd720528",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node4",
+        "state": "pending",
+        "digest": "5b507ed336129102575eeaf6f1a7bd0f85cc8d2611edaa4d1559013a63d56e11",
+        "receipt_matches": 0
+      },
+      {
+        "round": 2,
+        "node": "node4",
+        "state": "committed",
+        "digest": "955979e97629011feba559b40783ca5e5d098c331666e8dc8c84159a9dcefc26",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node4",
+        "state": "committed",
+        "digest": "4d5931781d342fe58f7b3b6d24200ef4951414f8badc8ca30d7fbd9c4571c829",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node4",
+        "state": "committed",
+        "digest": "ae213dc552369ec404f25a2002d0559e68acdab3ed11bd3bdad9178e8f2eec88",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node4",
+        "state": "committed",
+        "digest": "e88b94b11b665770107d1b4a7378937750990de80ba881cd03f10f79744d7bb8",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node4",
+        "state": "committed",
+        "digest": "e2d056c3d1fd83dcc09e44f4bc6c69cc990c0c090c06aeb63a61c967d340d267",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node4",
+        "state": "committed",
+        "digest": "2cc7e1e0ff8f7de8cf8d33c5752defa2b00b8bc74f83c5ee76efa9db457be5c6",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node4",
+        "state": "committed",
+        "digest": "75c9139a241a565a2106c166de5cc7fdd8f1a260366175a09922c3e3951d4c68",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node4",
+        "state": "committed",
+        "digest": "005cce11a55a0b20f71264604438dca83eecd60c61d14c78135bf735d5cf4ee5",
+        "receipt_matches": 1
+      },
+      {
+        "round": 1,
+        "node": "node5",
+        "state": "committed",
+        "digest": "e4f12a4c51a0ac8dbddae3941ef25bef71306165988d8dcec942a34547317af9",
+        "receipt_matches": 1
+      },
+      {
+        "round": 10,
+        "node": "node5",
+        "state": "pending",
+        "digest": "881189679f470e9c2846a5ef1c59f448b30b507c555530a1b9e5b3aafbb17e92",
+        "receipt_matches": 0
+      },
+      {
+        "round": 2,
+        "node": "node5",
+        "state": "committed",
+        "digest": "f6f239e40afafd385b48c28e41b9880fcf05bdcf610934895ab9b5aae585a1dd",
+        "receipt_matches": 1
+      },
+      {
+        "round": 3,
+        "node": "node5",
+        "state": "committed",
+        "digest": "98a757dce43e39a2bac67c6b8faeb05b9542ae7cbfe36c767bacf8b386f93e57",
+        "receipt_matches": 1
+      },
+      {
+        "round": 4,
+        "node": "node5",
+        "state": "committed",
+        "digest": "d449528d6ae0165bf3ef5d9f5d7a24b15c795fac9c269b9d9f90a68a1444b282",
+        "receipt_matches": 1
+      },
+      {
+        "round": 5,
+        "node": "node5",
+        "state": "committed",
+        "digest": "30286b9ea5be66d7a2c184ef1db8a24c953ff76199da6fb6e6c8164c6eddf12d",
+        "receipt_matches": 1
+      },
+      {
+        "round": 6,
+        "node": "node5",
+        "state": "committed",
+        "digest": "5e85a94a2fbd4d4d74e6c87954b8e462511fd316d6b1080d767ab22f3a86deb4",
+        "receipt_matches": 1
+      },
+      {
+        "round": 7,
+        "node": "node5",
+        "state": "committed",
+        "digest": "6821084df55c8e87d4e8907dd9b4e44cd48251a13c1a49c6d50a8376280a815f",
+        "receipt_matches": 1
+      },
+      {
+        "round": 8,
+        "node": "node5",
+        "state": "committed",
+        "digest": "fed1ec0426f6f456c3f3497a3641b1c305ca8a00dc38e180399a87eec6028190",
+        "receipt_matches": 1
+      },
+      {
+        "round": 9,
+        "node": "node5",
+        "state": "committed",
+        "digest": "bd9d65220da3025a4ff6917f8747d2ab40c4e9206e067f66a14af027f040b155",
+        "receipt_matches": 1
+      }
+    ]
+  },
+  "MR5-N1": {
+    "state": "unstarted",
+    "prefix": null,
+    "verdict": null,
+    "memberships": null,
+    "reconciled": null,
+    "authorized": null,
+    "clients": null
+  },
+  "MR5-N2": {
+    "state": "unstarted",
+    "prefix": null,
+    "verdict": null,
+    "memberships": null,
+    "reconciled": null,
+    "authorized": null,
+    "clients": null
+  },
+  "MR6-N1": {
+    "state": "unstarted",
+    "prefix": null,
+    "verdict": null,
+    "memberships": null,
+    "reconciled": null,
+    "authorized": null,
+    "clients": null
+  },
+  "MR6-N2": {
+    "state": "unstarted",
+    "prefix": null,
+    "verdict": null,
+    "memberships": null,
+    "reconciled": null,
+    "authorized": null,
+    "clients": null
+  },
+  "MR7-N1": {
+    "state": "unstarted",
+    "prefix": null,
+    "verdict": null,
+    "memberships": null,
+    "reconciled": null,
+    "authorized": null,
+    "clients": null
+  },
+  "MR7-N2": {
+    "state": "unstarted",
+    "prefix": null,
+    "verdict": null,
+    "memberships": null,
+    "reconciled": null,
+    "authorized": null,
+    "clients": null
+  },
+  "MR8-N1": {
+    "state": "unstarted",
+    "prefix": null,
+    "verdict": null,
+    "memberships": null,
+    "reconciled": null,
+    "authorized": null,
+    "clients": null
+  },
+  "MR8-N2": {
+    "state": "unstarted",
+    "prefix": null,
+    "verdict": null,
+    "memberships": null,
+    "reconciled": null,
+    "authorized": null,
+    "clients": null
+  }
+}

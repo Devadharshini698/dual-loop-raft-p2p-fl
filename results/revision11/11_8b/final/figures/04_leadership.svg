@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" height="522" font-family="Helvetica,Arial,sans-serif"><title>Leader replacement and quorum restoration</title><desc>The clock starts at observed process exit. The times below refer to the targeted logical round.</desc>
+<rect x="0" y="0" width="760" height="522" fill="#FFFFFF"/>
+<rect x="32" y="23" width="19" height="3" fill="#007768"/>
+<text x="59" y="29" fill="#007768" font-size="10" font-weight="700" text-anchor="start">FIG. 4    /    NATIVE FLOWER RECOVERY     11.8B</text>
+<text x="728" y="29" fill="#465D71" font-size="10" font-weight="700" text-anchor="end">X    /    7 CONTROLS     ·     SEED 42</text>
+<text x="32" y="64" fill="#132C41" font-size="23" font-weight="700" text-anchor="start">Leader replacement and quorum restoration</text>
+<text x="32" y="86" fill="#465D71" font-size="12" font-weight="400" text-anchor="start">The clock starts at observed process exit. The times below refer to the targeted logical round.</text>
+<rect x="32" y="101" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="125" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">CASE</text>
+<text x="210" y="125" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">ELAPSED TIME  /  MILLISECONDS</text>
+<text x="537" y="125" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">ELECTED</text>
+<text x="630" y="125" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">CHECKPOINT</text>
+<rect x="210.0" y="144" width="0.7" height="276" fill="#DFE8EE"/>
+<text x="210.0" y="438" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">0</text>
+<rect x="283.5" y="144" width="0.7" height="276" fill="#DFE8EE"/>
+<text x="283.5" y="438" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">175</text>
+<rect x="357.0" y="144" width="0.7" height="276" fill="#DFE8EE"/>
+<text x="357.0" y="438" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">350</text>
+<rect x="430.5" y="144" width="0.7" height="276" fill="#DFE8EE"/>
+<text x="430.5" y="438" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">525</text>
+<rect x="504.0" y="144" width="0.7" height="276" fill="#DFE8EE"/>
+<text x="504.0" y="438" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">700</text>
+<text x="32" y="167" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">L1</text>
+<text x="82" y="167" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">Pre-proposal</text>
+<rect x="210" y="162" width="72.24" height="2" fill="#DFE8EE"/>
+<circle cx="282.24" cy="163" r="4.5" fill="#007768"/>
+<rect x="246.06" y="159" width="8" height="8" fill="#315D96"/>
+<text x="585" y="167" fill="#315D96" font-size="11" font-weight="700" text-anchor="end">93</text>
+<text x="710" y="167" fill="#007768" font-size="12" font-weight="700" text-anchor="end">172</text>
+<text x="32" y="206" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">C11</text>
+<text x="82" y="206" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">After append</text>
+<rect x="210" y="201" width="98.28" height="2" fill="#DFE8EE"/>
+<circle cx="308.28" cy="202" r="4.5" fill="#007768"/>
+<rect x="246.06" y="198" width="8" height="8" fill="#315D96"/>
+<text x="585" y="206" fill="#315D96" font-size="11" font-weight="700" text-anchor="end">93</text>
+<text x="710" y="206" fill="#007768" font-size="12" font-weight="700" text-anchor="end">234</text>
+<text x="32" y="245" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">C12</text>
+<text x="82" y="245" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">After commit</text>
+<rect x="210" y="240" width="13.02" height="2" fill="#DFE8EE"/>
+<circle cx="223.02" cy="241" r="4.5" fill="#007768"/>
+<rect x="279.24" y="237" width="8" height="8" fill="#315D96"/>
+<text x="585" y="245" fill="#315D96" font-size="11" font-weight="700" text-anchor="end">172</text>
+<text x="710" y="245" fill="#007768" font-size="12" font-weight="700" text-anchor="end">31*</text>
+<text x="32" y="284" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">L3</text>
+<text x="82" y="284" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">Pre-proposal</text>
+<rect x="210" y="279" width="85.25999999999999" height="2" fill="#DFE8EE"/>
+<circle cx="295.26" cy="280" r="4.5" fill="#007768"/>
+<rect x="233.04" y="276" width="8" height="8" fill="#315D96"/>
+<text x="585" y="284" fill="#315D96" font-size="11" font-weight="700" text-anchor="end">62</text>
+<text x="710" y="284" fill="#007768" font-size="12" font-weight="700" text-anchor="end">203</text>
+<text x="32" y="323" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">CF3</text>
+<text x="82" y="323" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">After append</text>
+<rect x="210" y="318" width="91.97999999999999" height="2" fill="#DFE8EE"/>
+<circle cx="301.98" cy="319" r="4.5" fill="#007768"/>
+<rect x="240.18" y="315" width="8" height="8" fill="#315D96"/>
+<text x="585" y="323" fill="#315D96" font-size="11" font-weight="700" text-anchor="end">79</text>
+<text x="710" y="323" fill="#007768" font-size="12" font-weight="700" text-anchor="end">219</text>
+<text x="32" y="362" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">L2</text>
+<text x="82" y="362" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">Quorum lost</text>
+<rect x="210" y="357" width="282.24" height="2" fill="#DFE8EE"/>
+<circle cx="492.24" cy="358" r="4.5" fill="#007768"/>
+<text x="585" y="362" fill="#315D96" font-size="11" font-weight="700" text-anchor="end">Same term</text>
+<text x="710" y="362" fill="#007768" font-size="12" font-weight="700" text-anchor="end">672</text>
+<text x="32" y="401" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">CF6</text>
+<text x="82" y="401" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">Quorum lost</text>
+<rect x="210" y="396" width="288.53999999999996" height="2" fill="#DFE8EE"/>
+<circle cx="498.53999999999996" cy="397" r="4.5" fill="#007768"/>
+<text x="585" y="401" fill="#315D96" font-size="11" font-weight="700" text-anchor="end">Same term</text>
+<text x="710" y="401" fill="#007768" font-size="12" font-weight="700" text-anchor="end">687</text>
+<rect x="32" y="455" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="479" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">* C12 had prior authorization. Its checkpoint preceded the new election. The 31 ms interval does not measure failover.</text>
+<text x="32" y="497" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">Squares mark a new election. Circles mark a durable checkpoint. L2 and CF6 restored a majority without a new election.</text>
+</svg>

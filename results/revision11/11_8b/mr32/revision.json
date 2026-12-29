@@ -1,0 +1,27 @@
+{
+  "parent": "2c929e9c40717219f81896532b770ddf72be248831250e3344859ba13c7de75f",
+  "terminal": "313025babf995bbf5dd27a5fc4c90f4e33b490dd33eb4504d94440174cd96cff",
+  "attempt": "ed5f99bf0d40455896e6ba17ada2fb6e",
+  "plan": [
+    "MR5-N1",
+    "MR5-N2",
+    "MR6-N1",
+    "MR6-N2",
+    "MR7-N1",
+    "MR7-N2",
+    "MR8-N1",
+    "MR8-N2"
+  ],
+  "files": {
+    "docs/REVISION_11_8B_MR32.md": "d08812ba540a884e5f4ffda2c1dbda87cad768034c55d60d119cb468c957d362",
+    "mr32/audit.py": "eb08c43b7e59676e3773c1d4d5eb22abd6734ec264ee1c0b95a199546def9997",
+    "mr32/continuation.py": "0a9e2a99bba267b0aec5242be5ba4f664a6e309392f9e637118d72d6e81cc555",
+    "mr32/outputs.py": "702dcdecaa2c0a1d7ab6b910f8e839fb5d83fe25ca6667cc80546cb2e99c3bbd",
+    "results/revision11/11_8b/mr32/negative.json": "a91f364c46b616190e3a1c2d3ffa06e8726d7372d6c82270d4d1d832f22f6e95",
+    "run_mr32.ps1": "2ad1ad11b89f349d115e922be0747af5aec45bc84a3e17ea1d0e303ee529f1bb",
+    "tests/integration/test_mr32.py": "1967773c4754bb20488afb661c1d8d1b98481ff70475a9dc092207c1afffbab6",
+    "work/mr3/mr/formal31/anchor.json": "edf4b27e35cb5cd553e46800b777ccd4aaa6a68eb903ca6a75860680d948c1c9",
+    "work/mr3/mr/formal31/MR4-N2/terminal.json": "313025babf995bbf5dd27a5fc4c90f4e33b490dd33eb4504d94440174cd96cff",
+    "work/mr3/mr/formal31/progress.jsonl": "16f7ec5c4553a2f2d32cc309edd8657d1300ad5ee7746c736f08a002f7d4ddf4"
+  }
+}

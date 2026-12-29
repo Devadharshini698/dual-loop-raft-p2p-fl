@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 450" width="1040" height="450">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32" y="42" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#112c47">Additional execution time by seed (seconds)</text>
+<text x="32" y="74" font-family="Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#53697b">Same-seed differences only. Each row has 4 valid pairs. NA indicates a missing completed N2 control.</text>
+<text x="210" y="116" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#112c47">Seed 42</text>
+<text x="386" y="116" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#112c47">Seed 43</text>
+<text x="562" y="116" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#112c47">Seed 44</text>
+<text x="738" y="116" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#112c47">Seed 45</text>
+<text x="914" y="116" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#112c47">Seed 46</text>
+<text x="32" y="156" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">N2-N0</text>
+<text x="210" y="156" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#255ea7">-2.40</text>
+<path d="M153,170 L279,170" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M153,170 L150.96179828643798,170" stroke="#255ea7" stroke-width="6"/>
+<path d="M153,164 L153,176" stroke="#112c47" stroke-width="1"/>
+<text x="386" y="156" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#53697b">NA</text>
+<text x="562" y="156" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+2.29</text>
+<path d="M505,170 L631,170" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M505,170 L506.94629974365233,170" stroke="#00766c" stroke-width="6"/>
+<path d="M505,164 L505,176" stroke="#112c47" stroke-width="1"/>
+<text x="738" y="156" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">-0.40</text>
+<path d="M681,170 L807,170" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M681,170 L680.6566644072533,170" stroke="#00766c" stroke-width="6"/>
+<path d="M681,164 L681,176" stroke="#112c47" stroke-width="1"/>
+<text x="914" y="156" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+0.47</text>
+<path d="M857,170 L983,170" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M857,170 L857.4002818703651,170" stroke="#00766c" stroke-width="6"/>
+<path d="M857,164 L857,176" stroke="#112c47" stroke-width="1"/>
+<text x="32" y="226" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">C3-N2</text>
+<text x="210" y="226" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#255ea7">+141.75</text>
+<path d="M153,240 L279,240" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M153,240 L273.48394014835355,240" stroke="#255ea7" stroke-width="6"/>
+<path d="M153,234 L153,246" stroke="#112c47" stroke-width="1"/>
+<text x="386" y="226" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#53697b">NA</text>
+<text x="562" y="226" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+105.94</text>
+<path d="M505,240 L631,240" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M505,240 L595.0462163686752,240" stroke="#00766c" stroke-width="6"/>
+<path d="M505,234 L505,246" stroke="#112c47" stroke-width="1"/>
+<text x="738" y="226" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+106.73</text>
+<path d="M681,240 L807,240" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M681,240 L771.7180474758148,240" stroke="#00766c" stroke-width="6"/>
+<path d="M681,234 L681,246" stroke="#112c47" stroke-width="1"/>
+<text x="914" y="226" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+98.01</text>
+<path d="M857,240 L983,240" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M857,240 L940.3068931341171,240" stroke="#00766c" stroke-width="6"/>
+<path d="M857,234 L857,246" stroke="#112c47" stroke-width="1"/>
+<text x="32" y="296" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">C9-N2</text>
+<text x="210" y="296" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#255ea7">+92.39</text>
+<path d="M153,310 L279,310" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M153,310 L231.53064184188844,310" stroke="#255ea7" stroke-width="6"/>
+<path d="M153,304 L153,316" stroke="#112c47" stroke-width="1"/>
+<text x="386" y="296" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#53697b">NA</text>
+<text x="562" y="296" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+58.34</text>
+<path d="M505,310 L631,310" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M505,310 L554.5876107215881,310" stroke="#00766c" stroke-width="6"/>
+<path d="M505,304 L505,316" stroke="#112c47" stroke-width="1"/>
+<text x="738" y="296" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+61.63</text>
+<path d="M681,310 L807,310" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M681,310 L733.3857136964798,310" stroke="#00766c" stroke-width="6"/>
+<path d="M681,304 L681,316" stroke="#112c47" stroke-width="1"/>
+<text x="914" y="296" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+62.19</text>
+<path d="M857,310 L983,310" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M857,310 L909.8595608353614,310" stroke="#00766c" stroke-width="6"/>
+<path d="M857,304 L857,316" stroke="#112c47" stroke-width="1"/>
+<text x="32" y="366" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#112c47">C10-N2</text>
+<text x="210" y="366" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#255ea7">+71.77</text>
+<path d="M153,380 L279,380" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M153,380 L214.00748773813248,380" stroke="#255ea7" stroke-width="6"/>
+<path d="M153,374 L153,386" stroke="#112c47" stroke-width="1"/>
+<text x="386" y="366" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#53697b">NA</text>
+<text x="562" y="366" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+42.34</text>
+<path d="M505,380 L631,380" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M505,380 L540.9872927546501,380" stroke="#00766c" stroke-width="6"/>
+<path d="M505,374 L505,386" stroke="#112c47" stroke-width="1"/>
+<text x="738" y="366" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+50.87</text>
+<path d="M681,380 L807,380" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M681,380 L724.2371869921684,380" stroke="#00766c" stroke-width="6"/>
+<path d="M681,374 L681,386" stroke="#112c47" stroke-width="1"/>
+<text x="914" y="366" font-family="Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#00766c">+44.91</text>
+<path d="M857,380 L983,380" stroke="#dbe3eb" stroke-width="1"/>
+<path d="M857,380 L895.1775651454925,380" stroke="#00766c" stroke-width="6"/>
+<path d="M857,374 L857,386" stroke="#112c47" stroke-width="1"/>
+<text x="32" y="426" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#112c47">Blue = original V2.1    /    Teal = continuation B.1    /    N0 and N2 denote healthy configurations.</text>
+</svg>

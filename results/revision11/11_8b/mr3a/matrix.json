@@ -1,0 +1,523 @@
+[
+  {
+    "key": "MR0-N0",
+    "case": "MR0",
+    "mode": "N0",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {},
+    "direct": "native Flower",
+    "relay": false,
+    "injection": "none",
+    "recovery": "no resubmission",
+    "liveness": "completed",
+    "progression": [
+      0,
+      10
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence"
+  },
+  {
+    "key": "MR1-N1",
+    "case": "MR1",
+    "mode": "N1",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {},
+    "direct": "refuse listed pairs only",
+    "relay": false,
+    "injection": "none",
+    "recovery": "no resubmission",
+    "liveness": "completed",
+    "progression": [
+      0,
+      10
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence"
+  },
+  {
+    "key": "MR1-N2",
+    "case": "MR1",
+    "mode": "N2",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {},
+    "direct": "refuse listed pairs only",
+    "relay": true,
+    "injection": "none",
+    "recovery": "no resubmission",
+    "liveness": "completed",
+    "progression": [
+      0,
+      10
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence"
+  },
+  {
+    "key": "MR2-N1",
+    "case": "MR2",
+    "mode": "N1",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "3": [
+        1
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": false,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "safe_noncompletion",
+    "progression": [
+      0,
+      2
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence, explicit refusal and no advance"
+  },
+  {
+    "key": "MR2-N2",
+    "case": "MR2",
+    "mode": "N2",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "3": [
+        1
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": true,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "completed",
+    "progression": [
+      0,
+      10
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence"
+  },
+  {
+    "key": "MR3-N1",
+    "case": "MR3",
+    "mode": "N1",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "2": [
+        1
+      ],
+      "4": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "8": [
+        1
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": false,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "safe_noncompletion",
+    "progression": [
+      0,
+      1
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence, explicit refusal and no advance"
+  },
+  {
+    "key": "MR3-N2",
+    "case": "MR3",
+    "mode": "N2",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "2": [
+        1
+      ],
+      "4": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "8": [
+        1
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": true,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "completed",
+    "progression": [
+      0,
+      10
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence"
+  },
+  {
+    "key": "MR4-N1",
+    "case": "MR4",
+    "mode": "N1",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "3": [
+        1
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": false,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "safe_noncompletion",
+    "progression": [
+      0,
+      2
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence, explicit refusal and no advance"
+  },
+  {
+    "key": "MR4-N2",
+    "case": "MR4",
+    "mode": "N2",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "3": [
+        1
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": true,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "completed",
+    "progression": [
+      0,
+      10
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence"
+  },
+  {
+    "key": "MR5-N1",
+    "case": "MR5",
+    "mode": "N1",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        4
+      ],
+      "5": [
+        5
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": false,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "safe_noncompletion",
+    "progression": [
+      0,
+      0
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence, explicit refusal and no advance"
+  },
+  {
+    "key": "MR5-N2",
+    "case": "MR5",
+    "mode": "N2",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        4
+      ],
+      "5": [
+        5
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": true,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "completed",
+    "progression": [
+      0,
+      10
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence"
+  },
+  {
+    "key": "MR6-N1",
+    "case": "MR6",
+    "mode": "N1",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "3": [
+        1,
+        2
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": false,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "safe_noncompletion",
+    "progression": [
+      0,
+      2
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence, explicit refusal and no advance"
+  },
+  {
+    "key": "MR6-N2",
+    "case": "MR6",
+    "mode": "N2",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "3": [
+        1,
+        2
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": true,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "completed",
+    "progression": [
+      0,
+      10
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence"
+  },
+  {
+    "key": "MR7-N1",
+    "case": "MR7",
+    "mode": "N1",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "3": [
+        1
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": false,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "safe_noncompletion",
+    "progression": [
+      0,
+      2
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence, explicit refusal and no advance"
+  },
+  {
+    "key": "MR7-N2",
+    "case": "MR7",
+    "mode": "N2",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "3": [
+        1
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": false,
+    "injection": "bound non-listening loopback port",
+    "recovery": "no resubmission",
+    "liveness": "safe_noncompletion",
+    "progression": [
+      0,
+      2
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence, explicit refusal and no advance"
+  },
+  {
+    "key": "MR8-N1",
+    "case": "MR8",
+    "mode": "N1",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "3": [
+        1
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": false,
+    "injection": "bound non-listening loopback port",
+    "recovery": "clear schedule on explicit resubmission",
+    "liveness": "completed",
+    "progression": [
+      0,
+      2,
+      10
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence"
+  },
+  {
+    "key": "MR8-N2",
+    "case": "MR8",
+    "mode": "N2",
+    "seed": 42,
+    "policy": "standard",
+    "rounds": 10,
+    "voters": 5,
+    "clients": 5,
+    "minimum": 5,
+    "examples": 90,
+    "schedule": {
+      "3": [
+        1
+      ]
+    },
+    "direct": "refuse listed pairs only",
+    "relay": true,
+    "injection": "bound non-listening loopback port",
+    "recovery": "clear schedule on explicit resubmission",
+    "liveness": "completed",
+    "progression": [
+      0,
+      10
+    ],
+    "safety": "contiguous authorized five-member checkpoints only",
+    "acceptance": "exact N0 prefix, correct routes, receipts and evidence"
+  }
+]

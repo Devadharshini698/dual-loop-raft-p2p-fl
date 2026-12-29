@@ -62,13 +62,20 @@ class PhysicalFlowerClient(NumPyClient):
         return [self.weights.copy(), self.bias.copy()]
 
     def fit(self, parameters, config):
-        self.weights, self.bias = [np.asarray(item).copy() for item in parameters]
-        targets = np.eye(3)[self.y_train]
-        rate = float(config.get("learning_rate", 0.2))
-        for _ in range(int(config.get("local_epochs", 2))):
-            error = (_softmax(self.x_train @ self.weights + self.bias) - targets) / len(targets)
-            self.weights -= rate * self.x_train.T @ error
-            self.bias -= rate * error.sum(axis=0)
+        saved = None
+        if config.get('study_dir'):
+            from .recovery_study import replay
+            saved = replay(config,self.node_id,parameters)
+        if saved is not None:
+            self.weights,self.bias = saved
+        else:
+            self.weights, self.bias = [np.asarray(item).copy() for item in parameters]
+            targets = np.eye(3)[self.y_train]
+            rate = float(config.get("learning_rate", 0.2))
+            for _ in range(int(config.get("local_epochs", 2))):
+                error = (_softmax(self.x_train @ self.weights + self.bias) - targets) / len(targets)
+                self.weights -= rate * self.x_train.T @ error
+                self.bias -= rate * error.sum(axis=0)
         status = self._status()
         metrics = {"node_id": self.node_id, "raft_term": int(status.get("term", -1)),
                    "raft_voter_id": str(status.get("node_id") or ""),
@@ -83,7 +90,10 @@ class PhysicalFlowerClient(NumPyClient):
         return self.get_parameters(), len(self.y_train), metrics
 
     def evaluate(self, parameters, config):
-        if 'receipts' in config:
+        if config.get('study_dir'):
+            from .recovery_study import reconcile
+            reconcile(config,self.node_id)
+        elif 'receipts' in config:
             from .contribution_transport import exchange
             identity, digest = json.loads(config['receipts'])[self.node_id]
             reply = exchange(config['authority'], dict(route='receipt', client=self.node_id,

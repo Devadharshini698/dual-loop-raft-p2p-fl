@@ -1,0 +1,12 @@
+{
+  "development_only": "loopback-5da615fb",
+  "result_sha256": "19ac7793086956d340de94291491f038b405200cff7676b36d681d3da8c64320",
+  "checkpoints": [
+    "2a12d20388d2574aa9f40f7cbf9dc3d323255fbef4e5c4e573c5cfd5c54df9f0",
+    "6ad81f5770eb7791de8b75dbc34299cdbe4b40ebf885d825122e01e73fe24791",
+    "c3d65cffed7ab90f279de34f7050b2ecb08e1381354163236c9eb5ddda044119",
+    "31ee126e1368bb3053d231ac1b188a2c8fb78200c7ffc4aad7cf15c0ccc7a20d",
+    "5d7f688034219a8f709f0febc634a5748c70ff5a3f18edd254c68fc31f339e5e"
+  ],
+  "excluded_from_formal_totals": true
+}

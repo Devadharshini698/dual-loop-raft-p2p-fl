@@ -1,0 +1,9 @@
+{
+  "case": "smoke",
+  "mode": "N0",
+  "seed": 42,
+  "key": "42-smoke-N0",
+  "state": "unexpected_failure",
+  "attempt": "8fb41f5e3d204c3c90c9582bff228096",
+  "start": 1798454792.0510254
+}

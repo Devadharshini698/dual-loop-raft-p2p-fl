@@ -1,0 +1,8 @@
+id,target,trigger,stopped,terms,leaders,observed_ns,election_ms,relaunch_ms,target_checkpoint_ms
+X/L1,2,before,1,1|2,node1|node4,1385491578000000,93.0,203.0,172.0
+X/C11,2,append,1,1|2,node3|node5,1385593328000000,93.0,515.0,234.0
+X/C12,2,commit,1,1|2,node3|node4,1385691328000000,172.0,625.0,31.0
+X/L2,2,quorum loss,3,1,node3,1385798156000000,,203.0,672.0
+X/L3,4,before,1,1|2,node3|node4,1385935328000000,62.0,406.0,203.0
+X/CF3,2,append,1,1|2,node3|node1,1386007046000000,79.0,422.0,219.0
+X/CF6,4,quorum loss,3,1,node3,1386251203000000,,109.0,687.0

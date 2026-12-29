@@ -1,0 +1,9 @@
+schedule,condition,N1_rounds,N2_rounds,delta_rounds,N1_s,N2_s,N1_bytes,N2_bytes,delta_bytes,N1_refusals,N2_refusals,N2_recovered,N1_pending,N2_pending
+MR1,Healthy,10,10,0,267.672,259.844,72410,72410,0,0,0,0,0,0
+MR2,One refusal,2,10,8,210.282,263.953,18708,73473,54765,1,1,1,5,0
+MR3,Alternating,1,10,9,164.922,333.968,11468,76662,65194,1,4,4,5,0
+MR4,Consecutive,2,9,7,164.563,273.516,18708,73639,54931,1,3,3,5,5
+MR5,Rotating,0,10,10,111.641,187.859,4228,77725,73497,1,5,5,5,0
+MR6,Two simultaneous,2,10,8,124.188,182.859,17651,74536,56885,2,2,2,5,0
+MR7,Both unavailable,2,2,0,118.641,116.906,18708,18708,0,1,1,0,5,5
+MR8,Restoration,10,10,0,260.532,175.515,76638,73473,-3165,1,1,1,0,0

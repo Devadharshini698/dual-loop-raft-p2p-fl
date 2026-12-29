@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 405" width="1040" height="405">
+<rect width="100%" height="100%" fill="white"/>
+<text x="32" y="42" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="start" fill="#112c47">Durable progression across two submissions</text>
+<text x="32" y="74" font-family="Arial,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#53697b">15 recovery trials, five seeds per case. Each point is a completed checkpoint count, not a scheduled round.</text>
+<text x="300" y="119" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#53697b">Before</text>
+<text x="565" y="119" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#53697b">At interruption*</text>
+<text x="850" y="119" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#53697b">After resubmission</text>
+<text x="32" y="171" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#112c47">C3   n = 5</text>
+<path d="M300,165 L850,165" stroke="#dbe3eb" stroke-width="4"/>
+<path d="M276,165 L324,165" stroke="#255ea7" stroke-width="38"/>
+<text x="300" y="172" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">0</text>
+<path d="M541,165 L589,165" stroke="#255ea7" stroke-width="38"/>
+<text x="565" y="172" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">1</text>
+<path d="M826,165 L874,165" stroke="#00766c" stroke-width="38"/>
+<text x="850" y="172" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">5</text>
+<text x="32" y="247" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#112c47">C9   n = 5</text>
+<path d="M300,241 L850,241" stroke="#dbe3eb" stroke-width="4"/>
+<path d="M276,241 L324,241" stroke="#255ea7" stroke-width="38"/>
+<text x="300" y="248" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">0</text>
+<path d="M541,241 L589,241" stroke="#255ea7" stroke-width="38"/>
+<text x="565" y="248" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">1</text>
+<path d="M826,241 L874,241" stroke="#00766c" stroke-width="38"/>
+<text x="850" y="248" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">5</text>
+<text x="32" y="323" font-family="Arial,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#112c47">C10   n = 5</text>
+<path d="M300,317 L850,317" stroke="#dbe3eb" stroke-width="4"/>
+<path d="M276,317 L324,317" stroke="#255ea7" stroke-width="38"/>
+<text x="300" y="324" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">0</text>
+<path d="M541,317 L589,317" stroke="#255ea7" stroke-width="38"/>
+<text x="565" y="324" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">2</text>
+<path d="M826,317 L874,317" stroke="#00766c" stroke-width="38"/>
+<text x="850" y="324" font-family="Arial,sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">5</text>
+<text x="32" y="380" font-family="Arial,sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#112c47">* Durable state after submission 1. C3 lost a client. C9 and C10 lost the ServerApp.</text>
+</svg>

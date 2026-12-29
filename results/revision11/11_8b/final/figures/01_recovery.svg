@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" height="522" font-family="Helvetica,Arial,sans-serif"><title>Time to the next durable round after process exit</title><desc>Five runs per failure boundary. Each point is one observation. The vertical mark shows the median.</desc>
+<rect x="0" y="0" width="760" height="522" fill="#FFFFFF"/>
+<rect x="32" y="23" width="19" height="3" fill="#007768"/>
+<text x="59" y="29" fill="#007768" font-size="10" font-weight="700" text-anchor="start">FIG. 1    /    NATIVE FLOWER RECOVERY     11.8B</text>
+<text x="728" y="29" fill="#465D71" font-size="10" font-weight="700" text-anchor="end">R    /    25 TRIALS     ·     SEEDS 42-46</text>
+<text x="32" y="64" fill="#132C41" font-size="23" font-weight="700" text-anchor="start">Time to the next durable round after process exit</text>
+<text x="32" y="86" fill="#465D71" font-size="12" font-weight="400" text-anchor="start">Five runs per failure boundary. Each point is one observation. The vertical mark shows the median.</text>
+<rect x="32" y="101" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="130" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">INJECTED FAILURE</text>
+<text x="227" y="130" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">EXIT TO DURABLE PROGRESS  /  SECONDS</text>
+<text x="593" y="130" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">MEDIAN</text>
+<text x="666" y="130" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">RESTART*</text>
+<rect x="228.0" y="146" width="0.6" height="170" fill="#DFE8EE"/>
+<text x="228.0" y="334" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">0</text>
+<rect x="295.0" y="146" width="0.6" height="170" fill="#DFE8EE"/>
+<text x="295.0" y="334" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">25</text>
+<rect x="362.0" y="146" width="0.6" height="170" fill="#DFE8EE"/>
+<text x="362.0" y="334" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">50</text>
+<rect x="429.0" y="146" width="0.6" height="170" fill="#DFE8EE"/>
+<text x="429.0" y="334" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">75</text>
+<rect x="496.0" y="146" width="0.6" height="170" fill="#DFE8EE"/>
+<text x="496.0" y="334" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">100</text>
+<rect x="563.0" y="146" width="0.6" height="170" fill="#DFE8EE"/>
+<text x="563.0" y="334" fill="#465D71" font-size="10" font-weight="400" text-anchor="middle">125</text>
+<text x="32" y="165" fill="#132C41" font-size="13" font-weight="700" text-anchor="start">C3    5/5</text>
+<text x="32" y="181" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">Client after forwarding</text>
+<rect x="496.2948" y="164" width="65.15616" height="2" fill="#007768"/>
+<circle cx="496.2948" cy="154.0" r="3.1" fill="#007768"/>
+<circle cx="496.83884" cy="159.5" r="3.1" fill="#007768"/>
+<circle cx="498.345" cy="165.0" r="3.1" fill="#007768"/>
+<circle cx="511.15808000000004" cy="170.5" r="3.1" fill="#007768"/>
+<circle cx="561.45096" cy="176.0" r="3.1" fill="#007768"/>
+<rect x="497.345" y="149" width="2" height="32" fill="#132C41"/>
+<text x="638" y="170" fill="#132C41" font-size="13" font-weight="700" text-anchor="end">100.875</text>
+<text x="722" y="170" fill="#315D96" font-size="13" font-weight="700" text-anchor="end">9.813</text>
+<text x="32" y="227" fill="#132C41" font-size="13" font-weight="700" text-anchor="start">C9    5/5</text>
+<text x="32" y="243" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">Before checkpoint</text>
+<rect x="384.65672" y="226" width="13.815400000000011" height="2" fill="#007768"/>
+<circle cx="384.65672" cy="216.0" r="3.1" fill="#007768"/>
+<circle cx="392.06692" cy="221.5" r="3.1" fill="#007768"/>
+<circle cx="392.73692000000005" cy="227.0" r="3.1" fill="#007768"/>
+<circle cx="393.4498" cy="232.5" r="3.1" fill="#007768"/>
+<circle cx="398.47212" cy="238.0" r="3.1" fill="#007768"/>
+<rect x="391.73692000000005" y="211" width="2" height="32" fill="#132C41"/>
+<text x="638" y="232" fill="#132C41" font-size="13" font-weight="700" text-anchor="end">61.469</text>
+<text x="722" y="232" fill="#315D96" font-size="13" font-weight="700" text-anchor="end">7.328</text>
+<text x="32" y="289" fill="#132C41" font-size="13" font-weight="700" text-anchor="start">C10    5/5</text>
+<text x="32" y="305" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">Before reconciliation</text>
+<rect x="391.52288" y="288" width="14.112880000000018" height="2" fill="#007768"/>
+<circle cx="391.52288" cy="278.0" r="3.1" fill="#007768"/>
+<circle cx="391.98116000000005" cy="283.5" r="3.1" fill="#007768"/>
+<circle cx="396.04404" cy="289.0" r="3.1" fill="#007768"/>
+<circle cx="400.19" cy="294.5" r="3.1" fill="#007768"/>
+<circle cx="405.63576" cy="300.0" r="3.1" fill="#007768"/>
+<rect x="395.04404" y="273" width="2" height="32" fill="#132C41"/>
+<text x="638" y="294" fill="#132C41" font-size="13" font-weight="700" text-anchor="end">62.703</text>
+<text x="722" y="294" fill="#315D96" font-size="13" font-weight="700" text-anchor="end">7.437</text>
+<rect x="32" y="350" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="375" fill="#132C41" font-size="13" font-weight="700" text-anchor="start">Healthy references</text>
+<text x="207" y="375" fill="#007768" font-size="13" font-weight="700" text-anchor="start">N0    5/5 complete</text>
+<text x="375" y="375" fill="#A34715" font-size="13" font-weight="700" text-anchor="start">N2    4/5 complete</text>
+<text x="32" y="401" fill="#465D71" font-size="12" font-weight="400" text-anchor="start">The healthy N2 run at seed 43 timed out after one round. It remains in the denominator.</text>
+<text x="32" y="423" fill="#465D71" font-size="12" font-weight="400" text-anchor="start">All 15 interrupted runs used runner-managed resubmission. Each finished five rounds.</text>
+<rect x="32" y="455" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="479" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">* Median seconds from the replacement recovery marker to the first new checkpoint. The two clocks start at different events.</text>
+<text x="32" y="497" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">The exit interval includes orchestration and waiting. These measurements do not isolate Raft election latency.</text>
+</svg>

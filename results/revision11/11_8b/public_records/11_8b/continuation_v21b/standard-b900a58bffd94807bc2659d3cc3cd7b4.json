@@ -1,0 +1,15 @@
+{
+  "command": [
+    "<workspace>\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=<workspace>\\flower_native_temp\\standard-b900a58bffd94807bc2659d3cc3cd7b4",
+    "--tb=short"
+  ],
+  "exit": 1,
+  "at": "2026-12-28T19:43:09.160600",
+  "last": "PermissionError: [WinError 5] Access is denied: '<workspace>\\\\flower_native_temp\\\\standard-b900a58bffd94807bc2659d3cc3cd7b4'"
+}

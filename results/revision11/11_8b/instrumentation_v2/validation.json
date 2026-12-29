@@ -1,0 +1,29 @@
+{
+  "focused": 47,
+  "focused_seconds": 3.75,
+  "exit": 0,
+  "policies_collect_same": 424,
+  "sizes": {
+    "modules": 65,
+    "lines": 249,
+    "functions": 44,
+    "overlay_functions": 44
+  },
+  "observer_disposable_child_exit": 86,
+  "standard": "blocked WinError 5 on pytest tmp_path smoke, exit 1",
+  "strict": "full pending ordinary Windows",
+  "development": "pending",
+  "v1": [
+    "verified",
+    "verified",
+    "verified",
+    "failed_verification"
+  ],
+  "v2_started": 0,
+  "inputs": {
+    "focused.xml": "0090402eecc428c756adfcf075f35c6fd94589cc275a29c9754a828fba5d1e77",
+    "freeze.json": "b698af18406ac5ce7e0eca32d173c1f5e82c21383bd8f30ae17242c4e879509a",
+    "protocol.json": "a4e1353e93c3158c9ab5442423fb330aca29819e6016aa88b4d165d40d768497",
+    "schema.json": "7d7935765c3d86586c13aa4b958be4a616fa13433192759829899d55ca4f2903"
+  }
+}

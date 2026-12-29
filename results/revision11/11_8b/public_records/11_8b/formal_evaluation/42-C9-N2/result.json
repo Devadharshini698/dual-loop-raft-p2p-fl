@@ -1,0 +1,21 @@
+{
+  "case": "C9",
+  "mode": "N2",
+  "seed": 42,
+  "key": "42-C9-N2",
+  "state": "failed_verification",
+  "attempt": "c9440337d5e540b58bd5175a6ac773bd",
+  "start": 1798455227.9982529,
+  "child_exit": 0,
+  "raw": "results/revision11/11_8b/C9-15228cbf0b",
+  "run": "loopback-00a837f7",
+  "initial_s": 88.5789999999106,
+  "resubmission_s": 75.32799999997951,
+  "completed": true,
+  "error": "ValueError('interruption boundary')",
+  "divergence": 0,
+  "trace": "Traceback (most recent call last):\n  File \"<research-root>\\run_revision11_8b_batch.py\", line 117, in trial\n    report=validate(row,path)\n           ^^^^^^^^^^^^^^^^^^\n  File \"<research-root>\\run_revision11_8b_batch.py\", line 103, in validate\n    report=verify(path,row[\"case\"],row[\"mode\"],row[\"seed\"],reference)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<research-root>\\formal118b_verify.py\", line 143, in verify\n    crash(run,path.parent,row,logs)\n  File \"<research-root>\\formal118b_verify.py\", line 85, in crash\n    require(len(tokens)==5 and \"configure_evaluate\" not in two,\"interruption boundary\")\n  File \"<research-root>\\formal118b_verify.py\", line 14, in require\n    raise ValueError(reason)\nValueError: interruption boundary\n",
+  "integrity_violation": null,
+  "duplicate_application": null,
+  "total_s": 172.83022713661194
+}

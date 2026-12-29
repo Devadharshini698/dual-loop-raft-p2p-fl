@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-28T14:15:19.393652+00:00",
+  "attempts": [],
+  "limit": 3,
+  "state": "BLOCKED_BEFORE_LAUNCH",
+  "stage": "formal118b_plan.py:87",
+  "error": "PermissionError 13 writing temp probe; WinError 5 during cleanup",
+  "command": "python run_revision11_8b_batch.py --preflight",
+  "socket_reproduction": null
+}

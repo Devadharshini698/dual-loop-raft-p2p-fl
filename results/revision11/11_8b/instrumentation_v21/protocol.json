@@ -1,0 +1,173 @@
+{
+  "version": "2.1",
+  "effective": "2026-12-28T12:28:50.938851+00:00",
+  "v1_archive": "b0bba5955270bb7ed87ac7911762f3a69f8eb30aa7c9de8d22081cee45a30133",
+  "prior_inconclusive": "c9440337d5e540b58bd5175a6ac773bd",
+  "prior_excluded": 4,
+  "development_excluded": true,
+  "plan": [
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "seed": 42,
+      "key": "42-smoke-N0"
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "seed": 42,
+      "key": "42-smoke-N2"
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "seed": 42,
+      "key": "42-C3-N2"
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "seed": 42,
+      "key": "42-C9-N2"
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "seed": 42,
+      "key": "42-C10-N2"
+    },
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "seed": 43,
+      "key": "43-smoke-N0"
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "seed": 43,
+      "key": "43-smoke-N2"
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "seed": 43,
+      "key": "43-C3-N2"
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "seed": 43,
+      "key": "43-C9-N2"
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "seed": 43,
+      "key": "43-C10-N2"
+    },
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "seed": 44,
+      "key": "44-smoke-N0"
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "seed": 44,
+      "key": "44-smoke-N2"
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "seed": 44,
+      "key": "44-C3-N2"
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "seed": 44,
+      "key": "44-C9-N2"
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "seed": 44,
+      "key": "44-C10-N2"
+    },
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "seed": 45,
+      "key": "45-smoke-N0"
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "seed": 45,
+      "key": "45-smoke-N2"
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "seed": 45,
+      "key": "45-C3-N2"
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "seed": 45,
+      "key": "45-C9-N2"
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "seed": 45,
+      "key": "45-C10-N2"
+    },
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "seed": 46,
+      "key": "46-smoke-N0"
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "seed": 46,
+      "key": "46-smoke-N2"
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "seed": 46,
+      "key": "46-C3-N2"
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "seed": 46,
+      "key": "46-C9-N2"
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "seed": 46,
+      "key": "46-C10-N2"
+    }
+  ],
+  "amendment": "628add979ac6f665d71104fffd56928861e7a4c7f4675b9ef1c87ecfb2a2cac2",
+  "deadline_s": [
+    600,
+    300
+  ],
+  "rounds": 5,
+  "trigger": 2,
+  "contributors": 5,
+  "policy": "standard",
+  "tolerance": 0,
+  "parent": "4829e2d367dbb3cce1bcfda4495630c02f44ec6199f281f879e3197e7174d89a",
+  "excluded_v2_dev": "52b044bd594e4abd96d170ffd752ffec",
+  "scope": "development only, seed 42 N0 and C9, inherited formal matrix held"
+}

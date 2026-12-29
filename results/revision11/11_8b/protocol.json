@@ -1,0 +1,109 @@
+{
+  "created": "2026-12-28T08:29:38.832310+00:00",
+  "parent": "deba541f72bccbc3130f5942c16fa45a6e8afd5c",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "policy": "standard",
+  "clients": 5,
+  "minimum": 5,
+  "voters": 5,
+  "smoke": 5,
+  "rounds": 10,
+  "schedules": {
+    "MR0": {},
+    "MR1": {},
+    "MR2": {
+      "3": [
+        1
+      ]
+    },
+    "MR3": {
+      "2": [
+        1
+      ],
+      "4": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "8": [
+        1
+      ]
+    },
+    "MR4": {
+      "3": [
+        1
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ]
+    },
+    "MR5": {
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        4
+      ],
+      "5": [
+        5
+      ]
+    },
+    "MR6": {
+      "3": [
+        1,
+        2
+      ]
+    },
+    "MR7": {
+      "3": [
+        1
+      ]
+    },
+    "MR8": {
+      "3": [
+        1
+      ]
+    }
+  },
+  "crashes": {
+    "1": "trained",
+    "2": "sent",
+    "3": "forwarded_control_pending",
+    "4": "relay_ingress",
+    "5": "relay_egress",
+    "6": "before_stage",
+    "7": "staged",
+    "8": "aggregated",
+    "9": "authorized",
+    "10": "saved",
+    "11": "leader_authorizing",
+    "12": "leader_committed",
+    "13": "reconciliation",
+    "14": "restart_duplicate"
+  },
+  "decisive": [
+    "C3",
+    "C9",
+    "C10"
+  ],
+  "restart_budget": 1,
+  "deadline_seconds": 600,
+  "recovery_seconds": 300,
+  "relay_attempts": 1
+}

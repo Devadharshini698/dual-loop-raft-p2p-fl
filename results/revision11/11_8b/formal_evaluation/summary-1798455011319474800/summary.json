@@ -1,0 +1,377 @@
+{
+  "cases": [
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "planned": 5,
+      "attempted": 1,
+      "verified": 1,
+      "completed": 1,
+      "safe_rejection": 0,
+      "unexpected_failure": 0,
+      "timeout": 0,
+      "missing_trigger": 0,
+      "interrupted": 0,
+      "failed_verification": 0,
+      "duplicate_application": 0,
+      "integrity_violation": 0,
+      "divergence": 0,
+      "observed_divergences": 0,
+      "confirmed_receipts": 0,
+      "matched_rounds": null,
+      "total_s": {
+        "n": 1,
+        "mean": 98.07569861412048,
+        "median": 98.07569861412048,
+        "minimum": 98.07569861412048,
+        "maximum": 98.07569861412048,
+        "sample_sd": null
+      },
+      "initial_s": {
+        "n": 1,
+        "mean": 89.95299999997951,
+        "median": 89.95299999997951,
+        "minimum": 89.95299999997951,
+        "maximum": 89.95299999997951,
+        "sample_sd": null
+      },
+      "resubmission_s": {
+        "n": 0
+      },
+      "failure_to_recovery_s": null
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "planned": 5,
+      "attempted": 1,
+      "verified": 1,
+      "completed": 1,
+      "safe_rejection": 0,
+      "unexpected_failure": 0,
+      "timeout": 0,
+      "missing_trigger": 0,
+      "interrupted": 0,
+      "failed_verification": 0,
+      "duplicate_application": 0,
+      "integrity_violation": 0,
+      "divergence": 0,
+      "observed_divergences": 0,
+      "confirmed_receipts": 25,
+      "matched_rounds": 5,
+      "total_s": {
+        "n": 1,
+        "mean": 121.08365488052368,
+        "median": 121.08365488052368,
+        "minimum": 121.08365488052368,
+        "maximum": 121.08365488052368,
+        "sample_sd": null
+      },
+      "initial_s": {
+        "n": 1,
+        "mean": 112.53100000019185,
+        "median": 112.53100000019185,
+        "minimum": 112.53100000019185,
+        "maximum": 112.53100000019185,
+        "sample_sd": null
+      },
+      "resubmission_s": {
+        "n": 0
+      },
+      "failure_to_recovery_s": null
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "planned": 5,
+      "attempted": 0,
+      "verified": 0,
+      "completed": 0,
+      "safe_rejection": 0,
+      "unexpected_failure": 0,
+      "timeout": 0,
+      "missing_trigger": 0,
+      "interrupted": 0,
+      "failed_verification": 0,
+      "recovered": 0,
+      "wilson95": null,
+      "duplicate_application": null,
+      "integrity_violation": null,
+      "divergence": null,
+      "observed_divergences": 0,
+      "confirmed_receipts": 0,
+      "matched_rounds": 0,
+      "total_s": {
+        "n": 0
+      },
+      "initial_s": {
+        "n": 0
+      },
+      "resubmission_s": {
+        "n": 0
+      },
+      "failure_to_recovery_s": null
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "planned": 5,
+      "attempted": 0,
+      "verified": 0,
+      "completed": 0,
+      "safe_rejection": 0,
+      "unexpected_failure": 0,
+      "timeout": 0,
+      "missing_trigger": 0,
+      "interrupted": 0,
+      "failed_verification": 0,
+      "recovered": 0,
+      "wilson95": null,
+      "duplicate_application": null,
+      "integrity_violation": null,
+      "divergence": null,
+      "observed_divergences": 0,
+      "confirmed_receipts": 0,
+      "matched_rounds": 0,
+      "total_s": {
+        "n": 0
+      },
+      "initial_s": {
+        "n": 0
+      },
+      "resubmission_s": {
+        "n": 0
+      },
+      "failure_to_recovery_s": null
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "planned": 5,
+      "attempted": 0,
+      "verified": 0,
+      "completed": 0,
+      "safe_rejection": 0,
+      "unexpected_failure": 0,
+      "timeout": 0,
+      "missing_trigger": 0,
+      "interrupted": 0,
+      "failed_verification": 0,
+      "recovered": 0,
+      "wilson95": null,
+      "duplicate_application": null,
+      "integrity_violation": null,
+      "divergence": null,
+      "observed_divergences": 0,
+      "confirmed_receipts": 0,
+      "matched_rounds": 0,
+      "total_s": {
+        "n": 0
+      },
+      "initial_s": {
+        "n": 0
+      },
+      "resubmission_s": {
+        "n": 0
+      },
+      "failure_to_recovery_s": null
+    }
+  ],
+  "trials": [
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "seed": 42,
+      "key": "42-smoke-N0",
+      "state": "verified",
+      "attempt": "8fb41f5e3d204c3c90c9582bff228096",
+      "start": 1798454792.0510254,
+      "child_exit": 0,
+      "raw": "results/revision11/11_8b/smoke-87505aca94",
+      "run": "loopback-a15e032b",
+      "initial_s": 89.95299999997951,
+      "completed": true,
+      "confirmed": 0,
+      "verification_sha256": "ca4f22b1da9359ee10767616bdef7a3847a0f00b0dc741887742345f7ef224aa",
+      "total_s": 98.07569861412048
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "seed": 42,
+      "key": "42-smoke-N2",
+      "state": "verified",
+      "attempt": "bbb49f8c97784625b36eacd7ef0df155",
+      "start": 1798454890.2313972,
+      "child_exit": 0,
+      "raw": "results/revision11/11_8b/smoke-5fa2168d87",
+      "run": "loopback-86e9d67a",
+      "initial_s": 112.53100000019185,
+      "completed": true,
+      "confirmed": 25,
+      "verification_sha256": "1fd166163e46b9d0587a2596404d5f01b12d759c34d494880084733b573a3c4f",
+      "total_s": 121.08365488052368
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "seed": 42,
+      "key": "42-C3-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "seed": 42,
+      "key": "42-C9-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "seed": 42,
+      "key": "42-C10-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "seed": 43,
+      "key": "43-smoke-N0",
+      "state": "never_started"
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "seed": 43,
+      "key": "43-smoke-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "seed": 43,
+      "key": "43-C3-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "seed": 43,
+      "key": "43-C9-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "seed": 43,
+      "key": "43-C10-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "seed": 44,
+      "key": "44-smoke-N0",
+      "state": "never_started"
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "seed": 44,
+      "key": "44-smoke-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "seed": 44,
+      "key": "44-C3-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "seed": 44,
+      "key": "44-C9-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "seed": 44,
+      "key": "44-C10-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "seed": 45,
+      "key": "45-smoke-N0",
+      "state": "never_started"
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "seed": 45,
+      "key": "45-smoke-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "seed": 45,
+      "key": "45-C3-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "seed": 45,
+      "key": "45-C9-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "seed": 45,
+      "key": "45-C10-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "smoke",
+      "mode": "N0",
+      "seed": 46,
+      "key": "46-smoke-N0",
+      "state": "never_started"
+    },
+    {
+      "case": "smoke",
+      "mode": "N2",
+      "seed": 46,
+      "key": "46-smoke-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C3",
+      "mode": "N2",
+      "seed": 46,
+      "key": "46-C3-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C9",
+      "mode": "N2",
+      "seed": 46,
+      "key": "46-C9-N2",
+      "state": "never_started"
+    },
+    {
+      "case": "C10",
+      "mode": "N2",
+      "seed": 46,
+      "key": "46-C10-N2",
+      "state": "never_started"
+    }
+  ]
+}

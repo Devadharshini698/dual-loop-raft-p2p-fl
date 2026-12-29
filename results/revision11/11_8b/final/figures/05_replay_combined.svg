@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" height="522" font-family="Helvetica,Arial,sans-serif"><title>Duplicate delivery, replay and combined faults</title><desc>Each cell represents one scheduled round. A filled cell denotes a durable model checkpoint.</desc>
+<rect x="0" y="0" width="760" height="522" fill="#FFFFFF"/>
+<rect x="32" y="23" width="19" height="3" fill="#007768"/>
+<text x="59" y="29" fill="#007768" font-size="10" font-weight="700" text-anchor="start">FIG. 5    /    NATIVE FLOWER RECOVERY     11.8B</text>
+<text x="728" y="29" fill="#465D71" font-size="10" font-weight="700" text-anchor="end">X    /    SELECTED BOUNDARIES     ·     SEED 42</text>
+<text x="32" y="64" fill="#132C41" font-size="23" font-weight="700" text-anchor="start">Duplicate delivery, replay and combined faults</text>
+<text x="32" y="86" fill="#465D71" font-size="12" font-weight="400" text-anchor="start">Each cell represents one scheduled round. A filled cell denotes a durable model checkpoint.</text>
+<rect x="32" y="101" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="125" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">CASE</text>
+<text x="147" y="125" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">OBSERVATION</text>
+<text x="554" y="125" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">ROUNDS</text>
+<text x="676" y="125" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">ACKS</text>
+<text x="32" y="151.0" fill="#132C41" font-size="11" font-weight="700" text-anchor="start">D1, D2, D3</text>
+<text x="147" y="151.0" fill="#465D71" font-size="11.5" font-weight="400" text-anchor="start">Two arrival paths, one membership per identity</text>
+<rect x="554" y="141.0" width="15" height="10" fill="#007768"/>
+<rect x="573" y="141.0" width="15" height="10" fill="#007768"/>
+<rect x="592" y="141.0" width="15" height="10" fill="#007768"/>
+<rect x="611" y="141.0" width="15" height="10" fill="#007768"/>
+<rect x="630" y="141.0" width="15" height="10" fill="#007768"/>
+<text x="710" y="151.0" fill="#007768" font-size="12" font-weight="700" text-anchor="end">25</text>
+<text x="32" y="181.4" fill="#132C41" font-size="11" font-weight="700" text-anchor="start">D4, D5, D6</text>
+<text x="147" y="181.4" fill="#465D71" font-size="11.5" font-weight="400" text-anchor="start">Late arrivals declined at three boundaries</text>
+<rect x="554" y="171.4" width="15" height="10" fill="#007768"/>
+<rect x="573" y="171.4" width="15" height="10" fill="#007768"/>
+<rect x="592" y="171.4" width="15" height="10" fill="#007768"/>
+<rect x="611" y="171.4" width="15" height="10" fill="#007768"/>
+<rect x="630" y="171.4" width="15" height="10" fill="#007768"/>
+<text x="710" y="181.4" fill="#007768" font-size="12" font-weight="700" text-anchor="end">25</text>
+<text x="32" y="211.8" fill="#132C41" font-size="11" font-weight="700" text-anchor="start">D8</text>
+<text x="147" y="211.8" fill="#465D71" font-size="11.5" font-weight="400" text-anchor="start">Restart and redelivery, same logical update</text>
+<rect x="554" y="201.8" width="15" height="10" fill="#007768"/>
+<rect x="573" y="201.8" width="15" height="10" fill="#007768"/>
+<rect x="592" y="201.8" width="15" height="10" fill="#007768"/>
+<rect x="611" y="201.8" width="15" height="10" fill="#007768"/>
+<rect x="630" y="201.8" width="15" height="10" fill="#007768"/>
+<text x="710" y="211.8" fill="#007768" font-size="12" font-weight="700" text-anchor="end">25</text>
+<text x="32" y="242.2" fill="#132C41" font-size="11" font-weight="700" text-anchor="start">D9</text>
+<text x="147" y="242.2" fill="#465D71" font-size="11.5" font-weight="400" text-anchor="start">Conflicting payload declined</text>
+<rect x="554" y="232.2" width="15" height="10" fill="#007768"/>
+<rect x="573" y="232.2" width="15" height="10" fill="#007768"/>
+<rect x="592" y="232.2" width="15" height="10" fill="#007768"/>
+<rect x="611" y="232.2" width="15" height="10" fill="#007768"/>
+<rect x="630" y="232.2" width="15" height="10" fill="#007768"/>
+<text x="710" y="242.2" fill="#007768" font-size="12" font-weight="700" text-anchor="end">25</text>
+<text x="32" y="272.6" fill="#132C41" font-size="11" font-weight="700" text-anchor="start">D10, D11, D12</text>
+<text x="147" y="272.6" fill="#465D71" font-size="11.5" font-weight="400" text-anchor="start">Prior round, session or base declined</text>
+<rect x="554" y="262.6" width="15" height="10" fill="#007768"/>
+<rect x="573" y="262.6" width="15" height="10" fill="#007768"/>
+<rect x="592" y="262.6" width="15" height="10" fill="#007768"/>
+<rect x="611" y="262.6" width="15" height="10" fill="#007768"/>
+<rect x="630" y="262.6" width="15" height="10" fill="#007768"/>
+<text x="710" y="272.6" fill="#007768" font-size="12" font-weight="700" text-anchor="end">25</text>
+<text x="32" y="303.0" fill="#132C41" font-size="11" font-weight="700" text-anchor="start">C14 / D7</text>
+<text x="147" y="303.0" fill="#465D71" font-size="11.5" font-weight="400" text-anchor="start">Restart and delayed replay, one execution</text>
+<rect x="554" y="293.0" width="15" height="10" fill="#007768"/>
+<rect x="573" y="293.0" width="15" height="10" fill="#007768"/>
+<rect x="592" y="293.0" width="15" height="10" fill="#007768"/>
+<rect x="611" y="293.0" width="15" height="10" fill="#007768"/>
+<rect x="630" y="293.0" width="15" height="10" fill="#007768"/>
+<text x="710" y="303.0" fill="#007768" font-size="12" font-weight="700" text-anchor="end">25</text>
+<text x="32" y="333.4" fill="#132C41" font-size="11" font-weight="700" text-anchor="start">C4 / CF2</text>
+<text x="147" y="333.4" fill="#465D71" font-size="11.5" font-weight="400" text-anchor="start">Relay died before forwarding, safe stop</text>
+<rect x="554" y="323.4" width="15" height="10" fill="#007768"/>
+<rect x="573" y="323.4" width="15" height="10" fill="#DFE8EE"/>
+<rect x="592" y="323.4" width="15" height="10" fill="#DFE8EE"/>
+<rect x="611" y="323.4" width="15" height="10" fill="#DFE8EE"/>
+<rect x="630" y="323.4" width="15" height="10" fill="#DFE8EE"/>
+<text x="710" y="333.4" fill="#A34715" font-size="12" font-weight="700" text-anchor="end">5</text>
+<text x="32" y="363.79999999999995" fill="#132C41" font-size="11" font-weight="700" text-anchor="start">CF3</text>
+<text x="147" y="363.79999999999995" fill="#465D71" font-size="11.5" font-weight="400" text-anchor="start">Forward and leader loss</text>
+<rect x="554" y="353.79999999999995" width="15" height="10" fill="#007768"/>
+<rect x="573" y="353.79999999999995" width="15" height="10" fill="#007768"/>
+<rect x="592" y="353.79999999999995" width="15" height="10" fill="#007768"/>
+<rect x="611" y="353.79999999999995" width="15" height="10" fill="#007768"/>
+<rect x="630" y="353.79999999999995" width="15" height="10" fill="#007768"/>
+<text x="710" y="363.79999999999995" fill="#007768" font-size="12" font-weight="700" text-anchor="end">25</text>
+<text x="32" y="394.2" fill="#132C41" font-size="11" font-weight="700" text-anchor="start">CF5</text>
+<text x="147" y="394.2" fill="#465D71" font-size="11.5" font-weight="400" text-anchor="start">Lost receipt and duplicate, later reconciled</text>
+<rect x="554" y="384.2" width="15" height="10" fill="#007768"/>
+<rect x="573" y="384.2" width="15" height="10" fill="#007768"/>
+<rect x="592" y="384.2" width="15" height="10" fill="#007768"/>
+<rect x="611" y="384.2" width="15" height="10" fill="#007768"/>
+<rect x="630" y="384.2" width="15" height="10" fill="#007768"/>
+<text x="710" y="394.2" fill="#007768" font-size="12" font-weight="700" text-anchor="end">25</text>
+<text x="32" y="424.59999999999997" fill="#132C41" font-size="11" font-weight="700" text-anchor="start">CF6</text>
+<text x="147" y="424.59999999999997" fill="#465D71" font-size="11.5" font-weight="400" text-anchor="start">Two refusals and loss of majority</text>
+<rect x="554" y="414.59999999999997" width="15" height="10" fill="#007768"/>
+<rect x="573" y="414.59999999999997" width="15" height="10" fill="#007768"/>
+<rect x="592" y="414.59999999999997" width="15" height="10" fill="#007768"/>
+<rect x="611" y="414.59999999999997" width="15" height="10" fill="#007768"/>
+<rect x="630" y="414.59999999999997" width="15" height="10" fill="#007768"/>
+<text x="710" y="424.59999999999997" fill="#007768" font-size="12" font-weight="700" text-anchor="end">25</text>
+<rect x="32" y="455" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="479" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">For grouped cases, counts apply to each run separately. C4 retained five pending contributions. Its later rounds never completed.</text>
+<text x="32" y="497" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">CF1 and CF4 reuse C3 and C9 in the recovery cohort. No duplicate or unauthorized durable application was observed.</text>
+</svg>

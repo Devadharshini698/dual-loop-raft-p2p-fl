@@ -1,0 +1,104 @@
+[
+  {
+    "case": "D1",
+    "responses": [
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      },
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      }
+    ],
+    "accepted_frames": 2,
+    "duplicates": 1,
+    "unique": 1
+  },
+  {
+    "case": "D2",
+    "responses": [
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      },
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      }
+    ],
+    "accepted_frames": 2,
+    "duplicates": 1,
+    "unique": 1
+  },
+  {
+    "case": "D3",
+    "responses": [
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      },
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      }
+    ],
+    "accepted_frames": 2,
+    "duplicates": 1,
+    "unique": 1
+  },
+  {
+    "case": "D4",
+    "responses": [
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      },
+      "closed_without_ack"
+    ],
+    "accepted_frames": 1,
+    "duplicates": 0,
+    "unique": 1
+  },
+  {
+    "case": "D9",
+    "responses": [
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      },
+      "closed_without_ack"
+    ],
+    "accepted_frames": 1,
+    "duplicates": 0,
+    "unique": 1
+  },
+  {
+    "case": "D10",
+    "responses": [
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      },
+      "closed_without_ack"
+    ],
+    "accepted_frames": 1,
+    "duplicates": 0,
+    "unique": 1
+  },
+  {
+    "case": "D11",
+    "responses": [
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      },
+      "closed_without_ack"
+    ],
+    "accepted_frames": 1,
+    "duplicates": 0,
+    "unique": 1
+  },
+  {
+    "case": "D12",
+    "responses": [
+      {
+        "pending": "fafac382439762538d242e387c47bc1ba914470e15ba1e6c89f2531db8702e38"
+      },
+      "closed_without_ack"
+    ],
+    "accepted_frames": 1,
+    "duplicates": 0,
+    "unique": 1
+  }
+]

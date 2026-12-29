@@ -1,2 +1,26 @@
 *.pdf binary
 *.zip binary
+
+# The 11.8B evidence and its pinned verifiers are hashed as bytes.
+results/revision11/11_8b/** -text
+mr3a/** -text
+mr31/** -text
+mr32/** -text
+mr33/** -text
+mr33_formal/** -text
+mr33_f2/** -text
+mr33_perf/** -text
+c12_review/** -text
+cohort_closure/** -text
+evidence_v2/** -text
+evidence_v21/** -text
+evidence_v21b/** -text
+run_mr*.ps1 -text
+run_c12_development.ps1 -text
+run_remaining.ps1 -text
+run_evidence_v2*.ps1 -text
+run_v21b.ps1 -text
+run_formal118b.ps1 -text
+docs/REVISION_11_8B_MR3*.md -text
+docs/REVISION_11_8B_FORMAL_C9_AUDIT.* -text
+tests/integration/test_mr3*.py -text

@@ -1,0 +1,134 @@
+--- v21/flowerapp/dual_loop_flower/client_app.py
++++ mr3/flowerapp/dual_loop_flower/client_app.py
+@@ -62,6 +62,9 @@
+         return [self.weights.copy(), self.bias.copy()]
+ 
+     def fit(self, parameters, config):
++        from . import journal
++        journal.LOCAL=config.get('evidence_local')
++        journal.emit('FIT_BEGIN',config['receipt_round'],client=self.node_id)
+         saved = None
+         if config.get('study_dir'):
+             from .recovery_study import replay
+@@ -84,6 +87,9 @@
+         if "receipt_round" in config:
+             metrics.update(receipt_round=config["receipt_round"], receipt_session=config["receipt_session"],
+                            receipt_base=digest_arrays(parameters), contributor_id=self.node_id)
++        journal.emit("FIT_VIEW",config["receipt_round"],client=self.node_id,metrics=metrics,
++                     replay=saved is not None,blocked=config.get("blocked"),relay=config.get("relay"),
++                     train_digest=digest_arrays([self.x_train,self.y_train]),model_digest=digest_arrays(self.get_parameters()))
+         if "authority" in config:
+             from .native_delivery import deliver
+             return deliver(self.get_parameters(), len(self.y_train), metrics, config)
+@@ -110,6 +116,8 @@
+         probabilities = _softmax(x @ parameters[0] + parameters[1])
+         selected = np.clip(probabilities[np.arange(len(y)), y], 1e-12, 1)
+         accuracy = float(np.mean(probabilities.argmax(axis=1) == y))
++        journal.emit("EVALUATED",config.get("receipt_round", config.get("evidence_local")),
++                     client=self.node_id,split=split,count=len(y),accuracy=accuracy)
+         return float(-np.log(selected).mean()), len(y), {"accuracy": accuracy, "split": split}
+ 
+     def _status(self, config=None):
+--- v21/flowerapp/dual_loop_flower/contribution_transport.py
++++ mr3/flowerapp/dual_loop_flower/contribution_transport.py
+@@ -43,7 +43,7 @@
+     return message
+ 
+ 
+-def send(stream, message):
++def send(stream, message, request=None):
+     payload = json.dumps(message, sort_keys=True, separators=(",", ":"),
+                          allow_nan=False).encode("utf8")
+     if not 0 < len(payload) <= MAX_FRAME:
+@@ -51,6 +51,12 @@
+     frame = struct.pack("!I", len(payload)) + payload
+     stream.settimeout(TIMEOUT)
+     stream.sendall(frame)
++    from . import journal
++    context=request if request is not None else message
++    rid=context.get("round") or context["body"]["metrics"]["receipt_round"]
++    journal.emit("FRAME_SENT",rid,token=context.get("token",context.get("id")),
++                 route=context["route"],reply=request is not None,size=len(frame),
++                 frame_sha=journal.hashlib.sha256(frame).hexdigest())
+     import os
+     print('FRAME', os.getpid(), time.monotonic_ns(), message.get('route','ack'),
+           len(frame), message.get('token',message.get('pending','')), flush=True)
+@@ -88,9 +94,10 @@
+ class RequestHandler(socketserver.BaseRequestHandler):
+     def handle(self):
+         try:
+-            reply = self.server.process(receive(self.request))
++            incoming=receive(self.request)
++            reply = self.server.process(incoming)
+             if reply is not None:
+-                send(self.request, reply)
++                send(self.request, reply, incoming)
+         except (OSError, EOFError, ValueError, KeyError, TypeError):
+             return
+ 
+@@ -106,6 +113,8 @@
+         import os
+         token = sha256(json.dumps(message["body"], sort_keys=True, separators=(",", ":"),
+                                   allow_nan=False).encode()).hexdigest()
++        from . import journal
++        journal.emit("RELAY_IN",message["body"]["metrics"]["receipt_round"],token=token)
+         print("RELAY_INGRESS", os.getpid(), token, time.monotonic_ns(), flush=True)
+         if study:
+             from .recovery_study import trigger
+--- v21/flowerapp/dual_loop_flower/native_delivery.py
++++ mr3/flowerapp/dual_loop_flower/native_delivery.py
+@@ -37,18 +37,23 @@
+     def sent():
+         if config.get('study_dir'):
+             trigger(config,'C2',metrics['receipt_round'],metrics['node_id'])
++    journal.emit("DIRECT_ATTEMPT",metrics["receipt_round"],token=token,blocked=blocked,
++                 port=config["closed_port"] if blocked else port)
+     route = 'direct'
+     try:
+         reply = exchange(config['closed_port'] if blocked else port,
+                          dict(route=route, body=body, token=token), sent)
+     except (OSError, EOFError) as exc:
++        journal.emit("DIRECT_FAILURE",metrics["receipt_round"],token=token,error=type(exc).__name__)
+         print('DIRECT_FAILED', token, repr(exc), flush=True)
+         route = 'missing'
+         reply = {}
+         if config['relay']:
++            journal.emit("RELAY_ATTEMPT",metrics["receipt_round"],token=token,port=config['relay'])
+             try:
+                 reply = exchange(config['relay'], dict(route='via_relay', body=body, token=token))
+             except (OSError, EOFError) as failure:
++                journal.emit("RELAY_FAILURE",metrics["receipt_round"],token=token,error=type(failure).__name__)
+                 print('RELAY_FAILED', token, repr(failure), flush=True)
+                 return [], 0, dict(token=token, route='missing', contributor_id=metrics['node_id'])
+             route = 'forwarded'
+--- v21/flowerapp/dual_loop_flower/server_app.py
++++ mr3/flowerapp/dual_loop_flower/server_app.py
+@@ -66,6 +66,7 @@
+         if self.study and logical_round != self.completed_round + 1:
+             print("FIT_DEFERRED", server_round, logical_round, self.completed_round, flush=True)
+             return []
++        journal.emit("DISPATCH",logical_round)
+         instructions = super().configure_fit(server_round, parameters, client_manager)
+         if isinstance(self.checkpoint, RoundCheckpoint):
+             self.receipt_context = dict(receipt_session=self.checkpoint.experiment,
+@@ -97,6 +98,11 @@
+         if len(selected) < self.min_fit_clients:
+             return None, selected, 'insufficient_consistent_clients'
+         return accepted, selected, None
++
++    def _record_rejection(self,context,reason,selected,failures):
++        journal.emit("REJECTED",context["receipt_round"],reason=reason,selected=len(selected),
++                     failures=len(failures))
++        return None, {"raft_gate": reason, "accepted_updates": len(selected)}
+ 
+     def aggregate_fit(self, server_round, results, failures):
+         self._describe_failures(server_round,failures)
+@@ -118,7 +124,7 @@
+                 return None, {"raft_gate": "invalid_contribution", "accepted_updates": 0}
+         accepted, selected, reason = self._eligible_updates(results)
+         if reason:
+-            return None, {"raft_gate": reason, "accepted_updates": len(selected)}
++            return self._record_rejection(context,reason,selected,failures)
+         if self.manifest_commit is not None:
+             if not selected or (failures and not self.accept_failures):
+                 return None, {"raft_gate": "aggregation_failed", "accepted_updates": 0}

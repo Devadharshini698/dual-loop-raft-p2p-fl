@@ -1,0 +1,133 @@
+{
+  "started_from": "58f2ba77da11ab329b68e632a518a366d1e71a7307fa1991d87d9f73d6cc18b5",
+  "review": "9bbaa0075d2f1af8f7d3fec81aa00a6a607499dbb142c0178ccc9e591cc10657",
+  "at": "2026-12-29T04:27:49.691658+00:00",
+  "checks": {
+    "f2-standard": {
+      "exit": 0,
+      "args": [
+        "<project-python>",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short",
+        "mr33_f2/test_f2.py"
+      ],
+      "log": "b8dd70604f-f2-standard.txt",
+      "sha256": "366acd51affd93cb3eff7e5292ff21a2ad2d8471d0a40424a4c79e315163fcd0",
+      "last": "44 passed in 1.81s"
+    },
+    "f2-strict": {
+      "exit": 0,
+      "args": [
+        "<project-python>",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short",
+        "-c",
+        "pytest_118b.ini",
+        "mr33_f2/test_f2.py"
+      ],
+      "log": "b8dd70604f-f2-strict.txt",
+      "sha256": "81e01b5a4e9bfdf4da3b19085ca51e2ef8069e80df9d6cb0779c79b1f877a98b",
+      "last": "44 passed in 1.86s"
+    },
+    "prior-strict": {
+      "exit": 0,
+      "args": [
+        "<project-python>",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short",
+        "-c",
+        "pytest_118b.ini",
+        "tests/integration/test_mr3a.py",
+        "tests/integration/test_mr31.py",
+        "tests/integration/test_mr32.py",
+        "tests/integration/test_mr33.py",
+        "c12_review/test_review.py",
+        "mr33_formal/test_formal.py"
+      ],
+      "log": "b8dd70604f-prior-strict.txt",
+      "sha256": "dd7d02752ef88e8284c93a264416191da3ec2bfeadda631c7b77a174b72fda5e",
+      "last": "159 passed in 15.98s"
+    },
+    "collect-standard": {
+      "exit": 0,
+      "args": [
+        "<project-python>",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short",
+        "--collect-only"
+      ],
+      "log": "b8dd70604f-collect-standard.txt",
+      "sha256": "a338196ddbfa9d4c9f66b7cc1d6feaa69654c580c041b5196894d89cc7803785",
+      "last": "568 tests collected in 3.82s"
+    },
+    "collect-strict": {
+      "exit": 0,
+      "args": [
+        "<project-python>",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--tb=short",
+        "-c",
+        "pytest_118b.ini",
+        "--collect-only"
+      ],
+      "log": "b8dd70604f-collect-strict.txt",
+      "sha256": "b726d81a6b5578b60c94a03b6adc102b6697d2aab10f9cb60054a66e7af26422",
+      "last": "568 tests collected in 3.13s"
+    }
+  },
+  "same_ids": true,
+  "n": 568,
+  "source": "46c8370b9331070bf16ed0a58b56d9d173ad69c867e3f1bf4091ad2ddd784175",
+  "sizes": {
+    "__init__.py": [
+      1,
+      0
+    ],
+    "batch.py": [
+      195,
+      38
+    ],
+    "history.py": [
+      83,
+      26
+    ],
+    "physical.py": [
+      133,
+      27
+    ],
+    "test_f2.py": [
+      200,
+      21
+    ],
+    "verify.py": [
+      149,
+      29
+    ]
+  },
+  "amendment": "afda93bd9349d293c2985dd6af118286472d7761e5feae068c3969eb45314e0a"
+}

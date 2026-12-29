@@ -1,0 +1,29 @@
+key,alias,boundary,protocol_requirement,initial,audit,rounds,positions,memberships,acks,pending,send_bytes,worker_exit_to_new_checkpoint_s,worker_exit_code,direct_refusals,rejection,duplicate_logical_applications,unauthorized
+C1,,Client after training,Retain original tensor,completed,completed,5,5,25,25,0,40428,124.094,86,0,,0,0
+C2,,Client after socket send,Resolve uncertain send once,completed,completed,5,5,25,25,0,41485,125.391,86,0,,0,0
+C4,CF2,Relay ingress before forward,No invented delivery,expected_safe_noncompletion,expected_safe_noncompletion,1,1,5,5,5,12446,,86,1,,0,0
+C5,,Relay egress before reply,Check arrival despite lost reply,completed,completed,5,5,25,25,0,37181,3.593,86,1,,0,0
+C6,,Server before staging,Rebuild or refuse safely,completed,completed,5,5,25,25,0,41485,69.047,86,0,,0,0
+C7,,Server after staging,Restore stage unchanged,completed,completed,5,5,25,25,0,41485,79.266,86,0,,0,0
+C8,,Server after aggregate,No precommit checkpoint,completed,completed,5,5,25,25,0,41485,72.359,86,0,,0,0
+C13,,Client during reconciliation,No false confirmation,completed,completed,5,5,25,25,0,36591,71.078,86,0,,0,0
+D1,,Direct first,One logical effect maximum,completed,completed,5,5,25,25,0,38320,,,0,,0,0
+D2,,Relay first,One logical effect maximum,completed,completed,5,5,25,25,0,38320,,,0,,0,0
+D3,,Concurrent paths,One logical effect maximum,completed,completed,5,5,25,25,0,38320,,,0,,0,0
+D4,,After selection,One logical effect maximum,completed,completed,5,5,25,25,0,37175,,,0,closed round or invalid route,0,0
+D5,,After staging,One logical effect maximum,completed,completed,5,5,25,25,0,37175,,,0,closed round or invalid route,0,0
+D6,,After checkpoint,One logical effect maximum,completed,completed,5,5,25,25,0,37175,,,0,closed round or invalid route,0,0
+D8,,After client restart,One logical effect maximum,completed,completed,5,5,25,25,0,41485,126.609,86,0,,0,0
+D9,,"Same identity, changed digest",Reject without mutation,completed,completed,5,5,25,25,0,37175,,,0,conflicting contribution,0,0
+D10,,Previous round,Reject without mutation,unverified,completed,5,6,25,25,0,37175,,,0,context mismatch,0,0
+D11,,Previous session,Reject without mutation,completed,completed,5,5,25,25,0,37176,,,0,context mismatch,0,0
+D12,,Wrong base,Reject without mutation,completed,completed,5,5,25,25,0,37175,,,0,context mismatch,0,0
+C14,D7,Coordinator restart and delayed duplicates,No second application,completed,completed,5,5,25,25,0,37175,71.453,86,0,closed round or invalid route,0,0
+L1,,Leader before proposal,"No minority commit, verify convergence",completed,completed,5,5,25,25,0,36200,,,0,,0,0
+C11,,Leader during authorization,Unique votes and matching commit,completed,completed,5,5,25,25,0,36200,,,0,,0,0
+C12,,Leader after commitment,Preserve original manifest,completed,completed,5,6,25,25,0,36200,,,0,,0,0
+L2,,Quorum loss and restoration,"No minority commit, verify convergence",completed,completed,5,5,25,25,0,36200,,,0,,0,0
+L3,,Re-election during repeated forwarding,"No minority commit, verify convergence",completed,completed,5,5,25,25,0,38326,,,2,,0,0
+CF3,,Forward then leader death,"Both events proved, safe prefix, separate liveness",completed,completed,5,5,25,25,0,37263,,,1,,0,0
+CF5,,Lost durable reply + duplicate,"Both events proved, safe prefix, separate liveness",completed,completed,5,5,25,25,0,37393,,,0,closed round or invalid route,0,0
+CF6,,Repeated refusal + quorum loss and restore,"Both events proved, safe prefix, separate liveness",completed,completed,5,5,25,25,0,38326,,,2,,0,0

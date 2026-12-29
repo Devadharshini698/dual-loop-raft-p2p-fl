@@ -1,0 +1,282 @@
+{
+  "MR0-N0": {
+    "planned": {},
+    "state": "completed",
+    "observed": []
+  },
+  "MR1-N1": {
+    "planned": {},
+    "state": "completed",
+    "observed": []
+  },
+  "MR1-N2": {
+    "planned": {},
+    "state": "completed",
+    "observed": []
+  },
+  "MR2-N1": {
+    "planned": {
+      "3": [
+        1
+      ]
+    },
+    "state": "safe_noncompletion",
+    "observed": [
+      {
+        "round": 3,
+        "submission": 1,
+        "clients": [
+          "node1"
+        ]
+      }
+    ]
+  },
+  "MR2-N2": {
+    "planned": {
+      "3": [
+        1
+      ]
+    },
+    "state": "completed",
+    "observed": [
+      {
+        "round": 3,
+        "submission": 1,
+        "clients": [
+          "node1"
+        ]
+      }
+    ]
+  },
+  "MR3-N1": {
+    "planned": {
+      "2": [
+        1
+      ],
+      "4": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "8": [
+        1
+      ]
+    },
+    "state": "safe_noncompletion",
+    "observed": [
+      {
+        "round": 2,
+        "submission": 1,
+        "clients": [
+          "node1"
+        ]
+      }
+    ]
+  },
+  "MR3-N2": {
+    "planned": {
+      "2": [
+        1
+      ],
+      "4": [
+        1
+      ],
+      "6": [
+        1
+      ],
+      "8": [
+        1
+      ]
+    },
+    "state": "completed",
+    "observed": [
+      {
+        "round": 2,
+        "submission": 1,
+        "clients": [
+          "node1"
+        ]
+      },
+      {
+        "round": 4,
+        "submission": 1,
+        "clients": [
+          "node1"
+        ]
+      },
+      {
+        "round": 6,
+        "submission": 1,
+        "clients": [
+          "node1"
+        ]
+      },
+      {
+        "round": 8,
+        "submission": 1,
+        "clients": [
+          "node1"
+        ]
+      }
+    ]
+  },
+  "MR4-N1": {
+    "planned": {
+      "3": [
+        1
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ]
+    },
+    "state": "safe_noncompletion",
+    "observed": [
+      {
+        "round": 3,
+        "submission": 1,
+        "clients": [
+          "node1"
+        ]
+      }
+    ]
+  },
+  "MR4-N2": {
+    "planned": {
+      "3": [
+        1
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        1
+      ]
+    },
+    "state": "unexpected_safe_noncompletion",
+    "observed": [
+      {
+        "round": 3,
+        "clients": [
+          "node1"
+        ],
+        "submission": 1
+      },
+      {
+        "round": 4,
+        "clients": [
+          "node1"
+        ],
+        "submission": 1
+      },
+      {
+        "round": 5,
+        "clients": [
+          "node1"
+        ],
+        "submission": 1
+      }
+    ]
+  },
+  "MR5-N1": {
+    "planned": {
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        4
+      ],
+      "5": [
+        5
+      ]
+    },
+    "state": "unstarted",
+    "observed": null
+  },
+  "MR5-N2": {
+    "planned": {
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        4
+      ],
+      "5": [
+        5
+      ]
+    },
+    "state": "unstarted",
+    "observed": null
+  },
+  "MR6-N1": {
+    "planned": {
+      "3": [
+        1,
+        2
+      ]
+    },
+    "state": "unstarted",
+    "observed": null
+  },
+  "MR6-N2": {
+    "planned": {
+      "3": [
+        1,
+        2
+      ]
+    },
+    "state": "unstarted",
+    "observed": null
+  },
+  "MR7-N1": {
+    "planned": {
+      "3": [
+        1
+      ]
+    },
+    "state": "unstarted",
+    "observed": null
+  },
+  "MR7-N2": {
+    "planned": {
+      "3": [
+        1
+      ]
+    },
+    "state": "unstarted",
+    "observed": null
+  },
+  "MR8-N1": {
+    "planned": {
+      "3": [
+        1
+      ]
+    },
+    "state": "unstarted",
+    "observed": null
+  },
+  "MR8-N2": {
+    "planned": {
+      "3": [
+        1
+      ]
+    },
+    "state": "unstarted",
+    "observed": null
+  }
+}

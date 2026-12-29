@@ -1,0 +1,51 @@
+{
+  "standard": {
+    "cmd": [
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--tb=short",
+      "--collect-only"
+    ],
+    "exit": 0,
+    "summary": "568 tests collected in 3.23s",
+    "stderr": "",
+    "ids_sha": "8f31cb1017a6a698b2b0f0c100e9c5ca536b9be01746aebdf3c7e735ffc8a3fd",
+    "unique_count": 568,
+    "benchmark": [
+      453
+    ]
+  },
+  "strict": {
+    "cmd": [
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "--tb=short",
+      "--collect-only",
+      "-c",
+      "pytest_118b.ini"
+    ],
+    "exit": 0,
+    "summary": "568 tests collected in 3.45s",
+    "stderr": "",
+    "ids_sha": "8f31cb1017a6a698b2b0f0c100e9c5ca536b9be01746aebdf3c7e735ffc8a3fd",
+    "unique_count": 568,
+    "benchmark": [
+      453
+    ]
+  },
+  "wc": {
+    "sha256": "8687b338a63f356dd3d91ce63abfd5c3a150b5674f82d51679bc9d4e2315b9f9",
+    "current_matches_previous": true,
+    "lines": 6980,
+    "count": 65,
+    "max_lines": 249
+  }
+}

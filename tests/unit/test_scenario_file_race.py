@@ -1,6 +1,7 @@
 """A transient Windows schedule read failure must not kill a native peer."""
 import json
 import threading
+import traceback
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -79,7 +80,7 @@ def test_atomic_schedules_stay_complete_under_concurrent_reads(tmp_path):
                 temporary.write_text(json.dumps(schedule(number)))
                 replace_file(temporary, path)
         except Exception as error:
-            errors.append(error)
+            errors.append(("writer", error, traceback.format_exc()))
 
     def read():
         try:
@@ -88,7 +89,7 @@ def test_atomic_schedules_stay_complete_under_concurrent_reads(tmp_path):
                 assert targets == ["node2"] and event["end"] > event["start"]
                 observed.add(event["id"])
         except Exception as error:
-            errors.append(error)
+            errors.append(("reader", error, traceback.format_exc()))
 
     threads = [threading.Thread(target=write), *(threading.Thread(target=read) for _ in range(2))]
     for thread in threads:
@@ -96,7 +97,7 @@ def test_atomic_schedules_stay_complete_under_concurrent_reads(tmp_path):
     for thread in threads:
         thread.join(timeout=10)
     assert not any(thread.is_alive() for thread in threads)
-    assert not errors and observed
+    assert not errors and observed, "\n".join(f"{role}: {trace}" for role, _, trace in errors)
 
 
 def test_incomplete_outage_json_is_never_accepted(tmp_path):

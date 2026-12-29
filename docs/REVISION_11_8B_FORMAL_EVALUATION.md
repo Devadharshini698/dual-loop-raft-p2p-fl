@@ -1,0 +1,15 @@
+# 11.8B.2 | Frozen single-host design
+
+The evidence root is results/revision11/11_8b/formal_evaluation. Amendment 2 adds two fresh healthy controls per seed before any formal observation. The original protocol and first amendment remain in the parent directory. Neither development successes nor unsuccessful or interrupted runs enter these 25 slots.
+
+Run seeds 42 through 46 in ascending order. Match application and peer seed within each block. In order, run smoke N0 (healthy Flower reference), smoke N2 (healthy application transport), C3 N2 (client lost following forwarding), C9 N2 (authorized before checkpoint), C10 N2 (checkpoint before reconciliation). Each launches a clean process group and a distinct loopback directory. Five standard Raft voters, five clients, five rounds, 90 samples per contributor, five required. Faults target logical round two. One direct send and at most one relay per fit. Ten controls have 600 seconds each. Fifteen fault runs allow 600 seconds plus one 300-second runner-managed resubmission. These are submission limits, excluding launch, shutdown and audit.
+
+## Acceptance
+
+The batch checks HEAD, environment and file hashes before and after each execution. The archive covers 224 source and protocol entries including plan and amendment. The optional PowerShell launcher is hashed separately in managed_checks.json. Source changes require a separately versioned cohort. Keep this working copy and raw evidence intact.
+
+Reconstruct weighted tensors from staged and completed records, validate digests, identities and base continuity, require all five committed prefixes to agree and exactly five manifest positions. Compare N2 against the same seed's verified N0 at every round with zero tolerance. Healthy N2 must show 25 application collections, no forwarding and client confirmations. Channel support is checked in code. Its formal execution remains pending.
+
+C3 requires direct failure, relay ingress and forwarding, missing first control return, deferred later rounds, a different client PID replaying the retained identity and durable acknowledgements. C9 and C10 require hook markers, distinct server identities, failed then completed Flower tasks, and initial progress to one and two respectively. C9 must recover staged tokens without fresh collection. C10 must start at round three and show five individual round-two reconciliation events in replacement submission logs. These are application and task observations, without independent OS tracing or immutable snapshots of every pending state.
+
+All unsuccessful outcomes stop progression, including inconclusive missing triggers, startup failures, timeouts, unsafe evidence, source drift and model divergence. Never substitute a new trial. Review before any separately identified attempt. The ledger starts at first launch. Each slot preserves started.json, launcher output, result and successful verification when available. Preserve the referenced parent experiment directory and work/loopback-* alongside the summary. Logs and databases remain local and require review before sharing.

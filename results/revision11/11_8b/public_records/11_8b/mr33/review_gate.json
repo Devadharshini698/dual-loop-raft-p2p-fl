@@ -1,0 +1,179 @@
+{
+  "harness": "46c8370b9331070bf16ed0a58b56d9d173ad69c867e3f1bf4091ad2ddd784175",
+  "timestamp": "2026-12-28T20:25:52.135131+00:00",
+  "regression": {
+    "race": {
+      "command": [
+        "<workspace>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/unit/test_schedule_publication.py",
+        "-c",
+        "pytest_118b.ini",
+        "--tb=short"
+      ],
+      "exit": 0,
+      "log": "race-285ab3f8.txt",
+      "sha": "d732175049c0c6383f523c05193a0f12cbfbeb2b5ff288c833755492fc2a4939",
+      "summary": "5 passed in 2.52s"
+    },
+    "mr": {
+      "command": [
+        "<workspace>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/integration/test_mr3a.py",
+        "tests/integration/test_mr31.py",
+        "tests/integration/test_mr32.py",
+        "tests/integration/test_mr33.py",
+        "-c",
+        "pytest_118b.ini",
+        "--tb=short"
+      ],
+      "exit": 0,
+      "log": "mr-4696eefa.txt",
+      "sha": "abecd576d0c224ae2d0d81e97c59a12f6906e589ab011267b8deee870fa7279b",
+      "summary": "93 passed in 10.77s"
+    },
+    "related": {
+      "command": [
+        "<workspace>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "tests/integration/test_revision11_8a_delivery.py",
+        "tests/integration/test_revision11_8b.py",
+        "tests/integration/test_formal118b_batch.py",
+        "tests/integration/test_status_input_v21.py",
+        "tests/integration/test_v21b_paths.py",
+        "tests/integration/test_v21b.py",
+        "tests/integration/test_evidence_v2.py",
+        "-c",
+        "pytest_118b.ini",
+        "--tb=short"
+      ],
+      "exit": 0,
+      "log": "related-ce3790e9.txt",
+      "sha": "01c54d467e5f27e9acfdb1ebefa7457a58b91d10c28d77af86227effad28213a",
+      "summary": "119 passed in 18.78s"
+    },
+    "standard": {
+      "command": [
+        "<workspace>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--collect-only",
+        "--tb=short"
+      ],
+      "exit": 0,
+      "log": "standard-988d97bf.txt",
+      "sha": "6347f6aa14c66f56f9b353f5bc84c1d1425aaf565e1a77c2fa97abc32ee90577",
+      "summary": "568 tests collected in 3.38s"
+    },
+    "strict": {
+      "command": [
+        "<workspace>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--collect-only",
+        "-c",
+        "pytest_118b.ini",
+        "--tb=short"
+      ],
+      "exit": 0,
+      "log": "strict-18bf30e9.txt",
+      "sha": "4e35f4fb9c020da868d6e4a927f1e6152287d9b959a414ddd22466be72143c74",
+      "summary": "568 tests collected in 3.22s"
+    },
+    "src": [
+      65,
+      249,
+      [
+        44,
+        "transfer"
+      ]
+    ],
+    "mr33": [
+      9,
+      248,
+      [
+        35,
+        "leadership"
+      ]
+    ],
+    "work/x33/src": [
+      65,
+      249,
+      [
+        44,
+        "transfer"
+      ]
+    ],
+    "work/mr3/src": [
+      65,
+      249,
+      [
+        44,
+        "transfer"
+      ]
+    ],
+    "work/mr3/flowerapp": [
+      11,
+      298,
+      [
+        44,
+        "deliver"
+      ]
+    ],
+    "tests/unit/test_schedule_publication.py": [
+      1,
+      118,
+      [
+        28,
+        "test_cooperating_process_cannot_publish_inside_windows_read"
+      ]
+    ],
+    "tests/unit/test_scenario_file_race.py": [
+      1,
+      123,
+      [
+        30,
+        "test_atomic_schedules_stay_complete_under_concurrent_reads"
+      ]
+    ],
+    "physical_testbed/store.py": [
+      1,
+      146,
+      [
+        32,
+        "schedule_access"
+      ]
+    ],
+    "run_loopback_peer.py": [
+      1,
+      110,
+      [
+        33,
+        "outage_sender"
+      ]
+    ]
+  },
+  "old_prefix": 7,
+  "suffix": 18,
+  "verified_mr": 17,
+  "matched": true
+}

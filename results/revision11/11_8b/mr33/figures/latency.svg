@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 745" width="1020" height="745" role="img">
+<title>04   |   Time after direct refusal for 16 committed forwards</title><desc>Milliseconds from DIRECT_FAILURE. Each row shows authority receipt and the later durable checkpoint.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="35" y="45" font-family="Arial,sans-serif" font-size="26" fill="#142b43" font-weight="700" text-anchor="start">04   |   Time after direct refusal for 16 committed forwards</text>
+<text x="35" y="76" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">Milliseconds from DIRECT_FAILURE. Each row shows authority receipt and the later durable checkpoint.</text>
+<text x="211" y="112" font-family="Arial,sans-serif" font-size="13" fill="#142b43" font-weight="400" text-anchor="middle">0</text>
+<rect x="211" y="121" width="1" height="528" rx="2" fill="#dbe3eb"/>
+<text x="296" y="112" font-family="Arial,sans-serif" font-size="13" fill="#142b43" font-weight="400" text-anchor="middle">1000</text>
+<rect x="296" y="121" width="1" height="528" rx="2" fill="#dbe3eb"/>
+<text x="381" y="112" font-family="Arial,sans-serif" font-size="13" fill="#142b43" font-weight="400" text-anchor="middle">2000</text>
+<rect x="381" y="121" width="1" height="528" rx="2" fill="#dbe3eb"/>
+<text x="466" y="112" font-family="Arial,sans-serif" font-size="13" fill="#142b43" font-weight="400" text-anchor="middle">3000</text>
+<rect x="466" y="121" width="1" height="528" rx="2" fill="#dbe3eb"/>
+<text x="551" y="112" font-family="Arial,sans-serif" font-size="13" fill="#142b43" font-weight="400" text-anchor="middle">4000</text>
+<rect x="551" y="121" width="1" height="528" rx="2" fill="#dbe3eb"/>
+<text x="636" y="112" font-family="Arial,sans-serif" font-size="13" fill="#142b43" font-weight="400" text-anchor="middle">5000</text>
+<rect x="636" y="121" width="1" height="528" rx="2" fill="#dbe3eb"/>
+<text x="721" y="112" font-family="Arial,sans-serif" font-size="13" fill="#142b43" font-weight="400" text-anchor="middle">6000</text>
+<rect x="721" y="121" width="1" height="528" rx="2" fill="#dbe3eb"/>
+<text x="806" y="112" font-family="Arial,sans-serif" font-size="13" fill="#142b43" font-weight="400" text-anchor="middle">7000</text>
+<rect x="806" y="121" width="1" height="528" rx="2" fill="#dbe3eb"/>
+<text x="974" y="112" font-family="Arial,sans-serif" font-size="14" fill="#142b43" font-weight="700" text-anchor="end">Receive / save</text>
+<text x="35" y="142" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR2-N2  r3  node1</text>
+<rect x="211" y="134" width="397.12" height="5" rx="2" fill="#007467"/>
+<rect x="330.23" y="129" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="142" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">1438 / 4672</text>
+<text x="35" y="174" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR3-N2  r2  node1</text>
+<rect x="211" y="166" width="589.6450000000001" height="5" rx="2" fill="#007467"/>
+<rect x="562.62" y="161" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="174" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">4172 / 6937</text>
+<text x="35" y="206" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR3-N2  r4  node1</text>
+<rect x="211" y="198" width="354.535" height="5" rx="2" fill="#007467"/>
+<rect x="211.91" y="193" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="206" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">46 / 4171</text>
+<text x="35" y="238" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR3-N2  r6  node1</text>
+<rect x="211" y="230" width="224.4" height="5" rx="2" fill="#007467"/>
+<rect x="210.635" y="225" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="238" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">31 / 2640</text>
+<text x="35" y="270" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR3-N2  r8  node1</text>
+<rect x="211" y="262" width="132.85500000000002" height="5" rx="2" fill="#007467"/>
+<rect x="210.72" y="257" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="270" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">32 / 1563</text>
+<text x="35" y="302" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR4-N2  r3  node1</text>
+<rect x="211" y="294" width="217.77" height="5" rx="2" fill="#007467"/>
+<rect x="334.14" y="289" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="302" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">1484 / 2562</text>
+<text x="35" y="334" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR4-N2  r4  node1</text>
+<rect x="211" y="326" width="215.22000000000003" height="5" rx="2" fill="#007467"/>
+<rect x="211.995" y="321" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="334" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">47 / 2532</text>
+<text x="35" y="366" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR4-N2  r5  node1</text>
+<rect x="211" y="358" width="296.14000000000004" height="5" rx="2" fill="#007467"/>
+<rect x="210.635" y="353" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="366" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">31 / 3484</text>
+<text x="35" y="398" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR5-N2  r1  node1</text>
+<rect x="211" y="390" width="353.26000000000005" height="5" rx="2" fill="#007467"/>
+<rect x="282.375" y="385" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="398" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">875 / 4156</text>
+<text x="35" y="430" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR5-N2  r2  node2</text>
+<rect x="211" y="422" width="134.13" height="5" rx="2" fill="#007467"/>
+<rect x="209.36" y="417" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="430" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">16 / 1578</text>
+<text x="35" y="462" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR5-N2  r3  node3</text>
+<rect x="211" y="454" width="266.985" height="5" rx="2" fill="#007467"/>
+<rect x="213.355" y="449" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="462" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">63 / 3141</text>
+<text x="35" y="494" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR5-N2  r4  node4</text>
+<rect x="211" y="486" width="177.99" height="5" rx="2" fill="#007467"/>
+<rect x="211.995" y="481" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="494" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">47 / 2094</text>
+<text x="35" y="526" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR5-N2  r5  node5</text>
+<rect x="211" y="518" width="179.35000000000002" height="5" rx="2" fill="#007467"/>
+<rect x="211.995" y="513" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="526" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">47 / 2110</text>
+<text x="35" y="558" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR6-N2  r3  node1</text>
+<rect x="211" y="550" width="245.65" height="5" rx="2" fill="#007467"/>
+<rect x="210.635" y="545" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="558" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">31 / 2890</text>
+<text x="35" y="590" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR6-N2  r3  node2</text>
+<rect x="211" y="582" width="342.63500000000005" height="5" rx="2" fill="#007467"/>
+<rect x="257.13" y="577" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="590" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">578 / 4031</text>
+<text x="35" y="622" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="start">MR8-N2  r3  node1</text>
+<rect x="211" y="614" width="204.59500000000003" height="5" rx="2" fill="#007467"/>
+<rect x="281.1" y="609" width="7" height="15" rx="2" fill="#245397"/>
+<text x="976" y="622" font-family="Arial,sans-serif" font-size="15" fill="#142b43" font-weight="400" text-anchor="end">860 / 2407</text>
+<text x="35" y="687" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="700" text-anchor="start">Blue marker  Authority received      Teal endpoint  Checkpoint persisted</text>
+<text x="35" y="717" font-family="Arial,sans-serif" font-size="16" fill="#142b43" font-weight="400" text-anchor="start">The clock starts after refusal. The unsuccessful MR7 relay attempt has no completion latency.</text>
+</svg>

@@ -1,0 +1,14 @@
+case,logical,evidence,send_skew_ms,arrival_skew_ms,wire_round,frame_bytes,reason,checkpoint_events,authorized_members,receipt_events
+D1,2,D1,31.0,813.0,,,,1,5,5
+D2,2,D2,781.0,31.0,,,,1,5,5
+D3,2,D3,0.0,1766.0,,,,1,5,5
+D4,2,D4,,,,,closed round or invalid route,1,5,5
+D5,2,D5,,,,,closed round or invalid route,1,5,5
+D6,2,D6,,,,,closed round or invalid route,1,5,5
+C14,2,D7,,,,,closed round or invalid route,1,5,5
+D8,2,D8,,,,,,1,5,5
+D9,2,D9,,,,,conflicting contribution,1,5,5
+D10,2,D10,,,1,975,context mismatch,1,5,5
+D11,2,D11,,,2,976,context mismatch,1,5,5
+D12,2,D12,,,2,975,context mismatch,1,5,5
+CF5,2,CF5,,,,,closed round or invalid route,1,5,5

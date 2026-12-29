@@ -1,0 +1,88 @@
+{
+  "planned": 25,
+  "attempted": 7,
+  "unstarted": 18,
+  "states": {
+    "verified": 6,
+    "timeout": 1
+  },
+  "verified": 6,
+  "timeouts": 1,
+  "infrastructure_including_original_timeout": 1,
+  "safe_rejections": 0,
+  "confirmed_incorrect_applications": [],
+  "recovery_failures_confirmed": 0,
+  "recovery_verified": 3,
+  "recovery_not_verified": [],
+  "unavailable_final": [
+    "43-smoke-N2"
+  ],
+  "pairs": {
+    "42-C3-N2": {
+      "n0": "42-smoke-N0",
+      "healthy_n2": "42-smoke-N2",
+      "delta_total_s": 141.7458119392395
+    },
+    "42-C9-N2": {
+      "n0": "42-smoke-N0",
+      "healthy_n2": "42-smoke-N2",
+      "delta_total_s": 92.38899040222168
+    },
+    "42-C10-N2": {
+      "n0": "42-smoke-N0",
+      "healthy_n2": "42-smoke-N2",
+      "delta_total_s": 71.77351498603821
+    }
+  },
+  "results": [
+    {
+      "key": "42-smoke-N0",
+      "state": "verified",
+      "total_s": 111.91938924789429,
+      "initial_s": 100.9069999998901,
+      "resubmission_s": null
+    },
+    {
+      "key": "42-smoke-N2",
+      "state": "verified",
+      "total_s": 109.5215048789978,
+      "initial_s": 100.7180000001099,
+      "resubmission_s": null
+    },
+    {
+      "key": "42-C3-N2",
+      "state": "verified",
+      "total_s": 251.2673168182373,
+      "initial_s": 141.51500000013039,
+      "resubmission_s": 101.10900000017136
+    },
+    {
+      "key": "42-C9-N2",
+      "state": "verified",
+      "total_s": 201.91049528121948,
+      "initial_s": 88.125,
+      "resubmission_s": 99.07799999997951
+    },
+    {
+      "key": "42-C10-N2",
+      "state": "verified",
+      "total_s": 181.295019865036,
+      "initial_s": 90.25,
+      "resubmission_s": 77.07799999997951
+    },
+    {
+      "key": "43-smoke-N0",
+      "state": "verified",
+      "total_s": 142.75087308883667,
+      "initial_s": 128.78099999995902,
+      "resubmission_s": null
+    },
+    {
+      "key": "43-smoke-N2",
+      "state": "timeout",
+      "total_s": 635.4251103401184,
+      "initial_s": null,
+      "resubmission_s": null
+    }
+  ]
+}

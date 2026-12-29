@@ -57,9 +57,11 @@ def send(stream, message):
     return len(frame)
 
 
-def exchange(port, message):
+def exchange(port, message, after_send=None):
     with socket.create_connection(("127.0.0.1", port), TIMEOUT) as stream:
         send(stream, message)
+        if after_send:
+            after_send()
         return receive(stream)
 
 
@@ -93,7 +95,7 @@ class RequestHandler(socketserver.BaseRequestHandler):
             return
 
 
-def run_relay(port, authority_port):
+def run_relay(port, authority_port, study=None):
     if port == authority_port:
         raise ValueError("relay and authority endpoints coincide")
 
@@ -105,8 +107,14 @@ def run_relay(port, authority_port):
         token = sha256(json.dumps(message["body"], sort_keys=True, separators=(",", ":"),
                                   allow_nan=False).encode()).hexdigest()
         print("RELAY_INGRESS", os.getpid(), token, time.monotonic_ns(), flush=True)
+        if study:
+            from .recovery_study import trigger
+            rid = message['body']['metrics']['receipt_round']
+            trigger(study,'C4',rid)
         response = exchange(authority_port, {**message, "route": "forwarded"})
-        print("RELAY_EGRESS_ACK", os.getpid(), token, response, time.monotonic_ns(), flush=True)
+        if study:
+            trigger(study,'C5',rid)
+        print("RELAY_EGRESS_ACK" , os.getpid(), token, response, time.monotonic_ns(), flush=True)
         return response
 
     with LocalEndpoint(port, forward) as endpoint:

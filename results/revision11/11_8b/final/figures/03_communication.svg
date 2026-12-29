@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 522" width="760" height="522" font-family="Helvetica,Arial,sans-serif"><title>Extra traffic reflects both forwarding and additional work</title><desc>Application frames only. Each pair shares a schedule. The bars include traffic from incomplete rounds.</desc>
+<rect x="0" y="0" width="760" height="522" fill="#FFFFFF"/>
+<rect x="32" y="23" width="19" height="3" fill="#007768"/>
+<text x="59" y="29" fill="#007768" font-size="10" font-weight="700" text-anchor="start">FIG. 3    /    NATIVE FLOWER RECOVERY     11.8B</text>
+<text x="728" y="29" fill="#465D71" font-size="10" font-weight="700" text-anchor="end">M    /    16 ADAPTER RUNS     ·     SEED 42</text>
+<text x="32" y="64" fill="#132C41" font-size="23" font-weight="700" text-anchor="start">Extra traffic reflects both forwarding and additional work</text>
+<text x="32" y="86" fill="#465D71" font-size="12" font-weight="400" text-anchor="start">Application frames only. Each pair shares a schedule. The bars include traffic from incomplete rounds.</text>
+<rect x="32" y="101" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="124" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">PAIR</text>
+<text x="120" y="124" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">BYTES SENT   /   SCALE 0 TO 80,000</text>
+<text x="554" y="124" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">N1 BYTES</text>
+<text x="650" y="124" fill="#465D71" font-size="10" font-weight="700" text-anchor="start">N2 BYTES</text>
+<text x="32" y="152" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">MR1</text>
+<rect x="120" y="139" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="139" width="352.99875" height="7" fill="#315D96"/>
+<text x="610" y="152" fill="#315D96" font-size="12" font-weight="700" text-anchor="end">72,410</text>
+<rect x="120" y="149" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="149" width="352.99875" height="7" fill="#007768"/>
+<text x="714" y="152" fill="#007768" font-size="12" font-weight="700" text-anchor="end">72,410</text>
+<text x="32" y="183" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">MR2</text>
+<rect x="120" y="170" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="170" width="91.2015" height="7" fill="#315D96"/>
+<text x="610" y="183" fill="#315D96" font-size="12" font-weight="700" text-anchor="end">18,708</text>
+<rect x="120" y="180" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="180" width="358.180875" height="7" fill="#007768"/>
+<text x="714" y="183" fill="#007768" font-size="12" font-weight="700" text-anchor="end">73,473</text>
+<text x="32" y="214" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">MR3</text>
+<rect x="120" y="201" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="201" width="55.9065" height="7" fill="#315D96"/>
+<text x="610" y="214" fill="#315D96" font-size="12" font-weight="700" text-anchor="end">11,468</text>
+<rect x="120" y="211" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="211" width="373.72725" height="7" fill="#007768"/>
+<text x="714" y="214" fill="#007768" font-size="12" font-weight="700" text-anchor="end">76,662</text>
+<text x="32" y="245" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">MR4</text>
+<rect x="120" y="232" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="232" width="91.2015" height="7" fill="#315D96"/>
+<text x="610" y="245" fill="#315D96" font-size="12" font-weight="700" text-anchor="end">18,708</text>
+<rect x="120" y="242" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="242" width="358.990125" height="7" fill="#007768"/>
+<text x="714" y="245" fill="#007768" font-size="12" font-weight="700" text-anchor="end">73,639</text>
+<text x="32" y="276" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">MR5</text>
+<rect x="120" y="263" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="263" width="20.6115" height="7" fill="#315D96"/>
+<text x="610" y="276" fill="#315D96" font-size="12" font-weight="700" text-anchor="end">4,228</text>
+<rect x="120" y="273" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="273" width="378.909375" height="7" fill="#007768"/>
+<text x="714" y="276" fill="#007768" font-size="12" font-weight="700" text-anchor="end">77,725</text>
+<text x="32" y="307" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">MR6</text>
+<rect x="120" y="294" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="294" width="86.048625" height="7" fill="#315D96"/>
+<text x="610" y="307" fill="#315D96" font-size="12" font-weight="700" text-anchor="end">17,651</text>
+<rect x="120" y="304" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="304" width="363.363" height="7" fill="#007768"/>
+<text x="714" y="307" fill="#007768" font-size="12" font-weight="700" text-anchor="end">74,536</text>
+<text x="32" y="338" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">MR7</text>
+<rect x="120" y="325" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="325" width="91.2015" height="7" fill="#315D96"/>
+<text x="610" y="338" fill="#315D96" font-size="12" font-weight="700" text-anchor="end">18,708</text>
+<rect x="120" y="335" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="335" width="91.2015" height="7" fill="#007768"/>
+<text x="714" y="338" fill="#007768" font-size="12" font-weight="700" text-anchor="end">18,708</text>
+<text x="32" y="369" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">MR8</text>
+<rect x="120" y="356" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="356" width="373.61025" height="7" fill="#315D96"/>
+<text x="610" y="369" fill="#315D96" font-size="12" font-weight="700" text-anchor="end">76,638</text>
+<rect x="120" y="366" width="390" height="7" fill="#DFE8EE"/>
+<rect x="120" y="366" width="358.180875" height="7" fill="#007768"/>
+<text x="714" y="369" fill="#007768" font-size="12" font-weight="700" text-anchor="end">73,473</text>
+<rect x="32" y="390" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="413" fill="#132C41" font-size="13" font-weight="700" text-anchor="start">Total application bytes</text>
+<text x="610" y="413" fill="#315D96" font-size="14" font-weight="700" text-anchor="end">238,519</text>
+<text x="714" y="413" fill="#007768" font-size="14" font-weight="700" text-anchor="end">540,626</text>
+<text x="32" y="438" fill="#132C41" font-size="12" font-weight="700" text-anchor="start">Matched cost per update</text>
+<text x="218" y="438" fill="#007768" font-size="12" font-weight="700" text-anchor="start">1,448 direct    /    2,511 forwarded    /    +1,063 bytes</text>
+<rect x="32" y="455" width="696" height="1" fill="#DFE8EE"/>
+<text x="32" y="479" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">Sixteen matched deliveries added 17,008 bytes. The total difference of 302,107 bytes also reflects 42 additional rounds.</text>
+<text x="32" y="497" fill="#465D71" font-size="11" font-weight="400" text-anchor="start">Raft, Flower control traffic and network headers fall outside the frame counter. No transport savings claim follows.</text>
+</svg>
